@@ -48,6 +48,8 @@ PANEL_NEW = """  if (args.panel !== undefined) {
   }
 """ + PANEL_OLD
 REPLAY_PATCHES = [
+    # The simulator only knows Fusion as an Extra Deck type; mods bring Synchro, Xyz and Link monsters.
+    ("const isExtra = !!(Number(card.data?.type) & 64);", "const isExtra = !!(Number(card.data?.type) & (64 | 0x2000 | 0x800000 | 0x4000000));"),
     ("if (nativeReplay) safeWrite(replayFile,", "if (nativeReplay && !process.env.SIM_NO_REPLAY) safeWrite(replayFile,"),
     ("      fs.mkdirSync(replayDir, {recursive: true});", "      if (!process.env.SIM_NO_REPLAY) fs.mkdirSync(replayDir, {recursive: true});"),
 ]
