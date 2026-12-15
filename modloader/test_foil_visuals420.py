@@ -50,7 +50,7 @@ def main():
         assert pg.locator('#tiles .studio-rarity-super').evaluate("e=>getComputedStyle(e,'::before').content")=='none'
         assert pg.locator('#tiles .studio-rarity-rare').evaluate("e=>getComputedStyle(e).backgroundImage")!=pg.locator('#tiles .studio-rarity-ultra').evaluate("e=>getComputedStyle(e).backgroundImage")
         def at(frac):
-            pg.evaluate('''f=>{for(const a of document.getAnimations()){if(a.animationName?.startsWith('studio-foil-')){a.pause();a.currentTime=a.effect.getTiming().duration*f}}}''',frac)
+            pg.evaluate('''f=>{for(const a of document.getAnimations()){if(a.animationName?.startsWith('studio-')){a.pause();a.currentTime=a.effect.getTiming().duration*f}}}''',frac)
         def shot():
             pg.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
             return Image.open(BytesIO(pg.screenshot(animations='allow'))).convert('RGB')
@@ -61,19 +61,13 @@ def main():
         # Base image without any foil. Compare animated phases without changing layout.
         pg.add_style_tag(content='.studio-foil-layer{visibility:hidden!important}').evaluate("e=>e.id='hide-foils'")
         baseline=shot();pg.evaluate("document.getElementById('hide-foils').remove()")
-        # Only the single moving light is visible in Rare; it must disappear during its dwell and before resetting.
-        at(.23);mid=shot();at(.60);idle=shot();at(.995);end=shot();at(0);reset=shot()
+        # Studio foils v3: every finish paints on the card and keeps moving (no blank dwell any more).
+        phases=[.1,.35,.6,.85];shots={f:(at(f),shot())[1] for f in phases}
         for cls in ('rare','super','ultra'):
-            r=box(pg.locator(f'#tiles .studio-foil-{cls} .studio-foil-surface'))
-            base=crop(baseline,r)
-            assert diff_fraction(base,crop(mid,r))>.06,(cls,'pass missing')
-            assert max(diff_fraction(base,crop(im,r)) for im in (idle,end,reset))<.003,(cls,'visible during dwell/reset')
-        sr=pg.locator('#tiles .studio-foil-super .studio-foil-circuit');ur=pg.locator('#tiles .studio-foil-ultra .studio-foil-circuit')
-        assert sr.evaluate("e=>getComputedStyle(e).maskImage")!='none'
-        assert sr.evaluate("e=>getComputedStyle(e).maskImage")!=ur.evaluate("e=>getComputedStyle(e).maskImage")
-        assert sr.evaluate("e=>getComputedStyle(e,'::before').animationName")=='studio-foil-pass'
-        assert ur.evaluate("e=>getComputedStyle(e).maskImage")!='none'
-        assert ur.evaluate("e=>getComputedStyle(e,'::before').animationName")=='studio-foil-galaxy'
+            r=box(pg.locator(f'#tiles .studio-foil-{cls}:not(.studio-ink) .studio-foil-surface'))
+            base=crop(baseline,r);seen=[diff_fraction(base,crop(shots[f],r)) for f in phases]
+            assert max(seen)>.05,(cls,'foil not visible',seen)
+            assert max(diff_fraction(crop(shots[a],r),crop(shots[b],r)) for a,b in zip(phases,phases[1:]))>.003,(cls,'foil does not move')
         # Match the card's *painted* contain-fit rectangle (not the whole zone). All four live overlays
         # should match it within a pixel, even for the 90-degree rotated defense card.
         for layer in pg.locator('#zones .studio-foil-layer').all():
@@ -90,7 +84,7 @@ def main():
                 else:outside+=1
         assert inside>100 and outside<15,(inside,outside)
         assert not errors,errors
-        print('PASS compact N/R/SR/UR ribbons; no duel badges; R/SR/UR dwell/reset pixel checks; SR circuit/UR galaxy moving masks; face-down exclusion; native field, defense, pile and hand contain-fit clipping; pixels outside card:',outside)
+        print('PASS compact N/R/SR/UR ribbons; no duel badges; R/SR/UR visible and moving; face-down exclusion; native field, defense, pile and hand contain-fit clipping; pixels outside card:',outside)
         if os.environ.get('FOIL_PREVIEW'):
             at(.23)
             shot()

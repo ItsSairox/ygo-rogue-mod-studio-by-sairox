@@ -31,7 +31,7 @@
 .studio-foil-ultra .studio-foil-circuit::after{content:'';inset:0;background:linear-gradient(135deg,#fff,#ffe9a8 40%,#bfe8ff 70%,#fff);
   -webkit-mask:url('studio-foil-galaxy.svg') 0 0/55% 80% repeat;mask:url('studio-foil-galaxy.svg') 0 0/55% 80% repeat;
   animation:studio-stars 9s linear infinite,studio-twinkle 2.2s ease-in-out infinite}
-@keyframes studio-stars{0%{-webkit-mask-position:0 0;mask-position:0 0}100%{-webkit-mask-position:0 -80%;mask-position:0 -80%}}
+@keyframes studio-stars{0%{-webkit-mask-position:0 0;mask-position:0 0}100%{-webkit-mask-position:0 -400%;mask-position:0 -400%}}
 .studio-foil-ultra .studio-foil-surface::before{content:'';background:linear-gradient(120deg,transparent 44%,#fff6d433 50%,transparent 56%);animation:studio-pass 6s ease-in-out infinite 1.5s}
 
 /* SECRET RARE — the whole card is foiled with fine diagonal prism lines. */
@@ -61,8 +61,8 @@
 
 /* GHOST RARE — an ice-white ghost picture. A shine sweeps across it every five seconds and
    reveals fine ice-crystal lines, which are only visible inside the shine. */
-@keyframes studio-shine{0%{background-position:0% 0}65%,100%{background-position:100% 0}}
-@keyframes studio-shine-mask{0%{-webkit-mask-position:0% 0;mask-position:0% 0}65%,100%{-webkit-mask-position:100% 0;mask-position:100% 0}}
+@keyframes studio-shine{0%{background-position:-10% 0}65%,100%{background-position:110% 0}}
+@keyframes studio-shine-mask{0%{-webkit-mask-position:-10% 0;mask-position:-10% 0}65%,100%{-webkit-mask-position:110% 0;mask-position:110% 0}}
 .studio-foil-ghost .studio-foil-circuit{backdrop-filter:grayscale(1) sepia(.35) hue-rotate(170deg) brightness(1.55) contrast(.75);box-shadow:inset 0 0 4cqw #e8f6ff}
 .studio-foil-ghost .studio-foil-surface{box-shadow:inset 0 0 0 .6cqw #eef6ffbb}
 .studio-foil-ghost .studio-foil-circuit::before{content:'';inset:0;background:linear-gradient(115deg,#fff0 38%,#ffffff55 47%,#fff9 50%,#ffffff55 53%,#fff0 62%) 0 0/300% 100% no-repeat;animation:studio-shine 5s cubic-bezier(.4,0,.3,1) infinite}

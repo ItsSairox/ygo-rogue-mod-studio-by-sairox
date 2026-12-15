@@ -46,7 +46,9 @@ def main():
         pg.set_content('<!doctype html><style>'+css+'\n#tiles{display:grid;grid-template-columns:repeat(4,120px);gap:10px}#check{max-width:500px}</style><main><div class="draft-scroll"><div id="tiles"></div></div><div id="check"></div></main><script>'+script+'</script>')
         pg.wait_for_function('window.ready===true',timeout=5000)
         assert pg.locator('#tiles .cardbtn').count()==4
-        assert pg.locator('#tiles .studio-foil-layer').count()==3
+        # One card-surface layer per foiled card; Rare and Ultra also get a separate name-ink layer.
+        assert pg.locator('#tiles .studio-foil-layer:not(.studio-ink)').count()==3
+        assert pg.locator('#tiles .studio-foil-layer.studio-ink').count()==2
         assert pg.locator('#tiles .studio-rarity-label').all_text_contents()==['N','R','SR','UR']
         assert pg.evaluate('window.report.css && window.report.pythonProtocol===2 && window.report.counts.common===2 && window.report.counts.ultra===1')
         # Actual computed styles and layout under native CSS, not only markup existence.
@@ -67,7 +69,7 @@ def main():
         print('Artwork pixel-change fraction C vs R/SR/UR:',[round(v,3) for v in changes])
         for explicit,legacy in [(True,False),(False,False),(False,True)]:
             pg.evaluate(f'()=>{{openFixture(true,{str(explicit).lower()},{str(legacy).lower()});}}');pg.wait_for_selector('.pack-summary-card',timeout=3000)
-            assert pg.locator('.pack-summary-card .studio-foil-layer').count()==3
+            assert pg.locator('.pack-summary-card .studio-foil-layer:not(.studio-ink)').count()==3
             assert pg.locator('.pack-summary-card .studio-rarity-label').all_text_contents()==['N','R','SR','UR']
             assert pg.locator('.pack-summary-card[data-studio-finish="super"] .studio-foil-super').count()==1
             assert pg.locator('.pack-summary-rarity').count()==0
@@ -77,7 +79,7 @@ def main():
             pg.locator('.pack-close').click()
         pg.evaluate('()=>{openFixture(false);}');pg.locator('.pack-open').click();pg.wait_for_selector('.pack-skip',state='visible',timeout=3000);pg.locator('.pack-skip').click()
         assert pg.locator('.pack-pull.turned').count()==4
-        assert pg.locator('.pack-pull.turned .studio-foil-layer').count()==3
+        assert pg.locator('.pack-pull.turned .studio-foil-layer:not(.studio-ink)').count()==3
         assert pg.locator('.pack-pull.turned .studio-rarity-label').all_text_contents()==['N','R','SR','UR']
         assert pg.locator('.pack-pull.turned > b:not(.new-card-marker)').count()==0
         assert pg.locator('.pack-pull.turned .new-card-marker').count()==3
