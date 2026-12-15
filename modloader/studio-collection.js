@@ -97,12 +97,12 @@ function createViewer(){
   }
   front.style.setProperty('--gx',`${50-tx*45}%`);front.style.setProperty('--gy',`${50+ty*45}%`);
   front.style.setProperty('--ga',String(.25+.35*Math.min(1,Math.hypot(tx,ty))));
-  cardEl.style.setProperty('--shadow-x',`${-tx*18}px`);cardEl.style.setProperty('--shadow-y',`${18+ty*10}px`);
+  for(const f of [front,back]){f.style.setProperty('--shadow-x',`${-tx*18}px`);f.style.setProperty('--shadow-y',`${18+ty*10}px`)}
  }
  function loop(){
   raf=0;
   if(spin){ry+=.6;rx=-8+Math.sin(ry/40)*6}
-  else if(!drag&&(Math.abs(vx)>.02||Math.abs(vy)>.02)){ry+=vx;rx=clamp(rx-vy,-70,70);vx*=.93;vy*=.93}
+  else if(!drag&&(Math.abs(vx)>.02||Math.abs(vy)>.02)){ry+=vx;rx=clamp(rx-vy,-70,70);vx*=.86;vy*=.86}
   apply();
   if(spin||(!drag&&(Math.abs(vx)>.02||Math.abs(vy)>.02)))raf=requestAnimationFrame(loop);
  }
@@ -129,7 +129,7 @@ function createViewer(){
   if(e.target===d){d.close();return}
   const f=e.target.closest('[data-finish]');if(f&&!f.disabled&&d.contains(f)){finish=f.dataset.finish;render();return}
   const b=e.target.closest('[data-v]');if(!b)return;
-  if(b.dataset.v==='flip'){spin=false;const to=ry+180,from=ry,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/450),ease=k<.5?2*k*k:1-(-2*k+2)**2/2;ry=from+(to-from)*ease;apply();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+  if(b.dataset.v==='flip'){spin=false;vx=vy=0;const to=ry+180,from=ry,t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/450),ease=k<.5?2*k*k:1-(-2*k+2)**2/2;ry=from+(to-from)*ease;apply();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
   if(b.dataset.v==='reset'){spin=false;rx=-6;ry=14;zoom=1;vx=vy=0;apply()}
   if(b.dataset.v==='spin'){spin=!spin;b.classList.toggle('primary',spin);kick()}
  });
@@ -145,7 +145,7 @@ function createViewer(){
   if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pts.size===2&&pinch){const [a,b]=[...pts.values()];zoom=clamp(Math.hypot(a[0]-b[0],a[1]-b[1])/pinch,.6,2.2);apply();return}
   if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  ry+=dx*.45;rx=clamp(rx-dy*.45,-70,70);vx=dx*.45;vy=dy*.45;drag.x=e.clientX;drag.y=e.clientY;apply();
+  ry+=dx*.45;rx=clamp(rx-dy*.45,-70,70);vx=dx*.2;vy=dy*.2;drag.x=e.clientX;drag.y=e.clientY;apply();
  });
  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size){drag=null;stage.classList.remove('dragging');kick()}};
  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
