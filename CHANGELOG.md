@@ -2,6 +2,7 @@
 
 ## Mod Studio 0.5.0 (YGO-Rogue 0.2.62)
 
+- Alpha: all online features are off. The launcher only lets the game talk to itself (rooms, Tag/Draft, cloud saves, stats, replays and mod downloads are blocked by the browser). Online play comes back once the server question is settled.
 - Ported to game version 0.2.62. Patches that 0.2.62 now does itself were removed: mod ZIP and store limits, pack rarities (the game reads `rarities` itself), mod load order.
 - Mods folder: large mods are now streamed (up to 2 GB). Before, the bridge broke with 0.2.62 and mods from the folder were not installed.
 - Size limit raised to 2 GB, as in the game.

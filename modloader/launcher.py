@@ -11,6 +11,7 @@ from archive_limits import MAX_BYTES as MAX, MAX_MIB, MAX_FILES
 import studio_foil_patch as foil_patch
 import studio_collection_patch as collection_patch
 PORT=4187
+OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
 STUDIO_VERSION="0.5.0"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
@@ -272,6 +273,9 @@ class Handler(SimpleHTTPRequestHandler):
  def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(WEB),**kwargs)
  extensions_map={**SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.json':'application/json'}
  def end_headers(self):
+  # Alpha (Andi, 2026-12-16: "disable alle online modi bis wir sicherheit haben"): the modded game may only talk to
+  # this launcher. The browser blocks every other connection: rooms/Tag/Draft, cloud saves, stats, replays, mod downloads.
+  if OFFLINE:self.send_header('Content-Security-Policy',"connect-src 'self' blob: data:")
   self.send_header('Cache-Control','no-store');self.send_header('X-YGO-Studio',STUDIO_VERSION);self.send_header('X-YGO-Launch',getattr(self.server,'launch_id',''));super().end_headers()
  def reply(self,data,typ):
   self.send_response(200);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
@@ -281,7 +285,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.62','foils':True,'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.62','foils':True,'offline':OFFLINE,'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/__ygomod/list':
    self.reply(json.dumps({'path':str(MODS),'files':archives()}).encode(),'application/json');return
   if u.path=='/__ygomod/file':
