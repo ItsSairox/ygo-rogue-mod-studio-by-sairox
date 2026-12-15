@@ -3,6 +3,9 @@ name: Build launcher and Studio release
 on:
   push:
     tags: ['v*']
+  # A release published on GitHub (also one made in the web UI) gets the exe and the Studio ZIP attached.
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
