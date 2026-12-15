@@ -39,8 +39,23 @@ ORDER=r"""export function loadOrder(mods){
 """
 EXTRA_MASK=0x40|0x2000|0x800000
 
+class PatchMiss(ValueError):pass
+# None = a missing anchor stops the launcher. A list = collect every missing anchor and go on (patch_report()).
+PATCH_MISSES=None
+CURRENT_FILE=''
+
+def miss(old):
+ where=f'{CURRENT_FILE}: ' if CURRENT_FILE else ''
+ if PATCH_MISSES is None:raise PatchMiss(f'Unsupported game source ({where}anchor not found): '+old[:100])
+ PATCH_MISSES.append((CURRENT_FILE,old))
+
+def need(source,old):
+ if old not in source:miss(old)
+ return old in source
+
 def replace_once(source,old,new):
- if old not in source:raise ValueError('Unsupported 0.2.55 source: '+old[:100])
+ if old not in source:
+  miss(old);return source
  return source.replace(old,new,1)
 
 def patch_campaign_bundle(raw):
@@ -240,18 +255,18 @@ export const putMod=record=>run('readwrite',s=>s.put(forStorage(record)));"""
   return replace_once(source,marker,'flags:(rules===2||(rules==null&&[...extra,...enemyExtra,...(tagTeams||[]).flatMap(t=>t.flatMap(d=>d.extra||[]))].some(c=>Number(this.data[c]?.type)&0x800000)))?D.MODE_MR2:(D.MODE_MR1??D.MODE_GOAT)')
  if name=='mod-loader.js':
   old='const MODS_RELEASED=false;'
-  assert old in source,'Unsupported mod-loader.js'
+  if not need(source,old):return source
   source=source.replace(old,'const MODS_RELEASED=true;',1)
   old="if(typeof globalThis.ShadowDesktop?.modsFolder==='function'||typeof globalThis.ShadowNative?.modsFolderList==='function'){"
-  assert old in source
+  if not need(source,old):return source
   source=source.replace(old,'if(true){',1)
   # Await actual local reads rather than giving up after 20 seconds for big packs.
   old="await Promise.race([import('./mod-folder.js').then(m=>m.syncModsFolder()).catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve(null),20000))])"
-  assert old in source
+  if not need(source,old):return source
   source=source.replace(old,"await import('./mod-folder.js').then(m=>m.syncModsFolder()).catch(()=>null)",1)
   source=replace_once(source,"await Promise.race([listMods().catch(()=>[]),new Promise(resolve=>setTimeout(()=>resolve([]),4000))])","await listMods().catch(error=>{state.problems.push('Could not read installed mods: '+error.message);return []})")
   old='const cards=readJSON(mod.files,\'cards/cards.json\');'
-  assert old in source
+  if not need(source,old):return source
   source=source.replace(old,"for(const dep of mod.manifest.requires||[])if(!state.mods.some(m=>m.manifest.id===dep))throw Error('Required mod '+dep+' did not load');\n   "+old,1)
   return source
  if name=='mod-format.js':
@@ -261,7 +276,7 @@ export const putMod=record=>run('readwrite',s=>s.put(forStorage(record)));"""
  if name=='mod-folder.js':
   # Keep original IndexedDB install/trust and seen logic; adapt the folder I/O to HTTP.
   old='function bridge(){'
-  assert old in source
+  if not need(source,old):return source
   source=source.replace(old,old+"""
  return {
   list:async()=>{const r=await fetch('/__ygomod/list',{cache:'no-store'});if(!r.ok)throw Error('Mod folder unavailable');return r.json()},
@@ -279,7 +294,25 @@ export const putMod=record=>run('readwrite',s=>s.put(forStorage(record)));"""
  return source
 
 def transform(name,source):
- return foil_patch.transform(name,original_transform(name,source),replace_once)
+ global CURRENT_FILE
+ CURRENT_FILE=name
+ try:return foil_patch.transform(name,original_transform(name,source),replace_once)
+ finally:CURRENT_FILE=''
+
+def patch_report(web=None):
+ """Every patch anchor that is missing in this game version: [(file, anchor)]. Empty = the Studio supports it."""
+ global PATCH_MISSES,CURRENT_FILE
+ web=Path(web) if web else WEB
+ PATCH_MISSES=[]
+ try:
+  for n in TRANSFORMED:
+   try:transform(n,(web/n).read_text(encoding='utf8'))
+   except (ValueError,OSError) as e:PATCH_MISSES.append((n,'('+type(e).__name__+') '+str(e)[:160]))
+  CURRENT_FILE='campaign-files.json'
+  try:patch_campaign_bundle((web/'campaign-files.json').read_text(encoding='utf8'))
+  except (ValueError,OSError) as e:PATCH_MISSES.append(('campaign-files.json','('+type(e).__name__+') '+str(e)[:160]))
+  return PATCH_MISSES
+ finally:PATCH_MISSES=None;CURRENT_FILE=''
 
 TRANSFORMED=('mod-loader.js','mod-folder.js','mod-format.js','mod-merge.js','mobile.js','engine.js','duel.js','mod-zip.js','mod-store.js','pack-opening.js')+foil_patch.FILES
 
