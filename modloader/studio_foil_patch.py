@@ -45,8 +45,8 @@ def transform(name,s,r):
     if name=='engine.js':
         s="import {attachFoilObjects,readFoilObjects,readFoilMessage,foilForQuery} from './studio-foils.js';\n"+s
         s=r(s,'this.presentationDuel=(this.presentationDuel||0)+1;', 'this.presentationDuel=(this.presentationDuel||0)+1;this.studioFoilObjects=false;this.studioFoilMap=new Map();')
-        s=r(s,'errorHandler:(type,text)=>{this.errors.push(text);','errorHandler:(type,text)=>{if(readFoilMessage(this,text))return;this.errors.push(text);')
-        s=r(s,'this.core.startDuel(this.h);this.core.loadScript', 'this.core.startDuel(this.h);if(!tagTeams)attachFoilObjects(this,passives,deck,extra);this.core.loadScript')
+        s=r(s,'errorHandler:(type,text)=>{','errorHandler:(type,text)=>{if(readFoilMessage(this,text))return;')
+        s=r(s,'this.core.startDuel(this.h);', 'this.core.startDuel(this.h);if(!tagTeams)attachFoilObjects(this,passives,deck,extra);')
         s=r(s,'sequence,type:this.data[c.code]?.type||0}', 'sequence,type:this.data[c.code]?.type||0,studioFoil:foilForQuery(this,player,location,sequence,c.code)}')
         s=r(s,'snapshot(){return {lp:this.lp','snapshot(){readFoilObjects(this);return {lp:this.lp')
         return s
@@ -54,9 +54,9 @@ def transform(name,s,r):
         s="import {finishAt,foilButton,foilPicture,foilLayer,foilName,foilCheckMarkup,foilCount} from './studio-foils.js';\n"+s
         # Live, read-only check. The UI version and the Python protocol are independent;
         # a demo card does not get added to the pool or to any save.
-        s=r(s,'<small class="title-version">v${esc(replayVersion)}</small>', '<small class="title-version">v${esc(replayVersion)} · Studio 0.4.22</small><button type="button" class="studio-foil-check-btn" data-studio-foil-check>Foil check</button>')
+        s=r(s,'<small class="title-version">v${esc(replayVersion)}</small>', '<small class="title-version">v${esc(replayVersion)} · Studio 0.5.0</small><button type="button" class="studio-foil-check-btn" data-studio-foil-check>Foil check</button>')
         s=r(s,'<div class="tools">${tools}${slots?', "<div class=\"tools\">${['draft','shop'].includes(screen)?`<button type=\"button\" class=\"studio-foil-check-btn\" data-studio-foil-check>Foils: ${foilCount(state.run)}</button>`:''}${tools}${slots?")
-        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,', "document.addEventListener('click',e=>{if(!e.target.closest('[data-studio-foil-check]'))return;e.preventDefault();e.stopImmediatePropagation();const sample=(state.run?.pool||[]).find(id=>card(id))||content.cards[0]?.id;dialog('Foil check · Studio 0.4.22',foilCheckMarkup(state,content,screen,sample?image(sample):'',engine));},true);\n window.shadowTest={cloudSyncAsk,command,state:()=>state,")
+        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,', "document.addEventListener('click',e=>{if(!e.target.closest('[data-studio-foil-check]'))return;e.preventDefault();e.stopImmediatePropagation();const sample=(state.run?.pool||[]).find(id=>card(id))||content.cards[0]?.id;dialog('Foil check · Studio 0.5.0',foilCheckMarkup(state,content,screen,sample?image(sample):'',engine));},true);\n window.shadowTest={cloudSyncAsk,command,state:()=>state,")
         # All inventory tiles are styled by feedback-ui.js (including split and stacked views).
         s=r(s,'function inspect(id,poolIndex=null){let c=card(id);','function inspect(id,poolIndex=null,finishOverride=null){let finish=finishOverride|| (poolIndex===null?\'common\':finishAt(inspectDeckRun(),poolIndex));let c=card(id);')
         s=r(s,"if(live?.code===c.id&&(p===0||live.position&5))c=liveCardFacts(c,live,content.cards);", "if(live?.code===c.id&&(p===0||live.position&5)){c=liveCardFacts(c,live,content.cards);finish=live.studioFoil||'common';}")
@@ -101,9 +101,9 @@ def transform(name,s,r):
         s=r(s,"el.dataset.inspect=id;el.setAttribute", "el.dataset.inspect=id;el.dataset.studioFinish=finishOf(info(),packs[index],id);el.setAttribute")
         s=r(s,'let index=0,revealed=0,timers=[],closed=false,opening=false,jackpot=false;', 'let index=0,revealed=0,timers=[],closed=false,opening=false,jackpot=false;const seenPulls=new Set();')
         # Replace native full-text rarity banners with our small ribbons, not both.
-        s=r(s,"${el.classList.contains('ultra')?'<b>ULTRA RARE</b>':el.classList.contains('super-rare')?'<b>SUPER RARE</b>':el.classList.contains('rare')?'<b>RARE</b>':''}","")
+        s=r(s,"${el.dataset.label?`<b>${esc(el.dataset.label)}</b>`:''}","")
         s=r(s,"if(el.classList.contains('ultra')){el.insertAdjacentHTML", "el.insertAdjacentHTML('beforeend',foilLayer(el.dataset.studioFinish,'reveal')+foilBadge(el.dataset.studioFinish)+(owned&&!owned.has(id)&&!seenPulls.has(id)?'<b class=\\\"new-card-marker\\\">NEW</b>':''));seenPulls.add(id);if(el.classList.contains('ultra')){el.insertAdjacentHTML")
-        s=r(s,"${ultra?'<b class=\"pack-summary-rarity\">ULTRA RARE</b>':superRare?'<b class=\"pack-summary-rarity\">SUPER RARE</b>':rare?'<b class=\"pack-summary-rarity\">RARE</b>':''}","")
+        s=r(s,"${s.label?`<b class=\"pack-summary-rarity\">${esc(s.label)}</b>`:''}","")
         s=r(s,'const rest=packs.slice(index),seen=new Set(),','const rest=packs.slice(index),seen=new Set(seenPulls),')
         s=r(s,'return `<button class="pack-summary-card ', 'return foilButton(`<button class="pack-summary-card ')
         s=r(s,"${isNew?'<b class=\"new-card-marker\">NEW</b>':''}</button>`}).join('')", "${isNew?'<b class=\"new-card-marker\">NEW</b>':''}</button>`,finishOf(p,pack,id),'pack')}).join('')")
