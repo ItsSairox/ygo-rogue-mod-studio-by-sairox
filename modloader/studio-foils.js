@@ -1,6 +1,28 @@
 // Cosmetic metadata only. Never change OCG card codes, effects, copy limits or selection indices.
-const names={common:'Common',rare:'Rare',super:'Super Rare',ultra:'Ultra Rare'};
-const values=['common','rare','super','ultra'];
+const names={common:'Common',rare:'Rare',super:'Super Rare',ultra:'Ultra Rare',secret:'Secret Rare',ultimate:'Ultimate Rare',ghost:'Ghost Rare'};
+const values=['common','rare','super','ultra','secret','ultimate','ghost'];
+const badges={common:'N',rare:'R',super:'SR',ultra:'UR',secret:'ScR',ultimate:'UtR',ghost:'GR'};
+// Finishes with foil lettering: a second layer recolours only the letters of the card name.
+const inked=new Set(['rare','ultra','secret','ultimate','ghost']);
+const INK_DEFS=`<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" data-studio-ink><defs>${[['silver','#dbe8ff'],['gold','#ffcc47'],['pink','#ff5ad9']].map(([n,c])=>`<filter id="studio-ink-${n}" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 -4 -4 0 3.6" result="dark"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 6 6 0 -16.5" result="light"/><feMerge result="ink"><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge><feFlood flood-color="${c}"/><feComposite in2="ink" operator="in"/></filter>`).join('')}</defs></svg>`;
+// The ink layer draws the card picture itself. It takes the picture from the <img> next to it,
+// so every place that already shows a foil layer gets lettering without knowing the image URL.
+function artFor(layer){
+ const host=layer.parentElement;if(!host)return '';
+ const winner=host.dataset?.winner;const imgs=[...host.querySelectorAll(':scope > img, :scope img')];
+ const img=winner!=null&&host.matches('.reward-reel-strip')?host.querySelectorAll(':scope > img')[Number(winner)]:imgs[0];
+ return img?.currentSrc||img?.src||'';
+}
+function inkAll(root=document){
+ for(const layer of root.querySelectorAll?.('.studio-ink:not([data-inked])')||[]){
+  const src=artFor(layer);if(!src)continue;
+  layer.dataset.inked='1';layer.style.setProperty('--studio-art',`url("${src.replace(/["\\]/g,'\\$&')}")`);
+ }
+}
+if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'){
+ const start=()=>{if(!document.querySelector('svg[data-studio-ink]'))document.body.insertAdjacentHTML('afterbegin',INK_DEFS);inkAll();new MutationObserver(()=>inkAll()).observe(document.body,{childList:true,subtree:true})};
+ if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
+}
 const normalize=v=>values.includes(v)?v:'common';
 export const finishAt=(run,index)=>normalize(run?.pool_foils?.[String(index)]);
 export const foilName=finish=>names[normalize(finish)];
@@ -8,11 +30,11 @@ export const foilName=finish=>names[normalize(finish)];
 export function foilLayer(finish,kind='tile'){
  finish=normalize(finish);if(finish==='common')return '';
  const k=['tile','field','hand','pack','picture','reveal'].includes(kind)?kind:'tile';
- return `<i class="studio-foil-layer studio-foil-${finish} studio-foil-${k}" aria-hidden="true"><i class="studio-foil-surface"><i class="studio-foil-circuit"></i></i></i>`;
+ return `<i class="studio-foil-layer studio-foil-${finish} studio-foil-${k}" aria-hidden="true"><i class="studio-foil-surface"><i class="studio-foil-circuit"></i></i></i>`+(inked.has(finish)?`<i class="studio-foil-layer studio-ink studio-ink-${finish} studio-foil-${k}" aria-hidden="true"><i class="studio-foil-surface"></i></i>`:'');
 }
 export function foilBadge(finish){
  finish=normalize(finish);
- return `<span class="studio-rarity-label studio-rarity-${finish}" aria-label="${names[finish]}" title="${names[finish]}">${{common:'N',rare:'R',super:'SR',ultra:'UR'}[finish]}</span>`;
+ return `<span class="studio-rarity-label studio-rarity-${finish}" aria-label="${names[finish]}" title="${names[finish]}">${badges[finish]}</span>`;
 }
 export function foilButton(html,finish,kind='tile',showBadge=true){
  finish=normalize(finish);
@@ -29,7 +51,7 @@ export function foilPicture(image,finish,showBadge=false){
 const PREFIX='STUDIOFOIL:';
 export function readFoilMessage(engine,text){
  if(typeof text!=='string'||!text.startsWith(PREFIX))return false;
- const m=/^STUDIOFOIL:(\d+):(\d+):(\d+):(\d+):([1-3])$/.exec(text);
+ const m=/^STUDIOFOIL:(\d+):(\d+):(\d+):(\d+):([1-6])$/.exec(text);
  if(m&&engine.studioFoilReading)engine.studioFoilMap.set(`${m[1]}:${m[2]}:${m[3]}`,{code:+m[4],finish:values[+m[5]]});
  return true;
 }
@@ -77,14 +99,14 @@ export function foilForQuery(engine,p,loc,seq,code){
 export const foilCount=run=>(run?.pool||[]).reduce((n,_,i)=>n+Number(finishAt(run,i)!=='common'),0);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function foilReport(state,content,screen,engine){
- const run=state?.run,counts={common:0,rare:0,super:0,ultra:0};
+ const run=state?.run,counts=Object.fromEntries(values.map(v=>[v,0]));
  for(let i=0;i<(run?.pool||[]).length;i++)counts[finishAt(run,i)]++;
  const packs=content?.packs||[],weighted=packs.filter(p=>p.rarity_draw_weights),withNonCommon=weighted.filter(p=>Object.values(p.rarities||{}).some(v=>['Rare','Super Rare','Ultra Rare','Secret Rare','Ultimate Rare','Ghost Rare'].includes(Array.isArray(v)?v[0]:v)));
- let css=false;try{css=getComputedStyle(document.documentElement).getPropertyValue('--studio-foil-protocol').trim()==='2'}catch{}
+ let css=false;try{css=getComputedStyle(document.documentElement).getPropertyValue('--studio-foil-protocol').trim()==='3'}catch{}
  return {studio:'0.4.22',screen,css,pythonProtocol:state?.studioFoilProtocol??null,runLoaded:!!run,hasPerCopyMetadata:!!run&&Object.hasOwn(run,'pool_foils'),counts,weightedPacks:weighted.length,weightedPacksWithNonCommon:withNonCommon.length,startingPackIds:run?.pack_ids||[],duelTracking:engine?.studioFoilObjects??null,trackedDuelCards:engine?.studioFoilMap?.size??null};
 }
 export function foilCheckMarkup(state,content,screen,src,engine){
- const r=foilReport(state,content,screen,engine),n=r.counts.rare+r.counts.super+r.counts.ultra;
+ const r=foilReport(state,content,screen,engine),n=values.slice(1).reduce((a,v)=>a+r.counts[v],0);
  const msg=!r.css?'Foil stylesheet missing or outdated.':r.pythonProtocol!==2?'Campaign runtime is missing the current foil patch.':!r.runLoaded?'Start or resume a Solo run to check your actual cards.':!r.hasPerCopyMetadata?'This run does not have per-copy foil metadata.':!n?'This run currently contains no non-Common finishes. Existing cards from before the update are Common. Open a new booster containing non-Common cards.':`${n} non-Common copies stored in this run.`;
- return `<section class="studio-foil-check" data-no-i18n><p><b>${safe(msg)}</b></p><p>Preview only — all four use the same image, no cards are granted.</p><div class="studio-foil-demo">${values.map(f=>`<div>${foilPicture(src?`<img src="${safe(src)}" alt="">`:'<div class="studio-foil-demo-placeholder"></div>',f,true)}<small>${names[f]}</small></div>`).join('')}</div><p>Actual run: N ${r.counts.common} · R ${r.counts.rare} · SR ${r.counts.super} · UR ${r.counts.ultra}</p><label>Diagnostic report (select and copy)<textarea readonly rows="10">${safe(JSON.stringify(r,null,2))}</textarea></label></section>`;
+ return `<section class="studio-foil-check" data-no-i18n><p><b>${safe(msg)}</b></p><p>Preview only — all seven use the same image, no cards are granted.</p><div class="studio-foil-demo">${values.map(f=>`<div>${foilPicture(src?`<img src="${safe(src)}" alt="">`:'<div class="studio-foil-demo-placeholder"></div>',f,true)}<small>${names[f]}</small></div>`).join('')}</div><p>Actual run: ${values.map(v=>`${badges[v]} ${r.counts[v]}`).join(' · ')}</p><label>Diagnostic report (select and copy)<textarea readonly rows="10">${safe(JSON.stringify(r,null,2))}</textarea></label></section>`;
 }

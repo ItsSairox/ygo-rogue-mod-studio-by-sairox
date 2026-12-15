@@ -224,7 +224,7 @@ export const putMod=record=>run('readwrite',s=>s.put(forStorage(record)));"""
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
  if name=='pack-opening.js':
   # New packs use their own rarity, without altering the base game's global Ultra list.
-  helper="""const rarityOf=(pack,id)=>{if(pack?.rarity_draw_weights){const r=pack.rarities?.[String(id)]?.[0]||'Common';return {superRare:r==='Super Rare',rare:r==='Rare'||r==='Super Rare',ultra:r==='Ultra Rare'}}const superRare=!!pack?.super_rare_display?.includes(id);return {superRare,rare:superRare||!!pack?.rare_display?.includes(id),ultra:ULTRA_RARE.has(id)&&!superRare}};
+  helper="""const rarityOf=(pack,id)=>{if(pack?.rarity_draw_weights){const r=pack.rarities?.[String(id)]?.[0]||'Common';return {superRare:r==='Super Rare',rare:r==='Rare'||r==='Super Rare',ultra:['Ultra Rare','Secret Rare','Ultimate Rare','Ghost Rare'].includes(r)}}const superRare=!!pack?.super_rare_display?.includes(id);return {superRare,rare:superRare||!!pack?.rare_display?.includes(id),ultra:ULTRA_RARE.has(id)&&!superRare}};
 """
   source=replace_once(source,'let active=null,rainReady=null;',helper+'let active=null,rainReady=null;')
   source=replace_once(source,'Number(ULTRA_RARE.has(a))-Number(ULTRA_RARE.has(b))',"Number(rarityOf(content.packs.find(x=>x.id===p.id),a).ultra)-Number(rarityOf(content.packs.find(x=>x.id===p.id),b).ultra)")
