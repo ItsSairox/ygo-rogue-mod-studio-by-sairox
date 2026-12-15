@@ -102,7 +102,8 @@ class Workspace:
    if key in assignments:assignments.pop(key);n.save(self.project/'weights.json',weights)
   else:
    file='cards/cards.json' if kind=='Cards' else FILES[kind];field='id' if kind=='Cards' else KEY[kind];patch=n.read(self.project/file,{'add':[]});patch['add']=[r for r in patch['add'] if str(r[field])!=str(key)];n.save(self.project/file,patch)
-  if kind=='Booster':(self.project/'assets/packs'/f'{key}.jpg').unlink(missing_ok=True)
+  if kind=='Booster':
+   for ext in ('jpg','png'):(self.project/'assets/packs'/f'{key}.{ext}').unlink(missing_ok=True)
   elif kind=='Relics':(self.project/'assets/relics'/f'{key}.png').unlink(missing_ok=True)
   elif kind=='Characters':(self.project/'assets/mods'/self.manifest['id']/'characters'/f'{key}.png').unlink(missing_ok=True)
   elif kind=='Cards':
@@ -130,8 +131,10 @@ class Workspace:
  def image(self,source,kind,key):
   from PIL import Image,ImageOps
   with Image.open(source) as im:
-   im=ImageOps.exif_transpose(im);im.thumbnail((2048,2048));ext='jpg' if kind=='packs' else 'png';dest=self.project/('assets/packs' if kind=='packs' else 'assets/relics' if kind=='relics' else f'assets/mods/{self.manifest["id"]}/{kind}')/f'{key}.{ext}';dest.parent.mkdir(parents=True,exist_ok=True)
-   im.convert('RGB' if ext=='jpg' else 'RGBA').save(dest)
+   im=ImageOps.exif_transpose(im);im.thumbnail((2048,2048));ext='png';dest=self.project/('assets/packs' if kind=='packs' else 'assets/relics' if kind=='relics' else f'assets/mods/{self.manifest["id"]}/{kind}')/f'{key}.{ext}';dest.parent.mkdir(parents=True,exist_ok=True)
+   im.convert('RGBA').save(dest)
+   # Booster art keeps its transparency (PNG). An older JPEG of the same booster would shadow it.
+   if kind=='packs':dest.with_suffix('.jpg').unlink(missing_ok=True)
   return dest.relative_to(self.project).as_posix()
  def validate(self):
   errors=[]
@@ -146,7 +149,7 @@ class Workspace:
     except ValueError as e:errors.append(r['name']+': '+str(e))
     if len({self.cards[i]['name'].casefold() for i in ids if i in self.cards})<9:errors.append(r['name']+': at least nine different cards required')
    if not set(ids)<=self.cards.keys():errors.append(r['name']+': missing cards')
-   if not (self.project/'assets/packs'/f"{r['id']}.jpg").is_file():errors.append(r['name']+': booster image missing')
+   if not any((self.project/'assets/packs'/f"{r['id']}.{ext}").is_file() for ext in ('png','jpg')):errors.append(r['name']+': booster image missing')
   names={c['name'] for c in self.cards.values()}
   for r in self.records('Characters'):
    for a in [r,*r.get('loadouts',[])]:

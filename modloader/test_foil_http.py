@@ -30,7 +30,7 @@ class FoilHTTPTest(unittest.TestCase):
                 self.assertIn('mobile.js?v=studio-'+launcher.STUDIO_VERSION,index)
                 css=get('mobile.css?v=studio-'+launcher.STUDIO_VERSION,'text/css')
                 self.assertIn('.studio-foil-layer{',css)
-                self.assertIn('studio-foil-circuit.svg',css)
+                self.assertIn('studio-foil-galaxy.svg',css)
                 self.assertIn('studio-foil-galaxy',css)
                 self.assertIn('<svg',get('studio-foil-galaxy.svg','image/svg+xml'))
                 self.assertIn('export function foilLayer',get('studio-foils.js','text/javascript'))

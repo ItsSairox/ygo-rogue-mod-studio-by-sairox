@@ -1,8 +1,7 @@
 """Per-copy cosmetic finishes. Numeric card IDs and all rule checks remain unchanged."""
-import json
-from studio_rules import card_rarity as custom_rarity
+import json,hashlib,secrets
+from studio_rules import card_rarity as custom_rarity, roll_finish, FINISHES
 
-FINISHES=('common','rare','super','ultra')
 LABELS=dict(zip(('Common','Rare','Super Rare','Ultra Rare'),FINISHES))
 
 def finish_at(run,index):
@@ -19,8 +18,14 @@ def set_finish(run,index,finish):
     if finish in FINISHES[1:]:data[str(index)]=finish
     else:data.pop(str(index),None)
 
-def pack_finish(pack,cid,ultra=()):
+def _unit(run,index,cid):
+    """A stable number in [0,1) for one pulled copy: random per run, repeatable within it."""
+    salt=run.setdefault('studio_foil_salt',secrets.token_hex(8))
+    return int.from_bytes(hashlib.sha256(f'{salt}:{index}:{cid}'.encode()).digest()[:8],'big')/2**64
+
+def pack_finish(pack,cid,ultra=(),run=None,index=None,slot=None):
     if not pack:return 'common'
+    if 'slot_weights' in pack and run is not None and slot is not None:return roll_finish(pack,cid,slot,_unit(run,index,cid))
     if 'rarity_draw_weights' in pack:return LABELS[custom_rarity(pack,cid)]
     # Older authored packs did not write native display arrays. Their explicit
     # rarity map is still authoritative, even before opting into weighted draws.
@@ -33,7 +38,7 @@ def pack_finish(pack,cid,ultra=()):
     return 'common'
 
 def record_pack(run,start,pack,cards,ultra=()):
-    for i,cid in enumerate(cards,start):set_finish(run,i,pack_finish(pack,cid,ultra))
+    for slot,cid in enumerate(cards):set_finish(run,start+slot,pack_finish(pack,cid,ultra,run,start+slot,slot))
 
 def start_packs(run,signatures,pack_ids,packs,lookup,ultra=()):
     run['pool_foils']={}
@@ -41,8 +46,9 @@ def start_packs(run,signatures,pack_ids,packs,lookup,ultra=()):
     run['starting_pack_finishes']=[]
     for pid,cards in zip(pack_ids,packs):
         pack=lookup.get(pid)
-        run['starting_pack_finishes'].append({str(cid):pack_finish(pack,cid,ultra) for cid in cards})
-        record_pack(run,offset,pack,cards,ultra);offset+=len(cards)
+        record_pack(run,offset,pack,cards,ultra)
+        run['starting_pack_finishes'].append({str(cid):finish_at(run,offset+slot) for slot,cid in enumerate(cards)})
+        offset+=len(cards)
 
 def remap(run,kept):
     old=run.get('pool_foils') or {}

@@ -49,10 +49,18 @@ def unpack(file,target):
  for name,data in rows.items():
   p=target/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
  return manifest(target)
+def archive_name(rel,files,path):
+ """The game always loads booster art from assets/packs/<id>.jpg. A transparent PNG is stored
+ under that name (browsers decode it by content, transparency included); its .jpg twin is skipped."""
+ m=re.fullmatch(r'assets/packs/([^/]+)\.png',rel)
+ if m:return f'assets/packs/{m[1]}.jpg'
+ return rel
 def export(path,target):
  manifest(path);target=Path(target)
  if target.resolve().is_relative_to(path.resolve()):raise ValueError('Export outside the project folder')
  files=[p for p in path.rglob('*') if p.is_file() and not p.is_symlink() and not p.name.endswith('.tmp') and p.relative_to(path).parts[0]!='reports']
+ # A booster with a PNG drops its old JPEG: both would be stored as assets/packs/<id>.jpg.
+ files=[p for p in files if not (p.suffix.lower()=='.jpg' and p.parent.relative_to(path).as_posix()=='assets/packs' and p.with_suffix('.png').is_file())]
  check_limits(len(files),sum(p.stat().st_size for p in files))
  for p in files:
   safe_name(p.relative_to(path).as_posix())
@@ -60,7 +68,7 @@ def export(path,target):
  target.parent.mkdir(parents=True,exist_ok=True)
  tmp=target.with_suffix('.tmp')
  with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,allowZip64=False) as z:
-  for p in files:z.write(p,p.relative_to(path).as_posix())
+  for p in files:z.write(p,archive_name(p.relative_to(path).as_posix(),files,path))
  try:check_limits(len(files),0,tmp.stat().st_size)
  except ValueError:tmp.unlink();raise
  tmp.replace(target)

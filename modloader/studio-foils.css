@@ -1,53 +1,92 @@
-/* v0.4.21: all foil pixels are clipped to the actual contain-fit card rectangle.
-   The layer shares the image's layout box and transform, not the whole field zone. */
-:root{--studio-foil-protocol:2}
-.studio-foil-layer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none!important;container-type:size;z-index:2;isolation:isolate;}
-.studio-foil-layer>.studio-foil-surface{position:relative;display:block;width:min(100%,68.5cqh);height:min(100%,145.9854cqw);overflow:hidden;clip-path:inset(0);isolation:isolate;pointer-events:none;}
-.studio-foil-surface::before,.studio-foil-surface::after,.studio-foil-circuit,.studio-foil-circuit::before{position:absolute;inset:0;display:block;pointer-events:none;}
-/* One pass, fully off-card during the dwell. Never animate back or wrap a tiled gradient. */
-.studio-foil-rare .studio-foil-surface::before{content:'';background:linear-gradient(119deg,transparent 34%,#d1f6ff18 42%,#fff9 49%,#d1f6ff24 55%,transparent 66%);animation:studio-foil-pass 6s linear infinite;}
-@keyframes studio-foil-pass{0%{transform:translateX(-135%);opacity:0}4%{opacity:1}46%{transform:translateX(135%);opacity:1}47%,100%{transform:translateX(135%);opacity:0}}
-/* SR: saturated rainbow light and a *moving window* through the fixed prismatic circuit.
-   The lines are dark between passes; their positions do not jump around the card. */
-.studio-foil-super .studio-foil-surface::before{content:'';background:linear-gradient(118deg,transparent 20%,#dd4cff18 31%,#f04acb70 40%,#ffbf2c65 46%,#92ed4c55 51%,#18dfff72 57%,#9862ff65 63%,#ed42ff20 70%,transparent 81%);animation:studio-foil-pass 5.4s linear infinite;}
-.studio-foil-super .studio-foil-circuit{mask:url('studio-foil-circuit.svg') center/100% 100% no-repeat;-webkit-mask:url('studio-foil-circuit.svg') center/100% 100% no-repeat;}
-.studio-foil-super .studio-foil-circuit::before{content:'';background:linear-gradient(118deg,transparent 20%,#ac49ff00 27%,#f75bff 37%,#ff6262 44%,#ffe249 50%,#8eff86 56%,#38e9ff 63%,#8f79ff 70%,#df50ff00 81%,transparent 85%);animation:studio-foil-pass 5.4s linear infinite;}
-/* UR: a fixed full-card nebula and starfield, revealed by a soft diagonal
-   mask. Only the mask moves: no translated rectangle or visible layer edge.
-   CSS 135deg points from the upper-left towards the lower-right. */
-@property --studio-galactic-center {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 50%;
-}
-.studio-foil-ultra .studio-foil-surface::before,
-.studio-foil-ultra .studio-foil-circuit::before {
-  --studio-galactic-center:50%;
-  --studio-galactic-window:linear-gradient(135deg,
-    transparent calc(var(--studio-galactic-center) - 40%),
-    #0000000a calc(var(--studio-galactic-center) - 32%),
-    #00000045 calc(var(--studio-galactic-center) - 23%),
-    #000000b0 calc(var(--studio-galactic-center) - 12%),
-    #000 calc(var(--studio-galactic-center)),
-    #000000b0 calc(var(--studio-galactic-center) + 12%),
-    #00000045 calc(var(--studio-galactic-center) + 23%),
-    #0000000a calc(var(--studio-galactic-center) + 32%),
-    transparent calc(var(--studio-galactic-center) + 40%));
-  -webkit-mask-image:var(--studio-galactic-window);
-  mask-image:var(--studio-galactic-window);
-  animation:studio-foil-galaxy 6.4s linear infinite;
-}
-.studio-foil-ultra .studio-foil-surface::before{content:'';background:
-  radial-gradient(ellipse at 35% 22%,#ff276e88 0%,#d527b755 22%,transparent 68%),
-  radial-gradient(ellipse at 72% 77%,#9b37ff99 0%,#6533dd66 25%,transparent 72%),
-  linear-gradient(118deg,#4c1ba84a,#6a22ec55 25%,#d42bd95c 46%,#ff2b696e 65%,#791dba60 84%,#511cc533);}
-.studio-foil-ultra .studio-foil-circuit{mask:url('studio-foil-galaxy.svg') center/100% 100% no-repeat;-webkit-mask:url('studio-foil-galaxy.svg') center/100% 100% no-repeat;}
-.studio-foil-ultra .studio-foil-circuit::before{content:'';background:
-  linear-gradient(118deg,#9254ffcc,#a05aff 23%,#f0abff 38%,#fff0f8 49%,#ff6fbe 61%,#ff435a 78%,#af48ff);}
-@keyframes studio-foil-galaxy {
-  0% {--studio-galactic-center:-42%}
-  55%,100% {--studio-galactic-center:142%}
-}
+/* Studio foils v3 (protocol 3): seven finishes, one per rarity tier.
+   DOM (unchanged): .studio-foil-layer > .studio-foil-surface > .studio-foil-circuit
+   surface::before = whole card, surface::after = name band, circuit = artwork window,
+   circuit::before = artwork sweep. Positions match the card frame of a 0.685 card. */
+:root{--studio-foil-protocol:3}
+.studio-foil-layer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none!important;container-type:size;z-index:2;}
+.studio-foil-layer>.studio-foil-surface{position:relative;display:block;width:min(100%,68.5cqh);height:min(100%,145.9854cqw);overflow:hidden;border-radius:1.2cqw;pointer-events:none;}
+.studio-foil-surface::before,.studio-foil-surface::after,.studio-foil-circuit,.studio-foil-circuit::before,.studio-foil-circuit::after{position:absolute;display:block;pointer-events:none;content:none;}
+.studio-foil-surface::before{inset:0}
+.studio-foil-circuit{left:10.3%;right:10.1%;top:17.2%;bottom:28.6%;overflow:hidden}
+.studio-foil-circuit::before{inset:-60% -60%}
+
+@keyframes studio-sweep{0%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+@keyframes studio-pass{0%{transform:translateX(-140%);opacity:0}6%{opacity:1}50%{transform:translateX(140%);opacity:1}51%,100%{transform:translateX(140%);opacity:0}}
+@keyframes studio-drift{0%{background-position:0 0,0% 50%}100%{background-position:0 0,-150% 50%}}
+@keyframes studio-twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes studio-breathe{0%,100%{opacity:.55}50%{opacity:.95}}
+
+/* Holo finishes brighten the card underneath (the layer is the blend group). */
+.studio-foil-super,.studio-foil-ultra,.studio-foil-secret{mix-blend-mode:color-dodge}
+/* RARE — silver lettering (see ink layer) and one soft glint over the card. */
+.studio-foil-rare .studio-foil-surface::before{content:'';background:linear-gradient(120deg,transparent 40%,#ffffff2e 50%,transparent 60%);animation:studio-pass 7s ease-in-out infinite}
+
+/* SUPER RARE — holo artwork: a rainbow light band travels across the picture only. */
+.studio-foil-super .studio-foil-circuit::before{content:'';background:linear-gradient(115deg,transparent 30%,#ff4fd855 38%,#ffd84f66 44%,#5fff8f55 50%,#4fd8ff66 56%,#a04fff55 62%,transparent 70%);animation:studio-sweep 4.8s ease-in-out infinite alternate}
+
+/* ULTRA RARE — gold lettering; the artwork gets a glittering starfield that twinkles,
+   a clean prismatic light band that crosses it once per cycle and a gold rim. */
+.studio-foil-ultra .studio-foil-circuit{box-shadow:inset 0 0 0 .5cqw #ffd76acc,inset 0 0 4cqw #ffcf4d55}
+.studio-foil-ultra .studio-foil-circuit::before{content:'';inset:0;background:linear-gradient(115deg,transparent 28%,#ff5ad999 38%,#ffd84fbb 45%,#fffc 50%,#4fd8ffbb 55%,#a04fff99 62%,transparent 72%);animation:studio-pass 3.4s ease-in-out infinite}
+.studio-foil-ultra .studio-foil-circuit::after{content:'';inset:0;background:linear-gradient(135deg,#fff,#ffe9a8 40%,#bfe8ff 70%,#fff);
+  -webkit-mask:url('studio-foil-galaxy.svg') 0 0/55% 80% repeat;mask:url('studio-foil-galaxy.svg') 0 0/55% 80% repeat;
+  animation:studio-stars 9s linear infinite,studio-twinkle 2.2s ease-in-out infinite}
+@keyframes studio-stars{0%{-webkit-mask-position:0 0;mask-position:0 0}100%{-webkit-mask-position:0 -80%;mask-position:0 -80%}}
+.studio-foil-ultra .studio-foil-surface::before{content:'';background:linear-gradient(120deg,transparent 44%,#fff6d433 50%,transparent 56%);animation:studio-pass 6s ease-in-out infinite 1.5s}
+
+/* SECRET RARE — the whole card is foiled with fine diagonal prism lines. */
+.studio-foil-secret .studio-foil-surface::before{content:'';background:
+  repeating-linear-gradient(135deg,#ffffff00 0 2px,#ffffff55 2px 3px,#ffffff00 3px 5px),
+  linear-gradient(90deg,#ff4fd8,#ffd84f,#5fff8f,#4fd8ff,#a04fff,#ff4fd8);
+  background-size:auto,300% 100%;background-repeat:repeat;background-blend-mode:multiply;opacity:.28;animation:studio-drift 7s linear infinite}
+.studio-foil-secret .studio-foil-circuit::before{content:'';background:linear-gradient(115deg,transparent 40%,#ffffffaa 50%,transparent 60%);animation:studio-pass 4s ease-in-out infinite}
+
+/* ULTIMATE RARE — gold-pressed card. The frame turns into flowing polished gold, the name is
+   gold lettering, and the artwork takes a warm gold tone with seamless twinkling gold glitter
+   and a gold flash. The gold tone is the artwork itself redrawn through a sepia filter on the
+   ink layer, so it needs no blending; the frame metal and glitter dodge-blend on the foil layer. */
+.studio-foil-ultimate{mix-blend-mode:color-dodge}
+.studio-foil-ultimate .studio-foil-surface::before{content:'';background:linear-gradient(90deg,#5a3d0c,#b8862a 15%,#ffe9a8 25%,#a8761c 37%,#5a3d0c 50%,#c9952e 65%,#fff0b8 75%,#8a5d15 87%,#5a3d0c);background-size:250% 100%;opacity:.5;animation:studio-metal 6s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) 50% 38.3%/79.6% 54.2% no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) 50% 38.3%/79.6% 54.2% no-repeat;mask-composite:exclude}
+@keyframes studio-metal{0%{background-position:0% 0}100%{background-position:-166.6667% 0}}
+.studio-foil-ultimate .studio-foil-circuit{box-shadow:inset 0 0 0 .6cqw #ffe08a}
+.studio-foil-ultimate .studio-foil-circuit::before{content:'';background:linear-gradient(115deg,transparent 42%,#ffe9a888 50%,transparent 58%);animation:studio-pass 4s ease-in-out infinite}
+.studio-foil-ultimate .studio-foil-circuit::after{content:'';inset:0;background:linear-gradient(135deg,#fff7d6,#ffcf4d 50%,#fff7d6);
+  -webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 146' preserveAspectRatio='none'><g fill='white'><path d='M34.5 23.6L35.06 25.65L37.1 26.2L35.06 26.78L34.5 28.8L33.93 26.78L31.9 26.2L33.93 25.65Z' opacity='0.63'/><circle cx='53.4' cy='54.2' r='0.53'/><path d='M50.7 8.8L51.13 10.54L52.8 11.0L51.13 11.50L50.7 13.2L50.17 11.50L48.5 11.0L50.17 10.54Z' opacity='0.63'/><circle cx='11.5' cy='62.4' r='0.91'/><path d='M16.9 33.4L17.45 35.36L19.4 35.9L17.45 36.47L16.9 38.4L16.34 36.47L14.4 35.9L16.34 35.36Z' opacity='0.98'/><circle cx='57.2' cy='58.5' r='0.99'/><path d='M10.1 119.1L10.52 120.61L12.0 121.0L10.52 121.46L10.1 123.0L9.68 121.46L8.2 121.0L9.68 120.61Z' opacity='0.66'/><circle cx='14.1' cy='46.2' r='0.91'/><path d='M21.9 81.4L22.46 83.37L24.5 83.9L22.46 84.50L21.9 86.5L21.34 84.50L19.4 83.9L21.34 83.37Z' opacity='0.75'/><circle cx='54.5' cy='11.8' r='0.53'/><path d='M24.1 95.0L24.60 96.70L26.3 97.2L24.60 97.65L24.1 99.3L23.65 97.65L22.0 97.2L23.65 96.70Z' opacity='0.73'/><circle cx='58.0' cy='66.4' r='0.65'/><path d='M75.9 97.8L76.31 99.26L77.7 99.7L76.31 100.07L75.9 101.5L75.50 100.07L74.1 99.7L75.50 99.26Z' opacity='0.83'/><circle cx='52.4' cy='125.5' r='0.86'/><path d='M31.3 135.7L31.69 136.99L33.0 137.3L31.69 137.70L31.3 139.0L30.98 137.70L29.7 137.3L30.98 136.99Z' opacity='0.77'/><circle cx='74.2' cy='24.3' r='0.74'/><path d='M9.5 92.8L10.06 94.93L12.2 95.5L10.06 96.15L9.5 98.3L8.84 96.15L6.7 95.5L8.84 94.93Z' opacity='0.83'/><circle cx='85.3' cy='46.9' r='0.85'/><path d='M58.3 81.5L58.79 83.22L60.5 83.7L58.79 84.19L58.3 85.9L57.82 84.19L56.1 83.7L57.82 83.22Z' opacity='0.94'/><circle cx='91.8' cy='69.4' r='0.83'/><path d='M11.3 97.4L11.90 99.44L13.9 100.0L11.90 100.56L11.3 102.6L10.77 100.56L8.8 100.0L10.77 99.44Z' opacity='1.00'/><circle cx='80.3' cy='42.8' r='0.69'/><path d='M64.8 6.8L65.33 8.53L67.1 9.0L65.33 9.51L64.8 11.3L64.35 9.51L62.6 9.0L64.35 8.53Z' opacity='0.67'/><circle cx='14.0' cy='11.3' r='0.88'/><path d='M17.4 37.1L17.84 38.72L19.5 39.2L17.84 39.64L17.4 41.3L16.92 39.64L15.3 39.2L16.92 38.72Z' opacity='0.95'/><circle cx='10.6' cy='65.9' r='0.77'/><path d='M83.7 112.8L84.39 115.13L86.7 115.8L84.39 116.43L83.7 118.7L83.09 116.43L80.8 115.8L83.09 115.13Z' opacity='0.71'/><circle cx='42.0' cy='53.2' r='0.94'/><path d='M90.3 24.5L90.66 25.85L92.0 26.2L90.66 26.60L90.3 27.9L89.90 26.60L88.6 26.2L89.90 25.85Z' opacity='0.69'/><circle cx='24.9' cy='70.9' r='0.79'/><path d='M29.1 4.4L29.60 6.07L31.3 6.5L29.60 7.02L29.1 8.7L28.65 7.02L27.0 6.5L28.65 6.07Z' opacity='0.75'/><circle cx='56.2' cy='136.4' r='0.85'/></g></svg>") 0 0/70cqw 102.2cqw repeat;mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 146' preserveAspectRatio='none'><g fill='white'><path d='M34.5 23.6L35.06 25.65L37.1 26.2L35.06 26.78L34.5 28.8L33.93 26.78L31.9 26.2L33.93 25.65Z' opacity='0.63'/><circle cx='53.4' cy='54.2' r='0.53'/><path d='M50.7 8.8L51.13 10.54L52.8 11.0L51.13 11.50L50.7 13.2L50.17 11.50L48.5 11.0L50.17 10.54Z' opacity='0.63'/><circle cx='11.5' cy='62.4' r='0.91'/><path d='M16.9 33.4L17.45 35.36L19.4 35.9L17.45 36.47L16.9 38.4L16.34 36.47L14.4 35.9L16.34 35.36Z' opacity='0.98'/><circle cx='57.2' cy='58.5' r='0.99'/><path d='M10.1 119.1L10.52 120.61L12.0 121.0L10.52 121.46L10.1 123.0L9.68 121.46L8.2 121.0L9.68 120.61Z' opacity='0.66'/><circle cx='14.1' cy='46.2' r='0.91'/><path d='M21.9 81.4L22.46 83.37L24.5 83.9L22.46 84.50L21.9 86.5L21.34 84.50L19.4 83.9L21.34 83.37Z' opacity='0.75'/><circle cx='54.5' cy='11.8' r='0.53'/><path d='M24.1 95.0L24.60 96.70L26.3 97.2L24.60 97.65L24.1 99.3L23.65 97.65L22.0 97.2L23.65 96.70Z' opacity='0.73'/><circle cx='58.0' cy='66.4' r='0.65'/><path d='M75.9 97.8L76.31 99.26L77.7 99.7L76.31 100.07L75.9 101.5L75.50 100.07L74.1 99.7L75.50 99.26Z' opacity='0.83'/><circle cx='52.4' cy='125.5' r='0.86'/><path d='M31.3 135.7L31.69 136.99L33.0 137.3L31.69 137.70L31.3 139.0L30.98 137.70L29.7 137.3L30.98 136.99Z' opacity='0.77'/><circle cx='74.2' cy='24.3' r='0.74'/><path d='M9.5 92.8L10.06 94.93L12.2 95.5L10.06 96.15L9.5 98.3L8.84 96.15L6.7 95.5L8.84 94.93Z' opacity='0.83'/><circle cx='85.3' cy='46.9' r='0.85'/><path d='M58.3 81.5L58.79 83.22L60.5 83.7L58.79 84.19L58.3 85.9L57.82 84.19L56.1 83.7L57.82 83.22Z' opacity='0.94'/><circle cx='91.8' cy='69.4' r='0.83'/><path d='M11.3 97.4L11.90 99.44L13.9 100.0L11.90 100.56L11.3 102.6L10.77 100.56L8.8 100.0L10.77 99.44Z' opacity='1.00'/><circle cx='80.3' cy='42.8' r='0.69'/><path d='M64.8 6.8L65.33 8.53L67.1 9.0L65.33 9.51L64.8 11.3L64.35 9.51L62.6 9.0L64.35 8.53Z' opacity='0.67'/><circle cx='14.0' cy='11.3' r='0.88'/><path d='M17.4 37.1L17.84 38.72L19.5 39.2L17.84 39.64L17.4 41.3L16.92 39.64L15.3 39.2L16.92 38.72Z' opacity='0.95'/><circle cx='10.6' cy='65.9' r='0.77'/><path d='M83.7 112.8L84.39 115.13L86.7 115.8L84.39 116.43L83.7 118.7L83.09 116.43L80.8 115.8L83.09 115.13Z' opacity='0.71'/><circle cx='42.0' cy='53.2' r='0.94'/><path d='M90.3 24.5L90.66 25.85L92.0 26.2L90.66 26.60L90.3 27.9L89.90 26.60L88.6 26.2L89.90 25.85Z' opacity='0.69'/><circle cx='24.9' cy='70.9' r='0.79'/><path d='M29.1 4.4L29.60 6.07L31.3 6.5L29.60 7.02L29.1 8.7L28.65 7.02L27.0 6.5L28.65 6.07Z' opacity='0.75'/><circle cx='56.2' cy='136.4' r='0.85'/></g></svg>") 0 0/70cqw 102.2cqw repeat;
+  animation:studio-gold-stars 12s linear infinite,studio-twinkle 2s ease-in-out infinite}
+@keyframes studio-gold-stars{0%{-webkit-mask-position:0 0;mask-position:0 0}100%{-webkit-mask-position:0 -102.2cqw;mask-position:0 -102.2cqw}}
+.studio-foil-layer.studio-ink-ultimate{z-index:1}
+.studio-ink-ultimate .studio-foil-surface::before{content:'';inset:0;background:var(--studio-art) 0 0/100% 100% no-repeat;clip-path:inset(17.2% 10.1% 28.6% 10.3%);
+  filter:sepia(1) saturate(2.4) hue-rotate(-4deg) brightness(1.35);opacity:.5}
+
+/* GHOST RARE — an ice-white ghost picture. A shine sweeps across it every five seconds and
+   reveals fine ice-crystal lines, which are only visible inside the shine. */
+@keyframes studio-shine{0%{background-position:0% 0}65%,100%{background-position:100% 0}}
+@keyframes studio-shine-mask{0%{-webkit-mask-position:0% 0;mask-position:0% 0}65%,100%{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.studio-foil-ghost .studio-foil-circuit{backdrop-filter:grayscale(1) sepia(.35) hue-rotate(170deg) brightness(1.55) contrast(.75);box-shadow:inset 0 0 4cqw #e8f6ff}
+.studio-foil-ghost .studio-foil-surface{box-shadow:inset 0 0 0 .6cqw #eef6ffbb}
+.studio-foil-ghost .studio-foil-circuit::before{content:'';inset:0;background:linear-gradient(115deg,#fff0 38%,#ffffff55 47%,#fff9 50%,#ffffff55 53%,#fff0 62%) 0 0/300% 100% no-repeat;animation:studio-shine 5s cubic-bezier(.4,0,.3,1) infinite}
+.studio-foil-ghost .studio-foil-circuit::after{content:'';inset:0;background-blend-mode:normal;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 146%22><path d=%22M40.8 59.8L33.5 72.5M48.8 126.5L66.1 126.5M33.7 28.8L28.5 37.9M21.4 103.8L16.6 112.1M96.9 125.6L93.2 132.0M10.6 5.8L-1.1 26.0M20.4 97.0L27.2 108.7M92.8 67.7L88.2 75.7M64.7 10.0L79.3 10.0M59.8 89.9L70.9 89.9M88.1 29.8L95.4 29.8M36.6 36.4L45.7 36.4M33.0 83.5L40.7 83.5M9.4 58.0L18.3 73.5M60.8 85.3L77.4 85.3M87.7 61.3L97.0 77.4M98.1 -0.1L94.4 6.3M-5.3 45.4L18.7 45.4M9.2 76.8L5.8 82.7M83.5 107.6L103.8 107.6M95.1 45.1L87.9 57.7M-3.0 125.2L18.5 125.2M54.1 85.7L60.5 96.8M-7.5 10.5L10.0 10.5M102.3 123.3L96.3 133.6M89.9 95.3L96.9 107.4M85.5 9.4L82.2 15.1M48.5 70.2L71.7 70.2M16.9 104.1L5.6 123.6M23.4 -2.1L27.7 5.4M56.7 67.9L65.6 83.4M40.9 124.4L47.5 135.9M14.1 92.6L36.0 92.6M36.0 80.9L40.9 89.4M4.1 51.2L22.9 51.2M91.0 40.4L99.0 40.4M43.9 129.6L50.4 140.7M57.3 89.0L46.7 107.3M87.7 66.1L108.7 66.1M32.5 80.6L23.1 96.8M58.6 42.4L55.5 47.9M3.7 66.4L23.5 66.4M14.8 113.8L38.5 113.8M16.0 8.2L7.1 23.6M83.1 135.8L78.3 144.1M83.9 34.7L80.8 40.1M42.2 104.3L52.3 104.3M81.6 72.3L74.1 85.3M105.3 13.6L94.1 32.9M12.0 130.5L5.5 141.8M38.7 28.7L51.4 28.7M53.3 122.2L60.5 134.6M70.5 20.6L59.7 39.3M74.9 134.9L84.8 134.9M86.1 136.4L93.9 149.9M84.4 37.5L73.7 56.0M31.8 6.8L37.9 17.3M37.2 40.2L47.1 40.2M82.2 62.6L91.3 62.6M26.3 115.0L40.7 115.0M105.3 122.3L94.7 140.6M64.8 131.0L73.0 145.2M65.0 103.9L72.8 117.3M31.3 102.5L26.8 110.3M48.5 127.4L54.3 137.5M40.6 119.2L35.7 127.6M87.8 136.7L82.3 146.1M42.2 60.0L57.3 60.0M52.9 4.1L68.2 4.1M42.1 113.4L38.0 120.5M12.9 18.2L5.8 30.5M89.4 112.2L94.8 121.6M41.8 8.9L52.9 28.2M96.5 129.3L90.6 139.4M17.1 86.6L21.2 93.8M73.5 3.3L82.3 3.3M4.3 36.1L-1.9 46.8M66.1 8.2L57.9 22.4M87.6 86.9L82.8 95.2M48.7 56.2L57.4 71.3M84.9 85.7L80.1 94.1M65.6 88.9L60.7 97.5M49.2 85.7L59.4 85.7M68.2 118.3L79.9 118.3M21.5 134.7L41.5 134.7M15.3 14.1L23.6 14.1M3.6 47.5L14.1 65.7M37.4 115.3L47.0 115.3M58.0 116.6L67.6 116.6M66.2 129.6L70.3 136.6%22 stroke=%22%2382bfff%22 stroke-width=%22.6%22 stroke-linecap=%22round%22 opacity=%22.85%22/></svg>") 0 0/45cqw 65.7cqw repeat;-webkit-mask:linear-gradient(115deg,#0000 36%,#000 46%,#000 54%,#0000 64%) 0 0/300% 100% no-repeat;mask:linear-gradient(115deg,#0000 36%,#000 46%,#000 54%,#0000 64%) 0 0/300% 100% no-repeat;animation:studio-shine-mask 5s cubic-bezier(.4,0,.3,1) infinite;filter:drop-shadow(0 0 .3cqw #fff) drop-shadow(0 0 .6cqw #bfe8ff)}
+
+
+/* Foil lettering: a second layer (.studio-ink) recolours only the letters of the card name.
+   It draws the card image itself (--studio-art), clipped to the name line, through an SVG
+   filter that turns dark ink into opaque metal and everything lighter into transparency.
+   Black and pure-white letters both count as ink. Without --studio-art nothing is drawn. */
+.studio-ink .studio-foil-surface::after{content:'';inset:0;background:var(--studio-art) 0 0/100% 100% no-repeat;clip-path:inset(3.3% 15.5% 89.2% 6%);}
+.studio-ink-rare .studio-foil-surface::after,.studio-ink-ghost .studio-foil-surface::after{filter:url(#studio-ink-silver) drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
+.studio-ink-ultra .studio-foil-surface::after,.studio-ink-ultimate .studio-foil-surface::after{filter:url(#studio-ink-gold) drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
+.studio-ink-secret .studio-foil-surface::after{filter:url(#studio-ink-pink) drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
+/* The shine moves on the ink layer itself, so the filter chain above can stay static. */
+.studio-ink-rare,.studio-ink-ghost{animation:studio-ink-glint 3.2s ease-in-out infinite}
+.studio-ink-ultra{animation:studio-ink-glint 2.6s ease-in-out infinite}
+.studio-ink-secret{animation:studio-ink-rainbow 4s linear infinite}
+@keyframes studio-ink-glint{0%,100%{filter:brightness(.88)}50%{filter:brightness(1.35)}}
+@keyframes studio-ink-rainbow{0%{filter:hue-rotate(0deg) brightness(1.1)}100%{filter:hue-rotate(360deg) brightness(1.1)}}
+
+@media(prefers-reduced-motion:reduce){.studio-ink{animation:none!important}.studio-foil-surface::before,.studio-foil-surface::after,.studio-foil-circuit,.studio-foil-circuit::before,.studio-foil-circuit::after{animation:none!important}}
+
+
 /* Layout adapters: match object-fit:contain on native zone/hand images. Defense
    rotates/scales the entire image box, so rotate/scale the entire overlay box too. */
 .zone>.studio-foil-field{inset:0;transform:none;}
@@ -73,9 +112,12 @@
    rules (the old b inherited left:4px, stretching it over the whole header). */
 :is(.cardbtn,.pack-pull,.pack-summary-card,.studio-foil-picture-wrap)>.studio-rarity-label{position:absolute!important;inset:2px 2px auto auto!important;display:flex!important;align-items:center;justify-content:flex-end;box-sizing:border-box;width:auto!important;min-width:0!important;max-width:44%!important;height:auto!important;min-height:0!important;margin:0!important;padding:1px 5px 1px 12px!important;font:800 clamp(9px,1vw,13px)/1.15 system-ui,sans-serif!important;letter-spacing:.02em;white-space:nowrap;overflow:hidden!important;text-overflow:clip!important;border:0!important;border-radius:0!important;clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);color:#fff!important;text-shadow:0 1px 2px #122032,0 0 2px #122032;z-index:4;pointer-events:none;box-shadow:inset 0 1px 0 #ffffffa0,inset 0 -1px 0 #0005;}
 .studio-rarity-common{background:linear-gradient(115deg,#858b94,#555e69)!important;}
-.studio-rarity-rare{background:linear-gradient(115deg,#4d9bce,#2865a3)!important;}
-.studio-rarity-super{background:linear-gradient(115deg,#ffe28a,#e5af28 68%,#ba8116)!important;}
-.studio-rarity-ultra{background:repeating-linear-gradient(123deg,#ffffff22 0 1px,transparent 1px 6px),radial-gradient(ellipse at 28% 20%,#ffa6d477,transparent 54%),linear-gradient(110deg,#4a208d,#9d40cb 34%,#cf306d 70%,#98283f)!important;}
+.studio-rarity-rare{background:linear-gradient(115deg,#9fb2c4,#5d7287)!important;}
+.studio-rarity-super{background:linear-gradient(115deg,#4d9bce,#2865a3)!important;}
+.studio-rarity-ultra{background:linear-gradient(115deg,#ffe28a,#e5af28 68%,#ba8116)!important;}
+.studio-rarity-secret{background:linear-gradient(110deg,#e14bc4,#f0b53c 30%,#3fcf7c 55%,#3ab4e6 78%,#8a52e8)!important;}
+.studio-rarity-ultimate{background:repeating-linear-gradient(123deg,#ffffff22 0 1px,transparent 1px 5px),linear-gradient(110deg,#6b4710,#c9952e 45%,#f3d27a 60%,#8a5d15)!important;}
+.studio-rarity-ghost{background:linear-gradient(110deg,#d9e3ec,#9fb4c7 45%,#eef5fb 60%,#8fa5ba)!important;color:#1b2735!important;text-shadow:none!important;}
 /* Pack presentation: no legacy rarity text; NEW left, compact rarity right. */
 .pack-summary-card[data-studio-finish]>.pack-summary-rarity,
 .pack-pull.turned[data-studio-finish]>b:not(.new-card-marker){display:none!important}
@@ -85,7 +127,7 @@
 @media(prefers-reduced-motion:reduce){.studio-foil-surface::before,.studio-foil-surface::after,.studio-foil-circuit,.studio-foil-circuit::before{animation:none!important;transform:none!important;scale:none!important;opacity:.72!important}}
 .studio-foil-check-btn{font-size:12px;padding:4px 8px;white-space:nowrap;position:relative;z-index:12}
 .studio-foil-check{max-width:min(660px,88vw);padding:4px;color:#e5edf6}
-.studio-foil-demo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.studio-foil-demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;text-align:center}
 .studio-foil-demo>div{min-width:0}.studio-foil-demo img{width:100%;display:block;aspect-ratio:.685;object-fit:contain}.studio-foil-demo small{display:block;margin-top:5px}.studio-foil-demo-placeholder{aspect-ratio:.685;background:#29445b}
 .studio-foil-check textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;font:12px monospace;background:#0d1925;color:#e5edf6;padding:8px;border:1px solid #6c8499;border-radius:4px;user-select:text}
 

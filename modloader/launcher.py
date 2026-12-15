@@ -9,6 +9,7 @@ WEB=ROOT/'android/web'
 MODS=ROOT/'mods'
 from archive_limits import MAX_BYTES as MAX, MAX_MIB, MAX_FILES
 import studio_foil_patch as foil_patch
+import studio_collection_patch as collection_patch
 PORT=4187
 STUDIO_VERSION="0.5.0"
 START_PATH="/studio-start.html"
@@ -182,6 +183,7 @@ def patch_campaign_bundle(raw):
  src=replace_once(src," recovery=run.get('curses',[]).count('no_recovery')", " if profile:lines.append('-- STUDIO_CPU_PROFILE '+json.dumps(profile))\n recovery=run.get('curses',[]).count('no_recovery')")
  files['passives.py']=src
  foil_patch.bundle(files,replace_once)
+ collection_patch.bundle(files,replace_once)
  return json.dumps(files,ensure_ascii=False)
 
 def original_transform(name,source):
@@ -226,7 +228,7 @@ def original_transform(name,source):
 def transform(name,source):
  global CURRENT_FILE
  CURRENT_FILE=name
- try:return foil_patch.transform(name,original_transform(name,source),replace_once)
+ try:return collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once)
  finally:CURRENT_FILE=''
 
 def patch_report(web=None):
@@ -307,6 +309,8 @@ class Handler(SimpleHTTPRequestHandler):
    return
   if name in foil_patch.STATIC:
    self.reply(Path(__file__).with_name(name).read_bytes(),foil_patch.STATIC[name]);return
+  if name in collection_patch.STATIC:
+   self.reply(Path(__file__).with_name(name).read_bytes(),collection_patch.STATIC[name]);return
   if name in TRANSFORMED:
    # CSS must be served as CSS, including when a source transformation is applied.
    mime='text/css; charset=utf-8' if name.endswith('.css') else 'text/javascript; charset=utf-8'
@@ -345,6 +349,7 @@ def probe_server(server):
  read('/mobile.js?v=studio-'+STUDIO_VERSION,('Foil check · Studio '+STUDIO_VERSION).encode())
  read('/mobile.css?v=studio-'+STUDIO_VERSION,b'.studio-foil-layer{')
  read('/studio-foils.js',b'export function foilLayer')
+ read('/studio-collection.js',b'export async function openViewer')
  read('/reward-slots.js',b'studio_finishes')
  read('/studio-foil-galaxy.svg',b'<svg')
  read('/campaign-files.json',b'studio_foils.py')
@@ -383,7 +388,7 @@ def main():
  # Detect unsupported campaign source or missing foil resources before opening the browser.
  try:
   patch_campaign_bundle((WEB/'campaign-files.json').read_text(encoding='utf8'))
-  for n in (*foil_patch.STATIC,*BOOT_FILES): (Path(__file__).with_name(n)).read_bytes()
+  for n in (*foil_patch.STATIC,*collection_patch.STATIC,*BOOT_FILES): (Path(__file__).with_name(n)).read_bytes()
  except Exception as e:raise SystemExit('Mod Studio campaign/foil preflight failed: '+str(e)) from e
  duplicates=duplicate_archives()
  if duplicates:raise SystemExit('Duplicate mod IDs in mods/: '+json.dumps(duplicates,ensure_ascii=False))

@@ -1,0 +1,45 @@
+"""Foil collection, 3D viewer and Free Duel foils. Runs after studio_foil_patch on the same files."""
+from pathlib import Path
+HERE=Path(__file__).parent
+STATIC={'studio-collection.js':'text/javascript'}
+
+def bundle(files,r):
+    files['studio_collection.py']=(HERE/'studio_collection.py').read_text(encoding='utf8')
+    # Every run save (solo slots, tag slots) records the run's foils in the collection.
+    s=files['storage.py']
+    s=r(s,"  register_collection(value)\n body=_envelope(encoded(value))",
+        "  register_collection(value)\n"
+        " if path.parent==ROOT and path.name!='studio-foil-collection.json' and isinstance(value,dict) and ('pool_foils' in value or path.name.startswith('tag-')):\n"
+        "  try:\n   import studio_collection;studio_collection.record(value)\n  except Exception as e:print('Foil collection not updated:',e)\n"
+        " body=_envelope(encoded(value))")
+    files['storage.py']=s
+    s=files['mobile_backend.py']
+    s=r(s," if action=='draft-duel-setup':",
+        " if action in ('studio-foil-collection','studio-foil-pref'):\n"
+        "  import studio_collection\n"
+        "  return partial(studio_collection.view() if action=='studio-foil-collection' else studio_collection.set_preference(value),persist=True)\n"
+        " if action=='draft-duel-setup':")
+    files['mobile_backend.py']=s
+    return files
+
+def transform(name,s,r):
+    if name=='mobile.js':
+        s="import {studioCollectionInit,studioCollectionRefresh,studioFoilFilterMarkup,setStudioFoilFilter,studioFilterRows,studioTileAttr,studioTileFoil,studioViewerButton,studioSandboxFoils} from './studio-collection.js';\n"+s
+        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,',
+            "studioCollectionInit({command,image,cardName:id=>card(id)?.name,sleeve:()=>{try{return chosenSleeveImage(content,state.settings,state.profile)}catch{return ''}}});\n"
+            "document.addEventListener('change',e=>{if(!e.target.matches('[data-studio-foil-filter]'))return;setStudioFoilFilter(e.target.value);collectionPage=0;renderCollection()});\n"
+            " window.shadowTest={cloudSyncAsk,command,state:()=>state,")
+        # Collection > Cards: foil filter, progress, and each card shows its best unlocked foil.
+        s=r(s,'function renderCollection(){',"function renderCollection(){if(collectionKind==='cards')studioCollectionRefresh(()=>{if(screen==='collection'&&collectionKind==='cards'&&!modal.open)renderCollection()});")
+        s=r(s,"if(collectionKind==='cards'&&collectionRegistration!=='All cards')","if(collectionKind==='cards')rows=studioFilterRows(rows);if(collectionKind==='cards'&&collectionRegistration!=='All cards')")
+        s=r(s,'<label>Registration<select data-collection-filter="registration">','${studioFoilFilterMarkup()}<label>Registration<select data-collection-filter="registration">')
+        s=r(s,'`data-inspect="${r.id}"`:`data-do="collection-item"','`data-inspect="${r.id}"${studioTileAttr(r.id)}`:`data-do="collection-item"')
+        s=r(s,'<img loading="lazy" src="${r.img}">`}<span>${esc(r.name)}</span>','<img loading="lazy" src="${r.img}">${collectionKind===\'cards\'?studioTileFoil(r.id):\'\'}`}<span>${esc(r.name)}</span>')
+        # Card inspection outside duels: open the 3D viewer.
+        s=r(s,'${liveCardDetails(Number(id))}','${screen!==\'duel\'?studioViewerButton(id,finish):\'\'}${liveCardDetails(Number(id))}')
+        # Free Duels: the player's cards show their unlocked foils (Mod Maker test duels stay plain).
+        s=r(s,"const relics=await command('sandbox-setup',","const studioFoilMarker=setup.modTest?null:await studioSandboxFoils();\n  const relics=await command('sandbox-setup',")
+        s=r(s,"relics.passives+(setup.destiny?.passives?","relics.passives+(studioFoilMarker?studioFoilMarker(main[0],setup.decks[0].extra):'')+(setup.destiny?.passives?")
+        return s
+    if name=='mobile.css':return s+'\n'+(HERE/'studio-collection.css').read_text(encoding='utf8')
+    return s
