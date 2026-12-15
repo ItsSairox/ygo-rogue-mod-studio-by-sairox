@@ -10,6 +10,8 @@ import launcher
 def patched_modules(root):
     files=json.loads(launcher.patch_campaign_bundle((GAME/'android/web/campaign-files.json').read_text(encoding='utf8')))
     mods={}
+    # 0.2.62: storage.register_collection asks mod_modes whether a run counts (mod modes without progress). A normal run does.
+    stub=types.ModuleType('mod_modes');stub.no_progress=lambda run:False;sys.modules['mod_modes']=stub
     for name in ('studio_rules','storage','studio_collection'):
         m=types.ModuleType(name);m.__file__=str(GAME/(name+'.py'))
         sys.modules[name]=m;exec(compile(files[name+'.py'],name+'.py','exec'),m.__dict__);mods[name]=m
