@@ -49,10 +49,14 @@ def main():
     dist.mkdir(exist_ok=True)
     target = dist / asset
     files = release_files()
-    with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as z:
+    # Stored, not deflated: zlib output differs between platforms, and the SHA-256 in compat.json must match the
+    # ZIP that CI builds on Windows byte for byte.
+    with zipfile.ZipFile(target, 'w', zipfile.ZIP_STORED) as z:
         for name, path in files.items():
             info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))  # reproducible archive
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
+            info.external_attr = 0o644 << 16
+            info.create_system = 0
             z.writestr(info, path.read_bytes())
     data = target.read_bytes()
     sha = hashlib.sha256(data).hexdigest()
