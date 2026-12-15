@@ -86,6 +86,9 @@ def patch_campaign_bundle(raw):
  src=files['content.py']
  src=replace_once(src,'def opponent_record(round_index,index,loop=0):','def opponent_record(round_index,index,loop=0,run=None):')
  src=replace_once(src," return read(row['deck'],row)\n\n# Coin milestones", " from studio_rules import encounter_deck\n deck=encounter_deck(row,round_index,index,loop,run)\n return read(deck,dict(row,deck=deck))\n\n# Coin milestones")
+ # Strength tiers (Studio 0.5): a mod opponent with "studio_tiers" (e.g. [2,3]) only appears in those tiers, so a duelist
+ # whose decks are all weak stays out of tier 3, and one with only strong decks stays out of tier 1.
+ src=replace_once(src," return list(GAME_DECKS)+([] if loop else"," return [i for i in GAME_DECKS if not (isinstance(i,int) and 0<=i<len(CHARACTERS)) or tier in CHARACTERS[i].get('studio_tiers',(1,2,3))]+([] if loop else")
  files['content.py']=src
  src=files['campaign_expansion.py']
  src=replace_once(src,'  # Reserve the premium slot first; exclude already-pulled identities everywhere.', '''  if 'rarity_draw_weights' in p:
