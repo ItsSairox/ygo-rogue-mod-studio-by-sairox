@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "games": {
+    "0.2.55": {
+      "studio": "0.4.22",
+      "asset": "YGO-Rogue-Mod-Studio-0.4.22.zip",
+      "sha256": "97f65c22a6d5be720c457d035307ff675ee04acd25fada2f2d2065a0ac3a6fcf"
+    }
+  }
+}

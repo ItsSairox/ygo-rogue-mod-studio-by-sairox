@@ -1,0 +1,8 @@
+dist/
+__pycache__/
+*.pyc
+*.log
+modloader/cache/
+modloader/.studio-files.json
+studio-backups/
+build/

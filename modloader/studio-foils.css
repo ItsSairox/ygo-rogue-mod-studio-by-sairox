@@ -1,0 +1,98 @@
+/* v0.4.21: all foil pixels are clipped to the actual contain-fit card rectangle.
+   The layer shares the image's layout box and transform, not the whole field zone. */
+:root{--studio-foil-protocol:2}
+.studio-foil-layer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none!important;container-type:size;z-index:2;isolation:isolate;}
+.studio-foil-layer>.studio-foil-surface{position:relative;display:block;width:min(100%,68.5cqh);height:min(100%,145.9854cqw);overflow:hidden;clip-path:inset(0);isolation:isolate;pointer-events:none;}
+.studio-foil-surface::before,.studio-foil-surface::after,.studio-foil-circuit,.studio-foil-circuit::before{position:absolute;inset:0;display:block;pointer-events:none;}
+/* One pass, fully off-card during the dwell. Never animate back or wrap a tiled gradient. */
+.studio-foil-rare .studio-foil-surface::before{content:'';background:linear-gradient(119deg,transparent 34%,#d1f6ff18 42%,#fff9 49%,#d1f6ff24 55%,transparent 66%);animation:studio-foil-pass 6s linear infinite;}
+@keyframes studio-foil-pass{0%{transform:translateX(-135%);opacity:0}4%{opacity:1}46%{transform:translateX(135%);opacity:1}47%,100%{transform:translateX(135%);opacity:0}}
+/* SR: saturated rainbow light and a *moving window* through the fixed prismatic circuit.
+   The lines are dark between passes; their positions do not jump around the card. */
+.studio-foil-super .studio-foil-surface::before{content:'';background:linear-gradient(118deg,transparent 20%,#dd4cff18 31%,#f04acb70 40%,#ffbf2c65 46%,#92ed4c55 51%,#18dfff72 57%,#9862ff65 63%,#ed42ff20 70%,transparent 81%);animation:studio-foil-pass 5.4s linear infinite;}
+.studio-foil-super .studio-foil-circuit{mask:url('studio-foil-circuit.svg') center/100% 100% no-repeat;-webkit-mask:url('studio-foil-circuit.svg') center/100% 100% no-repeat;}
+.studio-foil-super .studio-foil-circuit::before{content:'';background:linear-gradient(118deg,transparent 20%,#ac49ff00 27%,#f75bff 37%,#ff6262 44%,#ffe249 50%,#8eff86 56%,#38e9ff 63%,#8f79ff 70%,#df50ff00 81%,transparent 85%);animation:studio-foil-pass 5.4s linear infinite;}
+/* UR: a fixed full-card nebula and starfield, revealed by a soft diagonal
+   mask. Only the mask moves: no translated rectangle or visible layer edge.
+   CSS 135deg points from the upper-left towards the lower-right. */
+@property --studio-galactic-center {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+.studio-foil-ultra .studio-foil-surface::before,
+.studio-foil-ultra .studio-foil-circuit::before {
+  --studio-galactic-center:50%;
+  --studio-galactic-window:linear-gradient(135deg,
+    transparent calc(var(--studio-galactic-center) - 40%),
+    #0000000a calc(var(--studio-galactic-center) - 32%),
+    #00000045 calc(var(--studio-galactic-center) - 23%),
+    #000000b0 calc(var(--studio-galactic-center) - 12%),
+    #000 calc(var(--studio-galactic-center)),
+    #000000b0 calc(var(--studio-galactic-center) + 12%),
+    #00000045 calc(var(--studio-galactic-center) + 23%),
+    #0000000a calc(var(--studio-galactic-center) + 32%),
+    transparent calc(var(--studio-galactic-center) + 40%));
+  -webkit-mask-image:var(--studio-galactic-window);
+  mask-image:var(--studio-galactic-window);
+  animation:studio-foil-galaxy 6.4s linear infinite;
+}
+.studio-foil-ultra .studio-foil-surface::before{content:'';background:
+  radial-gradient(ellipse at 35% 22%,#ff276e88 0%,#d527b755 22%,transparent 68%),
+  radial-gradient(ellipse at 72% 77%,#9b37ff99 0%,#6533dd66 25%,transparent 72%),
+  linear-gradient(118deg,#4c1ba84a,#6a22ec55 25%,#d42bd95c 46%,#ff2b696e 65%,#791dba60 84%,#511cc533);}
+.studio-foil-ultra .studio-foil-circuit{mask:url('studio-foil-galaxy.svg') center/100% 100% no-repeat;-webkit-mask:url('studio-foil-galaxy.svg') center/100% 100% no-repeat;}
+.studio-foil-ultra .studio-foil-circuit::before{content:'';background:
+  linear-gradient(118deg,#9254ffcc,#a05aff 23%,#f0abff 38%,#fff0f8 49%,#ff6fbe 61%,#ff435a 78%,#af48ff);}
+@keyframes studio-foil-galaxy {
+  0% {--studio-galactic-center:-42%}
+  55%,100% {--studio-galactic-center:142%}
+}
+/* Layout adapters: match object-fit:contain on native zone/hand images. Defense
+   rotates/scales the entire image box, so rotate/scale the entire overlay box too. */
+.zone>.studio-foil-field{inset:0;transform:none;}
+.zone.defense>.studio-foil-field{transform:rotate(90deg) scale(.85);}
+.zone.stacked>.studio-foil-field{transform:translate(-1px,-2px) scale(.95);}
+.hand>button>.studio-foil-hand,.enemy-hand>button>.studio-foil-hand{inset:0;}
+.enemy-hand>button:has(.studio-foil-hand){position:relative}
+.cardbtn>.studio-foil-tile,.pack-summary-card>.studio-foil-pack{inset:4px 4px auto;aspect-ratio:.685;max-height:calc(100% - 4px)}
+:is(.draft-scroll,.tag-deck-scroll,.collector-deck-editor) .cardbtn>.studio-foil-tile{inset:0 0 auto;aspect-ratio:.685;max-height:100%}
+.pack-pull>.studio-foil-reveal{inset:3px 3px auto;aspect-ratio:.685;max-height:21dvh;}
+/* Suppress the native second shine and giant rarity text on revealed cards. The pack's
+   reveal sound, border and screen effects are independent and are retained. */
+.pack-pull.turned[data-studio-finish]::after,.pack-pull.turned[data-studio-finish]>.card-sparkles{display:none!important;}
+.studio-foil-picture-wrap{position:relative;align-self:start;justify-self:center;max-width:100%;width:100%;aspect-ratio:.685;}
+.studio-foil-picture-wrap>img{display:block;width:100%;height:100%;object-fit:contain;}
+.inspection>.studio-foil-picture-wrap{width:auto;height:auto;max-height:52dvh;max-width:100%;flex-shrink:0;align-self:center;}
+.inspection>.studio-foil-picture-wrap>img{max-height:52dvh;width:100%;height:auto;}
+.inspect .studio-finish-caption{font-weight:bold;letter-spacing:.04em;color:#d9ecff}
+@media(orientation:portrait){.inspect>.studio-foil-picture-wrap{width:auto;height:27dvh;max-height:230px}.duel>.inspection>.studio-foil-picture-wrap{grid-column:1;grid-row:1/7;height:100%;max-height:30dvh;width:auto;}.duel>.inspection>.studio-foil-picture-wrap>img{height:100%;width:100%}}
+.cardbtn :is(.stack-pips,.stack-minus,.deck-card-stats,.misprint,.misprint-badge,.new-card-marker),.zone :is(.power,.count,.zone-name,.card-counter),.hand .hand-misprint{z-index:3}
+.pack-pull,.pack-summary-card,.cardbtn,.studio-foil-picture-wrap{position:relative}
+/* Compact Duel Links-inspired trapezoid ribbon. Explicitly reset native cardbtn/span
+   rules (the old b inherited left:4px, stretching it over the whole header). */
+:is(.cardbtn,.pack-pull,.pack-summary-card,.studio-foil-picture-wrap)>.studio-rarity-label{position:absolute!important;inset:2px 2px auto auto!important;display:flex!important;align-items:center;justify-content:flex-end;box-sizing:border-box;width:auto!important;min-width:0!important;max-width:44%!important;height:auto!important;min-height:0!important;margin:0!important;padding:1px 5px 1px 12px!important;font:800 clamp(9px,1vw,13px)/1.15 system-ui,sans-serif!important;letter-spacing:.02em;white-space:nowrap;overflow:hidden!important;text-overflow:clip!important;border:0!important;border-radius:0!important;clip-path:polygon(25% 0,100% 0,100% 100%,0 100%);color:#fff!important;text-shadow:0 1px 2px #122032,0 0 2px #122032;z-index:4;pointer-events:none;box-shadow:inset 0 1px 0 #ffffffa0,inset 0 -1px 0 #0005;}
+.studio-rarity-common{background:linear-gradient(115deg,#858b94,#555e69)!important;}
+.studio-rarity-rare{background:linear-gradient(115deg,#4d9bce,#2865a3)!important;}
+.studio-rarity-super{background:linear-gradient(115deg,#ffe28a,#e5af28 68%,#ba8116)!important;}
+.studio-rarity-ultra{background:repeating-linear-gradient(123deg,#ffffff22 0 1px,transparent 1px 6px),radial-gradient(ellipse at 28% 20%,#ffa6d477,transparent 54%),linear-gradient(110deg,#4a208d,#9d40cb 34%,#cf306d 70%,#98283f)!important;}
+/* Pack presentation: no legacy rarity text; NEW left, compact rarity right. */
+.pack-summary-card[data-studio-finish]>.pack-summary-rarity,
+.pack-pull.turned[data-studio-finish]>b:not(.new-card-marker){display:none!important}
+:is(.pack-pull,.pack-summary-card)>.new-card-marker{inset:3px auto auto 3px!important;width:auto!important;max-width:48%;min-height:0;box-sizing:border-box;z-index:5;pointer-events:none;}
+/* No badges in the duel, including its inspectors and pile dialogs. */
+.duel .studio-rarity-label,.pile-inspection .studio-rarity-label{display:none!important}
+@media(prefers-reduced-motion:reduce){.studio-foil-surface::before,.studio-foil-surface::after,.studio-foil-circuit,.studio-foil-circuit::before{animation:none!important;transform:none!important;scale:none!important;opacity:.72!important}}
+.studio-foil-check-btn{font-size:12px;padding:4px 8px;white-space:nowrap;position:relative;z-index:12}
+.studio-foil-check{max-width:min(660px,88vw);padding:4px;color:#e5edf6}
+.studio-foil-demo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.studio-foil-demo>div{min-width:0}.studio-foil-demo img{width:100%;display:block;aspect-ratio:.685;object-fit:contain}.studio-foil-demo small{display:block;margin-top:5px}.studio-foil-demo-placeholder{aspect-ratio:.685;background:#29445b}
+.studio-foil-check textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;font:12px monospace;background:#0d1925;color:#e5edf6;padding:8px;border:1px solid #6c8499;border-radius:4px;user-select:text}
+
+/* Single-card shop offers and settled native reward reels: the foil matches the
+   actual object-fit:contain art, without changing purchase controls or roulette. */
+.shop-ultra .product-art:has(>.studio-foil-layer)::after{display:none!important}
+.reward-card[data-studio-finish]::after{display:none!important}
+.reward-reel-strip>.studio-foil-layer{top:0;bottom:0;pointer-events:none;z-index:2}
+
+.shop .product-art>.price-badge,.shop .product-art>.owned-badge,.shop .product-art>.purchase-check{z-index:3}

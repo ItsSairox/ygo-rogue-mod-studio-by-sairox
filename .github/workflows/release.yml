@@ -1,0 +1,44 @@
+name: Build launcher and Studio release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tools
+        run: python -m pip install pyinstaller pillow
+      - name: Build launcher exe
+        run: python launcher/build_exe.py
+      - name: Smoke test (interpreter mode)
+        shell: pwsh
+        run: |
+          $out = & dist/YGO-Rogue-Launcher.exe -c "import sqlite3, tkinter, PIL.Image, http.server; print('ok')" | Out-String
+          if ($out.Trim() -ne 'ok') { throw "interpreter mode failed: $out" }
+      - name: Build Studio ZIP
+        run: python tools/build_release.py --game 0.2.55 --no-compat
+      - name: Check that the ZIP matches compat.json
+        shell: pwsh
+        run: |
+          python -c "import hashlib,json,glob; z=glob.glob('dist/YGO-Rogue-Mod-Studio-*.zip')[0]; h=hashlib.sha256(open(z,'rb').read()).hexdigest(); s=json.load(open('compat.json'))['games']['0.2.55']['sha256']; assert h==s, (h,s); print('compat.json matches', h)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: dist/*
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/YGO-Rogue-Launcher.exe
+            dist/YGO-Rogue-Mod-Studio-*.zip

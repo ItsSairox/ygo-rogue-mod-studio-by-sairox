@@ -1,0 +1,114 @@
+"""Version-pinned transformations for the native campaign and browser modules."""
+from pathlib import Path
+FILES=('deck-stacks.js','feedback-ui.js','mobile.css','reward-slots.js')
+STATIC={'studio-foils.js':'text/javascript','studio-foil-circuit.svg':'image/svg+xml','studio-foil-galaxy.svg':'image/svg+xml'}
+
+def bundle(files,r):
+    files['studio_foils.py']=Path(__file__).with_name('studio_foils.py').read_text(encoding='utf8')
+    s=files['campaign_expansion.py']
+    s=r(s,' def load_run(slot=None):',' import studio_foils as foils\n def load_run(slot=None):')
+    s=r(s,"  return r\n def save(run):", "  if r:\n   foils.normalize(r)\n   foils.recover_pending_rewards(r,g.BY_ID,card_rarity.ULTRA)\n  return r\n def save(run):\n  foils.normalize(run)")
+    s=r(s,"  r.update(variant=variant,", "  foils.start_packs(r,signatures,pack_ids,packs,PACK_BY_ID,card_rarity.ULTRA)\n  r.update(variant=variant,")
+    s=r(s,"r['pool']=sum(r['packs'],[]);r['selected']", "r['pool']=sum(r['packs'],[]);r['pool_foils']={};r['selected']")
+    # Full pool replacements discard old finish indexes. Appended, non-booster cards default to common.
+    assert s.count("run['pool']=main+extra;")==2
+    s=s.replace("run['pool']=main+extra;","run['pool']=main+extra;run['pool_foils']={};")
+    s=r(s,'  rng.shuffle(main_pairs)\n',"  rng.shuffle(main_pairs)\n  run['duel_foils']=foils.duel_rows(run,main_pairs,extra_pairs)\n")
+    s=r(s,"  run['pool']+=obtained;run['purchased']", "  if item['kind']=='pack':foils.record_pack(run,len(run['pool']),PACK_BY_ID.get(item['id']),obtained,card_rarity.ULTRA)\n  elif item['kind']=='single':foils.record_singles(run,len(run['pool']),obtained,g.BY_ID,card_rarity.ULTRA)\n  run['pool']+=obtained;run['purchased']")
+    s=r(s,"   _cards=buy(run,i,rng);", "   _start=len(run['pool']);_cards=buy(run,i,rng);")
+    s=r(s,"   _out.append(dict(kind=run['shop'][i]['kind'],id=run['shop'][i]['id'],cards=_cards))", "   item=run['shop'][i]\n   _finishes=[foils.finish_at(run,_start+n) for n in range(len(_cards))]\n   _out.append(dict(kind=item['kind'],id=item['id'],cards=_cards,finishes=dict(zip(map(str,_cards),_finishes)),copy_finishes=_finishes))")
+    files['campaign_expansion.py']=s
+    s=files['mobile_backend.py']
+    s=r(s,'return dict(registeredCards=cards,history=history,run=run,','return dict(studioFoilProtocol=2,registeredCards=cards,history=history,run=run,')
+    s=r(s,"  # A mod's duel rules may pick Master Rule 2", "  from studio_foils import duel_marker\n  run['mobile_duel']['passives']+=duel_marker(run)\n  # A mod's duel rules may pick Master Rule 2")
+    files['mobile_backend.py']=s
+    s=files['reward_slots.py']
+    s=r(s,"        indices=list(range(start, len(run['pool']))), pending=True)", "        indices=list(range(start, len(run['pool']))), pending=True)\n    import campaign,card_rarity\n    from studio_foils import record_rewards\n    record_rewards(run,source,start,campaign.BY_ID,card_rarity.ULTRA)")
+    s=r(s,"    run['pool'][index] = card", "    import campaign,card_rarity\n    from studio_foils import replace_reward\n    replace_reward(run,index,card,campaign.BY_ID,card_rarity.ULTRA)\n    run['pool'][index] = card")
+    s=r(s,"        run['pool']=main+extra", "        run['pool']=main+extra\n        run['pool_foils']={}")
+    files['reward_slots.py']=s
+    if 'tag_campaign.py' in files:
+        s=files['tag_campaign.py']
+        s=r(s,"   outgoing.append([(run['pool'][i],deepcopy(mods.get(str(i)))) for i in t['offers'][seat]])", "   from studio_foils import finish_at\n   outgoing.append([(run['pool'][i],deepcopy(mods.get(str(i))),finish_at(run,i)) for i in t['offers'][seat]])")
+        s=r(s,"   run['pool']=[run['pool'][i] for i in kept];", "   from studio_foils import remap,set_finish\n   remap(run,kept)\n   run['pool']=[run['pool'][i] for i in kept];")
+        s=r(s,"   for cid,mod in outgoing[1-seat]:", "   for cid,mod,finish in outgoing[1-seat]:\n    set_finish(run,len(run['pool']),finish)")
+        s=r(s,"[cid for cid,_ in outgoing[1-seat]]", "[cid for cid,_,_ in outgoing[1-seat]]")
+        files['tag_campaign.py']=s
+    return files
+
+def transform(name,s,r):
+    if name=='deck-stacks.js':
+        return r(s,'const keyOf=(run,i)=>',"import {finishAt} from './studio-foils.js';\nconst keyOf=(run,i)=>").replace(':String(run.pool[i]);',':`${run.pool[i]}:${finishAt(run,i)}`;',1)
+    if name=='feedback-ui.js':
+        s="import {finishAt,foilButton} from './studio-foils.js';\n"+s
+        return r(s,'export function deckCardMarkup(html,c,r,i,info){','export function deckCardMarkup(html,c,r,i,info){html=foilButton(html,finishAt(r,i));')
+    if name=='engine.js':
+        s="import {attachFoilObjects,readFoilObjects,readFoilMessage,foilForQuery} from './studio-foils.js';\n"+s
+        s=r(s,'this.presentationDuel=(this.presentationDuel||0)+1;', 'this.presentationDuel=(this.presentationDuel||0)+1;this.studioFoilObjects=false;this.studioFoilMap=new Map();')
+        s=r(s,'errorHandler:(type,text)=>{this.errors.push(text);','errorHandler:(type,text)=>{if(readFoilMessage(this,text))return;this.errors.push(text);')
+        s=r(s,'this.core.startDuel(this.h);this.core.loadScript', 'this.core.startDuel(this.h);if(!tagTeams)attachFoilObjects(this,passives,deck,extra);this.core.loadScript')
+        s=r(s,'sequence,type:this.data[c.code]?.type||0}', 'sequence,type:this.data[c.code]?.type||0,studioFoil:foilForQuery(this,player,location,sequence,c.code)}')
+        s=r(s,'snapshot(){return {lp:this.lp','snapshot(){readFoilObjects(this);return {lp:this.lp')
+        return s
+    if name=='mobile.js':
+        s="import {finishAt,foilButton,foilPicture,foilLayer,foilName,foilCheckMarkup,foilCount} from './studio-foils.js';\n"+s
+        # Live, read-only check. The UI version and the Python protocol are independent;
+        # a demo card does not get added to the pool or to any save.
+        s=r(s,'<small class="title-version">v${esc(replayVersion)}</small>', '<small class="title-version">v${esc(replayVersion)} · Studio 0.4.22</small><button type="button" class="studio-foil-check-btn" data-studio-foil-check>Foil check</button>')
+        s=r(s,'<div class="tools">${tools}${slots?', "<div class=\"tools\">${['draft','shop'].includes(screen)?`<button type=\"button\" class=\"studio-foil-check-btn\" data-studio-foil-check>Foils: ${foilCount(state.run)}</button>`:''}${tools}${slots?")
+        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,', "document.addEventListener('click',e=>{if(!e.target.closest('[data-studio-foil-check]'))return;e.preventDefault();e.stopImmediatePropagation();const sample=(state.run?.pool||[]).find(id=>card(id))||content.cards[0]?.id;dialog('Foil check · Studio 0.4.22',foilCheckMarkup(state,content,screen,sample?image(sample):'',engine));},true);\n window.shadowTest={cloudSyncAsk,command,state:()=>state,")
+        # All inventory tiles are styled by feedback-ui.js (including split and stacked views).
+        s=r(s,'function inspect(id,poolIndex=null){let c=card(id);','function inspect(id,poolIndex=null,finishOverride=null){let finish=finishOverride|| (poolIndex===null?\'common\':finishAt(inspectDeckRun(),poolIndex));let c=card(id);')
+        s=r(s,"if(live?.code===c.id&&(p===0||live.position&5))c=liveCardFacts(c,live,content.cards);", "if(live?.code===c.id&&(p===0||live.position&5)){c=liveCardFacts(c,live,content.cards);finish=live.studioFoil||'common';}")
+        s=r(s,'<div class="inspect${deckStep?\' has-deck-step\':\'\'}"><img src="${image(id)}">','<div class="inspect${deckStep?\' has-deck-step\':\'\'}">${foilPicture(`<img src="${image(id)}">`,finish,screen!==\'duel\'&&(poolIndex!==null||finishOverride!==null))}')
+        s=r(s,'${liveCardDetails(Number(id))}${mod?', '${screen!==\'duel\'&&finish!==\'common\'?`<p class="studio-finish-caption">${foilName(finish)}</p>`:\'\'}${liveCardDetails(Number(id))}${mod?')
+        s=r(s,'const id=Number(box.dataset.inspectDeck),r=ctx.run,inDeck=new Set(r.selected),copies=r.pool.map((x,i)=>x===id?i:-1).filter(i=>i>=0);',"const id=Number(box.dataset.inspectDeck),r=ctx.run,inDeck=new Set(r.selected),shown=box.dataset.poolIndex===''?null:Number(box.dataset.poolIndex),all=r.pool.map((x,i)=>x===id?i:-1).filter(i=>i>=0),copies=shown===null?all:all.filter(i=>finishAt(r,i)===finishAt(r,shown));")
+        s=r(s,'canAdd=copies.length>ins&&!(limit!=null&&ins>=limit)','canAdd=copies.length>ins&&!(limit!=null&&all.filter(i=>inDeck.has(i)).length>=limit)')
+        s=r(s,'const pool=copies.filter(i=>inDeck.has(i)!==add),plain=','const pool=copies.filter(i=>inDeck.has(i)!==add&&(shown===null||finishAt(r,i)===finishAt(r,shown))),plain=')
+        s=r(s,'function inspectFromPacks(id){','function inspectFromPacks(id,finish){')
+        s=r(s,"covered=!!theatre&&modal.open;inspect(id);", "covered=!!theatre&&modal.open;inspect(id,null,finish);")
+        # Visible field cards only. Never mark face-down cards.
+        s=r(s,"${known&&!hidden?cardCountersMarkup(c):''}","${known&&!hidden?foilLayer(c.studioFoil,'field'):''}${known&&!hidden?cardCountersMarkup(c):''}")
+        s=r(s,"${levelChangeMarkup(c)}${engine.misprintedHands", "${foilLayer(c.studioFoil,'hand')}${levelChangeMarkup(c)}${engine.misprintedHands")
+        s=r(s,'<img src="${image(c.code)}" alt="${esc(engine.name(c.code))}"></button>', '<img src="${image(c.code)}" alt="${esc(engine.name(c.code))}">${foilLayer(c.studioFoil,\'hand\')}</button>')
+        s=r(s,'${img?`<img src="${img}">`:\'\'}<span class="count">','${img?`<img src="${img}">`:\'\'}${visible&&top?foilLayer(top.studioFoil,\'field\'):\'\'}<span class="count">')
+        s=r(s,'${cardButton(c.code,`data-inspect="${c.code}" data-location="${player},${c.location??({extra:L.EXTRA,grave:L.GRAVE,banished:L.REMOVED}[kind])},${c.sequence}"`)}','${foilButton(cardButton(c.code,`data-inspect="${c.code}" data-location="${player},${c.location??({extra:L.EXTRA,grave:L.GRAVE,banished:L.REMOVED}[kind])},${c.sequence}"`),c.studioFoil,\'tile\',false)}')
+        s=r(s,'({id:r.pack_ids[i+n],cards})','({id:r.pack_ids[i+n],cards,finishes:r.starting_pack_finishes?.[i+n]})')
+        s=r(s,"ultra=isShopUltra(x,content.cards),pulled=await command('buy',index)","ultra=isShopUltra(x,content.cards),start=state.run.pool.length,pulled=await command('buy',index)")
+        s=r(s,'pulled.map(id=>cardButton(id,`data-inspect="${id}"`))','pulled.map((id,i)=>foilButton(cardButton(id,`data-inspect="${id}"`),finishAt(state.run,start+i)))')
+        s=r(s,'x.kind===\'single\'?`data-inspect="${x.id}"`', 'x.kind===\'single\'?`data-inspect="${x.id}" data-studio-finish="${isShopUltra(x,content.cards)?\'ultra\':\'common\'}"`')
+        s=r(s,'src="${img}">`}<span class="price-badge">','src="${img}">`}${x.kind===\'single\'&&!x.sold?foilLayer(isShopUltra(x,content.cards)?\'ultra\':\'common\'): \'\'}<span class="price-badge">')
+        s=r(s,'const pulls=results.flatMap(x=>x.cards);',"const pulls=results.flatMap(x=>x.cards.map((id,i)=>({id,finish:x.copy_finishes?.[i]||x.finishes?.[String(id)]||'common'})));")
+        s=r(s,'pulls.map(id=>cardButton(id,`data-inspect="${id}"`))','pulls.map(({id,finish})=>foilButton(cardButton(id,`data-inspect="${id}"`),finish))')
+        s=r(s,'if(el.dataset.inspect){setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect)}','if(el.dataset.inspect){setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect,null,el.dataset.studioFinish)}')
+        s=r(s,"if(el.dataset.inspect){if(screen==='duel')setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect);return}","if(el.dataset.inspect){if(screen==='duel')setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect,null,el.dataset.studioFinish);return}")
+        s=r(s,'noteCardNavSource(el);inspect(id);return true}',"noteCardNavSource(el);const index=screen==='draft'&&el.dataset.pick!==undefined?Number(el.dataset.pick):null;inspect(id,index,el.dataset.studioFinish);return true}")
+        s=r(s,'function previewMarkup(){let c=card(preview);','function previewMarkup(){let c=card(preview),finish=\'common\';')
+        s=r(s,'c=liveCardFacts(c,live,content.cards);if(p===0&&[L.HAND','finish=live.studioFoil||\'common\';c=liveCardFacts(c,live,content.cards);if(p===0&&[L.HAND')
+        s=r(s,'return `<img src="${image(c.id)}"><h3>${esc(c.name)}</h3>','return `${foilPicture(`<img src="${image(c.id)}">`,finish)}<h3>${esc(c.name)}</h3>')
+        return s
+    if name=='reward-slots.js':
+        s="import {finishAt,foilLayer} from './studio-foils.js';\n"+s
+        # The reel is shared with portrait prizes; only actual persisted card reward slots get a foil.
+        s=r(s,"[...strip.children].forEach((card,n)=>{card.style.width=cardWidth+'px';card.style.left=(offset+n*step)+'px'});","[...strip.querySelectorAll(':scope > img')].forEach((card,n)=>{card.style.width=cardWidth+'px';card.style.left=(offset+n*step)+'px'});const foil=strip.querySelector(':scope > .studio-foil-layer');if(foil){foil.style.left=(offset+Number(strip.dataset.winner)*step)+'px';foil.style.width=cardWidth+'px';foil.style.right='auto'}")
+        s=r(s,"button.removeAttribute('data-inspect');","button.removeAttribute('data-inspect');button.removeAttribute('data-studio-finish');")
+        s=r(s,"const tier=ultra?(ultra(id)?'ultra':'common'):(rarity.get(Number(id))||'common');","const run=getRun(),idx=run.reward_slots?.indices?.[i],stored=!portraitPrize&&!onSelect&&idx!=null&&run.pool?.[idx]===id&&!!run.reward_slots?.studio_finishes,tier=stored?finishAt(run,idx):ultra?(ultra(id)?'ultra':'common'):(rarity.get(Number(id))||'common');if(stored){button.dataset.studioFinish=tier;strip.insertAdjacentHTML('beforeend',foilLayer(tier));reelPosition(strip)}")
+        return s
+    if name=='pack-opening.js':
+        s="import {foilLayer,foilButton,foilBadge} from './studio-foils.js';\n"+s
+        s=r(s,'let active=null,rainReady=null;',"const pullRarity=(info,pull,id)=>{let f=pull?.finishes?.[String(id)];if(!['common','rare','super','ultra'].includes(f)){const labels=info?.rarities?.[String(id)],label=Array.isArray(labels)?labels[0]:labels;if(info?.rarity_draw_weights||(!info?.rare_display&&!info?.super_rare_display&&label)){f=({'Common':'common','Rare':'rare','Super Rare':'super','Ultra Rare':'ultra','Secret Rare':'ultra','Ultimate Rare':'ultra','Ghost Rare':'ultra'})[label]||(info.common?.includes(id)?'common':'rare')}}return ['common','rare','super','ultra'].includes(f)?{superRare:f==='super',rare:f==='rare'||f==='super',ultra:f==='ultra'}:rarityOf(info,id)};\nconst finishOf=(pack,pull,id)=>{const r=pullRarity(pack,pull,id);return r.ultra?'ultra':r.superRare?'super':r.rare?'rare':'common'};\nlet active=null,rainReady=null;")
+        s=s.replace('rarityOf(info(),id)','pullRarity(info(),packs[index],id)').replace('rarityOf(p,id)','pullRarity(p,pack,id)').replace('rarityOf(content.packs.find(x=>x.id===p.id),','pullRarity(content.packs.find(x=>x.id===p.id),p,')
+        s=r(s,"el.dataset.inspect=id;el.setAttribute", "el.dataset.inspect=id;el.dataset.studioFinish=finishOf(info(),packs[index],id);el.setAttribute")
+        s=r(s,'let index=0,revealed=0,timers=[],closed=false,opening=false,jackpot=false;', 'let index=0,revealed=0,timers=[],closed=false,opening=false,jackpot=false;const seenPulls=new Set();')
+        # Replace native full-text rarity banners with our small ribbons, not both.
+        s=r(s,"${el.classList.contains('ultra')?'<b>ULTRA RARE</b>':el.classList.contains('super-rare')?'<b>SUPER RARE</b>':el.classList.contains('rare')?'<b>RARE</b>':''}","")
+        s=r(s,"if(el.classList.contains('ultra')){el.insertAdjacentHTML", "el.insertAdjacentHTML('beforeend',foilLayer(el.dataset.studioFinish,'reveal')+foilBadge(el.dataset.studioFinish)+(owned&&!owned.has(id)&&!seenPulls.has(id)?'<b class=\\\"new-card-marker\\\">NEW</b>':''));seenPulls.add(id);if(el.classList.contains('ultra')){el.insertAdjacentHTML")
+        s=r(s,"${ultra?'<b class=\"pack-summary-rarity\">ULTRA RARE</b>':superRare?'<b class=\"pack-summary-rarity\">SUPER RARE</b>':rare?'<b class=\"pack-summary-rarity\">RARE</b>':''}","")
+        s=r(s,'const rest=packs.slice(index),seen=new Set(),','const rest=packs.slice(index),seen=new Set(seenPulls),')
+        s=r(s,'return `<button class="pack-summary-card ', 'return foilButton(`<button class="pack-summary-card ')
+        s=r(s,"${isNew?'<b class=\"new-card-marker\">NEW</b>':''}</button>`}).join('')", "${isNew?'<b class=\"new-card-marker\">NEW</b>':''}</button>`,finishOf(p,pack,id),'pack')}).join('')")
+        s=r(s,'inspect(Number(b.dataset.inspect));','inspect(Number(b.dataset.inspect),b.dataset.studioFinish);')
+        s=r(s,'inspect(Number(card.dataset.inspect))','inspect(Number(card.dataset.inspect),card.dataset.studioFinish)')
+        return s
+    if name=='mobile.css':return s+'\n'+Path(__file__).with_name('studio-foils.css').read_text(encoding='utf8')
+    return s

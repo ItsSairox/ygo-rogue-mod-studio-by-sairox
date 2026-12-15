@@ -1,0 +1,53 @@
+"""Run from the installed overlay, using the original 0.2.55 local source data."""
+import tempfile, pathlib, json, shutil, subprocess
+import native as n
+import launcher as l
+
+def main():
+ game=n.ROOT
+ assert (game/'VERSION').read_text().strip()=='0.2.55'
+ with tempfile.TemporaryDirectory() as td:
+  t=pathlib.Path(td)
+  p=t/'project';n.new_project(p,'Integration test')
+  f=t/'list.txt';f.write_text('86988864\nCyber Dragon\n70095155\n83104731\nStardust Dragon\nunknown card\n')
+  result=n.import_cards(game,p,f,images=False,translations=False)
+  assert result['added']==[70095154,83104731,44508094],result
+  assert result['duplicates']==[86988864,70095155],result
+  assert not result['unsupported'],result
+  assert result['unresolved'][0]['entry']=='unknown card',result
+  arc=n.export(p,t/'test.ygomod')
+  assert set(n.zip_entries(arc))=={'mod.json','cards/cards.json'}
+  restored=t/'restored';assert n.unpack(arc,restored)['id']==n.manifest(p)['id']
+  print('PASS: card pool, duplicates, unresolved/unsupported, native archive round trip')
+  if not shutil.which('node'):print('SKIP: Node.js not installed');return
+  for name in ('mod-loader.js','mod-folder.js','mod-format.js','mod-merge.js','mobile.js','engine.js'):
+   patched=l.transform(name,(game/'android/web'/name).read_text(encoding='utf8'))
+   (t/name.replace('.js','.mjs')).write_text(patched,encoding='utf8')
+   subprocess.run(['node','--check',str(t/name.replace('.js','.mjs'))],check=True)
+  # Run actual native merger without modifying the original game tree.
+  (t/'package.json').write_text('{"type":"module"}')
+  for name in ('mod-format.js','mod-merge.js'):
+   (t/name).write_text(l.transform(name,(game/'android/web'/name).read_text(encoding='utf8')),encoding='utf8')
+  script=r"""
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {loadOrder} from './mod-format.mjs';
+import {modCards,patchEngineData,patchContent} from './mod-merge.js';
+const m=(id,requires=[])=>({manifest:{id,name:id,requires,loadAfter:[]}});
+assert.deepEqual(loadOrder([m('z',['s']),m('s',['g']),m('g')]).order.map(x=>x.manifest.id),['g','s','z']);
+assert.equal(loadOrder([m('z',['s'])]).order.length,0);
+assert.equal(loadOrder([m('s',['z']),m('z',['s'])]).order.length,0);
+assert.equal(loadOrder([m('g'),m('g'),m('z',['g'])]).order.length,0);
+const bytes=fs.readFileSync(process.argv[2]);
+const mod={manifest:{name:'Test'},files:new Map([['cards/cards.json',bytes]])};
+const problems=[],result=modCards([mod],problems);
+assert.deepEqual(problems,[]);
+assert.equal(result.added.length,3);
+assert.equal(patchEngineData({},[mod])['70095154'].code,70095154);
+assert.equal(patchContent({cards:[]},[mod]).cards.length,3);
+assert.equal(patchEngineData({},[mod])['44508094'].type & 0x2000,0x2000);
+console.log('PASS: load order, missing deps, cycle, collision; native card normalization/merge');
+"""
+  (t/'test.mjs').write_text(script)
+  subprocess.run(['node',str(t/'test.mjs'),str(p/'cards/cards.json')],check=True)
+if __name__=='__main__':main()
