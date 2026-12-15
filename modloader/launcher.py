@@ -211,11 +211,12 @@ def original_transform(name,source):
   source=source.replace(old,old+"""
  return {
   list:async()=>{const r=await fetch('/__ygomod/list',{cache:'no-store'});if(!r.ok)throw Error('Mod folder unavailable');return r.json()},
-  read:async name=>{const r=await fetch('/__ygomod/file?name='+encodeURIComponent(name),{cache:'no-store'});if(!r.ok)throw Error('Mod archive unavailable');return new Uint8Array(await r.arrayBuffer())},
-  open:null
+  // 0.2.62 reads a streamed ZIP as a Blob in slices (up to 2 GB), like Android's modsFolderFileUrl.
+  read:null,
+  stream:async name=>{const r=await fetch('/__ygomod/file?name='+encodeURIComponent(name),{cache:'no-store'});if(!r.ok)throw Error('it could not be read.');return r.blob()},
+  open:null,choose:null,reset:null
  };
 """,1)
-  source=replace_once(source,'BASE64_BYTES=64*1024*1024',f'BASE64_BYTES={MAX}')
   return source
  return source
 

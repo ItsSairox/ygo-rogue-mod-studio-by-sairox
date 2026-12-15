@@ -551,7 +551,7 @@ class Editor(tk.Tk):
   def refresh():lb.delete(0,'end');[lb.insert('end',x.get('name','Variant')+'  ·  LVL '+str(x.get('unlock_level',2))) for x in loadouts]
   def variant(edit=False):
    ix=lb.curselection()[0] if edit and lb.curselection() else None
-   if ix is None and len(loadouts)>=2:raise ValueError('Native 0.2.55 supports up to two additional loadouts.')
+   if ix is None and len(loadouts)>=2:raise ValueError('Native 0.2.62 supports up to two additional loadouts.')
    a=copy.deepcopy(loadouts[ix]) if ix is not None else {};v,body=self.edit_window('Starter gear variant','760x560');vn=field(body,'Name',a.get('name',''));lvl=field(body,'Challenge Level',a.get('unlock_level',2),[str(i) for i in range(7)]);cs,_=self.card_group(body,'Signature Cards',[names[x] for x in a.get('cards',[]) if x in names]);rr=Reference(body,'Starting relic',self.refs('relics'),a.get('starting_relic',relic.get()));pp=[Reference(body,f'Starter pack {i+1}',self.refs('packs'),(a.get('starting_packs',[])+[x.get() for x in packs])[i]) for i in range(4)]
    def savev():
     if not vn.get().strip() or not all(x.get() in self.ws.packs for x in pp):raise ValueError('Name and four valid boosters required.')

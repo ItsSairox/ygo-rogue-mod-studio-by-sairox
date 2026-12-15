@@ -26,11 +26,11 @@ jobs:
           $out = & dist/YGO-Rogue-Launcher.exe -c "import sqlite3, tkinter, PIL.Image, http.server; print('ok')" | Out-String
           if ($out.Trim() -ne 'ok') { throw "interpreter mode failed: $out" }
       - name: Build Studio ZIP
-        run: python tools/build_release.py --game 0.2.55 --no-compat
+        run: python tools/build_release.py --game 0.2.62 --no-compat
       - name: Check that the ZIP matches compat.json
         shell: pwsh
         run: |
-          python -c "import hashlib,json,glob; z=glob.glob('dist/YGO-Rogue-Mod-Studio-*.zip')[0]; h=hashlib.sha256(open(z,'rb').read()).hexdigest(); s=json.load(open('compat.json'))['games']['0.2.55']['sha256']; assert h==s, (h,s); print('compat.json matches', h)"
+          python -c "import hashlib,json,glob; z=glob.glob('dist/YGO-Rogue-Mod-Studio-*.zip')[0]; h=hashlib.sha256(open(z,'rb').read()).hexdigest(); s=json.load(open('compat.json'))['games']['0.2.62']['sha256']; assert h==s, (h,s); print('compat.json matches', h)"
       - uses: actions/upload-artifact@v4
         with:
           name: release

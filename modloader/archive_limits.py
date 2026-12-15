@@ -1,5 +1,5 @@
 """Shared limits for the Mod Studio editor and local game launcher (MiB)."""
-MAX_MIB = 1024
+MAX_MIB = 2048
 MAX_BYTES = MAX_MIB * 1024 * 1024
 MAX_FILES = 20_000
 

@@ -13,7 +13,7 @@ import launcher
 GAME=Path(os.environ.get('YGO_TEST_GAME',Path(__file__).resolve().parents[1]))
 with tempfile.TemporaryDirectory() as td:
  web=Path(td)
- for name in ('index.html','mobile.js','mobile.css','startup-status.js','animation-speed.js','frame-cap.js'):
+ for name in ('index.html','mobile.js','mobile.css','startup-status.js','animation-speed.js','frame-cap.js','reward-slots.js'):
   (web/name).write_bytes((GAME/'android/web'/name).read_bytes())
  files={p.name:p.read_text(encoding='utf8') for p in GAME.glob('*.py')}
  files['mobile_backend.py']=(GAME/'android/mobile_backend.py').read_text(encoding='utf8')
@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as td:
      pg.route('**/*',route)
      pg.goto('http://studio.test'+launcher.START_PATH)
      pg.locator('#studio-launch').wait_for();pg.wait_for_function("!document.getElementById('studio-launch').disabled")
-     assert 'Server verified: 0.4.21' in pg.locator('#studio-launch-report').inner_text()
+     assert 'Server verified: '+launcher.STUDIO_VERSION in pg.locator('#studio-launch-report').inner_text()
      pg.evaluate("localStorage.setItem('shadow-run-mobile','save-fixture')")
      pg.locator('#studio-launch').click()
      if stale or old_worker:
@@ -57,8 +57,8 @@ with tempfile.TemporaryDirectory() as td:
       if old_worker:assert pg.evaluate("localStorage.getItem('test-unregistered')")=='1' and pg.evaluate("localStorage.getItem('wrong-worker')") is None
      else:
       pg.wait_for_function("document.documentElement.dataset.fixtureGameStarted==='yes'")
-      assert pg.locator('#studio-verified-badge').inner_text()=='Studio 0.4.21 · verified'
-      assert pg.evaluate("document.documentElement.dataset.studioVerified")=='0.4.21'
+      assert pg.locator('#studio-verified-badge').inner_text()=='Studio '+launcher.STUDIO_VERSION+' · verified'
+      assert pg.evaluate("document.documentElement.dataset.studioVerified")==launcher.STUDIO_VERSION
      assert pg.evaluate("localStorage.getItem('shadow-run-mobile')")=='save-fixture'
      assert not errors,errors
      ctx.close()

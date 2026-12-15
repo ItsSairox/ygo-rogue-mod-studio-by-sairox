@@ -27,9 +27,10 @@ Options: `--check` only reports, `--force` reinstalls, `--source <folder>` insta
 | Game | Mod Studio |
 |---|---|
 | 0.2.55 | 0.4.22 |
+| 0.2.62 | 0.5.0 |
 
 ## Size limits
-The unmodified game accepts mods up to 256 MB (64 MB through the mod folder). The Studio launcher raises this to 1024 MiB. Mods meant for players without the Studio should stay under 256 MB.
+Since 0.2.62 the game itself accepts mods up to 2 GB, but only 64 MB through the mod folder. The Studio launcher raises the mod-folder limit to 2 GB as well.
 
 ## For maintainers: making a release
 1. Raise `STUDIO_VERSION` in `modloader/launcher.py`, update `CHANGELOG.md`.

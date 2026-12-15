@@ -16,7 +16,7 @@ class LaunchTest(unittest.TestCase):
   # The source release has no generated bundle until the first build. Use its exact Python modules.
   with tempfile.TemporaryDirectory() as td:
    web=Path(td)
-   for name in ('index.html','mobile.js','mobile.css'):
+   for name in ('index.html','mobile.js','mobile.css','reward-slots.js'):
     (web/name).write_bytes((GAME/'android/web'/name).read_bytes())
    files={p.name:p.read_text(encoding='utf8') for p in GAME.glob('*.py')}
    files['mobile_backend.py']=(GAME/'android/mobile_backend.py').read_text(encoding='utf8')

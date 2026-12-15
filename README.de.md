@@ -20,7 +20,7 @@ Nach einem Spiel- oder Studio-Update einfach `Update-Mod-Studio.bat` erneut star
 Optionen: `--check` prüft nur, `--force` installiert neu, `--source <Ordner>` installiert aus einem lokalen Ordner mit `compat.json` und den ZIPs.
 
 ## Größenlimits
-Das unveränderte Spiel nimmt Mods bis 256 MB an (über den Mod-Ordner 64 MB). Der Studio-Launcher hebt das auf 1024 MiB an. Mods für Spieler ohne Studio sollten unter 256 MB bleiben.
+Seit 0.2.62 nimmt das Spiel selbst Mods bis 2 GB an, über den Mod-Ordner aber nur 64 MB. Der Studio-Launcher hebt auch das Mod-Ordner-Limit auf 2 GB an.
 
 ## Rechtliches
 Inoffizielles Fanprojekt. Namen, Karten und Artworks von Yu-Gi-Oh! gehören Konami und den jeweiligen Rechteinhabern. Das Spiel selbst steht unter CC0, siehe dessen LICENSE.
