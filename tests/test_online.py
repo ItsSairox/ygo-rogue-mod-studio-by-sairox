@@ -16,6 +16,10 @@
 from pathlib import Path
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import argparse, base64, gzip, http.client, json, os, re, shutil, subprocess, sys, tempfile, threading, time
+# Windows consoles default to cp1252; page texts (names with emoji) must still print.
+for _s in (sys.stdout, sys.stderr):
+    try: _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError): pass
 
 failures = []
 
