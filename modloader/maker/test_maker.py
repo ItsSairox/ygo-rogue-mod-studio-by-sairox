@@ -49,6 +49,12 @@ def roundtrip(m):
     for kind, k in schema.KINDS.items():
         if kind in ('decks', 'cards') or not (root / k['file']).is_file():
             continue
+        # Fields the Maker has no form for (e.g. "wiki_hidden" of the wiki) must stay as they are.
+        data = json.loads((root / k['file']).read_text(encoding='utf8'))
+        if data.get('add'):
+            data['add'][0]['wiki_hidden'] = True
+            (root / k['file']).write_text(json.dumps(data, indent=1), encoding='utf8')
+            m.ws.refresh()
         before = (root / k['file']).read_text(encoding='utf8')
         rows = m._own_rows(kind)
         for r in rows:
@@ -56,6 +62,16 @@ def roundtrip(m):
             m.save(kind, form)
         after = (root / k['file']).read_text(encoding='utf8')
         check(json.loads(before) == json.loads(after), f'{kind}: {len(rows)} entries open and save unchanged')
+    cards = json.loads((root / 'cards/cards.json').read_text(encoding='utf8'))
+    cards['add'][0]['wiki_hidden'] = True
+    (root / 'cards/cards.json').write_text(json.dumps(cards, indent=1), encoding='utf8')
+    man = dict(m.ws.manifest, wiki_hidden=True)
+    (root / 'mod.json').write_text(json.dumps(man, indent=1), encoding='utf8')
+    m.ws.refresh()
+    m.save('cards', m.get('cards', str(cards['add'][0]['id'])))
+    m.save_manifest(dict(m.ws.manifest))
+    kept = json.loads((root / 'cards/cards.json').read_text(encoding='utf8'))['add'][0].get('wiki_hidden') and m.ws.manifest.get('wiki_hidden')
+    check(kept, 'a card and the mod keep fields the Maker has no form for (wiki_hidden)')
     # Decks keep their cards and names.
     decks = m.list('decks')[:25]
     before = {d['key']: m.get('decks', d['key']) for d in decks}
