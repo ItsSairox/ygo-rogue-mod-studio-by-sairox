@@ -1,0 +1,89 @@
+{
+ "add": [
+  {
+   "key": "era_rift_gx",
+   "name": "Era Rift GX",
+   "era": 1,
+   "price": 60,
+   "tag": "other",
+   "art": "Dimensional Fissure",
+   "description": "Opponents of the GX era can appear in this run. Only offered in runs of an earlier era, after the part of the era before."
+  },
+  {
+   "key": "time_machine_gx",
+   "name": "Time Machine GX",
+   "era": 1,
+   "price": 70,
+   "tag": "economy",
+   "art": "Time Machine",
+   "description": "Packs and single cards of the GX era can appear in the shop and as guaranteed packs. Only offered in runs of an earlier era, after the part of the era before."
+  },
+  {
+   "key": "era_rift_5ds",
+   "name": "Era Rift 5D's",
+   "era": 2,
+   "price": 60,
+   "tag": "other",
+   "art": "Dimensional Fissure",
+   "description": "Opponents of the 5D's era can appear in this run. Only offered in runs of an earlier era, after the part of the era before."
+  },
+  {
+   "key": "time_machine_5ds",
+   "name": "Time Machine 5D's",
+   "era": 2,
+   "price": 70,
+   "tag": "economy",
+   "art": "Time Machine",
+   "description": "Packs and single cards of the 5D's era can appear in the shop and as guaranteed packs. Only offered in runs of an earlier era, after the part of the era before."
+  },
+  {
+   "key": "era_rift_zexal",
+   "name": "Era Rift ZEXAL",
+   "era": 3,
+   "price": 60,
+   "tag": "other",
+   "art": "Dimensional Fissure",
+   "description": "Opponents of the ZEXAL era can appear in this run. Only offered in runs of an earlier era, after the part of the era before."
+  },
+  {
+   "key": "time_machine_zexal",
+   "name": "Time Machine ZEXAL",
+   "era": 3,
+   "price": 70,
+   "tag": "economy",
+   "art": "Time Machine",
+   "description": "Packs and single cards of the ZEXAL era can appear in the shop and as guaranteed packs. Only offered in runs of an earlier era, after the part of the era before."
+  },
+  {
+   "key": "era_rift",
+   "name": "Era Rift",
+   "era": 1,
+   "price": 0,
+   "tag": "other",
+   "art": "Time Wizard",
+   "description": "Opponents of every era can appear in this run."
+  },
+  {
+   "key": "time_machine",
+   "name": "Time Machine",
+   "era": 1,
+   "price": 0,
+   "tag": "economy",
+   "art": "Time Machine",
+   "description": "Packs and single cards of every era can appear in the shop and as guaranteed packs."
+  },
+  {
+   "key": "time_traveler",
+   "name": "Time Traveler",
+   "era": 1,
+   "fused_from": [
+    "era_rift",
+    "time_machine",
+    "duelist_catalogue"
+   ],
+   "tag": "economy",
+   "art": "Time Wizard",
+   "description": "Opponents, packs and single cards of every era can appear in this run. Character draft packs of every era can appear in the random booster slots on shop visits and rerolls."
+  }
+ ]
+}

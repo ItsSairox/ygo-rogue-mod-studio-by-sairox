@@ -153,7 +153,7 @@ class LauncherDecisionTest(unittest.TestCase):
         import ygo_launcher
         self.app = types.SimpleNamespace(root_dir=Path('/nonexistent'), log=lambda *_: None, asked=[], updated=[])
         self.app.ask = lambda title, text: self.app.asked.append(text) or self.answer
-        self.app.update_game = lambda v: self.app.updated.append(v)
+        self.app.update_game = lambda v, progress=None: self.app.updated.append(v)
         self.run_ = lambda compat, game: ygo_launcher.LauncherApp.game_updates(self.app, None, compat, game)
 
     def test_matching_studio_updates_without_asking(self):

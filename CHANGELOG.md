@@ -1,23 +1,25 @@
 # Changelog
 
-## Mod Studio 0.7.0 (YGO-Rogue 0.2.63)
+## Mod Studio 0.7.0 (YGO-Rogue 0.2.63) and Launcher 1.3.0
+
+One release with everything since 0.6.0 (0.6.1 was never published on its own).
 
 - New: eras. A run plays its duelist's era and every earlier one: the past always exists, the future only once you live it. Opponents, shop packs, single cards, the opponents' guaranteed packs and Duelist's Catalogue's character packs of later eras stay locked (a Jaden run meets Duel Monsters and GX duelists, a Yami Yugi run only Duel Monsters).
 - New: era relics for standard runs, one era at a time and in order. Era Rift GX opens the GX opponents, Time Machine GX the GX packs and cards; the 5D's and ZEXAL parts come with their mods, each offered only after the one of the era before. A run's parts fuse into Era Rift and Time Machine (the recipe is every installed era after the run's), and Era Rift + Time Machine + Duelist's Catalogue fuse into Time Traveler, which also sells character packs of later eras. A run of the last installed era has none of them.
 - New: Era Mode (`tools/build_era_mode.py` builds `era_mode.ygomod` from the era mods). Pick a Duel Monsters duelist and "Era Journey": the Vagabund takes over their packs and cards and picks 1 of 3 relics. After every 9 duels, follow one of 3 duelists of the next era (their starting cards and a character pack; their pack becomes the shop's character pack) or stay (a free character pack). The journey opens the eras itself: opponents, packs and cards of the current era and every earlier one, never the era relics. Relics are sold only after boss duels, and the run ends after the last era installed (Duel Monsters and GX: 18 duels).
+- Launcher 1.3.0: new look with the patch notes of each release (pictures and animations recorded from the game) and one progress bar for everything it does. It installs and updates the standard mods (GX Expansion, Era Relics, Era Mode; switch them on and off in the game; a deleted one stays deleted) and downloads the pictures of official cards the mods use, so mods only carry their own cards' pictures. A version choice plays an older game version with its Mod Studio in its own folder, with its own saves and mods (versions from this release on).
+- GX Expansion 1.1.0 is 43 MB instead of 500 MB: no pictures of official cards, no editor artworks, pack pictures at 600 px.
+- Era relics moved into their own mod, Era Relics. Relics of an era no installed mod adds (relics.json "era") are left out.
+- Shop: alternate artworks no longer make a card more common. Each card name counts once, and the shop shows one print of a name at a time.
 - Mods: relics.json `studio_effects` adds effects of the game's own kinds to a mod relic, also beside blocks, and the Studio's own `archetype_szone_atk` (ATK for each monster card of an archetype in your Spell & Trap Zone). The GX mod uses it for Gemstone Gleam (Crystal Beasts) and the fused relic Ojama Clan (Ojama Gang + Tenacity of the Weak).
 - Mods: a duelist can unlock with a run won by a mod duelist named by key (`"won_as:<key>"`); the game read only numbers there. The GX mod 1.1.0 uses it for its two unlock lines.
-- Tested on Windows before release: the Era Journey against the real campaign (every duel's opponents and every shop from an open era, the era choice, relics only after bosses), the eras of standard runs with and without each era relic, their order and fusions, and in the browser (start, era choice, reload); the GX relics in the duel engine (Ojama Clan: two Ojamas with 2,000 ATK; Gemstone Gleam: Ruby Carbuncle 300 to 700 ATK with two Crystal Beasts in the Spell & Trap Zone).
-
-## Mod Studio 0.6.1 (YGO-Rogue 0.2.63) and Launcher 1.2.0
-
 - Launcher: the exe alone is enough. On a first start without a game it downloads the newest game and installs it (next to the exe in `YGO-Rogue-Duelist/`, or a folder you choose), then the Mod Studio.
 - Launcher: a game downloaded as a ZIP works. The launcher fills in the EDOPro card databases and scripts the ZIP leaves out, and says plainly when the game folder is incomplete (for example while it is still being extracted).
 - Launcher: a file that Windows holds for a moment (WinError 32, often a virus scanner) no longer stops the game build; the copy is retried.
 - Launcher: the exe icon is stored in the classic format, so Explorer shows it too.
 - Mods installed by Studio 0.4.x (every file stored as a Blob in the browser) load again instead of failing with "cards/cards.json is not valid JSON".
 - Opponent decks are not bound to the Ultimate Collector limited list; 3 copies of a card stay the maximum.
-- Tested on Windows before release: install with only the exe (path with spaces and brackets), game build, GX mod with no message, every GX opponent deck over all 9 rounds, every GX playable duelist, first duel, old browser data, restart.
+- Tested on Windows before release: a first start with only the exe (game, Studio, standard mods and card pictures; a restart downloads nothing again), the Era Journey against the real campaign (every duel's opponents and every shop from an open era, the era choice, relics only after bosses), the eras of standard runs with and without each era relic, their order and fusions, and in the browser (start, era choice, reload); the GX relics in the duel engine (Ojama Clan: two Ojamas with 2,000 ATK; Gemstone Gleam: Ruby Carbuncle 300 to 700 ATK with two Crystal Beasts in the Spell & Trap Zone).
 
 ## Mod Studio 0.6.0 (YGO-Rogue 0.2.63) and Launcher 1.1.0
 

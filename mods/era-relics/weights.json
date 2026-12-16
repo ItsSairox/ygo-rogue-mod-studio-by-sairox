@@ -1,0 +1,28 @@
+{
+ "relics": {
+  "era_rift_gx": {
+   "weight": 0.5,
+   "deck": false
+  },
+  "era_rift_5ds": {
+   "weight": 0.5,
+   "deck": false
+  },
+  "era_rift_zexal": {
+   "weight": 0.5,
+   "deck": false
+  },
+  "time_machine_gx": {
+   "weight": 0.5,
+   "deck": false
+  },
+  "time_machine_5ds": {
+   "weight": 0.5,
+   "deck": false
+  },
+  "time_machine_zexal": {
+   "weight": 0.5,
+   "deck": false
+  }
+ }
+}

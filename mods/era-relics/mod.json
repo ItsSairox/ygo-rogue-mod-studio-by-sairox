@@ -1,0 +1,20 @@
+{
+ "format": 1,
+ "id": "era_relics_by_sairox",
+ "name": "Era Relics",
+ "version": "1.0.0",
+ "author": "Sairox",
+ "description": "Relics that open later eras in standard runs: Era Rift (opponents), Time Machine (shop) and Time Traveler. One era at a time and in order; parts of eras that are not installed never appear. Turn the mod off to keep every run to its duelist's era and the earlier ones.",
+ "loadAfter": [
+  "gx_expansion_by_sairox_ed954222255b"
+ ],
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-16",
+   "notes": [
+    "Era Rift, Time Machine and Time Traveler with their GX, 5D's and ZEXAL parts (moved out of the GX mod)."
+   ]
+  }
+ ]
+}

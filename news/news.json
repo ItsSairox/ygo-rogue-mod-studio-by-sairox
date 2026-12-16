@@ -1,0 +1,71 @@
+{
+ "releases": [
+  {
+   "version": "0.7.0",
+   "date": "2026-12-16",
+   "title": "Eras, Era Mode and standard mods",
+   "blocks": [
+    {
+     "h": "Eras"
+    },
+    {
+     "p": "A run plays its duelist's era and every earlier one. The past always exists, the future only once you live it: a Jaden run meets Duel Monsters and GX duelists, a Yami Yugi run only Duel Monsters."
+    },
+    {
+     "h": "Era Relics"
+    },
+    {
+     "p": "Era Rift opens the opponents of a later era, Time Machine its packs and cards. One era at a time and in order; together with Duelist's Catalogue they fuse into Time Traveler."
+    },
+    {
+     "media": "era-relics.png",
+     "caption": "The Era Relics mod"
+    },
+    {
+     "h": "Era Mode"
+    },
+    {
+     "p": "The Vagabund travels through the eras: pick a Duel Monsters duelist, and after every 9 duels follow a duelist of the next era or stay."
+    },
+    {
+     "h": "Studio foils"
+    },
+    {
+     "media": "foils.gif",
+     "caption": "Every foil finish, recorded in the game"
+    },
+    {
+     "h": "Launcher"
+    },
+    {
+     "li": [
+      "Brings the standard mods along and keeps them up to date: GX Expansion, Era Relics and Era Mode. Switch them on and off in the game as before.",
+      "Downloads the pictures of official cards your mods use, so the mods themselves stay small (GX: 43 MB instead of 500 MB).",
+      "New look with these patch notes and a progress bar."
+     ]
+    },
+    {
+     "h": "GX Expansion 1.1.0"
+    },
+    {
+     "li": [
+      "GX duelists unlock in two lines, starting after your first won run.",
+      "New relics: Gemstone Gleam for Crystal Beasts and the fused relic Ojama Clan.",
+      "Shop and duel reward categories for 13 GX archetypes.",
+      "Alternate artworks no longer make a card more common in the shop."
+     ]
+    },
+    {
+     "h": "Also in this release"
+    },
+    {
+     "li": [
+      "On a first start without a game, the launcher downloads and installs the newest game and the Mod Studio.",
+      "Games downloaded as a ZIP work, and a file Windows holds for a moment no longer stops the build.",
+      "Opponent decks are not bound to the Ultimate Collector limited list."
+     ]
+    }
+   ]
+  }
+ ]
+}

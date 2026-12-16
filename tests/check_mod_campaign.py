@@ -127,49 +127,50 @@ if len(eras_installed) > 1:
         if seen['opponents'] != past: failures.append(f'standard run with {name}: opponents of eras {sorted(seen["opponents"])}, expected {sorted(past)}')
         if seen['packs'] - past or 0 not in seen['packs']: failures.append(f'standard run with {name}: shop packs of eras {sorted(seen["packs"])}')
         if not seen['singles'] & past: failures.append(f'standard run with {name}: no shop singles of eras {sorted(past)}')
-    # The parts: offered only for a later era, Era Rift GX opens the GX opponents, Time Machine GX its packs.
-    yugi = campaign.new_run(0, rng); jaden = campaign.new_run(era1, rng)
-    for key in ('era_rift_gx', 'time_machine_gx'):
-        if not studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is not offered in a Duel Monsters run')
-        if studio_rules.relic_allowed(jaden, key): failures.append(f'{key} is offered in a GX run (no later era is installed)')
-    for key in ('era_rift', 'time_machine', 'time_traveler'):
-        if studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is offered on its own (only by fusing)')
-    r, seen = play(0, ['era_rift_gx'], rolls=6)
-    report('Era Rift GX', seen)
-    if 'era_rift' not in r['artifacts']: failures.append(f'Era Rift GX did not become Era Rift in a run with only GX after it: {r["artifacts"]}')
-    if seen['opponents'] != {0, 1}: failures.append(f'Era Rift GX: opponents of eras {sorted(seen["opponents"])} only')
-    if seen['packs'] - {0}: failures.append('Era Rift GX opened the shop too')
-    if studio_rules.relic_allowed(r, 'era_rift_gx'): failures.append('Era Rift GX is offered again after Era Rift')
-    r, seen = play(0, ['time_machine_gx'], rolls=6)
-    report('Time Machine GX', seen)
-    if seen['packs'] != {0, 1}: failures.append(f'Time Machine GX: shop packs of eras {sorted(seen["packs"])} only')
-    if seen['opponents'] != {0}: failures.append('Time Machine GX opened the opponents too')
-    r, seen = play(0, ['duelist_catalogue'], rolls=8)
-    report("Duelist's Catalogue", seen)
-    if seen['draft'] != {0}: failures.append(f"Duelist's Catalogue in a Duel Monsters run sells character packs of eras {sorted(seen['draft'])}, expected only 0")
-    r, seen = play(era1, ['duelist_catalogue'], rolls=8)
-    report("Duelist's Catalogue (GX run)", seen)
-    if 1 not in seen['draft'] or seen['draft'] - {0, 1}: failures.append(f"Duelist's Catalogue in a GX run: character packs of eras {sorted(seen['draft'])}")
-    r, seen = play(0, ['era_rift_gx', 'time_machine_gx', 'duelist_catalogue'], rolls=8)
-    report('Time Traveler', seen)
-    if 'time_traveler' not in r['artifacts']: failures.append(f"Era Rift + Time Machine + Duelist's Catalogue did not fuse: {r['artifacts']}")
-    if not approved_relics.has(r, 'duelist_catalogue'): failures.append("Time Traveler does not carry Duelist's Catalogue")
-    if seen['opponents'] != {0, 1} or seen['packs'] != {0, 1} or 1 not in seen['draft']: failures.append(f'Time Traveler: {era_report["Time Traveler"]}')
-    # The order with a later era installed too (a 5D's part, as the 5D's mod would add it): 5D's only after GX, and Era
-    # Rift then needs both.
-    y = campaign.new_run(0, rng); after = campaign.new_run(0, rng)
-    content.ARTIFACTS['era_rift_5ds'] = ('Era Rift 5Ds', 60, 'test')   # only the era checks see it: no run starts meanwhile
-    try:
-        if studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is offered before Era Rift GX')
-        y['artifacts'].append('era_rift_gx'); relic_fusions.fuse(y)
-        if 'era_rift' in y['artifacts']: failures.append('Era Rift fused from the GX part alone while 5Ds is installed')
-        if not studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is not offered after Era Rift GX')
-        y['artifacts'].append('era_rift_5ds'); relic_fusions.fuse(y)
-        if 'era_rift' not in y['artifacts']: failures.append(f'Era Rift GX + 5Ds did not fuse: {y["artifacts"]}')
-        if not studio_rules.relic_allowed(jaden, 'era_rift_5ds'): failures.append('a GX run does not start the chain at 5Ds')
-    finally:
-        content.ARTIFACTS.pop('era_rift_5ds', None)
-        studio_rules.era_recipes(after)
+    if 'era_rift_gx' in content.ARTIFACTS:   # the Era Relics mod
+        # The parts: offered only for a later era, Era Rift GX opens the GX opponents, Time Machine GX its packs.
+        yugi = campaign.new_run(0, rng); jaden = campaign.new_run(era1, rng)
+        for key in ('era_rift_gx', 'time_machine_gx'):
+            if not studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is not offered in a Duel Monsters run')
+            if studio_rules.relic_allowed(jaden, key): failures.append(f'{key} is offered in a GX run (no later era is installed)')
+        for key in ('era_rift', 'time_machine', 'time_traveler'):
+            if studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is offered on its own (only by fusing)')
+        r, seen = play(0, ['era_rift_gx'], rolls=6)
+        report('Era Rift GX', seen)
+        if 'era_rift' not in r['artifacts']: failures.append(f'Era Rift GX did not become Era Rift in a run with only GX after it: {r["artifacts"]}')
+        if seen['opponents'] != {0, 1}: failures.append(f'Era Rift GX: opponents of eras {sorted(seen["opponents"])} only')
+        if seen['packs'] - {0}: failures.append('Era Rift GX opened the shop too')
+        if studio_rules.relic_allowed(r, 'era_rift_gx'): failures.append('Era Rift GX is offered again after Era Rift')
+        r, seen = play(0, ['time_machine_gx'], rolls=6)
+        report('Time Machine GX', seen)
+        if seen['packs'] != {0, 1}: failures.append(f'Time Machine GX: shop packs of eras {sorted(seen["packs"])} only')
+        if seen['opponents'] != {0}: failures.append('Time Machine GX opened the opponents too')
+        r, seen = play(0, ['duelist_catalogue'], rolls=8)
+        report("Duelist's Catalogue", seen)
+        if seen['draft'] != {0}: failures.append(f"Duelist's Catalogue in a Duel Monsters run sells character packs of eras {sorted(seen['draft'])}, expected only 0")
+        r, seen = play(era1, ['duelist_catalogue'], rolls=8)
+        report("Duelist's Catalogue (GX run)", seen)
+        if 1 not in seen['draft'] or seen['draft'] - {0, 1}: failures.append(f"Duelist's Catalogue in a GX run: character packs of eras {sorted(seen['draft'])}")
+        r, seen = play(0, ['era_rift_gx', 'time_machine_gx', 'duelist_catalogue'], rolls=8)
+        report('Time Traveler', seen)
+        if 'time_traveler' not in r['artifacts']: failures.append(f"Era Rift + Time Machine + Duelist's Catalogue did not fuse: {r['artifacts']}")
+        if not approved_relics.has(r, 'duelist_catalogue'): failures.append("Time Traveler does not carry Duelist's Catalogue")
+        if seen['opponents'] != {0, 1} or seen['packs'] != {0, 1} or 1 not in seen['draft']: failures.append(f'Time Traveler: {era_report["Time Traveler"]}')
+        # The order with a later era installed too (a 5D's part, as the 5D's mod would add it): 5D's only after GX, and Era
+        # Rift then needs both.
+        y = campaign.new_run(0, rng); after = campaign.new_run(0, rng)
+        content.ARTIFACTS['era_rift_5ds'] = ('Era Rift 5Ds', 60, 'test')   # only the era checks see it: no run starts meanwhile
+        try:
+            if studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is offered before Era Rift GX')
+            y['artifacts'].append('era_rift_gx'); relic_fusions.fuse(y)
+            if 'era_rift' in y['artifacts']: failures.append('Era Rift fused from the GX part alone while 5Ds is installed')
+            if not studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is not offered after Era Rift GX')
+            y['artifacts'].append('era_rift_5ds'); relic_fusions.fuse(y)
+            if 'era_rift' not in y['artifacts']: failures.append(f'Era Rift GX + 5Ds did not fuse: {y["artifacts"]}')
+            if not studio_rules.relic_allowed(jaden, 'era_rift_5ds'): failures.append('a GX run does not start the chain at 5Ds')
+        finally:
+            content.ARTIFACTS.pop('era_rift_5ds', None)
+            studio_rules.era_recipes(after)
 # What the game lists as mod problems in Python (relics, shop categories, rules...), and the mods' relics as built.
 import mod_hooks, shop_rewards
 content.reload_tuning() if hasattr(content, 'reload_tuning') else None
@@ -184,6 +185,75 @@ print(json.dumps({'mod_characters': len(mod_ids), 'decks_read': read, 'runs_star
                   'first_playable': playable[0] if playable else None, 'failures': failures}))
 """
 
+
+VARIANT_INNER = r"""
+import json, random, sys, collections
+sys.path.insert(0, '.')
+import storage
+_profile = storage.profile
+def profile():
+    p = _profile()
+    p['unlocked'] = list(range(5000))
+    return p
+storage.profile = profile
+import campaign, content, studio_foils, campaign as g
+failures = []
+foil_run = {}
+names = collections.defaultdict(list)
+for cid, c in g.BY_ID.items():
+    names[c['name']].append(cid)
+# Alternate artworks: cards sharing a name with another print (the game's own and the mods').
+variants = {cid for ids in names.values() if len(ids) > 1 for cid in ids if g.BY_ID[cid]['data'].get('alias') or any(g.BY_ID[o]['data'].get('alias') == cid for o in ids)}
+report = dict(packs={}, shop_singles=0, limit_shared=True)
+rng = random.Random(5)
+for p in content.PACKS:
+    mine = [c for c in list(p.get('common') or []) + list(p.get('rare') or []) if isinstance(c, int) and c in variants]
+    if not mine or not str(p['id']).startswith('gx_'):
+        continue
+    got = collections.Counter(); foils = collections.Counter(); sample = None
+    for _ in range(1500):
+        cards = campaign.open_pack(p['id'], rng)
+        sample = sample or cards
+        for slot, c in enumerate(cards):
+            cid = c['id'] if isinstance(c, dict) else c
+            if cid in variants:
+                got[cid] += 1
+                finish = studio_foils.pack_finish(p, cid, run=foil_run, index=len(got) * 10 + slot + _ * 100, slot=slot)
+                if finish != 'common':
+                    foils[f'{cid}:{finish}'] += 1
+    report['packs'][p['name']] = dict(listed=sorted(mine), pulled={str(k): v for k, v in got.items()}, foils={str(k): v for k, v in foils.items()})
+    for cid in mine:
+        if not got[cid]:
+            failures.append(f'{p["name"]}: the variant {cid} ({g.BY_ID[cid]["name"]}) never came out of 1500 packs')
+# Shop singles: a run with every era open (a GX duelist) restocked again and again.
+run = campaign.new_run(next(i for i in content.PLAYABLE_IDS if int(content.CHARACTERS[i].get('era') or 0) == 1), rng)
+seen = collections.Counter(); by_name = collections.Counter(); doubles = 0; shops = 0
+for rd in range(1, 9):
+    for _ in range(250):
+        run['round'] = rd; run['stage'] = 'shop'; run['bias'] = ''
+        campaign.restock(run, rng); shops += 1
+        names_here = [g.print_identity(it['id']) for it in run['shop'] if it['kind'] == 'single']
+        doubles += len(names_here) - len(set(names_here))
+        by_name.update(set(names_here))
+        for it in run['shop']:
+            if it['kind'] == 'single' and it['id'] in variants:
+                seen[it['id']] += 1
+# A name with many prints must not come up much more often than a name with one print of the same weight.
+multi = {g.print_identity(i) for i in variants}
+def per_name(keys):
+    keys = list(keys)
+    return sum(by_name[k] for k in keys) / max(1, len(keys))
+single = [g.print_identity(i) for i, c in g.BY_ID.items() if len(names[c['name']]) == 1]
+report['shop_singles'] = {str(k): v for k, v in seen.items()}
+report['shop'] = dict(shops=shops, same_name_twice=doubles, multi_print_names=per_name(multi), one_print_names=round(per_name(single), 2))
+if doubles: failures.append(f'{doubles} shops showed two prints of one card name')
+if per_name(multi) > 3 * max(per_name(single), 0.5): failures.append(f'cards with alternate artworks come up {per_name(multi):.1f} times per name, cards with one print {per_name(single):.2f}')
+for ids in names.values():
+    if len(ids) > 1 and len({g.limit_identity(i) for i in ids}) > 1 and any(i in variants for i in ids):
+        report['limit_shared'] = False
+        failures.append(f'{g.BY_ID[ids[0]]["name"]}: its prints do not share the 3-copy limit')
+print(json.dumps(dict(report=report, failures=failures)))
+"""
 
 ERA_INNER = r"""
 import json, random, sys, types
@@ -365,6 +435,16 @@ def main(argv=None):
             for f in duels['failures']:
                 print('  FAIL:', f)
                 ok = False
+        (camp / 'variants.py').write_text(VARIANT_INNER, encoding='utf8')
+        r = subprocess.run([sys.executable, '-I', 'variants.py'], cwd=camp, capture_output=True, text=True, encoding='utf8', env=env)
+        if r.returncode:
+            print(r.stdout[-3000:], r.stderr[-5000:])
+            return 1
+        var = json.loads(r.stdout.strip().splitlines()[-1])
+        print('Card variants:', json.dumps(var['report']))
+        for f in var['failures']:
+            print('  FAIL:', f)
+            ok = False
         if a.era:
             (camp / 'era.py').write_text(ERA_INNER, encoding='utf8')
             r = subprocess.run([sys.executable, '-I', 'era.py'], cwd=camp, capture_output=True, text=True,

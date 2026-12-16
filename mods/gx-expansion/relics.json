@@ -1,0 +1,68 @@
+{
+ "add": [
+  {
+   "key": "gx_gemstone_gleam",
+   "name": "Gemstone Gleam",
+   "price": 70,
+   "tag": "offense",
+   "art": "Crystal Beast Ruby Carbuncle",
+   "description": "\"Crystal Beast\" monsters you control gain 200 ATK for each \"Crystal Beast\" monster card face-up in your Spell & Trap Zone.",
+   "studio_effects": [
+    {
+     "kind": "archetype_szone_atk",
+     "amount": 200,
+     "filter": "0x1034"
+    }
+   ]
+  },
+  {
+   "key": "gx_ojama_clan",
+   "name": "Ojama Clan",
+   "fused_from": [
+    "ojama_gang",
+    "tenacity_of_the_weak"
+   ],
+   "tag": "offense",
+   "art": "Ojama Trio",
+   "description": "Ojama monsters gain 1,000 ATK for each face-up Ojama on the field. \"Ojama\" monsters you control cannot be destroyed by card effects. Once per turn, when you Normal Summon an \"Ojama\" monster: Special Summon 1 \"Ojama\" monster from your Deck.",
+   "studio_effects": [
+    {
+     "kind": "archetype_atk",
+     "amount": 1000,
+     "filter": "0xf"
+    }
+   ],
+   "blocks": [
+    {
+     "when": {
+      "k": "always"
+     },
+     "do": [
+      {
+       "k": "indestructible_effect",
+       "monster": "set:Ojama"
+      }
+     ]
+    },
+    {
+     "when": {
+      "k": "normal_summon",
+      "side": "you",
+      "monster": "set:Ojama"
+     },
+     "if": [
+      {
+       "k": "once_per_turn"
+      }
+     ],
+     "do": [
+      {
+       "k": "summon_from_deck",
+       "monster": "set:Ojama"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

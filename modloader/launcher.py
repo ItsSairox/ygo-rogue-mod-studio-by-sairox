@@ -10,7 +10,9 @@ MODS=ROOT/'mods'
 from archive_limits import MAX_BYTES as MAX, MAX_MIB, MAX_FILES
 import studio_foil_patch as foil_patch
 import studio_collection_patch as collection_patch
-PORT=4187
+# The launcher's version choice (1.3.0) starts an older installed version on its own address, so its browser saves stay
+# apart from the newest version's.
+PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
 STUDIO_VERSION="0.7.0"
 START_PATH="/studio-start.html"
@@ -92,6 +94,8 @@ def patch_campaign_bundle(raw):
             _rule['metric'] = 'won_as:%d' % CHARACTER_KEYS.get(_metric[7:], -1)
 """+marker)
  # Studio 0.7: relics.json "studio_effects" (studio_rules.relic_effects_lua), also beside blocks.
+ # Studio 0.7: a relic of an era no installed mod adds is left out (relics.json "era", studio_rules.era_missing).
+ src=replace_once(src,"                key = str(raw.get('key', ''))\n                if not RELIC_KEY.match(key):","                key = str(raw.get('key', ''))\n                from studio_rules import era_missing\n                if era_missing(raw):\n                    continue\n                if not RELIC_KEY.match(key):")
  src=replace_once(src,"                blocks = raw.get('blocks')\n                effect = 'mod_lua' if key in lua or blocks else str(raw.get('effect', ''))","                blocks = raw.get('blocks')\n                from studio_rules import relic_effects_lua\n                studio_lua = relic_effects_lua(raw.get('studio_effects'))\n                effect = 'mod_lua' if key in lua or blocks or studio_lua else str(raw.get('effect', ''))")
  src=replace_once(src,"                elif effect == 'mod_lua':\n                    RELIC_LUA[key] = lua[key]\n","                elif key in lua:\n                    RELIC_LUA[key] = lua[key]\n                if studio_lua:\n                    RELIC_LUA[key] = (RELIC_LUA.get(key, '') + '\\n' + studio_lua).strip()\n")
  files['mod_hooks.py']=src
@@ -180,6 +184,13 @@ def patch_campaign_bundle(raw):
  # The shop's own pack picks (restock and the top-up after a purchase) skip packs of locked eras (studio_rules.era_pack_ok).
  for pool in ("options=[p['id'] for p in PACKS if (not p.get('draft_only') or ar.has(run,'duelist_catalogue')) and p['id'] not in current and","pack_pool=[p['id'] for p in PACKS if (not p.get('draft_only') or ar.has(run,'duelist_catalogue')) and p['id'] not in tied_ids and"):
   src=replace_once(src,pool,pool.replace(" and p['id'] not in"," and __import__('studio_rules').era_pack_ok(run,p['id']) and p['id'] not in",1))
+ # Studio 0.7 (Andi, 2026-12-16): alternate artworks do not make a card more common in the shop. Every print is its own
+ # card in the single stock, so Blue-Eyes with 8 prints came up about 8 times as often; now each name counts once (its
+ # weight is shared by its prints) and the shop shows one print of a name at a time.
+ old="   return sorted(cards,key=lambda c:rng.random()**(1/((4 if c['id'] in like else 1)*card_rarity.weight(c['id'])*boost.get(c['id'],1.0)*modded.get(c['id'],1.0)*poly.get(c['id'],1.0)*shop_rewards.focus_weight(c,focus))),reverse=True)[:count]"
+ new="   from studio_rules import one_print_each\n   prints=__import__('collections').Counter(g.print_identity(c['id']) for c in cards)\n   return one_print_each(sorted(cards,key=lambda c:rng.random()**(prints[g.print_identity(c['id'])]/((4 if c['id'] in like else 1)*card_rarity.weight(c['id'])*boost.get(c['id'],1.0)*modded.get(c['id'],1.0)*poly.get(c['id'],1.0)*shop_rewards.focus_weight(c,focus))),reverse=True),count)"
+ src=replace_once(src,old,new)
+ src=replace_once(src,"  remaining=[c for c in eligible if c not in top]\n  rest=stock_sample(remaining,4,affinity=True)","  shown={g.print_identity(c['id']) for c in top}\n  remaining=[c for c in eligible if c not in top and g.print_identity(c['id']) not in shown]\n  rest=stock_sample(remaining,4,affinity=True)")
  files['campaign_expansion.py']=src
  src=files['boss_preview.py']
  src=replace_once(src," if opponent==run['character'] or opponent in run.get('defeated_opponents',[]) or opponent not in eligible_opponents(run_timeline.tier_round(run,rd),loop):return None", " from content import CHARACTERS\n if opponent==run['character'] or opponent in run.get('defeated_opponents',[]) or opponent not in eligible_opponents(run_timeline.tier_round(run,rd),loop) or not CHARACTERS[opponent].get('boss_allowed',True):return None")
