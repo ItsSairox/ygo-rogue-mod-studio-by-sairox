@@ -101,7 +101,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force (Join-Path $env:GAME_DIR 'mods') | Out-Null
           Copy-Item tests/fixtures/*.ygomod (Join-Path $env:GAME_DIR 'mods')
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --json campaign.json
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --relic-duels --json campaign.json
           if ($LASTEXITCODE -ne 0) { throw 'mod campaign check failed' }
       - name: Browser (first start, first duel, old browser data, restart) with the exe as Python
         shell: pwsh

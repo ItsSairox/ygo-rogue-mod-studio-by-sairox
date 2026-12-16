@@ -122,3 +122,181 @@ def weighted_pack(p,common,rare,basic,rng,identity,weight,choose):
             r=rng.choices(choices,weights=[rw[r] for r in choices],k=1)[0];take(available[r])
         else:take([i for i in pool if identity(i) not in used])
     return pulls
+
+# Studio 0.7: relics.json "studio_effects" ([{"kind", "amount", "filter"}]) adds effects of the game's own kinds to a mod
+# relic, also beside "blocks" (the game takes either an "effect" or blocks). "archetype_szone_atk" is the Studio's own:
+# face-up monsters of the archetype `filter` gain `amount` ATK for each monster card of that archetype face-up in your
+# Spell & Trap Zone (Crystal Beasts placed there as Continuous Spells).
+SZONE_ATK='''do local e=Effect.GlobalEffect() e:SetType(EFFECT_TYPE_FIELD) e:SetCode(EFFECT_UPDATE_ATTACK) e:SetTargetRange(LOCATION_MZONE,0)
+e:SetTarget(function(e,c) return c:IsFaceup() and c:IsSetCard({code}) end)
+e:SetValue(function(e,c) return {amount}*Duel.GetMatchingGroupCount(function(m) return m:IsFaceup() and m:IsSetCard({code}) and m:IsOriginalType(TYPE_MONSTER) end,c:GetControler(),LOCATION_SZONE,0,nil) end)
+Duel.RegisterEffect(e,0) end'''
+
+def relic_effects_lua(specs):
+    if not specs:return ''
+    if not isinstance(specs,list) or len(specs)>4:raise ValueError('"studio_effects" is a list of up to 4 effects')
+    out=[]
+    for spec in specs:
+        if not isinstance(spec,dict):raise ValueError('each of "studio_effects" is {"kind", "amount", "filter"}')
+        kind=str(spec.get('kind',''));amount=int(spec.get('amount',0));code=str(spec.get('filter',''))
+        if not 0<=amount<=10000:raise ValueError('a studio effect\'s "amount" is 0-10000')
+        if kind in ('archetype_atk','archetype_szone_atk'):
+            if not code.startswith('0x') or not 0<int(code,16)<=0xffff:raise ValueError(f'"{kind}" needs an archetype code like "0xf" as "filter"')
+            code='0x%x'%int(code,16)
+        if kind=='archetype_szone_atk':
+            out.append(SZONE_ATK.format(code=code,amount=amount));continue
+        from artifact_effects import effect
+        lua=effect(kind,amount,code)
+        if not lua:raise ValueError(f'there is no relic effect "{kind}"')
+        out.append(lua)
+    return '\n'.join(out)
+
+# Studio 0.7: eras (Andi, 2026-12-16). "The past always exists, the future only once it is lived": a run plays the era of
+# its duelist (characters.json "era"; the game's own duelists are era 0) and every earlier one. Opponents, the shop's
+# packs and single cards and the opponents' guaranteed packs of later eras stay locked.
+# In a standard run the era relics open them, one era at a time and in order (Andi: "dass die reihenfolge erzwungen ist"):
+#   Era Rift <Era> (era_rift_gx, era_rift_5ds, era_rift_zexal) opens that era's opponents,
+#   Time Machine <Era> (time_machine_*) opens that era's packs and single cards.
+# A part is offered only for an era after the run's, and only once the part of the era before it is owned. The run's
+# parts fuse into Era Rift / Time Machine (every era after the run's that is installed: the recipe is the run's, set by
+# era_recipes before the game fuses); Era Rift + Time Machine + Duelist's Catalogue fuse into Time Traveler, which also
+# lets Duelist's Catalogue sell character packs of later eras. A run of the last installed era has no era relics.
+# An Era Journey (Era Mode, run "era_mode") moves through the eras itself and never offers them; tag runs are left alone.
+ERA_LINES=('era_rift','time_machine')
+ERA_RELICS=ERA_LINES+('time_traveler',)
+PART_ERAS={'gx':1,'5ds':2,'zexal':3}
+_NO_RECIPE=('studio_no_era_left',)   # a recipe nothing fuses: the run has no later era
+
+def _owns(run,key):
+    import relic_fusions
+    era_recipes(run)
+    return relic_fusions.have(run.get('artifacts') or [],key)
+
+def _standard(run):
+    return isinstance(run,dict) and not run.get('era_mode') and run.get('history_mode')!='tag'
+
+def _journey_era(run):
+    e=run.get('era_mode') if isinstance(run,dict) else None
+    return int(e.get('era') or 0) if isinstance(e,dict) and not e.get('invalid') else None
+
+def character_era(index):
+    from content import CHARACTERS
+    try:return int(CHARACTERS[int(index)].get('era') or 0)
+    except (IndexError,TypeError,ValueError):return 0
+
+def run_era(run):
+    return character_era(run.get('character',0))
+
+def pack_era(pid):
+    from content import PACK_BY_ID
+    return int((PACK_BY_ID.get(pid) or {}).get('era') or 0)
+
+_card_eras=None
+def card_eras(cid):
+    """Every era with a pack that holds the card (a reprint belongs to each); cards in no pack: era 0."""
+    global _card_eras
+    if _card_eras is None:
+        from content import PACKS
+        _card_eras={}
+        for p in PACKS:
+            era=int(p.get('era') or 0)
+            for c in list(p.get('common') or [])+list(p.get('rare') or []):
+                try:_card_eras.setdefault(int(c),set()).add(era)
+                except (TypeError,ValueError):pass
+    try:return _card_eras.get(int(cid),{0})
+    except (TypeError,ValueError):return {0}
+
+def era_parts(line):
+    """[(key, era)] of a line's parts that some installed mod adds, oldest era first."""
+    from content import ARTIFACTS
+    return [(f'{line}_{s}',e) for s,e in sorted(PART_ERAS.items(),key=lambda x:x[1]) if f'{line}_{s}' in ARTIFACTS]
+
+def part_of(key):
+    for line in ERA_LINES:
+        for s,e in PART_ERAS.items():
+            if key==f'{line}_{s}':return line,e
+    return None
+
+def era_open(run,era,line):
+    """Whether `era` is open in this run for `line` ('era_rift': opponents, 'time_machine': shop)."""
+    j=_journey_era(run)
+    if j is not None:return era<=j
+    if not _standard(run) or era<=run_era(run):return True
+    if _owns(run,line) or _owns(run,'time_traveler'):return True
+    return any(e==era and _owns(run,k) for k,e in era_parts(line))
+
+def era_recipes(run):
+    """The run's recipes for Era Rift and Time Machine: their parts of every installed era after the run's."""
+    import relic_fusions
+    from content import ARTIFACTS
+    era=run_era(run) if isinstance(run,dict) else 0
+    changed=False
+    for line in ERA_LINES:
+        if line not in ARTIFACTS:continue
+        pieces=tuple(k for k,e in era_parts(line) if e>era) or _NO_RECIPE
+        if relic_fusions.RECIPES.get(line)!=pieces:relic_fusions.RECIPES[line]=pieces;changed=True
+        if line not in relic_fusions.ORDER:
+            # Before Time Traveler, so a run's last part fuses all the way in one purchase.
+            at=relic_fusions.ORDER.index('time_traveler') if 'time_traveler' in relic_fusions.ORDER else len(relic_fusions.ORDER)
+            relic_fusions.ORDER.insert(at,line)
+    if changed:relic_fusions.KEYS=frozenset(relic_fusions.RECIPES)
+
+def era_opponents(run,ids):
+    if not _standard(run):return ids
+    out=[i for i in ids if era_open(run,character_era(i),'era_rift')]
+    return out or ids
+
+def _draft_ok(run,era):
+    return era<=run_era(run) or _owns(run,'time_traveler') if _standard(run) else era_open(run,era,'time_machine')
+
+def era_pack_ok(run,pid):
+    """A pack the shop may sell this run (the game's own top-ups too: ensure_shop_packs, restock)."""
+    from content import PACK_BY_ID
+    p=PACK_BY_ID.get(pid)
+    if not p or not isinstance(run,dict):return True
+    try:
+        from content import CHARACTERS
+        if pid==(CHARACTERS[run.get('shop_pack_character',run.get('character',0))] or {}).get('pack'):return True
+    except (IndexError,TypeError):pass
+    era=pack_era(pid)
+    return _draft_ok(run,era) if p.get('draft_only') else era_open(run,era,'time_machine')
+
+def _era_packs(run,exclude,draft=False):
+    from content import PACKS
+    return [p['id'] for p in PACKS if bool(p.get('draft_only'))==draft and not p.get('shop_chance') and p['id'] not in exclude and era_pack_ok(run,p['id'])]
+
+def era_shop(run,items,rng):
+    """mod_shop_items.stock: packs and single cards of locked eras are swapped for open ones; era relics the run may not
+    have yet leave the shop."""
+    if not _standard(run):return
+    from content import PACK_BY_ID,PACKS
+    items[:]=[i for i in items if not (i.get('kind')=='artifact' and not i.get('sold') and not relic_allowed(run,i.get('id')))]
+    present={i.get('id') for i in items}
+    for item in items:
+        kind,iid=item.get('kind'),item.get('id')
+        if kind=='pack' and iid in PACK_BY_ID and not era_pack_ok(run,iid):
+            options=_era_packs(run,present,bool(PACK_BY_ID[iid].get('draft_only')))
+            if options:item['id']=rng.choice(options);present.add(item['id'])
+        elif kind=='single' and not any(era_open(run,e,'time_machine') for e in card_eras(iid)):
+            options=sorted({int(c) for p in PACKS if not p.get('draft_only') and era_open(run,int(p.get('era') or 0),'time_machine')
+                            for c in list(p.get('common') or [])+list(p.get('rare') or []) if str(c).isdigit() and int(c) not in present})
+            if options:item['id']=rng.choice(options);present.add(item['id'])
+
+def era_routes(run,rng):
+    """campaign.routes: the opponents' guaranteed packs of locked eras are swapped too."""
+    if not _standard(run):return
+    from content import PACK_BY_ID
+    for reward in (run.get('route_rewards') or {}).values():
+        if isinstance(reward,dict) and reward.get('pack') in PACK_BY_ID and not era_open(run,pack_era(reward['pack']),'time_machine'):
+            options=_era_packs(run,set())
+            if options:reward['pack']=rng.choice(options)
+
+def relic_allowed(run,key):
+    """Era relics: parts in standard runs only, for a later era, in order; the fused ones only by fusing."""
+    part=part_of(key)
+    if key not in ERA_RELICS and not part:return True
+    if not isinstance(run,dict):return False
+    if key in ERA_RELICS or not _standard(run):return False
+    line,era=part
+    if era<=run_era(run) or _owns(run,key) or _owns(run,line) or _owns(run,'time_traveler'):return False
+    return all(_owns(run,k) for k,e in era_parts(line) if run_era(run)<e<era)

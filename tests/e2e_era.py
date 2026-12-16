@@ -14,7 +14,7 @@ import argparse, json, sys, tempfile
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from e2e_browser import start_server, stop_server, open_game, check_loaded
+from e2e_browser import start_server, stop_server, open_game, check_loaded, python_run
 
 GX = 'gx_expansion_by_sairox_ed954222255b'
 ERA = 'era_mode_by_sairox'
@@ -27,12 +27,6 @@ campaign.restock(r, random.Random(3))
 campaign.routes(r, random.Random(4))
 campaign.save(r)
 """
-
-
-def python_run(page, code):
-    worker = next(w for w in page.workers if 'python-worker' in w.url)
-    worker.evaluate('code=>{self.onmessage({data:{id:"era-test",op:"run",args:[code,{}]}})}', code)
-    page.wait_for_timeout(1500)
 
 
 def main(argv=None):
@@ -103,7 +97,7 @@ def main(argv=None):
             page.wait_for_timeout(2500)
             page.screenshot(path=str(a.shots / 'era-4-reload.png'))
             assert again['era'] == 1 and again['host'] == after['host'] and not again['asked'], again
-            assert again['routes'] and all(o['era'] == 1 for o in again['routes']), again
+            assert again['routes'] and all(o['era'] <= 1 for o in again['routes']), again
         finally:
             stop_server(proc)
         ctx.close()

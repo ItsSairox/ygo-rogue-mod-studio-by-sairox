@@ -18,14 +18,16 @@ MERGE = r"""
 import fs from 'node:fs';
 import {readZip} from './mod-zip.js';
 import {inspectMod,loadOrder} from './mod-format.js';
-import {patchCampaign,patchContent,patchEngineData,modCards} from './mod-merge.js';
+import {patchCampaign,patchContent,patchEngineData,patchScripts,modCards} from './mod-merge.js';
 const [web,out,...zips]=process.argv.slice(2);
 let mods=[];const problems=[];
 for(const z of zips){const files=await readZip(fs.readFileSync(z));const info=await inspectMod(files);mods.push({...info,files,id:info.manifest.id,trusted:true,enabled:true});}
 const order=loadOrder(mods);mods=order.order;problems.push(...(order.problems||[]));
 modCards(mods,problems);
 const content=patchContent(JSON.parse(fs.readFileSync(web+'/content.json','utf8')),mods,problems);
-patchEngineData(JSON.parse(fs.readFileSync(web+'/engine-data.json','utf8')),mods);
+const engine=JSON.parse(fs.readFileSync(web+'/engine-data.json','utf8'));patchEngineData(engine,mods);
+const scripts=JSON.parse(fs.readFileSync(web+'/scripts.json','utf8'));patchScripts(scripts,mods);
+fs.writeFileSync(out+'.content.json',JSON.stringify(content));fs.writeFileSync(out+'.engine.json',JSON.stringify(engine));fs.writeFileSync(out+'.scripts.json',JSON.stringify(scripts));
 const files=patchCampaign(JSON.parse(fs.readFileSync(web+'/campaign-files.json','utf8')),mods,problems);
 fs.writeFileSync(out,JSON.stringify(files));
 console.log(JSON.stringify({problems:[...new Set(problems)],cards:content.cards.length}));
@@ -89,8 +91,96 @@ try:
             int(int(metric.split(':')[1]) in p['won_as'])
 except Exception as e:
     failures.append(f'unlock rules cannot be read: {e}')
+# Eras in standard runs (Studio 0.7): a run plays its duelist's era and every earlier one; Era Rift, Time Machine and
+# Time Traveler open the later ones.
+import random, relic_fusions, approved_relics, studio_rules
+eras_installed = sorted({int(c.get('era') or 0) for c in content.CHARACTERS})
+era_report = {}
+if len(eras_installed) > 1:
+    rng = random.Random(11)
+    def play(start, relics=(), rounds=range(1, 9), rolls=3):
+        r = campaign.new_run(start, rng)
+        r['artifacts'] = list(r['artifacts']) + list(relics)
+        relic_fusions.fuse(r)
+        seen = dict(opponents=set(), packs=set(), draft=set(), singles=set())
+        own = content.CHARACTERS[r['character']]['pack']
+        for rd in rounds:
+            r['round'] = rd; r['stage'] = 'shop'; r['defeated_opponents'] = []
+            for _ in range(rolls):
+                campaign.routes(r, rng)
+                seen['opponents'] |= {studio_rules.character_era(i) for i in r['routes']}
+                campaign.restock(r, rng)
+                for it in r['shop']:
+                    if it['kind'] == 'pack' and it['id'] in content.PACK_BY_ID and it['id'] != own:
+                        seen['draft' if content.PACK_BY_ID[it['id']].get('draft_only') else 'packs'].add(studio_rules.pack_era(it['id']))
+                    if it['kind'] == 'single':
+                        seen['singles'] |= studio_rules.card_eras(it['id'])
+        return r, seen
+    era1 = next(i for i in content.PLAYABLE_IDS if studio_rules.character_era(i) == 1)
+    def report(name, seen):
+        era_report[name] = {k: sorted(v) for k, v in seen.items()}
+        return era_report[name]
+    for name, start, era in (('Yami Yugi', 0, 0), (content.CHARACTERS[era1]['name'], era1, 1)):
+        r, seen = play(start)
+        report(name, seen)
+        past = set(range(era + 1))
+        if seen['opponents'] != past: failures.append(f'standard run with {name}: opponents of eras {sorted(seen["opponents"])}, expected {sorted(past)}')
+        if seen['packs'] - past or 0 not in seen['packs']: failures.append(f'standard run with {name}: shop packs of eras {sorted(seen["packs"])}')
+        if not seen['singles'] & past: failures.append(f'standard run with {name}: no shop singles of eras {sorted(past)}')
+    # The parts: offered only for a later era, Era Rift GX opens the GX opponents, Time Machine GX its packs.
+    yugi = campaign.new_run(0, rng); jaden = campaign.new_run(era1, rng)
+    for key in ('era_rift_gx', 'time_machine_gx'):
+        if not studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is not offered in a Duel Monsters run')
+        if studio_rules.relic_allowed(jaden, key): failures.append(f'{key} is offered in a GX run (no later era is installed)')
+    for key in ('era_rift', 'time_machine', 'time_traveler'):
+        if studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is offered on its own (only by fusing)')
+    r, seen = play(0, ['era_rift_gx'], rolls=6)
+    report('Era Rift GX', seen)
+    if 'era_rift' not in r['artifacts']: failures.append(f'Era Rift GX did not become Era Rift in a run with only GX after it: {r["artifacts"]}')
+    if seen['opponents'] != {0, 1}: failures.append(f'Era Rift GX: opponents of eras {sorted(seen["opponents"])} only')
+    if seen['packs'] - {0}: failures.append('Era Rift GX opened the shop too')
+    if studio_rules.relic_allowed(r, 'era_rift_gx'): failures.append('Era Rift GX is offered again after Era Rift')
+    r, seen = play(0, ['time_machine_gx'], rolls=6)
+    report('Time Machine GX', seen)
+    if seen['packs'] != {0, 1}: failures.append(f'Time Machine GX: shop packs of eras {sorted(seen["packs"])} only')
+    if seen['opponents'] != {0}: failures.append('Time Machine GX opened the opponents too')
+    r, seen = play(0, ['duelist_catalogue'], rolls=8)
+    report("Duelist's Catalogue", seen)
+    if seen['draft'] != {0}: failures.append(f"Duelist's Catalogue in a Duel Monsters run sells character packs of eras {sorted(seen['draft'])}, expected only 0")
+    r, seen = play(era1, ['duelist_catalogue'], rolls=8)
+    report("Duelist's Catalogue (GX run)", seen)
+    if 1 not in seen['draft'] or seen['draft'] - {0, 1}: failures.append(f"Duelist's Catalogue in a GX run: character packs of eras {sorted(seen['draft'])}")
+    r, seen = play(0, ['era_rift_gx', 'time_machine_gx', 'duelist_catalogue'], rolls=8)
+    report('Time Traveler', seen)
+    if 'time_traveler' not in r['artifacts']: failures.append(f"Era Rift + Time Machine + Duelist's Catalogue did not fuse: {r['artifacts']}")
+    if not approved_relics.has(r, 'duelist_catalogue'): failures.append("Time Traveler does not carry Duelist's Catalogue")
+    if seen['opponents'] != {0, 1} or seen['packs'] != {0, 1} or 1 not in seen['draft']: failures.append(f'Time Traveler: {era_report["Time Traveler"]}')
+    # The order with a later era installed too (a 5D's part, as the 5D's mod would add it): 5D's only after GX, and Era
+    # Rift then needs both.
+    y = campaign.new_run(0, rng); after = campaign.new_run(0, rng)
+    content.ARTIFACTS['era_rift_5ds'] = ('Era Rift 5Ds', 60, 'test')   # only the era checks see it: no run starts meanwhile
+    try:
+        if studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is offered before Era Rift GX')
+        y['artifacts'].append('era_rift_gx'); relic_fusions.fuse(y)
+        if 'era_rift' in y['artifacts']: failures.append('Era Rift fused from the GX part alone while 5Ds is installed')
+        if not studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is not offered after Era Rift GX')
+        y['artifacts'].append('era_rift_5ds'); relic_fusions.fuse(y)
+        if 'era_rift' not in y['artifacts']: failures.append(f'Era Rift GX + 5Ds did not fuse: {y["artifacts"]}')
+        if not studio_rules.relic_allowed(jaden, 'era_rift_5ds'): failures.append('a GX run does not start the chain at 5Ds')
+    finally:
+        content.ARTIFACTS.pop('era_rift_5ds', None)
+        studio_rules.era_recipes(after)
+# What the game lists as mod problems in Python (relics, shop categories, rules...), and the mods' relics as built.
+import mod_hooks, shop_rewards
+content.reload_tuning() if hasattr(content, 'reload_tuning') else None
+failures += [f'mod problem: {p}' for p in dict.fromkeys(mod_hooks.problems)]
+relics = sorted(mod_hooks.MOD_RELICS)
+for key in relics:
+    if content.ART_INFO[key].get('effect') == 'mod_lua' and not mod_hooks.RELIC_LUA.get(key):
+        failures.append(f'relic {key} has no effect code')
 print(json.dumps({'mod_characters': len(mod_ids), 'decks_read': read, 'runs_started': runs, 'playable': len(playable),
-                  'unlock_rules': unlock_rules,
+                  'unlock_rules': unlock_rules, 'relics': relics, 'fusions': {k: v[0] for k, v in mod_hooks.MOD_FUSIONS.items()},
+                  'shop_categories': len(shop_rewards.LABELS), 'eras': era_report,
                   'first_playable': playable[0] if playable else None, 'failures': failures}))
 """
 
@@ -107,6 +197,7 @@ def profile():
 storage.profile = profile
 import campaign, content, mod_hooks, run_timeline, mod_shop_items
 failures = []
+hooks = next(m for _, m in mod_hooks._hook_modules() if hasattr(m, '_card_eras_of'))
 def check(ok, text):
     if not ok:
         failures.append(text)
@@ -140,16 +231,31 @@ for rd in range(duels):
         got = command('choose', {'pick': offer['options'][0]['id']})
         check(r['era_mode']['era'] == era and r['shop_pack_character'] == offer['options'][0]['id'], 'the choice did not change the duelist')
         check(len(r['pool']) > before, 'the choice gave no cards')
-    items = [dict(kind='artifact', price=1), dict(kind='pack', price=1)]
-    mod_shop_items.stock(r, items, rng)
+    campaign.restock(r, rng)
+    items = r['shop']
     after_boss = rd > 0 and j['duels'][rd - 1]['boss']
     check(any(i['kind'] == 'artifact' for i in items) == after_boss, f'shop after duel {rd}: relics {"missing" if after_boss else "sold"}')
+    own = content.CHARACTERS[r['shop_pack_character']]['pack']
+    for i in items:
+        if i['kind'] == 'pack' and i['id'] != own and i['id'] in content.PACK_BY_ID:
+            check(int(content.PACK_BY_ID[i['id']].get('era') or 0) <= era, f'shop after duel {rd} (era {era}) sells the pack {i["id"]}')
+        if i['kind'] == 'single':
+            check(min(hooks._card_eras_of(i['id'])) <= era, f'shop after duel {rd} (era {era}) sells the card {i["id"]} of a later era')
     r['defeated_opponents'] = [0, r['era_mode']['host']]
     for _ in range(3):
         campaign.routes(r, rng)
         for i in r['routes']:
             seen.setdefault(era, set()).add(i)
-            check(era_of(i) == era, f'duel {rd + 1} (era {era}) offers {content.CHARACTERS[i]["name"]} of era {era_of(i)}')
+            check(era_of(i) <= era, f'duel {rd + 1} (era {era}) offers {content.CHARACTERS[i]["name"]} of the later era {era_of(i)}')
+for e, ids in seen.items():
+    check(any(era_of(i) == e for i in ids), f'era {e} never offers a duelist of its own era')
+# The era relics of standard runs are never offered in an Era Journey.
+import archetype_relics
+picked = archetype_relics.sample(['era_rift', 'time_machine', 'time_traveler', 'stone'], 4, r, rng)
+check(not set(picked) & {'era_rift', 'time_machine', 'time_traveler'}, f'an Era Journey offers {picked}')
+items = [dict(kind='artifact', id='time_machine', price=90, sold=False)]
+mod_shop_items.stock(r, items, rng)
+check(not items, 'Time Machine is sold in an Era Journey')
 # A duelist of a later era cannot start the journey.
 jaden = next(i for i in content.PLAYABLE_IDS if era_of(i) == 1)
 bad = campaign.new_run(jaden, rng, mode='era-journey')
@@ -158,10 +264,31 @@ print(json.dumps({'duels': duels, 'opponents_seen': {str(k): len(v) for k, v in 
 """
 
 
+RELIC_INNER = r"""
+import json, sys
+sys.path.insert(0, '.')
+import storage
+_profile = storage.profile
+def profile():
+    p = _profile()
+    p['unlocked'] = list(range(5000))
+    return p
+storage.profile = profile
+import campaign, passives, mod_hooks
+out = {}
+for key in sorted(mod_hooks.MOD_RELICS):
+    r = campaign.new_run(0)
+    r['artifacts'] = [key]
+    out[key] = passives.script(r)
+print(json.dumps(out))
+"""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', type=Path, required=True)
     ap.add_argument('--mod', type=Path, action='append', required=True)
+    ap.add_argument('--relic-duels', action='store_true', help='also play the GX relics in the duel engine')
     ap.add_argument('--era', action='store_true', help='also play an Era Journey (needs the Era Mode mod)')
     ap.add_argument('--json', type=Path, help='write the result here (the browser test reads first_playable)')
     a = ap.parse_args(argv)
@@ -207,9 +334,37 @@ def main(argv=None):
         res = json.loads(r.stdout.strip().splitlines()[-1])
         print(f"Campaign: {res['mod_characters']} mod duelists, {res['decks_read']} opponent decks read over 9 rounds, "
               f"{res['runs_started']} of {res['playable']} playable duelists started a run")
+        print(f"Relics: {res['relics']}, fusions {res['fusions']}, {res['shop_categories']} shop categories")
+        for name, seen in res['eras'].items():
+            print(f"  eras in a standard run ({name}): {seen}")
         for f in res['failures']:
             print('  FAIL:', f)
             ok = False
+        if a.relic_duels:
+            (camp / 'relics.py').write_text(RELIC_INNER, encoding='utf8')
+            r = subprocess.run([sys.executable, '-I', 'relics.py'], cwd=camp, capture_output=True, text=True,
+                               encoding='utf8', env=env)
+            if r.returncode:
+                print(r.stdout[-3000:], r.stderr[-5000:])
+                return 1
+            (t / 'relic-lua.json').write_text(r.stdout.strip().splitlines()[-1], encoding='utf8')
+            for src in (game / 'modloader').glob('*.js'):   # the Studio's own modules the patched game imports
+                if not (js / src.name).exists():
+                    (js / src.name).write_text(src.read_text(encoding='utf8'), encoding='utf8')
+            for sub in web.iterdir():
+                if sub.is_dir() and not (js / sub.name).exists():
+                    (js / sub.name).symlink_to(sub, target_is_directory=True)
+            (js / 'relic_duels.mjs').write_text((Path(__file__).parent / 'relic_duels.mjs').read_text(encoding='utf8'), encoding='utf8')
+            r = subprocess.run(['node', '--max-old-space-size=6000', 'relic_duels.mjs', f'{merged}.content.json', f'{merged}.engine.json',
+                                f'{merged}.scripts.json', str(t / 'relic-lua.json')], cwd=js, capture_output=True, text=True, encoding='utf8')
+            print(r.stdout[-4000:], r.stderr[-3000:] if r.returncode else '')
+            try:
+                duels = json.loads(r.stdout.strip().splitlines()[-1])
+            except (ValueError, IndexError):
+                duels = {'failures': ['the relic duels did not finish']}
+            for f in duels['failures']:
+                print('  FAIL:', f)
+                ok = False
         if a.era:
             (camp / 'era.py').write_text(ERA_INNER, encoding='utf8')
             r = subprocess.run([sys.executable, '-I', 'era.py'], cwd=camp, capture_output=True, text=True,

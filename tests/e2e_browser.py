@@ -59,6 +59,19 @@ def open_game(page, url):
     page.wait_for_timeout(3000)
 
 
+def python_run(page, code):
+    """Runs Python in the game's own Python worker (the test's way to set up a save, like a cheat code would)."""
+    worker = next(w for w in page.workers if 'python-worker' in w.url)
+    worker.evaluate('code=>{self.onmessage({data:{id:"e2e-test",op:"run",args:[code,{}]}})}', code)
+    page.wait_for_timeout(1500)
+
+
+def unlock(page, character):
+    """GX duelists unlock by winning runs (GX mod 1.1.0); the test unlocks the one it plays, as a debug code does."""
+    python_run(page, f"import storage, debug_codes\np = storage.profile()\ndebug_codes.apply(p, {int(character)}, 0)\n"
+                     "storage.write(storage.ROOT / 'profile.json', p)")
+
+
 def mods_info(page):
     return page.evaluate('(async()=>{const L=await import("/mod-loader.js");return L.modsInfo()})()')
 
@@ -106,6 +119,7 @@ def main(argv=None):
             page.reload()
             open_game(page, url)
             check_loaded(page, a.mod_id, 'first start')
+            unlock(page, a.character)
             run = page.evaluate(f'''(async()=>{{const t=window.shadowTest;await t.command("new",{{character:{a.character},level:0,variant:0,slot:1,replace:true}});
                 await t.command("auto");const r=t.state().run;return {{character:r.character,packs:r.pack_ids,routes:r.routes}}}})()''')
             print('[first start] run:', run, flush=True)

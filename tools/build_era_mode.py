@@ -1,8 +1,8 @@
 """Builds the Era Mode mod (mods/era-mode) into a .ygomod.
 
 The run timeline is written here from the era mods' duelists: each era plays 9 duels (a boss every third one), and its
-opponents are the duelists of that era. Duel Monsters (era 0) is the game itself, so its duels leave out every duelist
-an era mod adds. The run ends after the last era whose mod is given.
+opponents are the duelists of that era and every earlier one: the past always exists, the future only once the journey
+reaches it. Duel Monsters (era 0) is the game itself, so each era's duels leave out the duelists of every later era. The run ends after the last era whose mod is given.
 
   python tools/build_era_mode.py --era-mod GX.ygomod [--era-mod 5Ds.ygomod ...] --out dist/era_mode.ygomod
 """
@@ -31,7 +31,6 @@ def timeline(eras):
     last = max(eras) if eras else 0
     if sorted(eras) != list(range(1, last + 1)):
         raise SystemExit(f'Era mods must cover every era from 1 to {last}; got {sorted(eras)}')
-    every_mod_key = [k for keys in eras.values() for k in keys]
     stops = [{'type': 'packs', 'code': 'era-start'}]
     for era in range(last + 1):
         if era:
@@ -40,10 +39,9 @@ def timeline(eras):
             duel = {'type': 'duel', 'tier': tier, 'name': f'{ERA_NAMES[era]} {n + 1}/9'}
             if n % 3 == 2:
                 duel['boss'] = True
-            if era == 0:
-                duel['remove'] = every_mod_key
-            else:
-                duel.update(opponents=eras[era], fill=False)
+            later = [k for e, keys in eras.items() if e > era for k in keys]
+            if later:
+                duel['remove'] = later
             stops.append(duel)
     return {'timelines': [{'id': 'era-journey', 'name': 'Era Journey',
                            'description': f'{9 * (last + 1)} duels through {", ".join(ERA_NAMES[:last + 1])}.',

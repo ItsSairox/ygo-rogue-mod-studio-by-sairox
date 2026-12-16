@@ -91,7 +91,18 @@ def patch_campaign_bundle(raw):
         if _metric.startswith('won_as:') and not _metric[7:].lstrip('-').isdigit():
             _rule['metric'] = 'won_as:%d' % CHARACTER_KEYS.get(_metric[7:], -1)
 """+marker)
+ # Studio 0.7: relics.json "studio_effects" (studio_rules.relic_effects_lua), also beside blocks.
+ src=replace_once(src,"                blocks = raw.get('blocks')\n                effect = 'mod_lua' if key in lua or blocks else str(raw.get('effect', ''))","                blocks = raw.get('blocks')\n                from studio_rules import relic_effects_lua\n                studio_lua = relic_effects_lua(raw.get('studio_effects'))\n                effect = 'mod_lua' if key in lua or blocks or studio_lua else str(raw.get('effect', ''))")
+ src=replace_once(src,"                elif effect == 'mod_lua':\n                    RELIC_LUA[key] = lua[key]\n","                elif key in lua:\n                    RELIC_LUA[key] = lua[key]\n                if studio_lua:\n                    RELIC_LUA[key] = (RELIC_LUA.get(key, '') + '\\n' + studio_lua).strip()\n")
  files['mod_hooks.py']=src
+ # Studio 0.7: eras in standard runs (studio_rules.era_*): opponents, shop, guaranteed packs; era relics.
+ files['mod_shop_items.py']=replace_once(files['mod_shop_items.py'],"    import mod_hooks\n    if not mod_hooks.enabled():\n        return\n    shop = _load()","    import mod_hooks\n    from studio_rules import era_shop\n    era_shop(run, items, rng)\n    if not mod_hooks.enabled():\n        return\n    shop = _load()")
+ files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"def sample(options,count,run,rng,favored=(),favor=1):\n remaining=list(options)","def sample(options,count,run,rng,favored=(),favor=1):\n from studio_rules import relic_allowed\n options=[k for k in options if relic_allowed(run,k)]\n remaining=list(options)")
+ files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"def shop_sample(options,count,run,rng,favored=(),favor=1,prices=None,weighted_taken=0):\n remaining=list(options)","def shop_sample(options,count,run,rng,favored=(),favor=1,prices=None,weighted_taken=0):\n from studio_rules import relic_allowed\n options=[k for k in options if relic_allowed(run,k)]\n remaining=list(options)")
+ # Era Rift and Time Machine fuse from the run's parts (studio_rules.era_recipes) before the game fuses or checks.
+ files['relic_fusions.py']=replace_once(files['relic_fusions.py'],' made=[]\n for key in ORDER:',' __import__(\'studio_rules\').era_recipes(run)\n made=[]\n for key in ORDER:')
+ files['relic_fusions.py']=replace_once(files['relic_fusions.py'],' owned=run.get(\'artifacts\',[]);sets=[fused',' __import__(\'studio_rules\').era_recipes(run)\n owned=run.get(\'artifacts\',[]);sets=[fused')
+ files['relic_fusions.py']=replace_once(files['relic_fusions.py'],"INCLUDES={'jar_of_greed':('dice_jar','cyber_jar','morphing_jar_2'),'grand_bazaar':('booster_shelf',)}","INCLUDES={'jar_of_greed':('dice_jar','cyber_jar','morphing_jar_2'),'grand_bazaar':('booster_shelf',),'time_traveler':('duelist_catalogue',)}")
  src=files['content.py']
  src=replace_once(src,'def opponent_record(round_index,index,loop=0):','def opponent_record(round_index,index,loop=0,run=None):')
  src=replace_once(src," return read(row['deck'],row)\n\n# Coin milestones", " from studio_rules import encounter_deck\n deck=encounter_deck(row,round_index,index,loop,run)\n return read(deck,dict(row,deck=deck))\n\n# Coin milestones")
@@ -162,6 +173,13 @@ def patch_campaign_bundle(raw):
  # v0.4.9: exclude non-boss characters from all boss routes, including fallback and preview.
  src=files['campaign_expansion.py']
  src=replace_once(src,"  eligible=eligible_opponents(deck_round(run),run.get('loop',0))\n  choices+=", "  eligible=eligible_opponents(deck_round(run),run.get('loop',0))\n  if boss:eligible=[i for i in eligible if CHARACTERS[i].get('boss_allowed',True)]\n  choices+=")
+ # Studio 0.7: a standard run's opponents come from its duelist's era (studio_rules.era_opponents); the screen's
+ # guaranteed packs too (era_routes).
+ src=replace_once(src,"  if boss:eligible=[i for i in eligible if CHARACTERS[i].get('boss_allowed',True)]\n","  if boss:eligible=[i for i in eligible if CHARACTERS[i].get('boss_allowed',True)]\n  from studio_rules import era_opponents\n  eligible=era_opponents(run,eligible)\n")
+ src=replace_once(src,"  mod_hooks.run('routes',run=run,rng=rng)","  from studio_rules import era_routes\n  era_routes(run,rng)\n  mod_hooks.run('routes',run=run,rng=rng)")
+ # The shop's own pack picks (restock and the top-up after a purchase) skip packs of locked eras (studio_rules.era_pack_ok).
+ for pool in ("options=[p['id'] for p in PACKS if (not p.get('draft_only') or ar.has(run,'duelist_catalogue')) and p['id'] not in current and","pack_pool=[p['id'] for p in PACKS if (not p.get('draft_only') or ar.has(run,'duelist_catalogue')) and p['id'] not in tied_ids and"):
+  src=replace_once(src,pool,pool.replace(" and p['id'] not in"," and __import__('studio_rules').era_pack_ok(run,p['id']) and p['id'] not in",1))
  files['campaign_expansion.py']=src
  src=files['boss_preview.py']
  src=replace_once(src," if opponent==run['character'] or opponent in run.get('defeated_opponents',[]) or opponent not in eligible_opponents(run_timeline.tier_round(run,rd),loop):return None", " from content import CHARACTERS\n if opponent==run['character'] or opponent in run.get('defeated_opponents',[]) or opponent not in eligible_opponents(run_timeline.tier_round(run,rd),loop) or not CHARACTERS[opponent].get('boss_allowed',True):return None")
