@@ -30,7 +30,8 @@ def main():
             '--specpath', str(REPO / 'build'),
             '--add-data', f'{REPO / "modloader/update_studio.py"}{";" if sys.platform == "win32" else ":"}.',
             '--collect-submodules', 'PIL', '--hidden-import', 'PIL.ImageTk',
-            '--paths', str(REPO / 'launcher'), '--hidden-import', 'game_update']
+            '--paths', str(REPO / 'launcher'), '--hidden-import', 'game_update', '--hidden-import', 'card_images',
+            '--hidden-import', 'standard_mods', '--hidden-import', 'news', '--hidden-import', 'versions']
     icon = REPO / 'launcher/icon.ico'
     if icon.is_file():
         args += ['--icon', str(icon)]

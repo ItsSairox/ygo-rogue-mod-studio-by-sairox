@@ -22,7 +22,9 @@ jobs:
       - name: Install build tools
         run: python -m pip install pyinstaller pillow
       - name: Launcher tests
-        run: python launcher/test_game_update.py
+        run: |
+          python launcher/test_game_update.py
+          python launcher/test_extras.py
       - name: Build launcher exe
         run: python launcher/build_exe.py
       - name: Smoke test (interpreter mode)
@@ -40,6 +42,7 @@ jobs:
         shell: pwsh
         run: |
           python -c "import hashlib,json,glob; z=glob.glob('dist/YGO-Rogue-Mod-Studio-*.zip')[0]; h=hashlib.sha256(open(z,'rb').read()).hexdigest(); s=json.load(open('compat.json'))['games']['0.2.63']['sha256']; assert h==s, (h,s); print('compat.json matches', h)"
+          python -c "import json; built=json.load(open('dist/mods/mods.json')); listed=json.load(open('compat.json'))['games']['0.2.63']['mods']; assert built==listed, (built,listed); print('standard mods match compat.json:', [m['asset'] for m in built])"
       - uses: actions/upload-artifact@v4
         with:
           name: release
@@ -77,7 +80,8 @@ jobs:
           Copy-Item dist/YGO-Rogue-Launcher.exe $base
           $src = Join-Path $env:RUNNER_TEMP 'studio-src'
           New-Item -ItemType Directory -Force $src | Out-Null
-          Copy-Item compat.json, (Get-ChildItem dist/YGO-Rogue-Mod-Studio-*.zip).FullName $src
+          Copy-Item compat.json, news/news.json, (Get-ChildItem dist/YGO-Rogue-Mod-Studio-*.zip).FullName $src
+          Copy-Item dist/mods/*.ygomod $src
           $game = python -c "import json;g=json.load(open('compat.json'))['games'];print(max(g,key=lambda v:tuple(map(int,v.split('.')))))"
           $dir = Join-Path $base 'YGO Rogue (Duelist)'
           "GAME_DIR=$dir" >> $env:GITHUB_ENV
@@ -90,6 +94,12 @@ jobs:
           }
           if (-not (Test-Path (Join-Path $dir 'android/web/content.json'))) { throw 'the game was not built' }
           if (-not (Test-Path (Join-Path $dir 'third_party/BabelCDB/cards.cdb'))) { throw 'the card databases are missing' }
+          # The standard mods and the pictures of the official cards they use (downloaded once, not on the restart).
+          foreach ($m in 'gx_expansion_by_sairox_ed954222255b', 'era_relics_by_sairox', 'era_mode_by_sairox') {
+            if (-not (Test-Path (Join-Path $dir "mods/$m.ygomod"))) { throw "standard mod $m was not installed" }
+          }
+          if (-not (Test-Path (Join-Path $dir 'android/web/assets/cards/89631140.jpg'))) { throw 'the GX card pictures were not downloaded' }
+          if (Select-String -Path setup-2.log -Pattern 'Downloading \d+ card pictures|Installing standard mod' -Quiet) { throw 'the restart downloaded again' }
       - name: The newest game version can be read
         shell: pwsh
         run: |
@@ -99,9 +109,8 @@ jobs:
       - name: GX mod against the real campaign (messages, every opponent deck, every playable duelist)
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force (Join-Path $env:GAME_DIR 'mods') | Out-Null
-          Copy-Item tests/fixtures/*.ygomod (Join-Path $env:GAME_DIR 'mods')
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --relic-duels --json campaign.json
+          $mods = Join-Path $env:GAME_DIR 'mods'
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --relic-duels --json campaign.json
           if ($LASTEXITCODE -ne 0) { throw 'mod campaign check failed' }
       - name: Browser (first start, first duel, old browser data, restart) with the exe as Python
         shell: pwsh
@@ -112,21 +121,31 @@ jobs:
       - name: Mod Maker (every entry type, custom cards with Synchro/Xyz duels, checks, export, the page in a browser) with the exe as Python
         shell: pwsh
         run: |
-          python modloader/maker/test_maker.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --export maker-test.ygomod
+          $mods = Join-Path $env:GAME_DIR 'mods'
+          $gx = Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod'
+          python modloader/maker/test_maker.py --game "$env:GAME_DIR" --mod $gx --export maker-test.ygomod
           if ($LASTEXITCODE -ne 0) { throw 'Mod Maker check failed' }
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod maker-test.ygomod --card-duels
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod maker-test.ygomod --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --card-duels
           if ($LASTEXITCODE -ne 0) { throw 'the Mod Maker test mod failed in the game (campaign or Synchro/Xyz duels)' }
-          python tests/e2e_maker.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --python "$env:LAUNCHER" --shots e2e-shots
+          python tests/e2e_maker.py --game "$env:GAME_DIR" --mod $gx --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'Mod Maker browser test failed' }
       - name: Era Mode (Era Journey, era choice, shop relics, reload)
         shell: pwsh
         run: |
-          python tools/build_era_mode.py --era-mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --out (Join-Path $env:GAME_DIR 'mods/era_mode.ygomod')
-          if ($LASTEXITCODE -ne 0) { throw 'Era Mode build failed' }
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --mod (Join-Path $env:GAME_DIR 'mods/era_mode.ygomod') --era
+          $mods = Join-Path $env:GAME_DIR 'mods'
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --mod (Join-Path $mods 'era_mode_by_sairox.ygomod') --era
           if ($LASTEXITCODE -ne 0) { throw 'Era Journey campaign check failed' }
           python tests/e2e_era.py --game "$env:GAME_DIR" --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'Era Mode browser test failed' }
+      - name: Patch notes media (recorded from the installed game)
+        shell: pwsh
+        run: |
+          python tools/news_media.py --game "$env:GAME_DIR"
+          if ($LASTEXITCODE -ne 0) { throw 'patch notes media failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: news
+          path: dist/news/*
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -145,9 +164,15 @@ jobs:
         with:
           name: release
           path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: news
+          path: dist/news
       - name: Attach to GitHub release
         uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/YGO-Rogue-Launcher.exe
             dist/YGO-Rogue-Mod-Studio-*.zip
+            dist/mods/*.ygomod
+            dist/news/*

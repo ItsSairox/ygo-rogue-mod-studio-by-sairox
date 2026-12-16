@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.2.0'
+LAUNCHER_VERSION = '1.3.0'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -159,8 +159,37 @@ def self_update(up, compat, asset_url, log):
     return True
 
 
+# ---- Standard mods and card pictures (Andi, 2026-12-16) ---------------------------------------------------------------
+def install_extras(root, up, compat, game, out=print, progress=None):
+    """After the Studio: the standard mods of this game version, then the pictures of official cards the mods use.
+    progress(fraction 0..1, text)."""
+    import card_images, standard_mods
+    _, asset_url = up.source_urls(os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), os.environ.get('YGO_STUDIO_SOURCE'))
+
+    def mods_progress(i, n, m):
+        if progress:
+            progress(0.5 * (i / n if n else 1), f'Standard mods: {m.get("name") or m["id"]}' if m else 'Standard mods ready')
+    try:
+        standard_mods.sync(root, compat, game, asset_url, up._get, out=out, progress=mods_progress)
+    except up.UpdateError as e:
+        out(str(e))
+
+    def image_progress(done, total):
+        if progress:
+            progress(0.5 + 0.5 * done / total, f'Card pictures {done}/{total}')
+    card_images.fetch(root, out=out, progress=image_progress)
+    if progress:
+        progress(1.0, 'Ready')
+
+
 # ---- GUI -------------------------------------------------------------------------------------------------------------
+BG, PANEL, CARD, TEXT, MUTED, GOLD, ACCENT = '#14161c', '#1b1e27', '#222634', '#e8e2d0', '#9aa0b4', '#f0c96b', '#c0392b'
+
+
 class LauncherApp:
+    """Left: logo, status, overall progress, Play and the other buttons. Right: the patch notes (news/news.json with
+    pictures and animations), or the log."""
+
     def __init__(self, root_dir):
         import tkinter as tk
         from tkinter import ttk
@@ -171,6 +200,8 @@ class LauncherApp:
         self.maker_proc = self.maker_url = None
         self.modded = True  # False: no Mod Studio for this game version, Play starts the base game
         self.events = queue.Queue()
+        self.images = []      # Tk keeps no reference of its own
+        self.animations = []
         self.win = tk.Tk()
         self.win.title(f'YGO-Rogue Launcher {LAUNCHER_VERSION}')
         if FROZEN and sys.platform == 'win32':
@@ -178,43 +209,91 @@ class LauncherApp:
                 self.win.iconbitmap(default=sys.executable)
             except tk.TclError:
                 pass
-        self.win.minsize(520, 360)
-        self.win.geometry('720x480')
-        self.win.columnconfigure(0, weight=1)
-        self.win.rowconfigure(2, weight=1)
+        self.win.minsize(860, 520)
+        self.win.geometry('1040x640')
+        self.win.configure(bg=BG)
+        self.win.columnconfigure(1, weight=1)
+        self.win.rowconfigure(0, weight=1)
         style = ttk.Style(self.win)
-        style.configure('Big.TButton', font=('Segoe UI', 12, 'bold'), padding=10)
+        try:
+            style.theme_use('clam')
+        except tk.TclError:
+            pass
+        style.configure('.', background=PANEL, foreground=TEXT, font=('Segoe UI', 10))
+        style.configure('TButton', background=CARD, foreground=TEXT, borderwidth=0, padding=(10, 7))
+        style.map('TButton', background=[('disabled', '#191b22'), ('active', '#2c3144')], foreground=[('disabled', '#5b6070')])
+        style.configure('Play.TButton', background=ACCENT, foreground='white', font=('Segoe UI', 15, 'bold'), padding=(10, 14))
+        style.map('Play.TButton', background=[('disabled', '#4a2a28'), ('active', '#d9473a')])
+        style.configure('Gold.Horizontal.TProgressbar', troughcolor=CARD, background=GOLD, bordercolor=CARD,
+                        lightcolor=GOLD, darkcolor=GOLD, thickness=10)
+        style.configure('TCombobox', fieldbackground=CARD, background=CARD, foreground=TEXT, arrowcolor=TEXT)
+        style.map('TCombobox', fieldbackground=[('readonly', CARD)], foreground=[('readonly', TEXT)],
+                  selectbackground=[('readonly', CARD)], selectforeground=[('readonly', TEXT)])
+        self.win.option_add('*TCombobox*Listbox.background', CARD)
+        self.win.option_add('*TCombobox*Listbox.foreground', TEXT)
+        style.configure('Vertical.TScrollbar', background=CARD, troughcolor=BG, bordercolor=BG, arrowcolor=MUTED,
+                        lightcolor=CARD, darkcolor=CARD, gripcount=0)
+        style.map('Vertical.TScrollbar', background=[('active', '#2c3144')])
 
-        head = ttk.Frame(self.win, padding=(14, 12, 14, 4))
-        head.grid(row=0, column=0, sticky='ew')
-        head.columnconfigure(0, weight=1)
-        ttk.Label(head, text='Yu-Gi-Oh! Rogue Duelist', font=('Segoe UI', 16, 'bold')).grid(row=0, column=0, sticky='w')
+        left = tk.Frame(self.win, bg=PANEL, width=310)
+        left.grid(row=0, column=0, sticky='ns')
+        left.grid_propagate(False)
+        left.columnconfigure(0, weight=1)
+        self.logo = tk.Label(left, bg=PANEL)
+        self.logo.grid(row=0, column=0, padx=20, pady=(22, 6))
+        tk.Label(left, text='Yu-Gi-Oh! Rogue Duelist', bg=PANEL, fg=GOLD, font=('Segoe UI', 15, 'bold')).grid(row=1, column=0, padx=20, sticky='w')
+        tk.Label(left, text=f'Modded launcher {LAUNCHER_VERSION}', bg=PANEL, fg=MUTED, font=('Segoe UI', 9)).grid(row=2, column=0, padx=20, sticky='w')
         self.status = tk.StringVar(value='Checking for updates ...')
-        ttk.Label(head, textvariable=self.status).grid(row=1, column=0, sticky='w')
-
-        bar = ttk.Frame(self.win, padding=(14, 6))
-        bar.grid(row=1, column=0, sticky='ew')
+        tk.Label(left, textvariable=self.status, bg=PANEL, fg=TEXT, wraplength=270, justify='left',
+                 font=('Segoe UI', 10)).grid(row=3, column=0, padx=20, pady=(16, 6), sticky='w')
+        self.progress = ttk.Progressbar(left, style='Gold.Horizontal.TProgressbar', maximum=1000)
+        self.progress.grid(row=4, column=0, padx=20, sticky='ew')
+        self.step = tk.StringVar(value='')
+        tk.Label(left, textvariable=self.step, bg=PANEL, fg=MUTED, font=('Segoe UI', 9)).grid(row=5, column=0, padx=20, pady=(4, 14), sticky='w')
         self.buttons = {}
-        for col, (key, text, cmd) in enumerate([('play', 'Play', self.play), ('maker', 'Mod Maker', self.maker),
-                                                ('studio', 'Old editor', self.studio), ('mods', 'Mods folder', self.open_mods),
-                                                ('update', 'Check updates', self.check_updates)]):
-            bar.columnconfigure(col, weight=1, uniform='b')
-            b = ttk.Button(bar, text=text, command=cmd, style='Big.TButton' if key == 'play' else 'TButton')
-            b.grid(row=0, column=col, sticky='ew', padx=4)
+        play = ttk.Button(left, text='Play', command=self.play, style='Play.TButton')
+        play.grid(row=6, column=0, padx=20, sticky='ew')
+        self.buttons['play'] = play
+        vrow = tk.Frame(left, bg=PANEL)
+        vrow.grid(row=7, column=0, padx=20, pady=(10, 0), sticky='ew')
+        vrow.columnconfigure(1, weight=1)
+        tk.Label(vrow, text='Version', bg=PANEL, fg=MUTED, font=('Segoe UI', 9)).grid(row=0, column=0, padx=(0, 8))
+        self.version = tk.StringVar(value='Newest')
+        self.version_box = ttk.Combobox(vrow, textvariable=self.version, state='readonly', values=['Newest'])
+        self.version_box.grid(row=0, column=1, sticky='ew')
+        self.compat, self.newest = {}, None
+        small = tk.Frame(left, bg=PANEL)
+        small.grid(row=8, column=0, padx=16, pady=12, sticky='ew')
+        for i, (key, text, cmd) in enumerate([('maker', 'Mod Maker', self.maker), ('studio', 'Old editor', self.studio), ('mods', 'Mods folder', self.open_mods),
+                                              ('update', 'Check updates', self.check_updates), ('log', 'Show log', self.toggle_log)]):
+            small.columnconfigure(i % 2, weight=1, uniform='s')
+            b = ttk.Button(small, text=text, command=cmd)
+            b.grid(row=i // 2, column=i % 2, sticky='ew', padx=4, pady=4)
             self.buttons[key] = b
+        left.rowconfigure(9, weight=1)
 
-        logf = ttk.Frame(self.win, padding=(14, 4, 14, 12))
-        logf.grid(row=2, column=0, sticky='nsew')
-        logf.columnconfigure(0, weight=1)
-        logf.rowconfigure(0, weight=1)
-        self.text = tk.Text(logf, height=10, wrap='word', state='disabled', font=('Consolas', 9))
-        self.text.grid(row=0, column=0, sticky='nsew')
-        scroll = ttk.Scrollbar(logf, command=self.text.yview)
-        scroll.grid(row=0, column=1, sticky='ns')
-        self.text['yscrollcommand'] = scroll.set
+        right = tk.Frame(self.win, bg=BG)
+        right.grid(row=0, column=1, sticky='nsew')
+        right.columnconfigure(0, weight=1)
+        right.rowconfigure(1, weight=1)
+        self.right_title = tk.StringVar(value='Patch notes')
+        tk.Label(right, textvariable=self.right_title, bg=BG, fg=TEXT, font=('Segoe UI', 14, 'bold')).grid(row=0, column=0, padx=22, pady=(20, 8), sticky='w')
+        self.notes = self._text(right, font=('Segoe UI', 10))
+        self.text = self._text(right, font=('Consolas', 9))     # the log
+        self.notes.master.grid(row=1, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
+        n = self.notes
+        n.tag_configure('h1', font=('Segoe UI', 15, 'bold'), foreground=GOLD, spacing1=14, spacing3=2)
+        n.tag_configure('date', font=('Segoe UI', 9), foreground=MUTED, spacing3=8)
+        n.tag_configure('h2', font=('Segoe UI', 11, 'bold'), foreground=TEXT, spacing1=10, spacing3=3)
+        n.tag_configure('p', spacing3=6, lmargin1=0, lmargin2=0)
+        n.tag_configure('li', spacing3=3, lmargin1=8, lmargin2=22)
+        n.tag_configure('caption', font=('Segoe UI', 9, 'italic'), foreground=MUTED, spacing3=10)
+        self._note('Loading the patch notes ...', 'p')
 
         self.win.protocol('WM_DELETE_WINDOW', self.close)
         self.win.after(100, self.pump)
+        self.load_logo()
+        threading.Thread(target=self.load_news, daemon=True).start()
         if self.root_dir is None:
             self.events.put(('status', 'No game found - click "Install game" to download it.'))
             self.buttons['play']['text'] = 'Install game'
@@ -223,6 +302,138 @@ class LauncherApp:
             self.win.after(300, self.offer_install)
         else:
             self.check_updates()
+
+    def _text(self, parent, font):
+        frame = self.tk.Frame(parent, bg=BG)
+        frame.columnconfigure(0, weight=1)
+        frame.rowconfigure(0, weight=1)
+        t = self.tk.Text(frame, wrap='word', state='disabled', font=font, bg=BG, fg=TEXT, relief='flat', borderwidth=0,
+                         highlightthickness=0, insertbackground=TEXT, padx=2, cursor='arrow')
+        t.grid(row=0, column=0, sticky='nsew')
+        bar = self.ttk.Scrollbar(frame, command=t.yview)
+        bar.grid(row=0, column=1, sticky='ns')
+        t['yscrollcommand'] = bar.set
+        return t
+
+    # ---- logo and patch notes ----
+    def load_logo(self):
+        try:
+            from PIL import Image, ImageTk
+            path = self.root_dir and Path(self.root_dir) / 'assets/rogue-duelist-logo.png'
+            if path and path.is_file():
+                im = Image.open(path)
+                im.thumbnail((260, 150))
+                photo = ImageTk.PhotoImage(im)
+                self.images.append(photo)
+                self.logo.configure(image=photo)
+        except Exception:
+            pass
+
+    def _get(self, url, limit):
+        up = load_updater(self.root_dir) if self.root_dir else None
+        if up:
+            return up._get(url, limit)
+        import urllib.request
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'YGO-Rogue-Launcher'}), timeout=30) as r:
+            return r.read(limit)
+
+    def load_news(self):
+        import news
+        repo = os.environ.get('YGO_STUDIO_REPO', 'ItsSairox/ygo-rogue-mod-studio-by-sairox')
+        source = os.environ.get('YGO_STUDIO_SOURCE')
+        releases = news.load(self.root_dir, repo, source, self._get, out=self.log)[:6]
+        media = {}
+        for r in releases[:2]:   # pictures of the two newest releases
+            for b in r.get('blocks', []):
+                if isinstance(b, dict) and b.get('media'):
+                    media[(r['version'], b['media'])] = news.media(self.root_dir, repo, source, self._get, r['version'], b['media'])
+        self.events.put(('news', (releases, media)))
+
+    def _note(self, text, tag):
+        self.notes['state'] = 'normal'
+        self.notes.insert('end', text + '\n', tag)
+        self.notes['state'] = 'disabled'
+
+    def show_news(self, releases, media):
+        n = self.notes
+        n['state'] = 'normal'
+        n.delete('1.0', 'end')
+        n['state'] = 'disabled'
+        if not releases:
+            self._note('No patch notes available (offline?).', 'p')
+            return
+        for r in releases:
+            self._note(f'Version {r["version"]}' + (f' - {r["title"]}' if r.get('title') else ''), 'h1')
+            if r.get('date'):
+                self._note(r['date'], 'date')
+            for b in r.get('blocks', []):
+                if not isinstance(b, dict):
+                    continue
+                if b.get('h'):
+                    self._note(b['h'], 'h2')
+                if b.get('p'):
+                    self._note(b['p'], 'p')
+                for item in b.get('li') or []:
+                    self._note('•  ' + item, 'li')
+                if b.get('media'):
+                    path = media.get((r['version'], b['media']))
+                    if path:
+                        self._picture(path)
+                        if b.get('caption'):
+                            self._note(b['caption'], 'caption')
+
+    def _picture(self, path):
+        """A picture or a looping animation, scaled to the notes' width."""
+        try:
+            from PIL import Image, ImageSequence, ImageTk
+            im = Image.open(path)
+            width = max(300, self.notes.winfo_width() - 30) if self.notes.winfo_width() > 50 else 640
+            scale = min(1.0, width / im.width)
+            frames, delays = [], []
+            for frame in ImageSequence.Iterator(im):
+                f = frame.convert('RGBA')
+                if scale < 1:
+                    f = f.resize((round(f.width * scale), round(f.height * scale)), Image.Resampling.LANCZOS)
+                frames.append(ImageTk.PhotoImage(f))
+                delays.append(max(40, int(frame.info.get('duration', 100) or 100)))
+            self.images.extend(frames)
+            label = self.tk.Label(self.notes, image=frames[0], bg=BG, borderwidth=0)
+            self.notes['state'] = 'normal'
+            self.notes.window_create('end', window=label)
+            self.notes.insert('end', '\n')
+            self.notes['state'] = 'disabled'
+            if len(frames) > 1:
+                self._animate(label, frames, delays, 0)
+        except Exception as e:
+            self.log(f'Patch notes picture {path}: {e}')
+
+    def _animate(self, label, frames, delays, i):
+        try:
+            label.configure(image=frames[i])
+        except self.tk.TclError:
+            return
+        self.win.after(delays[i], self._animate, label, frames, delays, (i + 1) % len(frames))
+
+    def toggle_log(self):
+        showing = self.text.master.winfo_ismapped()
+        if showing:
+            self.text.master.grid_remove()
+            self.notes.master.grid()
+            self.right_title.set('Patch notes')
+            self.buttons['log']['text'] = 'Show log'
+        else:
+            self.notes.master.grid_remove()
+            self.text.master.grid(row=1, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
+            self.right_title.set('Log')
+            self.buttons['log']['text'] = 'Patch notes'
+
+    # ---- progress: every task maps its own steps onto the whole bar ----
+    def set_progress(self, fraction, text=''):
+        self.events.put(('progress', (max(0.0, min(1.0, fraction)), text)))
+
+    def phase(self, start, end):
+        """A progress function for one part of a task: fraction 0..1 of the part -> start..end of the bar."""
+        return lambda f, text='': self.set_progress(start + (end - start) * f, text)
 
     # ---- First start without a game: download and install it (Andi, 2026-12-16: the exe alone must be enough) ----
     def offer_install(self):
@@ -248,17 +459,12 @@ class LauncherApp:
             target.mkdir(parents=True, exist_ok=True)
             version = gu.latest_game()
             self.log(f'Installing game {version} into {target} ...')
-            last = [0]
-
-            def progress(done):
-                mb = done // (1024 * 1024)
-                if mb >= last[0] + 10:
-                    last[0] = mb
-                    self.events.put(('status', f'Downloading game {version}: {mb} MB ...'))
-            gu.update_game(target, version, out=self.log, progress=progress)
+            self.update_game(version, target, self.phase(0, 0.9))
+            self.set_progress(0.92, 'Card databases')
             gu.prepare_build(target, out=self.log)
             remember_root(target)
             self.root_dir = target
+            self.set_progress(1, 'Game installed')
             self.events.put(('installed', None))
         self.background(work)
 
@@ -279,6 +485,18 @@ class LauncherApp:
                 self.text['state'] = 'disabled'
             elif kind == 'status':
                 self.status.set(value)
+            elif kind == 'progress':
+                fraction, text = value
+                self.progress['value'] = int(fraction * 1000)
+                self.step.set(f'{round(fraction * 100)}%' + (f'  {text}' if text else ''))
+            elif kind == 'news':
+                self.show_news(*value)
+            elif kind == 'versions':
+                self.compat, self.newest, games = value
+                labels = [f'Newest ({self.newest})'] + [g for g in games if g != self.newest]
+                self.version_box['values'] = labels
+                if self.version.get() not in labels:
+                    self.version.set(labels[0])
             elif kind == 'busy':
                 for key in ('play', 'maker', 'studio', 'update'):
                     self.buttons[key]['state'] = 'disabled' if value else 'normal'
@@ -293,6 +511,7 @@ class LauncherApp:
                 self.buttons['studio']['state'] = self.buttons['maker']['state'] = 'normal' if value else 'disabled'
             elif kind == 'installed':
                 self.buttons['play']['text'] = 'Play'
+                self.load_logo()
                 self.check_updates()
             elif kind == 'ask':
                 import tkinter.messagebox as mb
@@ -308,7 +527,7 @@ class LauncherApp:
                 fn()
             except Exception as e:  # shown to the player, never a crash
                 self.log(f'Error: {e}')
-                self.events.put(('status', 'Something went wrong; see the log below.'))
+                self.events.put(('status', 'Something went wrong; click "Show log" for details.'))
             finally:
                 self.events.put(('busy', False))
         threading.Thread(target=run, daemon=True).start()
@@ -320,18 +539,18 @@ class LauncherApp:
         done.wait()
         return bool(holder and holder[0])
 
-    def update_game(self, version):
+    def update_game(self, version, target=None, progress=None):
         import game_update as gu
-        last = [0]
+        expected = 1300 * 1024 * 1024   # the game's source ZIP, roughly; only for the bar
 
-        def progress(done):
+        def report(done):
             mb = done // (1024 * 1024)
-            if mb >= last[0] + 10:
-                last[0] = mb
-                self.events.put(('status', f'Downloading game {version}: {mb} MB ...'))
-        gu.update_game(self.root_dir, version, out=self.log, progress=progress)
+            self.events.put(('status', f'Downloading game {version}: {mb} MB ...'))
+            if progress:
+                progress(min(0.95, done / expected), f'Game {version}: {mb} MB')
+        gu.update_game(target or self.root_dir, version, out=self.log, progress=report)
 
-    def game_updates(self, up, compat, game):
+    def game_updates(self, up, compat, game, progress=None):
         """Andi, 2026-12-16: a new game version with a matching Mod Studio is installed automatically. A new game
         version without one is only installed after the player confirms it, and the game then runs as the base game."""
         import game_update as gu
@@ -345,7 +564,7 @@ class LauncherApp:
             return game
         if latest in compat.get('games', {}):
             self.log(f'New game version {latest} - a matching Mod Studio exists, updating the game and the Studio ...')
-            self.update_game(latest)
+            self.update_game(latest, progress=progress)
             return latest
         self.log(f'New game version {latest} is out, but there is no Mod Studio for it yet.')
         if not self.ask('New game version without Mod Studio',
@@ -356,7 +575,7 @@ class LauncherApp:
                         f'Update the game to {latest} now?'):
             self.log(f'Kept game {game}. Click "Check updates" later to update.')
             return game
-        self.update_game(latest)
+        self.update_game(latest, progress=progress)
         return latest
 
     def show_mode(self, game):
@@ -364,7 +583,7 @@ class LauncherApp:
         modded = gu.studio_supports(self.root_dir, game)
         self.events.put(('mode', modded))
         if modded:
-            self.events.put(('status', f'Game {game} - Mod Studio {load_updater(self.root_dir).installed_studio(self.root_dir)}'))
+            self.events.put(('status', f'Game {game} - Mod Studio {load_updater(self.root_dir).installed_studio(self.root_dir)}. Ready to play.'))
         else:
             self.log(f'BASE GAME MODE: there is no Mod Studio for game {game} yet. Play starts the game without mods.')
             self.events.put(('status', f'Game {game} - BASE GAME MODE (no mods): no Mod Studio for this version yet'))
@@ -375,6 +594,8 @@ class LauncherApp:
             return
 
         def work():
+            self.set_progress(0, 'Checking for updates')
+            self.events.put(('status', 'Checking for updates ...'))
             up = load_updater(self.root_dir)
             game = up.game_version(self.root_dir)
             compat_url, asset_url = up.source_urls(os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO),
@@ -386,29 +607,39 @@ class LauncherApp:
                 self.log(str(e))
                 self.show_mode(game)
                 self.log('Offline: no update check.')
+                self.set_progress(1, 'Offline')
                 return
             if self_update(up, compat, asset_url, self.log):
                 self.events.put(('status', 'Launcher updated - please restart it.'))
                 return
-            game = self.game_updates(up, compat, game)
+            self.set_progress(0.05, 'Game version')
+            game = self.game_updates(up, compat, game, self.phase(0.05, 0.6))
+            self.set_progress(0.6, 'Mod Studio')
             up = load_updater(self.root_dir)
             try:
                 up.run(self.root_dir, source=os.environ.get('YGO_STUDIO_SOURCE'),
                        repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), out=self.log)
             except up.UpdateError as e:
                 self.log(str(e))
+            import game_update as gu, versions
+            self.events.put(('versions', (compat, game, versions.choices(compat))))
+            if gu.studio_supports(self.root_dir, game):
+                self.events.put(('status', 'Standard mods and card pictures ...'))
+                install_extras(self.root_dir, up, compat, game, out=self.log, progress=self.phase(0.65, 1))
+            self.set_progress(1, 'Up to date')
             self.show_mode(game)
         self.background(work)
 
-    def spawn(self, script, *args):
-        path = self.root_dir / 'modloader' / script
+    def spawn(self, script, *args, root=None, env=None):
+        root = Path(root or self.root_dir)
+        path = root / 'modloader' / script
         if not path.is_file():
             self.log(f'{path} is missing. Click "Check updates" to install the Mod Studio.')
             return None
         flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
-        proc = subprocess.Popen(python_cmd() + [str(path), *args], cwd=self.root_dir, stdout=subprocess.PIPE,
+        proc = subprocess.Popen(python_cmd() + [str(path), *args], cwd=root, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True, encoding='utf8', errors='replace',
-                                creationflags=flags)
+                                creationflags=flags, env=env)
         threading.Thread(target=self.follow, args=(proc, script), daemon=True).start()
         return proc
 
@@ -418,6 +649,8 @@ class LauncherApp:
                 self.maker_url = line.split('Mod Maker running at ', 1)[1].strip()
                 line = 'Mod Maker is open in your browser. It keeps running until you close the launcher.'
             self.log(line)
+            if proc is self.game_proc and 'http://' in line:
+                self.set_progress(1, 'Game running')
         code = proc.wait()
         self.log(f'[{name} ended with code {code}]')
         if proc is self.game_proc:
@@ -442,11 +675,27 @@ class LauncherApp:
             self.play_base_game()
             return
 
+        chosen = self.version.get()
+
         def work():
-            import game_update as gu
-            gu.prepare_build(self.root_dir, out=self.log)  # a ZIP download of the game lacks the EDOPro submodules
-            self.log('Starting the modded game ...')
-            self.game_proc = self.spawn('launcher.py', '--build')
+            import game_update as gu, card_images, versions
+            root, env = self.root_dir, None
+            if self.newest and not chosen.startswith('Newest') and chosen != self.newest:
+                # An older version: its own folder, address (browser saves) and mods (versions.py).
+                self.events.put(('status', f'Preparing version {chosen} ...'))
+                root = versions.ensure(self.root_dir, chosen, self.compat, gu, load_updater(self.root_dir), install_extras,
+                                       out=self.log, progress=self.phase(0, 0.5))
+                env = dict(os.environ, YGO_ROGUE_PORT=str(versions.port_for(chosen, self.newest)))
+                self.log(f'Version {chosen} keeps its own saves. To take a save along, use Export save in the newest '
+                         f'version and Import save in this one (game options).')
+            self.set_progress(0.5, 'Card databases')
+            gu.prepare_build(root, out=self.log)  # a ZIP download of the game lacks the EDOPro submodules
+            self.set_progress(0.55, 'Card pictures')
+            card_images.fetch(root, out=self.log, progress=lambda d, t: self.set_progress(0.55 + 0.3 * d / t, f'Card pictures {d}/{t}'))
+            self.set_progress(0.85, 'Building and starting the game')
+            self.log(f'Starting the modded game{" " + chosen if env else ""} ...')
+            self.events.put(('status', 'Starting the game ...'))
+            self.game_proc = self.spawn('launcher.py', '--build', root=root, env=env)
             if self.game_proc:
                 self.events.put(('playing', True))
         self.background(work)
@@ -455,9 +704,11 @@ class LauncherApp:
         def work():
             import game_update as gu, webbrowser
             if gu.build_missing(self.root_dir):
+                self.set_progress(0.2, 'Building the game')
                 gu.build_game(self.root_dir, python_cmd(), out=self.log)
             self.base_server, url = gu.serve_base_game(self.root_dir)
             self.log(f'Base game (no mods) running at {url}')
+            self.set_progress(1, 'Game running')
             self.events.put(('playing', True))
             webbrowser.open(url)
         self.background(work)
@@ -526,6 +777,13 @@ def setup_cli(argv):
         up.run(target, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO))
     except up.UpdateError as e:
         print(e)
+    if gu.studio_supports(target, version):
+        import json
+        compat_url, _ = up.source_urls(os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), os.environ.get('YGO_STUDIO_SOURCE'))
+        try:
+            install_extras(target, up, json.loads(up._get(compat_url, 1024 * 1024)), version)
+        except up.UpdateError as e:
+            print(e)
     if not gu.studio_supports(target, version):
         print(f'No Mod Studio for game {version}: base game only.')
         gu.build_game(target, python_cmd())

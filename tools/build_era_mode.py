@@ -6,8 +6,10 @@ reaches it. Duel Monsters (era 0) is the game itself, so each era's duels leave 
 
   python tools/build_era_mode.py --era-mod GX.ygomod [--era-mod 5Ds.ygomod ...] --out dist/era_mode.ygomod
 """
-import argparse, json, zipfile
+import argparse, json, sys, zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 SRC = Path(__file__).resolve().parent.parent / 'mods' / 'era-mode'
 ERA_NAMES = ['Duel Monsters', 'GX', "5D's", 'ZEXAL']
@@ -58,16 +60,19 @@ def modes(last):
         'rules': [{'when': 'run_start', 'do': {'python': 'modes/era_start.py'}}]}]}
 
 
+def generated(era_mods):
+    """{archive name: bytes} of the files written from the era mods: timeline.json and modes.json."""
+    tl, last = timeline(era_opponents(era_mods))
+    return {'timeline.json': json.dumps(tl, indent=1).encode(), 'modes.json': json.dumps(modes(last), indent=1).encode()}
+
+
 def build(era_mods, out):
+    from build_mods import folder_files, write_zip
     eras = era_opponents(era_mods)
-    tl, last = timeline(eras)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(SRC.rglob('*')):
-            if f.is_file():
-                z.write(f, f.relative_to(SRC).as_posix())
-        z.writestr('timeline.json', json.dumps(tl, indent=1))
-        z.writestr('modes.json', json.dumps(modes(last), indent=1))
+    last = max(eras) if eras else 0
+    files = folder_files(SRC)
+    files.update(generated(era_mods))
+    write_zip(out, files)
     return dict(eras=last + 1, duels=9 * (last + 1), opponents={ERA_NAMES[e]: len(k) for e, k in eras.items()})
 
 

@@ -1,0 +1,4974 @@
+{
+ "add": [
+  {
+   "name": "Abidos the Third",
+   "key": "gx_expansion_by_sairox_ed95_opp_77a2b255",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_77a2b255.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_2f7eb0580fd0",
+     "gx_expansion_by_sairox_ed95_3ed53f58c432",
+     "gx_expansion_by_sairox_ed95_2fa258a7f27c"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_2f7eb0580fd0"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3ed53f58c432",
+      "gx_expansion_by_sairox_ed95_52f9e4e57c74"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2fa258a7f27c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Aite",
+   "key": "gx_expansion_by_sairox_ed95_opp_7dd35b97",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_7dd35b97.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_3b159b83fbbf",
+     "gx_expansion_by_sairox_ed95_3b159b83fbbf",
+     "gx_expansion_by_sairox_ed95_3b159b83fbbf"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_3b159b83fbbf",
+      "gx_expansion_by_sairox_ed95_ed23f2b9acd6",
+      "gx_expansion_by_sairox_ed95_aeb4c742d06f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3b159b83fbbf",
+      "gx_expansion_by_sairox_ed95_ed23f2b9acd6",
+      "gx_expansion_by_sairox_ed95_aeb4c742d06f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3b159b83fbbf",
+      "gx_expansion_by_sairox_ed95_ed23f2b9acd6",
+      "gx_expansion_by_sairox_ed95_aeb4c742d06f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Alexis Rhodes",
+   "key": "gx_expansion_by_sairox_ed95_opp_ff33621d",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ff33621d.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_8494db1446e1",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_2c8b2f06245e",
+     "gx_expansion_by_sairox_ed95_0d3f355bbd35",
+     "gx_expansion_by_sairox_ed95_9693282133cd"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_2c8b2f06245e"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_0d3f355bbd35",
+      "gx_expansion_by_sairox_ed95_51d224d09399",
+      "gx_expansion_by_sairox_ed95_fbed04d08110",
+      "gx_expansion_by_sairox_ed95_ff6d1fbf0aa2",
+      "gx_expansion_by_sairox_ed95_45c4b2f9dce9"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_9693282133cd",
+      "gx_expansion_by_sairox_ed95_996989adb6e0"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Alvaro",
+   "key": "gx_expansion_by_sairox_ed95_opp_132a22f5",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_132a22f5.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_a7e3d46c49bc",
+     "gx_expansion_by_sairox_ed95_081af8f8a982",
+     "gx_expansion_by_sairox_ed95_eae069bfaf9e"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_a7e3d46c49bc"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_081af8f8a982"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_eae069bfaf9e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Anca",
+   "key": "gx_expansion_by_sairox_ed95_opp_6c798461",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_6c798461.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_3dadd507efaf",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_dfece1349324",
+     "gx_expansion_by_sairox_ed95_dfece1349324",
+     "gx_expansion_by_sairox_ed95_dfece1349324"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_dfece1349324",
+      "gx_expansion_by_sairox_ed95_d226d2f36423",
+      "gx_expansion_by_sairox_ed95_313e647c8c59"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_dfece1349324",
+      "gx_expansion_by_sairox_ed95_d226d2f36423",
+      "gx_expansion_by_sairox_ed95_313e647c8c59"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_dfece1349324",
+      "gx_expansion_by_sairox_ed95_d226d2f36423",
+      "gx_expansion_by_sairox_ed95_313e647c8c59"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Andrea",
+   "key": "gx_expansion_by_sairox_ed95_opp_cc042292",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_cc042292.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_d01db999e171",
+     "gx_expansion_by_sairox_ed95_d01db999e171",
+     "gx_expansion_by_sairox_ed95_b0b984e299ea"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_d01db999e171",
+      "gx_expansion_by_sairox_ed95_22cb4f1ac351"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d01db999e171",
+      "gx_expansion_by_sairox_ed95_22cb4f1ac351"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_b0b984e299ea"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Aster Phoenix",
+   "key": "gx_expansion_by_sairox_ed95_opp_28e36e69",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_28e36e69.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_163856455348",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+     "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+     "gx_expansion_by_sairox_ed95_6123f3a28ef6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+      "gx_expansion_by_sairox_ed95_a283c73b327d",
+      "gx_expansion_by_sairox_ed95_eabba976fd95",
+      "gx_expansion_by_sairox_ed95_4290b4841795"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+      "gx_expansion_by_sairox_ed95_a283c73b327d",
+      "gx_expansion_by_sairox_ed95_eabba976fd95",
+      "gx_expansion_by_sairox_ed95_4290b4841795"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+      "gx_expansion_by_sairox_ed95_a283c73b327d",
+      "gx_expansion_by_sairox_ed95_eabba976fd95",
+      "gx_expansion_by_sairox_ed95_4290b4841795"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Atticus Rhodes",
+   "key": "gx_expansion_by_sairox_ed95_opp_d85fc651",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d85fc651.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_e67e25c01528",
+     "gx_expansion_by_sairox_ed95_f16bf82f88d1",
+     "gx_expansion_by_sairox_ed95_f16bf82f88d1"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_e67e25c01528"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_f16bf82f88d1",
+      "gx_expansion_by_sairox_ed95_c9dd226f2cef",
+      "gx_expansion_by_sairox_ed95_0ac4d778a3d8",
+      "gx_expansion_by_sairox_ed95_fc058911af9a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_f16bf82f88d1",
+      "gx_expansion_by_sairox_ed95_c9dd226f2cef",
+      "gx_expansion_by_sairox_ed95_0ac4d778a3d8",
+      "gx_expansion_by_sairox_ed95_fc058911af9a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Bawnji",
+   "key": "gx_expansion_by_sairox_ed95_opp_075966d1",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_075966d1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7b92877b1d78",
+     "gx_expansion_by_sairox_ed95_7b92877b1d78",
+     "gx_expansion_by_sairox_ed95_7b92877b1d78"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7b92877b1d78",
+      "gx_expansion_by_sairox_ed95_e4201a000bc4",
+      "gx_expansion_by_sairox_ed95_acef5a6f37ab"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7b92877b1d78",
+      "gx_expansion_by_sairox_ed95_e4201a000bc4",
+      "gx_expansion_by_sairox_ed95_acef5a6f37ab"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7b92877b1d78",
+      "gx_expansion_by_sairox_ed95_e4201a000bc4",
+      "gx_expansion_by_sairox_ed95_acef5a6f37ab"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Bivin",
+   "key": "gx_expansion_by_sairox_ed95_opp_5c6e1ebb",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5c6e1ebb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_2432d291422a",
+     "gx_expansion_by_sairox_ed95_469947be468d",
+     "gx_expansion_by_sairox_ed95_469947be468d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_2432d291422a",
+      "gx_expansion_by_sairox_ed95_724d35094374"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_469947be468d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_469947be468d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Blair Flannigan",
+   "key": "gx_expansion_by_sairox_ed95_opp_9b924548",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_9b924548.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_acb255f4b814",
+     "gx_expansion_by_sairox_ed95_d03a37fa0b49",
+     "gx_expansion_by_sairox_ed95_d03a37fa0b49"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_acb255f4b814",
+      "gx_expansion_by_sairox_ed95_b8c013d63d42",
+      "gx_expansion_by_sairox_ed95_cfeccd701482",
+      "gx_expansion_by_sairox_ed95_601297875f60"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d03a37fa0b49",
+      "gx_expansion_by_sairox_ed95_ddef78e936bb",
+      "gx_expansion_by_sairox_ed95_e75c75867f56",
+      "gx_expansion_by_sairox_ed95_79f883855ab7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d03a37fa0b49",
+      "gx_expansion_by_sairox_ed95_ddef78e936bb",
+      "gx_expansion_by_sairox_ed95_e75c75867f56",
+      "gx_expansion_by_sairox_ed95_79f883855ab7"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Bright",
+   "key": "gx_expansion_by_sairox_ed95_opp_8d870702",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_8d870702.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_9be5400b38cb",
+     "gx_expansion_by_sairox_ed95_b1b34f421717",
+     "gx_expansion_by_sairox_ed95_b1b34f421717"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_9be5400b38cb"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_b1b34f421717",
+      "gx_expansion_by_sairox_ed95_97bca5161761"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_b1b34f421717",
+      "gx_expansion_by_sairox_ed95_97bca5161761"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Brown",
+   "key": "gx_expansion_by_sairox_ed95_opp_3a47350b",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_3a47350b.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_bceaa12b186f",
+     "gx_expansion_by_sairox_ed95_bceaa12b186f",
+     "gx_expansion_by_sairox_ed95_e9466b5031c1"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_bceaa12b186f",
+      "gx_expansion_by_sairox_ed95_a5c46127be3c",
+      "gx_expansion_by_sairox_ed95_7b69eaa147f7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bceaa12b186f",
+      "gx_expansion_by_sairox_ed95_a5c46127be3c",
+      "gx_expansion_by_sairox_ed95_7b69eaa147f7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_e9466b5031c1"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Camula",
+   "key": "gx_expansion_by_sairox_ed95_opp_8f9fbd24",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_8f9fbd24.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_88e96c49d18f",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_ce3907deb44b",
+     "gx_expansion_by_sairox_ed95_1c27cd9dc6b4",
+     "gx_expansion_by_sairox_ed95_e4ebc905630d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_ce3907deb44b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_1c27cd9dc6b4",
+      "gx_expansion_by_sairox_ed95_22b58f32343d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_e4ebc905630d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Celia",
+   "key": "gx_expansion_by_sairox_ed95_opp_851cad6a",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_851cad6a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_3dadd507efaf",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_9b13964b21b5",
+     "gx_expansion_by_sairox_ed95_45c1f7d6b8ac",
+     "gx_expansion_by_sairox_ed95_45c1f7d6b8ac"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_9b13964b21b5"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_45c1f7d6b8ac",
+      "gx_expansion_by_sairox_ed95_50cb5eea765a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_45c1f7d6b8ac",
+      "gx_expansion_by_sairox_ed95_50cb5eea765a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Cherry",
+   "key": "gx_expansion_by_sairox_ed95_opp_d6eee905",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d6eee905.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_5aaa99da9dab",
+     "gx_expansion_by_sairox_ed95_5aaa99da9dab",
+     "gx_expansion_by_sairox_ed95_5aaa99da9dab"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_5aaa99da9dab",
+      "gx_expansion_by_sairox_ed95_6dcccf1a0a10",
+      "gx_expansion_by_sairox_ed95_cf4b57b16316"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5aaa99da9dab",
+      "gx_expansion_by_sairox_ed95_6dcccf1a0a10",
+      "gx_expansion_by_sairox_ed95_cf4b57b16316"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5aaa99da9dab",
+      "gx_expansion_by_sairox_ed95_6dcccf1a0a10",
+      "gx_expansion_by_sairox_ed95_cf4b57b16316"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Chumley Huffington",
+   "key": "gx_expansion_by_sairox_ed95_opp_9694c106",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_9694c106.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_01b2e6fb6694",
+     "gx_expansion_by_sairox_ed95_41583cd8bd82",
+     "gx_expansion_by_sairox_ed95_41583cd8bd82"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_01b2e6fb6694"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_41583cd8bd82",
+      "gx_expansion_by_sairox_ed95_e8abdf61df96",
+      "gx_expansion_by_sairox_ed95_4256181a393a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_41583cd8bd82",
+      "gx_expansion_by_sairox_ed95_e8abdf61df96",
+      "gx_expansion_by_sairox_ed95_4256181a393a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Colin",
+   "key": "gx_expansion_by_sairox_ed95_opp_2f29989b",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_2f29989b.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_1d05b42f9c72",
+     "gx_expansion_by_sairox_ed95_bcd009c9d20d",
+     "gx_expansion_by_sairox_ed95_bcd009c9d20d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_1d05b42f9c72"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bcd009c9d20d",
+      "gx_expansion_by_sairox_ed95_f5cce8636389"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bcd009c9d20d",
+      "gx_expansion_by_sairox_ed95_f5cce8636389"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Corey",
+   "key": "gx_expansion_by_sairox_ed95_opp_46cec00f",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_46cec00f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_120e88812bf7",
+     "gx_expansion_by_sairox_ed95_120e88812bf7",
+     "gx_expansion_by_sairox_ed95_120e88812bf7"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_120e88812bf7",
+      "gx_expansion_by_sairox_ed95_e4baf079da2b",
+      "gx_expansion_by_sairox_ed95_37635892031d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_120e88812bf7",
+      "gx_expansion_by_sairox_ed95_e4baf079da2b",
+      "gx_expansion_by_sairox_ed95_37635892031d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_120e88812bf7",
+      "gx_expansion_by_sairox_ed95_e4baf079da2b",
+      "gx_expansion_by_sairox_ed95_37635892031d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Craig",
+   "key": "gx_expansion_by_sairox_ed95_opp_b2c07102",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_b2c07102.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_9c5dcadda062",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_a4cbe7d5d610",
+     "gx_expansion_by_sairox_ed95_3802a5721732",
+     "gx_expansion_by_sairox_ed95_42abccdbbeb4"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_a4cbe7d5d610"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3802a5721732"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_42abccdbbeb4"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Damon",
+   "key": "gx_expansion_by_sairox_ed95_opp_89b3ffda",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_89b3ffda.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_8e42597b1c6e",
+     "gx_expansion_by_sairox_ed95_2fef638942ca",
+     "gx_expansion_by_sairox_ed95_2fef638942ca"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_8e42597b1c6e",
+      "gx_expansion_by_sairox_ed95_4d10bc17fb48",
+      "gx_expansion_by_sairox_ed95_ca3177994acb"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2fef638942ca"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2fef638942ca"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Dante",
+   "key": "gx_expansion_by_sairox_ed95_opp_39ac1f34",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_39ac1f34.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_c398ca9b7bb1",
+     "gx_expansion_by_sairox_ed95_c398ca9b7bb1",
+     "gx_expansion_by_sairox_ed95_073e060ebae1"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_c398ca9b7bb1",
+      "gx_expansion_by_sairox_ed95_8564dff9f1e4"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_c398ca9b7bb1",
+      "gx_expansion_by_sairox_ed95_8564dff9f1e4"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_073e060ebae1",
+      "gx_expansion_by_sairox_ed95_a03b5c85619b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Dark Magician Girl",
+   "key": "gx_expansion_by_sairox_ed95_opp_0947050b",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_0947050b.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2a84c43885c0",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_532c36d8f715",
+     "gx_expansion_by_sairox_ed95_532c36d8f715",
+     "gx_expansion_by_sairox_ed95_2cfcb384fdac"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_532c36d8f715",
+      "gx_expansion_by_sairox_ed95_dd47a5694962",
+      "gx_expansion_by_sairox_ed95_5197653a8edb"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_532c36d8f715",
+      "gx_expansion_by_sairox_ed95_dd47a5694962",
+      "gx_expansion_by_sairox_ed95_5197653a8edb"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2cfcb384fdac"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Dean",
+   "key": "gx_expansion_by_sairox_ed95_opp_0e21b200",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_0e21b200.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_57a01190e686",
+     "gx_expansion_by_sairox_ed95_57a01190e686",
+     "gx_expansion_by_sairox_ed95_57a01190e686"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_57a01190e686",
+      "gx_expansion_by_sairox_ed95_94ba90662657",
+      "gx_expansion_by_sairox_ed95_e6fe10f1f8df"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_57a01190e686",
+      "gx_expansion_by_sairox_ed95_94ba90662657",
+      "gx_expansion_by_sairox_ed95_e6fe10f1f8df"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_57a01190e686",
+      "gx_expansion_by_sairox_ed95_94ba90662657",
+      "gx_expansion_by_sairox_ed95_e6fe10f1f8df"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Deloge",
+   "key": "gx_expansion_by_sairox_ed95_opp_bdf9bbe4",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_bdf9bbe4.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_3dadd507efaf",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_a735c0ccfeb8",
+     "gx_expansion_by_sairox_ed95_00ee634675b9",
+     "gx_expansion_by_sairox_ed95_00ee634675b9"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_a735c0ccfeb8"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_00ee634675b9",
+      "gx_expansion_by_sairox_ed95_8c876c76b446"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_00ee634675b9",
+      "gx_expansion_by_sairox_ed95_8c876c76b446"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Deron",
+   "key": "gx_expansion_by_sairox_ed95_opp_4c7a2c59",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_4c7a2c59.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2a84c43885c0",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_0eb429618ed9",
+     "gx_expansion_by_sairox_ed95_2e01faee2ed9",
+     "gx_expansion_by_sairox_ed95_2e01faee2ed9"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_0eb429618ed9"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2e01faee2ed9",
+      "gx_expansion_by_sairox_ed95_c2d5cc43875d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2e01faee2ed9",
+      "gx_expansion_by_sairox_ed95_c2d5cc43875d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Disa",
+   "key": "gx_expansion_by_sairox_ed95_opp_d32513b1",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d32513b1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_1b82fc8609be",
+     "gx_expansion_by_sairox_ed95_1b82fc8609be",
+     "gx_expansion_by_sairox_ed95_1b82fc8609be"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_1b82fc8609be",
+      "gx_expansion_by_sairox_ed95_213757108ed8",
+      "gx_expansion_by_sairox_ed95_c9122820ba30"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_1b82fc8609be",
+      "gx_expansion_by_sairox_ed95_213757108ed8",
+      "gx_expansion_by_sairox_ed95_c9122820ba30"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_1b82fc8609be",
+      "gx_expansion_by_sairox_ed95_213757108ed8",
+      "gx_expansion_by_sairox_ed95_c9122820ba30"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Don Zaloog",
+   "key": "gx_expansion_by_sairox_ed95_opp_08aac4ed",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_08aac4ed.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_521d3f25d9d7",
+     "gx_expansion_by_sairox_ed95_8fd9a74da0c0",
+     "gx_expansion_by_sairox_ed95_35d4257c928e"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_521d3f25d9d7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_8fd9a74da0c0",
+      "gx_expansion_by_sairox_ed95_62d674825855"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_35d4257c928e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Dorothy",
+   "key": "gx_expansion_by_sairox_ed95_opp_d7a9d0fc",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d7a9d0fc.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_efd247aafc5a",
+     "gx_expansion_by_sairox_ed95_efd247aafc5a",
+     "gx_expansion_by_sairox_ed95_efd247aafc5a"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_efd247aafc5a",
+      "gx_expansion_by_sairox_ed95_a233bd97fed1",
+      "gx_expansion_by_sairox_ed95_cb8e89151976",
+      "gx_expansion_by_sairox_ed95_7428fbef6061"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_efd247aafc5a",
+      "gx_expansion_by_sairox_ed95_a233bd97fed1",
+      "gx_expansion_by_sairox_ed95_cb8e89151976",
+      "gx_expansion_by_sairox_ed95_7428fbef6061"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_efd247aafc5a",
+      "gx_expansion_by_sairox_ed95_a233bd97fed1",
+      "gx_expansion_by_sairox_ed95_cb8e89151976",
+      "gx_expansion_by_sairox_ed95_7428fbef6061"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Emperor.Umiuma",
+   "key": "gx_expansion_by_sairox_ed95_opp_564f88bc",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_564f88bc.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_08eeb2ca67e4",
+     "gx_expansion_by_sairox_ed95_cd10daea49a8",
+     "gx_expansion_by_sairox_ed95_cd10daea49a8"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_08eeb2ca67e4",
+      "gx_expansion_by_sairox_ed95_495ff508b687"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_cd10daea49a8"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_cd10daea49a8"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Enzo",
+   "key": "gx_expansion_by_sairox_ed95_opp_7aa2d078",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_7aa2d078.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_b50b48df3139",
+     "gx_expansion_by_sairox_ed95_aae5159a7965",
+     "gx_expansion_by_sairox_ed95_aae5159a7965"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_b50b48df3139",
+      "gx_expansion_by_sairox_ed95_641a8336411f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_aae5159a7965"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_aae5159a7965"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Faty",
+   "key": "gx_expansion_by_sairox_ed95_opp_921f29b3",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_921f29b3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_542df7bc2b4b",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_14ec9d2311be",
+     "gx_expansion_by_sairox_ed95_14ec9d2311be",
+     "gx_expansion_by_sairox_ed95_14ec9d2311be"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_14ec9d2311be",
+      "gx_expansion_by_sairox_ed95_64affb6fc600",
+      "gx_expansion_by_sairox_ed95_4a3c77089181"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_14ec9d2311be",
+      "gx_expansion_by_sairox_ed95_64affb6fc600",
+      "gx_expansion_by_sairox_ed95_4a3c77089181"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_14ec9d2311be",
+      "gx_expansion_by_sairox_ed95_64affb6fc600",
+      "gx_expansion_by_sairox_ed95_4a3c77089181"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Fonda Fontaine",
+   "key": "gx_expansion_by_sairox_ed95_opp_9709276d",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_9709276d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_17b76cf6ec7a",
+     "gx_expansion_by_sairox_ed95_edb366a23224",
+     "gx_expansion_by_sairox_ed95_47b3646811ba"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_17b76cf6ec7a",
+      "gx_expansion_by_sairox_ed95_3ed6dc9f1a34"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_edb366a23224"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_47b3646811ba"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Fujiwara",
+   "key": "gx_expansion_by_sairox_ed95_opp_3ed35622",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_3ed35622.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_16b0c5b6b615",
+     "gx_expansion_by_sairox_ed95_c929a02ff6c9",
+     "gx_expansion_by_sairox_ed95_e0f0debf7dff"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_16b0c5b6b615"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_c929a02ff6c9",
+      "gx_expansion_by_sairox_ed95_f9e68e067110"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_e0f0debf7dff"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Georg",
+   "key": "gx_expansion_by_sairox_ed95_opp_5beb5e2e",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5beb5e2e.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_893243ddd380",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_bc0abf2a7b5f",
+     "gx_expansion_by_sairox_ed95_bc0abf2a7b5f",
+     "gx_expansion_by_sairox_ed95_bc0abf2a7b5f"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_bc0abf2a7b5f",
+      "gx_expansion_by_sairox_ed95_de39916d8024",
+      "gx_expansion_by_sairox_ed95_2fe5500458e7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bc0abf2a7b5f",
+      "gx_expansion_by_sairox_ed95_de39916d8024",
+      "gx_expansion_by_sairox_ed95_2fe5500458e7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bc0abf2a7b5f",
+      "gx_expansion_by_sairox_ed95_de39916d8024",
+      "gx_expansion_by_sairox_ed95_2fe5500458e7"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Gillian",
+   "key": "gx_expansion_by_sairox_ed95_opp_ee0061f8",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ee0061f8.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_e5f3fd06e21f",
+     "gx_expansion_by_sairox_ed95_e5f3fd06e21f",
+     "gx_expansion_by_sairox_ed95_3ff6ffb1b75d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_e5f3fd06e21f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_e5f3fd06e21f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3ff6ffb1b75d",
+      "gx_expansion_by_sairox_ed95_b63fd9a9c0ce"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Giry",
+   "key": "gx_expansion_by_sairox_ed95_opp_f42cc840",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f42cc840.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2a84c43885c0",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_cce20ddf65ac",
+     "gx_expansion_by_sairox_ed95_21fbf0f5a57e",
+     "gx_expansion_by_sairox_ed95_21fbf0f5a57e"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_cce20ddf65ac",
+      "gx_expansion_by_sairox_ed95_1b12470233f0"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_21fbf0f5a57e"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_21fbf0f5a57e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Hayden",
+   "key": "gx_expansion_by_sairox_ed95_opp_f1d0ea72",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f1d0ea72.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_3dadd507efaf",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_0787e38e5a9d",
+     "gx_expansion_by_sairox_ed95_cdfcf911c28b",
+     "gx_expansion_by_sairox_ed95_cdfcf911c28b"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_0787e38e5a9d",
+      "gx_expansion_by_sairox_ed95_596d89a140da"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_cdfcf911c28b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_cdfcf911c28b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Hide",
+   "key": "gx_expansion_by_sairox_ed95_opp_34d8b60f",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_34d8b60f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ec21f02ad3fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_69c552d8f4ac",
+     "gx_expansion_by_sairox_ed95_69c552d8f4ac",
+     "gx_expansion_by_sairox_ed95_8e4add4cd879"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_69c552d8f4ac"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_69c552d8f4ac"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_8e4add4cd879",
+      "gx_expansion_by_sairox_ed95_cdce1c8eb40a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Hiro",
+   "key": "gx_expansion_by_sairox_ed95_opp_66a6773f",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_66a6773f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_16a7186efb08",
+     "gx_expansion_by_sairox_ed95_9717ccb71a05",
+     "gx_expansion_by_sairox_ed95_44445f8abb22"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_16a7186efb08"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_9717ccb71a05"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_44445f8abb22"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Hose",
+   "key": "gx_expansion_by_sairox_ed95_opp_63d5a89f",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_63d5a89f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_dcd7027495a7",
+     "gx_expansion_by_sairox_ed95_dcd7027495a7",
+     "gx_expansion_by_sairox_ed95_5270c88519aa"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_dcd7027495a7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_dcd7027495a7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5270c88519aa",
+      "gx_expansion_by_sairox_ed95_cf87ad32b1c5"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Inoso",
+   "key": "gx_expansion_by_sairox_ed95_opp_dbd5ccd9",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_dbd5ccd9.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_aaef7fcd3c26",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_3506a060c280",
+     "gx_expansion_by_sairox_ed95_3506a060c280",
+     "gx_expansion_by_sairox_ed95_0d71c000b1be"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_3506a060c280"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3506a060c280"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_0d71c000b1be",
+      "gx_expansion_by_sairox_ed95_117a260bbc62"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Ivan",
+   "key": "gx_expansion_by_sairox_ed95_opp_5a0c48c1",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5a0c48c1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_936580e25955",
+     "gx_expansion_by_sairox_ed95_936580e25955",
+     "gx_expansion_by_sairox_ed95_936580e25955"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_936580e25955",
+      "gx_expansion_by_sairox_ed95_9a970770da84",
+      "gx_expansion_by_sairox_ed95_38122d9b00e8"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_936580e25955",
+      "gx_expansion_by_sairox_ed95_9a970770da84",
+      "gx_expansion_by_sairox_ed95_38122d9b00e8"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_936580e25955",
+      "gx_expansion_by_sairox_ed95_9a970770da84",
+      "gx_expansion_by_sairox_ed95_38122d9b00e8"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Jagger Princeton",
+   "key": "gx_expansion_by_sairox_ed95_opp_23799453",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_23799453.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_893243ddd380",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_f7da0470e25e",
+     "gx_expansion_by_sairox_ed95_af954eb48f84",
+     "gx_expansion_by_sairox_ed95_af954eb48f84"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_f7da0470e25e"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_af954eb48f84",
+      "gx_expansion_by_sairox_ed95_b383028d3edd",
+      "gx_expansion_by_sairox_ed95_ca58443d846c"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_af954eb48f84",
+      "gx_expansion_by_sairox_ed95_b383028d3edd",
+      "gx_expansion_by_sairox_ed95_ca58443d846c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Jaime",
+   "key": "gx_expansion_by_sairox_ed95_opp_19968f2e",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_19968f2e.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_eb736bb4d850",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_b987c0e8a487",
+     "gx_expansion_by_sairox_ed95_fa87f39a9646",
+     "gx_expansion_by_sairox_ed95_fa87f39a9646"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_b987c0e8a487"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_fa87f39a9646",
+      "gx_expansion_by_sairox_ed95_7df1acfb130f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_fa87f39a9646",
+      "gx_expansion_by_sairox_ed95_7df1acfb130f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Jasmine",
+   "key": "gx_expansion_by_sairox_ed95_opp_3755f3f2",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_3755f3f2.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_99710bd7bd89",
+     "gx_expansion_by_sairox_ed95_fcc0d02d50dc",
+     "gx_expansion_by_sairox_ed95_97f3d559d09e"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_99710bd7bd89"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_fcc0d02d50dc",
+      "gx_expansion_by_sairox_ed95_21f2932f2fec"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_97f3d559d09e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Jewels",
+   "key": "gx_expansion_by_sairox_ed95_opp_4d2c6cd0",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_4d2c6cd0.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
+     "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
+     "gx_expansion_by_sairox_ed95_d18a1e0fa6ad"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
+      "gx_expansion_by_sairox_ed95_936f3e25d2a7",
+      "gx_expansion_by_sairox_ed95_c7bf046c2bb1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
+      "gx_expansion_by_sairox_ed95_936f3e25d2a7",
+      "gx_expansion_by_sairox_ed95_c7bf046c2bb1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
+      "gx_expansion_by_sairox_ed95_936f3e25d2a7",
+      "gx_expansion_by_sairox_ed95_c7bf046c2bb1"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Jim Crocodile Cook",
+   "key": "gx_expansion_by_sairox_ed95_opp_d1812e29",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d1812e29.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_66ac12a58bb2",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+     "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+     "gx_expansion_by_sairox_ed95_3ed0bf83fb1a"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+      "gx_expansion_by_sairox_ed95_a75dc2eb0a84"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+      "gx_expansion_by_sairox_ed95_a75dc2eb0a84"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3ed0bf83fb1a",
+      "gx_expansion_by_sairox_ed95_b2de9b32ab96",
+      "gx_expansion_by_sairox_ed95_40e8f07f49df"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Jinzo",
+   "key": "gx_expansion_by_sairox_ed95_opp_792f6798",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_792f6798.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
+     "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
+     "gx_expansion_by_sairox_ed95_2fa267b2f6e7"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
+      "gx_expansion_by_sairox_ed95_d2d958e13ad6",
+      "gx_expansion_by_sairox_ed95_eef06c91525f",
+      "gx_expansion_by_sairox_ed95_ec04271b6911"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
+      "gx_expansion_by_sairox_ed95_d2d958e13ad6",
+      "gx_expansion_by_sairox_ed95_eef06c91525f",
+      "gx_expansion_by_sairox_ed95_ec04271b6911"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
+      "gx_expansion_by_sairox_ed95_d2d958e13ad6",
+      "gx_expansion_by_sairox_ed95_eef06c91525f",
+      "gx_expansion_by_sairox_ed95_ec04271b6911"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Joshua",
+   "key": "gx_expansion_by_sairox_ed95_opp_a9a2e845",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_a9a2e845.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_3dadd507efaf",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_c266086b4554",
+     "gx_expansion_by_sairox_ed95_6b7481943ba5",
+     "gx_expansion_by_sairox_ed95_6b7481943ba5"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_c266086b4554"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6b7481943ba5",
+      "gx_expansion_by_sairox_ed95_b0fe8cf5c6d7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6b7481943ba5",
+      "gx_expansion_by_sairox_ed95_b0fe8cf5c6d7"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "KENYoU",
+   "key": "gx_expansion_by_sairox_ed95_opp_dce8d8a0",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_dce8d8a0.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_39c080a5c7df",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_8f1d82d98c7c",
+     "gx_expansion_by_sairox_ed95_9b3ea5e6f992",
+     "gx_expansion_by_sairox_ed95_9b3ea5e6f992"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_8f1d82d98c7c",
+      "gx_expansion_by_sairox_ed95_8fed778c9502"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_9b3ea5e6f992"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_9b3ea5e6f992"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Kagemaru",
+   "key": "gx_expansion_by_sairox_ed95_opp_40a63c4e",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_40a63c4e.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_a1cb1bd63f10",
+     "gx_expansion_by_sairox_ed95_d560ac602722",
+     "gx_expansion_by_sairox_ed95_0eff264e64f2"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_a1cb1bd63f10"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d560ac602722",
+      "gx_expansion_by_sairox_ed95_4e598a4690f0"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_0eff264e64f2",
+      "gx_expansion_by_sairox_ed95_ea3a07e62919"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Kami",
+   "key": "gx_expansion_by_sairox_ed95_opp_4a90a971",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_4a90a971.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_af107057f6bf",
+     "gx_expansion_by_sairox_ed95_af107057f6bf",
+     "gx_expansion_by_sairox_ed95_af107057f6bf"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_af107057f6bf",
+      "gx_expansion_by_sairox_ed95_0556de6ebfe4",
+      "gx_expansion_by_sairox_ed95_8f5764ff8abb"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_af107057f6bf",
+      "gx_expansion_by_sairox_ed95_0556de6ebfe4",
+      "gx_expansion_by_sairox_ed95_8f5764ff8abb"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_af107057f6bf",
+      "gx_expansion_by_sairox_ed95_0556de6ebfe4",
+      "gx_expansion_by_sairox_ed95_8f5764ff8abb"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Khadim",
+   "key": "gx_expansion_by_sairox_ed95_opp_fc7c0b6e",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_fc7c0b6e.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_211f1de85256",
+     "gx_expansion_by_sairox_ed95_211f1de85256",
+     "gx_expansion_by_sairox_ed95_211f1de85256"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_211f1de85256",
+      "gx_expansion_by_sairox_ed95_ed691ce237e3",
+      "gx_expansion_by_sairox_ed95_75427bae7f19"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_211f1de85256",
+      "gx_expansion_by_sairox_ed95_ed691ce237e3",
+      "gx_expansion_by_sairox_ed95_75427bae7f19"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_211f1de85256",
+      "gx_expansion_by_sairox_ed95_ed691ce237e3",
+      "gx_expansion_by_sairox_ed95_75427bae7f19"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Kura",
+   "key": "gx_expansion_by_sairox_ed95_opp_4d104479",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_4d104479.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91ae3c575203",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_544c165e0a75",
+     "gx_expansion_by_sairox_ed95_544c165e0a75",
+     "gx_expansion_by_sairox_ed95_544c165e0a75"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_544c165e0a75",
+      "gx_expansion_by_sairox_ed95_52a097a6ae6f",
+      "gx_expansion_by_sairox_ed95_2f34c9fd98fe"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_544c165e0a75",
+      "gx_expansion_by_sairox_ed95_52a097a6ae6f",
+      "gx_expansion_by_sairox_ed95_2f34c9fd98fe"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_544c165e0a75",
+      "gx_expansion_by_sairox_ed95_52a097a6ae6f",
+      "gx_expansion_by_sairox_ed95_2f34c9fd98fe"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Laurence",
+   "key": "gx_expansion_by_sairox_ed95_opp_26d2af6c",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_26d2af6c.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_782595bf7a48",
+     "gx_expansion_by_sairox_ed95_ef36a58b4f1d",
+     "gx_expansion_by_sairox_ed95_ef36a58b4f1d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_782595bf7a48"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ef36a58b4f1d",
+      "gx_expansion_by_sairox_ed95_caea49aa8bdd"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ef36a58b4f1d",
+      "gx_expansion_by_sairox_ed95_caea49aa8bdd"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Lily",
+   "key": "gx_expansion_by_sairox_ed95_opp_89a254a7",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_89a254a7.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_75b6b67bb4b3",
+     "gx_expansion_by_sairox_ed95_75b6b67bb4b3",
+     "gx_expansion_by_sairox_ed95_bb910c16146c"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_75b6b67bb4b3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_75b6b67bb4b3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bb910c16146c",
+      "gx_expansion_by_sairox_ed95_b4e5ab353f89"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Lioside",
+   "key": "gx_expansion_by_sairox_ed95_opp_cf2ea4f5",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_cf2ea4f5.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_132cb42cc709",
+     "gx_expansion_by_sairox_ed95_132cb42cc709",
+     "gx_expansion_by_sairox_ed95_385c76fc69ec"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_132cb42cc709",
+      "gx_expansion_by_sairox_ed95_c5689293cda2"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_132cb42cc709",
+      "gx_expansion_by_sairox_ed95_c5689293cda2"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_385c76fc69ec"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Loggy",
+   "key": "gx_expansion_by_sairox_ed95_opp_f7ec664f",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f7ec664f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7004b8b32324",
+     "gx_expansion_by_sairox_ed95_7004b8b32324",
+     "gx_expansion_by_sairox_ed95_df8933eeedd6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7004b8b32324",
+      "gx_expansion_by_sairox_ed95_876701b352a7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7004b8b32324",
+      "gx_expansion_by_sairox_ed95_876701b352a7"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_df8933eeedd6"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Lyman Banner",
+   "key": "gx_expansion_by_sairox_ed95_opp_b0f93050",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_b0f93050.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_58a7c22d8106",
+     "gx_expansion_by_sairox_ed95_ab14f4eb1be9",
+     "gx_expansion_by_sairox_ed95_ab14f4eb1be9"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_58a7c22d8106",
+      "gx_expansion_by_sairox_ed95_be5eb6668bed",
+      "gx_expansion_by_sairox_ed95_97695dcc8dbf",
+      "gx_expansion_by_sairox_ed95_b4cabd36755a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ab14f4eb1be9"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ab14f4eb1be9"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Maki",
+   "key": "gx_expansion_by_sairox_ed95_opp_c60667c0",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_c60667c0.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_633c54f4a7f7",
+     "gx_expansion_by_sairox_ed95_633c54f4a7f7",
+     "gx_expansion_by_sairox_ed95_633c54f4a7f7"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_633c54f4a7f7",
+      "gx_expansion_by_sairox_ed95_e110fb85a8a3",
+      "gx_expansion_by_sairox_ed95_0c35bf400ca3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_633c54f4a7f7",
+      "gx_expansion_by_sairox_ed95_e110fb85a8a3",
+      "gx_expansion_by_sairox_ed95_0c35bf400ca3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_633c54f4a7f7",
+      "gx_expansion_by_sairox_ed95_e110fb85a8a3",
+      "gx_expansion_by_sairox_ed95_0c35bf400ca3"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Marcel",
+   "key": "gx_expansion_by_sairox_ed95_opp_756d9ece",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_756d9ece.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_34eeba6b929e",
+     "gx_expansion_by_sairox_ed95_34eeba6b929e",
+     "gx_expansion_by_sairox_ed95_45a99845bd56"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_34eeba6b929e",
+      "gx_expansion_by_sairox_ed95_d0a469e0c3b3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_34eeba6b929e",
+      "gx_expansion_by_sairox_ed95_d0a469e0c3b3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_45a99845bd56"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Masha",
+   "key": "gx_expansion_by_sairox_ed95_opp_5522a470",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5522a470.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_893243ddd380",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_84a1c89ca397",
+     "gx_expansion_by_sairox_ed95_84a1c89ca397",
+     "gx_expansion_by_sairox_ed95_84a1c89ca397"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_84a1c89ca397",
+      "gx_expansion_by_sairox_ed95_95e335acf862",
+      "gx_expansion_by_sairox_ed95_155886b95fba"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_84a1c89ca397",
+      "gx_expansion_by_sairox_ed95_95e335acf862",
+      "gx_expansion_by_sairox_ed95_155886b95fba"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_84a1c89ca397",
+      "gx_expansion_by_sairox_ed95_95e335acf862",
+      "gx_expansion_by_sairox_ed95_155886b95fba"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Mathew",
+   "key": "gx_expansion_by_sairox_ed95_opp_d03948f3",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d03948f3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ec21f02ad3fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_93eeb78d1dfb",
+     "gx_expansion_by_sairox_ed95_93eeb78d1dfb",
+     "gx_expansion_by_sairox_ed95_97fc439603f7"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_93eeb78d1dfb",
+      "gx_expansion_by_sairox_ed95_739cffeb4980"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_93eeb78d1dfb",
+      "gx_expansion_by_sairox_ed95_739cffeb4980"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_97fc439603f7"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Michael",
+   "key": "gx_expansion_by_sairox_ed95_opp_f8c38b21",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f8c38b21.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ec21f02ad3fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_eb60ec9f4398",
+     "gx_expansion_by_sairox_ed95_d47079b41472",
+     "gx_expansion_by_sairox_ed95_6dccdaefc305"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_eb60ec9f4398"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d47079b41472"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6dccdaefc305"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Mimicry",
+   "key": "gx_expansion_by_sairox_ed95_opp_5d3ef4b3",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5d3ef4b3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
+     "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
+     "gx_expansion_by_sairox_ed95_5ecd3e97adfe"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
+      "gx_expansion_by_sairox_ed95_31ecc72489c9",
+      "gx_expansion_by_sairox_ed95_34f8dfa37d44"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
+      "gx_expansion_by_sairox_ed95_31ecc72489c9",
+      "gx_expansion_by_sairox_ed95_34f8dfa37d44"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
+      "gx_expansion_by_sairox_ed95_31ecc72489c9",
+      "gx_expansion_by_sairox_ed95_34f8dfa37d44"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Mindy",
+   "key": "gx_expansion_by_sairox_ed95_opp_e1025b77",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_e1025b77.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_a42310493162",
+     "gx_expansion_by_sairox_ed95_a42310493162",
+     "gx_expansion_by_sairox_ed95_81a340defe0e"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_a42310493162",
+      "gx_expansion_by_sairox_ed95_7f33c9d5ede3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a42310493162",
+      "gx_expansion_by_sairox_ed95_7f33c9d5ede3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_81a340defe0e",
+      "gx_expansion_by_sairox_ed95_ce7f900abfe9"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Belowski",
+   "key": "gx_expansion_by_sairox_ed95_opp_babef449",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_babef449.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_68838fc5cfa3",
+     "gx_expansion_by_sairox_ed95_574ef469254b",
+     "gx_expansion_by_sairox_ed95_574ef469254b"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_68838fc5cfa3",
+      "gx_expansion_by_sairox_ed95_c60467a13a61"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_574ef469254b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_574ef469254b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Moses",
+   "key": "gx_expansion_by_sairox_ed95_opp_a3bdecc3",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_a3bdecc3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_4cbc073393a3",
+     "gx_expansion_by_sairox_ed95_6ad7afa0658c",
+     "gx_expansion_by_sairox_ed95_6ad7afa0658c"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_4cbc073393a3",
+      "gx_expansion_by_sairox_ed95_5f54cc8c1918"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6ad7afa0658c"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6ad7afa0658c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Nathan",
+   "key": "gx_expansion_by_sairox_ed95_opp_7c6cf589",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_7c6cf589.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_9c5dcadda062",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_6b8f1173e362",
+     "gx_expansion_by_sairox_ed95_ee673f4f0057",
+     "gx_expansion_by_sairox_ed95_ee673f4f0057"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_6b8f1173e362"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ee673f4f0057",
+      "gx_expansion_by_sairox_ed95_4d4703c8544d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ee673f4f0057",
+      "gx_expansion_by_sairox_ed95_4d4703c8544d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Nova",
+   "key": "gx_expansion_by_sairox_ed95_opp_419e4009",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_419e4009.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_5494e6a1039b",
+     "gx_expansion_by_sairox_ed95_f5a6c86e5630",
+     "gx_expansion_by_sairox_ed95_a65277fac6cf"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_5494e6a1039b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_f5a6c86e5630"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a65277fac6cf"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Pablo",
+   "key": "gx_expansion_by_sairox_ed95_opp_ce7169ba",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ce7169ba.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_24b20f93d3ac",
+     "gx_expansion_by_sairox_ed95_41eaa3d49c26",
+     "gx_expansion_by_sairox_ed95_41eaa3d49c26"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_24b20f93d3ac"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_41eaa3d49c26",
+      "gx_expansion_by_sairox_ed95_18e444da16a0"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_41eaa3d49c26",
+      "gx_expansion_by_sairox_ed95_18e444da16a0"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Paradox Brothers•Dox",
+   "key": "gx_expansion_by_sairox_ed95_opp_ed1c8be0",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ed1c8be0.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7cfcc9ff4038",
+     "gx_expansion_by_sairox_ed95_7cfcc9ff4038",
+     "gx_expansion_by_sairox_ed95_4aed6f14b0a2"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7cfcc9ff4038",
+      "gx_expansion_by_sairox_ed95_cde6c4136d27"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7cfcc9ff4038",
+      "gx_expansion_by_sairox_ed95_cde6c4136d27"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_4aed6f14b0a2",
+      "gx_expansion_by_sairox_ed95_ac473a294a93"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Paradox Brothers•Para",
+   "key": "gx_expansion_by_sairox_ed95_opp_e8f14dc3",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_e8f14dc3.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_542df7bc2b4b",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7f812f40f638",
+     "gx_expansion_by_sairox_ed95_d7ec904f6702",
+     "gx_expansion_by_sairox_ed95_d7ec904f6702"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7f812f40f638"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d7ec904f6702",
+      "gx_expansion_by_sairox_ed95_8bd243483223",
+      "gx_expansion_by_sairox_ed95_7da9e97755df"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d7ec904f6702",
+      "gx_expansion_by_sairox_ed95_8bd243483223",
+      "gx_expansion_by_sairox_ed95_7da9e97755df"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Pipin",
+   "key": "gx_expansion_by_sairox_ed95_opp_f8e0b026",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f8e0b026.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_3dadd507efaf",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_0dde72bc9d38",
+     "gx_expansion_by_sairox_ed95_6160f3c608af",
+     "gx_expansion_by_sairox_ed95_6160f3c608af"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_0dde72bc9d38",
+      "gx_expansion_by_sairox_ed95_2ac812bfe4bb"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6160f3c608af"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6160f3c608af"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Professor Thelonius Viper",
+   "key": "gx_expansion_by_sairox_ed95_opp_b4922b14",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_b4922b14.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_eb736bb4d850",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_2a79d526c603",
+     "gx_expansion_by_sairox_ed95_23d4a0cdcf3a",
+     "gx_expansion_by_sairox_ed95_23d4a0cdcf3a"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_2a79d526c603",
+      "gx_expansion_by_sairox_ed95_c6134b76fc95",
+      "gx_expansion_by_sairox_ed95_46ab560db088"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_23d4a0cdcf3a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_23d4a0cdcf3a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Ray",
+   "key": "gx_expansion_by_sairox_ed95_opp_eb23efbb",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_eb23efbb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_ec21f02ad3fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_6d6177cb91b2",
+     "gx_expansion_by_sairox_ed95_6d6177cb91b2",
+     "gx_expansion_by_sairox_ed95_13e6de4d56d1"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_6d6177cb91b2",
+      "gx_expansion_by_sairox_ed95_9010d48181b6"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6d6177cb91b2",
+      "gx_expansion_by_sairox_ed95_9010d48181b6"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_13e6de4d56d1"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rei",
+   "key": "gx_expansion_by_sairox_ed95_opp_834ba4c1",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_834ba4c1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_95fc183a1e0d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
+     "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
+     "gx_expansion_by_sairox_ed95_0f1d35ef4bd2"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
+      "gx_expansion_by_sairox_ed95_ff64628ed47e",
+      "gx_expansion_by_sairox_ed95_b0b51d2745d1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
+      "gx_expansion_by_sairox_ed95_ff64628ed47e",
+      "gx_expansion_by_sairox_ed95_b0b51d2745d1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
+      "gx_expansion_by_sairox_ed95_ff64628ed47e",
+      "gx_expansion_by_sairox_ed95_b0b51d2745d1"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Rie",
+   "key": "gx_expansion_by_sairox_ed95_opp_108236aa",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_108236aa.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_1a4fac02e2ad",
+     "gx_expansion_by_sairox_ed95_1a4fac02e2ad",
+     "gx_expansion_by_sairox_ed95_17800792243c"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_1a4fac02e2ad"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_1a4fac02e2ad"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_17800792243c",
+      "gx_expansion_by_sairox_ed95_15a2dd28e54d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rio",
+   "key": "gx_expansion_by_sairox_ed95_opp_d14a8f4a",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d14a8f4a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_9edf716c7857",
+     "gx_expansion_by_sairox_ed95_9edf716c7857",
+     "gx_expansion_by_sairox_ed95_51c126062f5d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_9edf716c7857",
+      "gx_expansion_by_sairox_ed95_b6cbff91161f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_9edf716c7857",
+      "gx_expansion_by_sairox_ed95_b6cbff91161f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_51c126062f5d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rock",
+   "key": "gx_expansion_by_sairox_ed95_opp_468d79c2",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_468d79c2.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_eb736bb4d850",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_99b1b1986959",
+     "gx_expansion_by_sairox_ed95_99b1b1986959",
+     "gx_expansion_by_sairox_ed95_99b1b1986959"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_99b1b1986959",
+      "gx_expansion_by_sairox_ed95_01359de4dbb1",
+      "gx_expansion_by_sairox_ed95_5c2445be90e9"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_99b1b1986959",
+      "gx_expansion_by_sairox_ed95_01359de4dbb1",
+      "gx_expansion_by_sairox_ed95_5c2445be90e9"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_99b1b1986959",
+      "gx_expansion_by_sairox_ed95_01359de4dbb1",
+      "gx_expansion_by_sairox_ed95_5c2445be90e9"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Rune",
+   "key": "gx_expansion_by_sairox_ed95_opp_35e77024",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_35e77024.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_e4454891f905",
+     "gx_expansion_by_sairox_ed95_e4454891f905",
+     "gx_expansion_by_sairox_ed95_04b6fe9fc9d8"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_e4454891f905",
+      "gx_expansion_by_sairox_ed95_f708286d82bf"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_e4454891f905",
+      "gx_expansion_by_sairox_ed95_f708286d82bf"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_04b6fe9fc9d8"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Sadie",
+   "key": "gx_expansion_by_sairox_ed95_opp_5a10d746",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5a10d746.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
+     "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
+     "gx_expansion_by_sairox_ed95_fdea42dfc8a2"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
+      "gx_expansion_by_sairox_ed95_b4df594eb2ce",
+      "gx_expansion_by_sairox_ed95_baf22855c7de",
+      "gx_expansion_by_sairox_ed95_5e5de5d01e2a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
+      "gx_expansion_by_sairox_ed95_b4df594eb2ce",
+      "gx_expansion_by_sairox_ed95_baf22855c7de",
+      "gx_expansion_by_sairox_ed95_5e5de5d01e2a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
+      "gx_expansion_by_sairox_ed95_b4df594eb2ce",
+      "gx_expansion_by_sairox_ed95_baf22855c7de",
+      "gx_expansion_by_sairox_ed95_5e5de5d01e2a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Sanzyudai Yuki",
+   "key": "gx_expansion_by_sairox_ed95_opp_f5c1da1e",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f5c1da1e.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_110f6477a896",
+     "gx_expansion_by_sairox_ed95_110f6477a896",
+     "gx_expansion_by_sairox_ed95_848b8c261678"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_110f6477a896",
+      "gx_expansion_by_sairox_ed95_3d44c8682cc3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_110f6477a896",
+      "gx_expansion_by_sairox_ed95_3d44c8682cc3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_848b8c261678"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Sarina",
+   "key": "gx_expansion_by_sairox_ed95_opp_5049510e",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5049510e.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_42f2e83d5114",
+     "gx_expansion_by_sairox_ed95_d6267b408a16",
+     "gx_expansion_by_sairox_ed95_d6267b408a16"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_42f2e83d5114"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d6267b408a16",
+      "gx_expansion_by_sairox_ed95_9df33be35356",
+      "gx_expansion_by_sairox_ed95_72ccb6839244"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d6267b408a16",
+      "gx_expansion_by_sairox_ed95_9df33be35356",
+      "gx_expansion_by_sairox_ed95_72ccb6839244"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Sartorius",
+   "key": "gx_expansion_by_sairox_ed95_opp_28e4ccef",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_28e4ccef.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_163856455348",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_b3fffd046711",
+     "gx_expansion_by_sairox_ed95_af49749aadf6",
+     "gx_expansion_by_sairox_ed95_af49749aadf6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_b3fffd046711",
+      "gx_expansion_by_sairox_ed95_8b2c33ddd7c7",
+      "gx_expansion_by_sairox_ed95_fe8c378fd739",
+      "gx_expansion_by_sairox_ed95_28731f94635f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_af49749aadf6"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_af49749aadf6"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Senjome",
+   "key": "gx_expansion_by_sairox_ed95_opp_ecd2f123",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ecd2f123.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_893243ddd380",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7ddb109390d7",
+     "gx_expansion_by_sairox_ed95_7ddb109390d7",
+     "gx_expansion_by_sairox_ed95_361cc3a4ba48"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7ddb109390d7",
+      "gx_expansion_by_sairox_ed95_88be6ff592e1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7ddb109390d7",
+      "gx_expansion_by_sairox_ed95_88be6ff592e1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_361cc3a4ba48"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Seydina",
+   "key": "gx_expansion_by_sairox_ed95_opp_ca15f0f1",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ca15f0f1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_42915ba96659",
+     "gx_expansion_by_sairox_ed95_42915ba96659",
+     "gx_expansion_by_sairox_ed95_d90cc953f882"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_42915ba96659"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_42915ba96659"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d90cc953f882",
+      "gx_expansion_by_sairox_ed95_13338310b665"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Shannon",
+   "key": "gx_expansion_by_sairox_ed95_opp_0a57a5ea",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_0a57a5ea.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_a91d3e6fb1d8",
+     "gx_expansion_by_sairox_ed95_a91d3e6fb1d8",
+     "gx_expansion_by_sairox_ed95_a91d3e6fb1d8"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_a91d3e6fb1d8",
+      "gx_expansion_by_sairox_ed95_db22583b1700",
+      "gx_expansion_by_sairox_ed95_7cf82c0a4692"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a91d3e6fb1d8",
+      "gx_expansion_by_sairox_ed95_db22583b1700",
+      "gx_expansion_by_sairox_ed95_7cf82c0a4692"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a91d3e6fb1d8",
+      "gx_expansion_by_sairox_ed95_db22583b1700",
+      "gx_expansion_by_sairox_ed95_7cf82c0a4692"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Sigthor",
+   "key": "gx_expansion_by_sairox_ed95_opp_80b2dabd",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_80b2dabd.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_542df7bc2b4b",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_a94f79b4fe28",
+     "gx_expansion_by_sairox_ed95_6ebf47d847ba",
+     "gx_expansion_by_sairox_ed95_6ebf47d847ba"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_a94f79b4fe28",
+      "gx_expansion_by_sairox_ed95_a566fea3c555"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6ebf47d847ba"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6ebf47d847ba"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Simon",
+   "key": "gx_expansion_by_sairox_ed95_opp_d7460b8d",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d7460b8d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
+     "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
+     "gx_expansion_by_sairox_ed95_b6b43f9bcfab"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
+      "gx_expansion_by_sairox_ed95_d217da6b2de7",
+      "gx_expansion_by_sairox_ed95_f0a3c66625c1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
+      "gx_expansion_by_sairox_ed95_d217da6b2de7",
+      "gx_expansion_by_sairox_ed95_f0a3c66625c1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
+      "gx_expansion_by_sairox_ed95_d217da6b2de7",
+      "gx_expansion_by_sairox_ed95_f0a3c66625c1"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Sironos",
+   "key": "gx_expansion_by_sairox_ed95_opp_c7c01b26",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_c7c01b26.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_e479e850ca9f",
+     "gx_expansion_by_sairox_ed95_5c61bb03eda6",
+     "gx_expansion_by_sairox_ed95_5c61bb03eda6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_e479e850ca9f",
+      "gx_expansion_by_sairox_ed95_52c7ab0df741"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5c61bb03eda6"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5c61bb03eda6"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Slade Princeton",
+   "key": "gx_expansion_by_sairox_ed95_opp_6826dd6a",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_6826dd6a.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_893243ddd380",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_d63bdbebda78",
+     "gx_expansion_by_sairox_ed95_d63bdbebda78",
+     "gx_expansion_by_sairox_ed95_d63bdbebda78"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_d63bdbebda78",
+      "gx_expansion_by_sairox_ed95_ad01895bb706",
+      "gx_expansion_by_sairox_ed95_1b746ada3adc",
+      "gx_expansion_by_sairox_ed95_a3419d8ce351"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d63bdbebda78",
+      "gx_expansion_by_sairox_ed95_ad01895bb706",
+      "gx_expansion_by_sairox_ed95_1b746ada3adc",
+      "gx_expansion_by_sairox_ed95_a3419d8ce351"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d63bdbebda78",
+      "gx_expansion_by_sairox_ed95_ad01895bb706",
+      "gx_expansion_by_sairox_ed95_1b746ada3adc",
+      "gx_expansion_by_sairox_ed95_a3419d8ce351"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Swin",
+   "key": "gx_expansion_by_sairox_ed95_opp_e7920fdb",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_e7920fdb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_43d02782ff94",
+     "gx_expansion_by_sairox_ed95_43d02782ff94",
+     "gx_expansion_by_sairox_ed95_43d02782ff94"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_43d02782ff94",
+      "gx_expansion_by_sairox_ed95_a5aba1a1fe37",
+      "gx_expansion_by_sairox_ed95_0318bcafcad5"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_43d02782ff94",
+      "gx_expansion_by_sairox_ed95_a5aba1a1fe37",
+      "gx_expansion_by_sairox_ed95_0318bcafcad5"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_43d02782ff94",
+      "gx_expansion_by_sairox_ed95_a5aba1a1fe37",
+      "gx_expansion_by_sairox_ed95_0318bcafcad5"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Syrus Truesdale",
+   "key": "gx_expansion_by_sairox_ed95_opp_f6fcf424",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f6fcf424.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_3afed816b067",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_24e2c063f3fa",
+     "gx_expansion_by_sairox_ed95_d0e31f15494c",
+     "gx_expansion_by_sairox_ed95_d0e31f15494c"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_24e2c063f3fa",
+      "gx_expansion_by_sairox_ed95_de43e9d62b3d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d0e31f15494c",
+      "gx_expansion_by_sairox_ed95_e93fccba615f",
+      "gx_expansion_by_sairox_ed95_357e3ea8263c",
+      "gx_expansion_by_sairox_ed95_c8559be825b1",
+      "gx_expansion_by_sairox_ed95_775adc05c4ca",
+      "gx_expansion_by_sairox_ed95_be081bec2a51",
+      "gx_expansion_by_sairox_ed95_cdcb2a390ec1",
+      "gx_expansion_by_sairox_ed95_49d882f69375"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d0e31f15494c",
+      "gx_expansion_by_sairox_ed95_e93fccba615f",
+      "gx_expansion_by_sairox_ed95_357e3ea8263c",
+      "gx_expansion_by_sairox_ed95_c8559be825b1",
+      "gx_expansion_by_sairox_ed95_775adc05c4ca",
+      "gx_expansion_by_sairox_ed95_be081bec2a51",
+      "gx_expansion_by_sairox_ed95_cdcb2a390ec1",
+      "gx_expansion_by_sairox_ed95_49d882f69375"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Syun",
+   "key": "gx_expansion_by_sairox_ed95_opp_4fbbd387",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_4fbbd387.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_833837026523",
+     "gx_expansion_by_sairox_ed95_833837026523",
+     "gx_expansion_by_sairox_ed95_b7b3232e1887"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_833837026523",
+      "gx_expansion_by_sairox_ed95_30d9921f49b5"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_833837026523",
+      "gx_expansion_by_sairox_ed95_30d9921f49b5"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_b7b3232e1887"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Taku",
+   "key": "gx_expansion_by_sairox_ed95_opp_1f7304f6",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_1f7304f6.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_3dadd507efaf",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_4ba9e5fd1d19",
+     "gx_expansion_by_sairox_ed95_bcc295329406",
+     "gx_expansion_by_sairox_ed95_bcc295329406"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_4ba9e5fd1d19"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bcc295329406",
+      "gx_expansion_by_sairox_ed95_426071576391"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_bcc295329406",
+      "gx_expansion_by_sairox_ed95_426071576391"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Tania",
+   "key": "gx_expansion_by_sairox_ed95_opp_79d5eb31",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_79d5eb31.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_d0ae819110c2",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_67107c12634e",
+     "gx_expansion_by_sairox_ed95_67107c12634e",
+     "gx_expansion_by_sairox_ed95_de185eae5025"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_67107c12634e",
+      "gx_expansion_by_sairox_ed95_635e30ce828d",
+      "gx_expansion_by_sairox_ed95_ee66625c25ce"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_67107c12634e",
+      "gx_expansion_by_sairox_ed95_635e30ce828d",
+      "gx_expansion_by_sairox_ed95_ee66625c25ce"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_de185eae5025"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Terence",
+   "key": "gx_expansion_by_sairox_ed95_opp_b7feaf36",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_b7feaf36.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_66f0e5bce0db",
+     "gx_expansion_by_sairox_ed95_66f0e5bce0db",
+     "gx_expansion_by_sairox_ed95_f6210e4ecf82"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_66f0e5bce0db",
+      "gx_expansion_by_sairox_ed95_1bf899c3fa18"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_66f0e5bce0db",
+      "gx_expansion_by_sairox_ed95_1bf899c3fa18"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_f6210e4ecf82"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "The Gambler",
+   "key": "gx_expansion_by_sairox_ed95_opp_f7e39b9e",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f7e39b9e.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_542df7bc2b4b",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_1d55dbcb4af8",
+     "gx_expansion_by_sairox_ed95_cc94bd650e39",
+     "gx_expansion_by_sairox_ed95_23b79963f742"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_1d55dbcb4af8"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_cc94bd650e39"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_23b79963f742",
+      "gx_expansion_by_sairox_ed95_e70c12657030"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Titan",
+   "key": "gx_expansion_by_sairox_ed95_opp_0ce8e5da",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_0ce8e5da.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_88e96c49d18f",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_0ddc64d19f9a",
+     "gx_expansion_by_sairox_ed95_0ddc64d19f9a",
+     "gx_expansion_by_sairox_ed95_aab5c2864b8a"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_0ddc64d19f9a",
+      "gx_expansion_by_sairox_ed95_478eb3efbdc4",
+      "gx_expansion_by_sairox_ed95_8480d8cfd68d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_0ddc64d19f9a",
+      "gx_expansion_by_sairox_ed95_478eb3efbdc4",
+      "gx_expansion_by_sairox_ed95_8480d8cfd68d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_aab5c2864b8a",
+      "gx_expansion_by_sairox_ed95_340b3226d6af"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Trueman",
+   "key": "gx_expansion_by_sairox_ed95_opp_2c68b98a",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_2c68b98a.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_aaef7fcd3c26",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_d35a39aef36c",
+     "gx_expansion_by_sairox_ed95_44a644582fec",
+     "gx_expansion_by_sairox_ed95_44a644582fec"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_d35a39aef36c"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_44a644582fec",
+      "gx_expansion_by_sairox_ed95_2125f16e8a11",
+      "gx_expansion_by_sairox_ed95_91d3e8f8bc8d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_44a644582fec",
+      "gx_expansion_by_sairox_ed95_2125f16e8a11",
+      "gx_expansion_by_sairox_ed95_91d3e8f8bc8d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Truly",
+   "key": "gx_expansion_by_sairox_ed95_opp_6e1b4883",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_6e1b4883.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_6ae5a198d749",
+     "gx_expansion_by_sairox_ed95_6ae5a198d749",
+     "gx_expansion_by_sairox_ed95_6ae5a198d749"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_6ae5a198d749",
+      "gx_expansion_by_sairox_ed95_fff3bcb01c14",
+      "gx_expansion_by_sairox_ed95_dfbc0913989d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6ae5a198d749",
+      "gx_expansion_by_sairox_ed95_fff3bcb01c14",
+      "gx_expansion_by_sairox_ed95_dfbc0913989d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6ae5a198d749",
+      "gx_expansion_by_sairox_ed95_fff3bcb01c14",
+      "gx_expansion_by_sairox_ed95_dfbc0913989d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Tryston",
+   "key": "gx_expansion_by_sairox_ed95_opp_07444a59",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_07444a59.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_542df7bc2b4b",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_d72e38bb18d2",
+     "gx_expansion_by_sairox_ed95_d72e38bb18d2",
+     "gx_expansion_by_sairox_ed95_d72e38bb18d2"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_d72e38bb18d2",
+      "gx_expansion_by_sairox_ed95_b5210d82396c",
+      "gx_expansion_by_sairox_ed95_ba70b081f7b6"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d72e38bb18d2",
+      "gx_expansion_by_sairox_ed95_b5210d82396c",
+      "gx_expansion_by_sairox_ed95_ba70b081f7b6"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_d72e38bb18d2",
+      "gx_expansion_by_sairox_ed95_b5210d82396c",
+      "gx_expansion_by_sairox_ed95_ba70b081f7b6"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Tyranno Hassleberry",
+   "key": "gx_expansion_by_sairox_ed95_opp_18ae710d",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_18ae710d.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_eb736bb4d850",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_8ad43168cec4",
+     "gx_expansion_by_sairox_ed95_5c1c4f16ca2a",
+     "gx_expansion_by_sairox_ed95_5c1c4f16ca2a"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_8ad43168cec4",
+      "gx_expansion_by_sairox_ed95_7f6255c622a9",
+      "gx_expansion_by_sairox_ed95_eb0b94d08ce5"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5c1c4f16ca2a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_5c1c4f16ca2a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Vice Chancellor Bonaparte",
+   "key": "gx_expansion_by_sairox_ed95_opp_57b0aceb",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_57b0aceb.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7cf7c1fec688",
+     "gx_expansion_by_sairox_ed95_7cf7c1fec688",
+     "gx_expansion_by_sairox_ed95_dcbf682350e9"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7cf7c1fec688"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7cf7c1fec688"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_dcbf682350e9",
+      "gx_expansion_by_sairox_ed95_10d688ce96b4",
+      "gx_expansion_by_sairox_ed95_62fd2a6237f2"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Vyga",
+   "key": "gx_expansion_by_sairox_ed95_opp_5146715d",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_5146715d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_fa67fc4fac93",
+     "gx_expansion_by_sairox_ed95_fa67fc4fac93",
+     "gx_expansion_by_sairox_ed95_e308fa54c1e4"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_fa67fc4fac93"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_fa67fc4fac93"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_e308fa54c1e4",
+      "gx_expansion_by_sairox_ed95_39a1bcd461d8"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Wade",
+   "key": "gx_expansion_by_sairox_ed95_opp_147f77c9",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_147f77c9.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_3ec655bc25e5",
+     "gx_expansion_by_sairox_ed95_3ec655bc25e5",
+     "gx_expansion_by_sairox_ed95_3ec655bc25e5"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_3ec655bc25e5",
+      "gx_expansion_by_sairox_ed95_caf0dc4c1773",
+      "gx_expansion_by_sairox_ed95_ddf970758407"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3ec655bc25e5",
+      "gx_expansion_by_sairox_ed95_caf0dc4c1773",
+      "gx_expansion_by_sairox_ed95_ddf970758407"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3ec655bc25e5",
+      "gx_expansion_by_sairox_ed95_caf0dc4c1773",
+      "gx_expansion_by_sairox_ed95_ddf970758407"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Walter",
+   "key": "gx_expansion_by_sairox_ed95_opp_7a126968",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_7a126968.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_eb736bb4d850",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_b65e7cc94f23",
+     "gx_expansion_by_sairox_ed95_ad261cc7b8f1",
+     "gx_expansion_by_sairox_ed95_2a5cec96504f"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_b65e7cc94f23"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ad261cc7b8f1"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2a5cec96504f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Wisteria",
+   "key": "gx_expansion_by_sairox_ed95_opp_52940ccb",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_52940ccb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_91ae3c575203",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_8e4927e6ec6d",
+     "gx_expansion_by_sairox_ed95_8e4927e6ec6d",
+     "gx_expansion_by_sairox_ed95_8e4927e6ec6d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_8e4927e6ec6d",
+      "gx_expansion_by_sairox_ed95_09da64f06764",
+      "gx_expansion_by_sairox_ed95_dda84712291a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_8e4927e6ec6d",
+      "gx_expansion_by_sairox_ed95_09da64f06764",
+      "gx_expansion_by_sairox_ed95_dda84712291a"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_8e4927e6ec6d",
+      "gx_expansion_by_sairox_ed95_09da64f06764",
+      "gx_expansion_by_sairox_ed95_dda84712291a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Woody",
+   "key": "gx_expansion_by_sairox_ed95_opp_10c4bb53",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_10c4bb53.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_d0ae819110c2",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_962674137855",
+     "gx_expansion_by_sairox_ed95_962674137855",
+     "gx_expansion_by_sairox_ed95_962674137855"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_962674137855",
+      "gx_expansion_by_sairox_ed95_5d0df1c0f4ac",
+      "gx_expansion_by_sairox_ed95_2691acab4c6b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_962674137855",
+      "gx_expansion_by_sairox_ed95_5d0df1c0f4ac",
+      "gx_expansion_by_sairox_ed95_2691acab4c6b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_962674137855",
+      "gx_expansion_by_sairox_ed95_5d0df1c0f4ac",
+      "gx_expansion_by_sairox_ed95_2691acab4c6b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Yan",
+   "key": "gx_expansion_by_sairox_ed95_opp_d755ed10",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d755ed10.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_c5180f98599f",
+     "gx_expansion_by_sairox_ed95_52731556f846",
+     "gx_expansion_by_sairox_ed95_52731556f846"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_c5180f98599f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_52731556f846",
+      "gx_expansion_by_sairox_ed95_8ceb7d999196"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_52731556f846",
+      "gx_expansion_by_sairox_ed95_8ceb7d999196"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Yasmin",
+   "key": "gx_expansion_by_sairox_ed95_opp_fdab334a",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_fdab334a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_aaef7fcd3c26",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_61b73de25273",
+     "gx_expansion_by_sairox_ed95_61b73de25273",
+     "gx_expansion_by_sairox_ed95_c6c570582f0a"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_61b73de25273",
+      "gx_expansion_by_sairox_ed95_b67009dd5822"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_61b73de25273",
+      "gx_expansion_by_sairox_ed95_b67009dd5822"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_c6c570582f0a",
+      "gx_expansion_by_sairox_ed95_ab446fd892b0"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Yuma",
+   "key": "gx_expansion_by_sairox_ed95_opp_8d8c2b0d",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_8d8c2b0d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_6d412ed3152d",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7d0663771109",
+     "gx_expansion_by_sairox_ed95_7d0663771109",
+     "gx_expansion_by_sairox_ed95_7d0663771109"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7d0663771109",
+      "gx_expansion_by_sairox_ed95_550a11f55e88",
+      "gx_expansion_by_sairox_ed95_0bbe9771fb4b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7d0663771109",
+      "gx_expansion_by_sairox_ed95_550a11f55e88",
+      "gx_expansion_by_sairox_ed95_0bbe9771fb4b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_7d0663771109",
+      "gx_expansion_by_sairox_ed95_550a11f55e88",
+      "gx_expansion_by_sairox_ed95_0bbe9771fb4b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Yumi",
+   "key": "gx_expansion_by_sairox_ed95_opp_e698a87f",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_e698a87f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_033dc641f7f7",
+     "gx_expansion_by_sairox_ed95_99734f37ad2d",
+     "gx_expansion_by_sairox_ed95_99734f37ad2d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_033dc641f7f7",
+      "gx_expansion_by_sairox_ed95_20af415c5a28"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_99734f37ad2d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_99734f37ad2d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Zanny",
+   "key": "gx_expansion_by_sairox_ed95_opp_2d6bd2eb",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_2d6bd2eb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_2fc8248279fd",
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_6b796faabd3f",
+     "gx_expansion_by_sairox_ed95_dd3142c72bd3",
+     "gx_expansion_by_sairox_ed95_dd3142c72bd3"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_6b796faabd3f",
+      "gx_expansion_by_sairox_ed95_8b3ec9ecbf70"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_dd3142c72bd3"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_dd3142c72bd3"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_6173dad0f3b3",
+   "name": "Jaden Yuki",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_6173dad0f3b3.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_47bf4e91a822",
+   "cards": [
+    "Elemental HERO Neos",
+    "Neo-Spacian Grand Mole",
+    "Neo-Spacian Flare Scarab",
+    "Neo Space"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_47bf4e91a822",
+    "gx_expansion_by_sairox_ed95_47bf4e91a822",
+    "gx_expansion_by_sairox_ed95_ec21f02ad3fd",
+    "gx_expansion_by_sairox_ed95_542df7bc2b4b"
+   ],
+   "starting_relic": "terraforming_relic",
+   "loadout_name": "Neo-Space",
+   "loadouts": [
+    {
+     "name": "Elemental Fusion",
+     "cards": [
+      "Elemental HERO Avian",
+      "Elemental HERO Burstinatrix",
+      "Elemental HERO Flame Wingman",
+      "Polymerization"
+     ],
+     "starting_relic": "fusion_insignia",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_47bf4e91a822",
+      "gx_expansion_by_sairox_ed95_47bf4e91a822",
+      "gx_expansion_by_sairox_ed95_542df7bc2b4b",
+      "gx_expansion_by_sairox_ed95_ec21f02ad3fd"
+     ],
+     "unlock_level": 2
+    },
+    {
+     "name": "Supreme King",
+     "cards": [
+      "Evil HERO Infernal Gainer",
+      "Evil HERO Malicious Edge",
+      "Evil HERO Inferno Wing",
+      "Dark Fusion"
+     ],
+     "starting_relic": "soul_fusion",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_47bf4e91a822",
+      "gx_expansion_by_sairox_ed95_47bf4e91a822",
+      "gx_expansion_by_sairox_ed95_aaef7fcd3c26",
+      "gx_expansion_by_sairox_ed95_542df7bc2b4b"
+     ],
+     "unlock_level": 4,
+     "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_supreme_king.png"
+    }
+   ],
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_7413aa5309cc",
+     "gx_expansion_by_sairox_ed95_a3e29b27469f",
+     "gx_expansion_by_sairox_ed95_a3e29b27469f"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_7413aa5309cc",
+      "gx_expansion_by_sairox_ed95_0a4a68b1edba",
+      "gx_expansion_by_sairox_ed95_5be602049e96",
+      "gx_expansion_by_sairox_ed95_dc2f8b6fc00a",
+      "gx_expansion_by_sairox_ed95_b9ce6ec2ed01",
+      "gx_expansion_by_sairox_ed95_40a7f4a05a1f",
+      "gx_expansion_by_sairox_ed95_74fcb8fa2a9c"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a3e29b27469f",
+      "gx_expansion_by_sairox_ed95_c970d6d04e69",
+      "gx_expansion_by_sairox_ed95_758b9feb67f0"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a3e29b27469f",
+      "gx_expansion_by_sairox_ed95_c970d6d04e69",
+      "gx_expansion_by_sairox_ed95_758b9feb67f0"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2
+   ],
+   "unlock": {
+    "metric": "wins",
+    "target": 1,
+    "description": "Win a run with any duelist"
+   }
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_5c15506a08f9",
+   "name": "Chazz Princeton",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_5c15506a08f9.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_1f671a58c748",
+   "cards": [
+    "Ojama Yellow",
+    "Ojama Green",
+    "Ojama Black",
+    "Ojama Delta Hurricane!!"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_1f671a58c748",
+    "gx_expansion_by_sairox_ed95_1f671a58c748",
+    "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+    "gx_expansion_by_sairox_ed95_893243ddd380"
+   ],
+   "starting_relic": "tenacity_of_the_weak",
+   "loadout_name": "Ojama Gang",
+   "loadouts": [
+    {
+     "name": "VWXYZ",
+     "cards": [
+      "V-Tiger Jet",
+      "W-Wing Catapult",
+      "VW-Tiger Catapult",
+      "X-Head Cannon"
+     ],
+     "starting_relic": "unionize",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_1f671a58c748",
+      "gx_expansion_by_sairox_ed95_1f671a58c748",
+      "gx_expansion_by_sairox_ed95_91ae3c575203",
+      "gx_expansion_by_sairox_ed95_893243ddd380"
+     ],
+     "unlock_level": 2
+    },
+    {
+     "name": "Armed Dragon",
+     "cards": [
+      "Armed Dragon LV3",
+      "Armed Dragon LV5",
+      "Armed Dragon LV7",
+      "Level Up!"
+     ],
+     "starting_relic": "level_one",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_1f671a58c748",
+      "gx_expansion_by_sairox_ed95_1f671a58c748",
+      "gx_expansion_by_sairox_ed95_893243ddd380",
+      "gx_expansion_by_sairox_ed95_91345c1bd7d4"
+     ],
+     "unlock_level": 4
+    }
+   ],
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_35ce11339131",
+     "gx_expansion_by_sairox_ed95_8f71b01a496d",
+     "gx_expansion_by_sairox_ed95_48398341b0a6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_35ce11339131",
+      "gx_expansion_by_sairox_ed95_2bb492d2b123"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_8f71b01a496d",
+      "gx_expansion_by_sairox_ed95_9dfc52d43897",
+      "gx_expansion_by_sairox_ed95_b4d7270d46c2",
+      "gx_expansion_by_sairox_ed95_a688048a8714"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_48398341b0a6",
+      "gx_expansion_by_sairox_ed95_998b08f552df"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "wins",
+    "target": 1,
+    "description": "Win a run with any duelist"
+   }
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_ca9314f658f5",
+   "name": "Zane & Syrus",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_ca9314f658f5.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_3afed816b067",
+   "cards": [
+    "Steamroid",
+    "Drillroid",
+    "Gyroid",
+    "Power Bond"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_3afed816b067",
+    "gx_expansion_by_sairox_ed95_3afed816b067",
+    "gx_expansion_by_sairox_ed95_91ae3c575203",
+    "gx_expansion_by_sairox_ed95_9c5dcadda062"
+   ],
+   "starting_relic": "machine_duplication",
+   "loadout_name": "Vehicroid",
+   "loadouts": [
+    {
+     "name": "Cyberdark",
+     "cards": [
+      "Cyberdark Horn",
+      "Cyberdark Edge",
+      "Cyberdark Keel",
+      "Cyberdark Dragon"
+     ],
+     "starting_relic": "union_buster",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_3afed816b067",
+      "gx_expansion_by_sairox_ed95_3afed816b067",
+      "gx_expansion_by_sairox_ed95_91ae3c575203",
+      "gx_expansion_by_sairox_ed95_ffdc70416dcc"
+     ],
+     "unlock_level": 2
+    },
+    {
+     "name": "Cyber Dragon",
+     "cards": [
+      "Cyber Dragon",
+      "Cyber End Dragon",
+      "Power Bond",
+      "Cyber Twin Dragon"
+     ],
+     "starting_relic": "overkill_bounty",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_3afed816b067",
+      "gx_expansion_by_sairox_ed95_3afed816b067",
+      "gx_expansion_by_sairox_ed95_91ae3c575203",
+      "gx_expansion_by_sairox_ed95_9c5dcadda062"
+     ],
+     "unlock_level": 4
+    }
+   ],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_5c15506a08f9",
+    "target": 1,
+    "description": "Win a run with Chazz Princeton"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_1f95bfbec1fa",
+     "gx_expansion_by_sairox_ed95_a6bb82dd1042",
+     "gx_expansion_by_sairox_ed95_a4b3ab62dcb6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_1f95bfbec1fa"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a6bb82dd1042",
+      "gx_expansion_by_sairox_ed95_a02e14aae371",
+      "gx_expansion_by_sairox_ed95_823215aee412",
+      "gx_expansion_by_sairox_ed95_d0fd1b0c5072",
+      "gx_expansion_by_sairox_ed95_36431db6fb9e",
+      "gx_expansion_by_sairox_ed95_4724598b2c9b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_a4b3ab62dcb6"
+     ]
+    ]
+   },
+   "background": "mods/gx_expansion_by_sairox_ed954222255b/character-backgrounds/gx_expansion_by_sairox_ed95_ca9314f658f5.png",
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_pc_b0c23eab",
+   "name": "Alexis & Atticus",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_b0c23eab.png",
+   "playable": true,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_8494db1446e1",
+   "cards": [
+    "Cyber Tutu",
+    "Etoile Cyber",
+    "Blade Skater",
+    "Cyber Blader"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_8494db1446e1",
+    "gx_expansion_by_sairox_ed95_8494db1446e1",
+    "gx_expansion_by_sairox_ed95_91ae3c575203",
+    "gx_expansion_by_sairox_ed95_2a84c43885c0"
+   ],
+   "starting_relic": "giant_killers_cradle",
+   "loadout_name": "Cyber Girls",
+   "loadouts": [
+    {
+     "name": "Cyber Angel",
+     "cards": [
+      "Cyber Angel Benten",
+      "Cyber Angel Idaten",
+      "Cyber Angel Dakini",
+      "Machine Angel Ritual"
+     ],
+     "starting_relic": "ten_thousand_hands",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_8494db1446e1",
+      "gx_expansion_by_sairox_ed95_8494db1446e1",
+      "gx_expansion_by_sairox_ed95_91ae3c575203",
+      "gx_expansion_by_sairox_ed95_2fc8248279fd"
+     ],
+     "unlock_level": 2
+    },
+    {
+     "name": "Red-Eyes",
+     "cards": [
+      "Red-Eyes Black Dragon",
+      "Red-Eyes Darkness Dragon",
+      "Red-Eyes Black Metal Dragon",
+      "Inferno Fire Blast"
+     ],
+     "starting_relic": "dragon_blood_fusion",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_8494db1446e1",
+      "gx_expansion_by_sairox_ed95_8494db1446e1",
+      "gx_expansion_by_sairox_ed95_893243ddd380",
+      "gx_expansion_by_sairox_ed95_ffdc70416dcc"
+     ],
+     "unlock_level": 4
+    }
+   ],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_82319a21",
+    "target": 1,
+    "description": "Win a run with Bastion Misawa"
+   }
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_pc_e7039089",
+   "name": "Aster & Sartorius",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_e7039089.png",
+   "playable": true,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_163856455348",
+   "cards": [
+    "Arcana Force 0 - The Fool",
+    "Arcana Force I - The Magician",
+    "Arcana Force XXI - The World",
+    "Light Barrier"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_163856455348",
+    "gx_expansion_by_sairox_ed95_163856455348",
+    "gx_expansion_by_sairox_ed95_2fc8248279fd",
+    "gx_expansion_by_sairox_ed95_2a84c43885c0"
+   ],
+   "starting_relic": "weighted_coins",
+   "loadout_name": "Arcana Force",
+   "loadouts": [
+    {
+     "name": "Destiny HERO",
+     "cards": [
+      "Destiny HERO - Diamond Dude",
+      "Destiny HERO - Doom Lord",
+      "Destiny Draw",
+      "Destiny HERO - Plasma"
+     ],
+     "starting_relic": "second_wind",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_163856455348",
+      "gx_expansion_by_sairox_ed95_163856455348",
+      "gx_expansion_by_sairox_ed95_39c080a5c7df",
+      "gx_expansion_by_sairox_ed95_542df7bc2b4b"
+     ],
+     "unlock_level": 2
+    }
+   ],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_ca9314f658f5",
+    "target": 1,
+    "description": "Win a run with Zane & Syrus"
+   }
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_pc_fc96aa30",
+   "name": "Jim & Hassleberry",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_fc96aa30.png",
+   "playable": true,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_66ac12a58bb2",
+   "cards": [
+    "Fossil Fusion",
+    "Fossil Excavation",
+    "Fossil Warrior Skull Knight",
+    "Fossil Dyna Pachycephalo"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_66ac12a58bb2",
+    "gx_expansion_by_sairox_ed95_66ac12a58bb2",
+    "gx_expansion_by_sairox_ed95_eb736bb4d850",
+    "gx_expansion_by_sairox_ed95_91345c1bd7d4"
+   ],
+   "starting_relic": "stone",
+   "loadout_name": "Fossil Fusion",
+   "loadouts": [
+    {
+     "name": "Dino Stampede",
+     "cards": [
+      "Dark Driceratops",
+      "Ultimate Tyranno",
+      "Big Evolution Pill",
+      "Miracle Jurassic Egg"
+     ],
+     "starting_relic": "stampede",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_66ac12a58bb2",
+      "gx_expansion_by_sairox_ed95_66ac12a58bb2",
+      "gx_expansion_by_sairox_ed95_eb736bb4d850",
+      "gx_expansion_by_sairox_ed95_91345c1bd7d4"
+     ],
+     "unlock_level": 2
+    }
+   ],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_b0c23eab",
+    "target": 1,
+    "description": "Win a run with Alexis & Atticus"
+   }
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_pc_ed9d3d83",
+   "name": "Camula & Titan",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_ed9d3d83.png",
+   "playable": true,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_88e96c49d18f",
+   "cards": [
+    "Infernalqueen Archfiend",
+    "Desrook Archfiend",
+    "Pandemonium",
+    "Terrorking Archfiend"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_88e96c49d18f",
+    "gx_expansion_by_sairox_ed95_88e96c49d18f",
+    "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+    "gx_expansion_by_sairox_ed95_aaef7fcd3c26"
+   ],
+   "starting_relic": "demonic_pact",
+   "loadout_name": "Archfiend Dice",
+   "loadouts": [
+    {
+     "name": "Vampire Night",
+     "cards": [
+      "Vampire Lord",
+      "Vampire Genesis",
+      "Vampire Lady",
+      "Zombie World"
+     ],
+     "starting_relic": "ghost_destruction",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_88e96c49d18f",
+      "gx_expansion_by_sairox_ed95_88e96c49d18f",
+      "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+      "gx_expansion_by_sairox_ed95_6d412ed3152d"
+     ],
+     "unlock_level": 2
+    }
+   ],
+   "unlock": {
+    "metric": "clutch_boss",
+    "target": 1,
+    "description": "Beat a boss with 500 LP or less remaining before healing"
+   }
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_opp_14dcc44c",
+   "name": "Adrian Gecko",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_14dcc44c.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_157f9f4eb69c",
+   "cards": [
+    "Cloudian - Smoke Ball",
+    "Cloudian - Nimbusman",
+    "Cloudian - Turbulence",
+    "Cloudian - Eye of the Typhoon"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_157f9f4eb69c",
+    "gx_expansion_by_sairox_ed95_157f9f4eb69c",
+    "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+    "gx_expansion_by_sairox_ed95_2fc8248279fd"
+   ],
+   "starting_relic": "tide",
+   "loadout_name": "Cloudian",
+   "loadouts": [
+    {
+     "name": "Exodius",
+     "cards": [
+      "Exodius the Ultimate Forbidden Lord",
+      "Exodia the Forbidden One",
+      "Left Arm of the Forbidden One",
+      "Right Leg of the Forbidden One"
+     ],
+     "starting_relic": "normal_barrier",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_157f9f4eb69c",
+      "gx_expansion_by_sairox_ed95_157f9f4eb69c",
+      "gx_expansion_by_sairox_ed95_6d412ed3152d",
+      "gx_expansion_by_sairox_ed95_91345c1bd7d4"
+     ],
+     "unlock_level": 2
+    }
+   ],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_20ca46e2",
+    "target": 1,
+    "description": "Win a run with Axel Brodie"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_473503b2e4f6",
+     "gx_expansion_by_sairox_ed95_798423d61471",
+     "gx_expansion_by_sairox_ed95_798423d61471"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_473503b2e4f6",
+      "gx_expansion_by_sairox_ed95_3ff04b84c75b",
+      "gx_expansion_by_sairox_ed95_32e6790abd0d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_798423d61471"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_798423d61471"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_opp_25be7d3c",
+   "name": "Yubel",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_25be7d3c.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_ee3c5e1978a1",
+   "cards": [
+    "Yubel",
+    "Yubel - Terror Incarnate",
+    "Yubel - The Ultimate Nightmare",
+    "Fires of Doomsday"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_ee3c5e1978a1",
+    "gx_expansion_by_sairox_ed95_ee3c5e1978a1",
+    "gx_expansion_by_sairox_ed95_6d412ed3152d",
+    "gx_expansion_by_sairox_ed95_ffdc70416dcc"
+   ],
+   "starting_relic": "parting_gift",
+   "loadout_name": "Yubel",
+   "loadouts": [
+    {
+     "name": "Super Polymerization",
+     "cards": [
+      "Super Polymerization",
+      "Rainbow Dark Dragon",
+      "Yubel",
+      "Dark Fusion"
+     ],
+     "starting_relic": "fusion_gate",
+     "starting_packs": [
+      "gx_expansion_by_sairox_ed95_ee3c5e1978a1",
+      "gx_expansion_by_sairox_ed95_ee3c5e1978a1",
+      "gx_expansion_by_sairox_ed95_542df7bc2b4b",
+      "gx_expansion_by_sairox_ed95_6d412ed3152d"
+     ],
+     "unlock_level": 2
+    }
+   ],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_e4af6664",
+    "target": 1,
+    "description": "Win a run with Jesse Andersen"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_94b9c4e311e0",
+     "gx_expansion_by_sairox_ed95_94b9c4e311e0",
+     "gx_expansion_by_sairox_ed95_94b9c4e311e0"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_94b9c4e311e0",
+      "gx_expansion_by_sairox_ed95_8f5a92c6cdda",
+      "gx_expansion_by_sairox_ed95_5cf9bc04307f",
+      "gx_expansion_by_sairox_ed95_810499a85b38"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_94b9c4e311e0",
+      "gx_expansion_by_sairox_ed95_8f5a92c6cdda",
+      "gx_expansion_by_sairox_ed95_5cf9bc04307f",
+      "gx_expansion_by_sairox_ed95_810499a85b38"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_94b9c4e311e0",
+      "gx_expansion_by_sairox_ed95_8f5a92c6cdda",
+      "gx_expansion_by_sairox_ed95_5cf9bc04307f",
+      "gx_expansion_by_sairox_ed95_810499a85b38"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_opp_e4af6664",
+   "name": "Jesse Andersen",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_e4af6664.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_48b59f061e16",
+   "cards": [
+    "Crystal Beast Ruby Carbuncle",
+    "Crystal Beast Sapphire Pegasus",
+    "Crystal Beast Amethyst Cat",
+    "Rainbow Dragon"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_48b59f061e16",
+    "gx_expansion_by_sairox_ed95_48b59f061e16",
+    "gx_expansion_by_sairox_ed95_893243ddd380",
+    "gx_expansion_by_sairox_ed95_2fc8248279fd"
+   ],
+   "starting_relic": "illusionary_tribute",
+   "loadout_name": "Crystal Beasts",
+   "loadouts": [],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_fc96aa30",
+    "target": 1,
+    "description": "Win a run with Jim & Hassleberry"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_1e6fabd6505a",
+     "gx_expansion_by_sairox_ed95_828466103262",
+     "gx_expansion_by_sairox_ed95_828466103262"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_1e6fabd6505a",
+      "gx_expansion_by_sairox_ed95_fbc29dd4fcda",
+      "gx_expansion_by_sairox_ed95_2dd40e740793"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_828466103262"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_828466103262"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_opp_20ca46e2",
+   "name": "Axel Brodie",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_20ca46e2.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_2ab2da33acb1",
+   "cards": [
+    "Volcanic Shell",
+    "Volcanic Scattershot",
+    "Blaze Accelerator",
+    "Volcanic Doomfire"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_2ab2da33acb1",
+    "gx_expansion_by_sairox_ed95_2ab2da33acb1",
+    "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+    "gx_expansion_by_sairox_ed95_ffdc70416dcc"
+   ],
+   "starting_relic": "burn_proficiency",
+   "loadout_name": "Volcanic",
+   "loadouts": [],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_e7039089",
+    "target": 1,
+    "description": "Win a run with Aster & Sartorius"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_aeb2ae20e417",
+     "gx_expansion_by_sairox_ed95_74315f96d03f",
+     "gx_expansion_by_sairox_ed95_74315f96d03f"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_aeb2ae20e417",
+      "gx_expansion_by_sairox_ed95_a8c9ba09df07",
+      "gx_expansion_by_sairox_ed95_8436fa067564"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_74315f96d03f"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_74315f96d03f"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_opp_82319a21",
+   "name": "Bastion Misawa",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_82319a21.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_e24ddcf489c6",
+   "cards": [
+    "Mist Valley Soldier",
+    "Flamvell Guard",
+    "Dark Simorgh",
+    "Litmus Doom Swordsman"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_e24ddcf489c6",
+    "gx_expansion_by_sairox_ed95_e24ddcf489c6",
+    "gx_expansion_by_sairox_ed95_8d1b1c98b451",
+    "gx_expansion_by_sairox_ed95_2a84c43885c0"
+   ],
+   "starting_relic": "cyber_jar",
+   "loadout_name": "Six Elements",
+   "loadouts": [],
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_6173dad0f3b3",
+    "target": 1,
+    "description": "Win a run with Jaden Yuki"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_b18f74411522",
+     "gx_expansion_by_sairox_ed95_2f2e43365801",
+     "gx_expansion_by_sairox_ed95_f8d552ac14e6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_b18f74411522",
+      "gx_expansion_by_sairox_ed95_f15dc7ef7283"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_2f2e43365801",
+      "gx_expansion_by_sairox_ed95_b8713cecc4a2",
+      "gx_expansion_by_sairox_ed95_bb44f93da791",
+      "gx_expansion_by_sairox_ed95_4b4a3fded0a2"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_f8d552ac14e6",
+      "gx_expansion_by_sairox_ed95_3612d0ed11ff",
+      "gx_expansion_by_sairox_ed95_b1e3acfe7202",
+      "gx_expansion_by_sairox_ed95_ca002a16ce46"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_opp_47bbdfd5",
+   "name": "Vellian Crowler",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_47bbdfd5.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "gx_expansion_by_sairox_ed95_34ad134b33f0",
+   "cards": [
+    "Ancient Gear Golem",
+    "Ancient Gear Beast",
+    "Ancient Gear Castle",
+    "Ancient Gear Soldier"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_34ad134b33f0",
+    "gx_expansion_by_sairox_ed95_34ad134b33f0",
+    "gx_expansion_by_sairox_ed95_9c5dcadda062",
+    "gx_expansion_by_sairox_ed95_91ae3c575203"
+   ],
+   "starting_relic": "tribute",
+   "loadout_name": "Ancient Gear",
+   "loadouts": [],
+   "unlock": {
+    "metric": "relic_variety",
+    "target": 6,
+    "description": "Own six different relics at once"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_ab1da0cbb5f5",
+     "gx_expansion_by_sairox_ed95_ad341d6fdb97",
+     "gx_expansion_by_sairox_ed95_ad341d6fdb97"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_ab1da0cbb5f5",
+      "gx_expansion_by_sairox_ed95_ebe071ad9c27"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ad341d6fdb97",
+      "gx_expansion_by_sairox_ed95_bfb7809df952"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_ad341d6fdb97",
+      "gx_expansion_by_sairox_ed95_bfb7809df952"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "key": "gx_expansion_by_sairox_ed95_pc_47df15d0",
+   "name": "Brron",
+   "era": 1,
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_47df15d0.png",
+   "playable": true,
+   "boss_allowed": false,
+   "pack": "gx_expansion_by_sairox_ed95_d724cf352a15",
+   "cards": [
+    "Brron, Mad King of Dark World",
+    "Sillva, Warlord of Dark World",
+    "Goldd, Wu-Lord of Dark World",
+    "Dark World Lightning"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_d724cf352a15",
+    "gx_expansion_by_sairox_ed95_d724cf352a15",
+    "gx_expansion_by_sairox_ed95_aaef7fcd3c26",
+    "gx_expansion_by_sairox_ed95_ffdc70416dcc"
+   ],
+   "starting_relic": "returning_tide",
+   "loadout_name": "Dark World",
+   "loadouts": [],
+   "unlock": {
+    "metric": "five_banished",
+    "target": 1,
+    "description": "Win a duel with 5 or more banished cards"
+   }
+  }
+ ]
+}

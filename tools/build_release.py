@@ -2,6 +2,9 @@
 
   python tools/build_release.py --game 0.2.55            -> dist/YGO-Rogue-Mod-Studio-<studio>.zip, compat.json updated
 
+The standard mods (mods/, tools/build_mods.py) are built into dist/mods/ too and listed in compat.json beside the Studio
+release; they are attached to the same GitHub release and the launcher installs them.
+
 The Studio version is read from modloader/launcher.py (STUDIO_VERSION). Tests, caches and logs are left out.
 Then create the GitHub release tag v<studio> and upload the ZIP, and commit compat.json.
 """
@@ -61,18 +64,24 @@ def main():
     data = target.read_bytes()
     sha = hashlib.sha256(data).hexdigest()
     up.check_archive(data, sha)  # the updater must accept what we publish
+    sys.path.insert(0, str(REPO / 'tools'))
+    import build_mods
+    mods = build_mods.build_all()
     if a.no_compat:
         print(f'{target.relative_to(REPO)}  sha256 {sha}')
+        for m in mods:
+            print(f'dist/mods/{m["asset"]}  sha256 {m["sha256"]}')
         return
     compat_path = REPO / 'compat.json'
     compat = json.loads(compat_path.read_text(encoding='utf8')) if compat_path.is_file() else {'schema': 1, 'games': {}}
     for game in a.game:
-        compat['games'][game] = {'studio': version, 'asset': asset, 'sha256': sha}
+        compat['games'][game] = {'studio': version, 'asset': asset, 'sha256': sha, 'mods': mods}
     compat['games'] = dict(sorted(compat['games'].items(), key=lambda kv: up.version_key(kv[0])))
     compat_path.write_text(json.dumps(compat, indent=2) + '\n', encoding='utf8')
     print(f'{target.relative_to(REPO)}  {len(files)} files  {len(data) / 1024:.0f} KiB\nsha256 {sha}')
     print(f'compat.json: {", ".join(a.game)} -> {version}')
-    print(f'Next: create GitHub release v{version} and upload {asset}, then commit and push compat.json.')
+    print(f'Standard mods: {", ".join(m["id"] + " " + m["version"] for m in mods)}')
+    print(f'Next: create GitHub release v{version}; CI attaches {asset} and the mods. Commit and push compat.json.')
 
 
 if __name__ == '__main__':

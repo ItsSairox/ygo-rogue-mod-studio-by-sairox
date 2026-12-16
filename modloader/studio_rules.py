@@ -206,6 +206,29 @@ def card_eras(cid):
     try:return _card_eras.get(int(cid),{0})
     except (TypeError,ValueError):return {0}
 
+def installed_eras():
+    """Eras with duelists: the game's own (0) and those of the installed mods (mods/characters.json, which the game
+    merges before it loads relics; characters.json "era")."""
+    eras={0}
+    try:
+        import json,mod_hooks
+        if mod_hooks.enabled():
+            path=mod_hooks.ROOT/'mods/characters.json'
+            if path.exists():
+                for entry in json.loads(path.read_text(encoding='utf8')):
+                    for c in (entry.get('data') or {}).get('add',[]):
+                        try:eras.add(int(c.get('era') or 0))
+                        except (TypeError,ValueError):pass
+    except Exception:pass
+    return eras
+
+def era_missing(raw):
+    """relics.json "era": a relic for an era no installed mod adds is left out (Era Relics: the 5D's and ZEXAL parts
+    appear only with their mods)."""
+    try:era=int(raw.get('era')) if isinstance(raw,dict) and raw.get('era') is not None else None
+    except (TypeError,ValueError):return False
+    return era is not None and not (era in installed_eras() or (era==1 and len(installed_eras())>1))
+
 def era_parts(line):
     """[(key, era)] of a line's parts that some installed mod adds, oldest era first."""
     from content import ARTIFACTS
@@ -300,3 +323,14 @@ def relic_allowed(run,key):
     line,era=part
     if era<=run_era(run) or _owns(run,key) or _owns(run,line) or _owns(run,'time_traveler'):return False
     return all(_owns(run,k) for k,e in era_parts(line) if run_era(run)<e<era)
+
+def one_print_each(cards,count):
+    """The first `count` cards of a sorted stock with one print per card name (alternate artworks: campaign.print_identity)."""
+    import campaign as g
+    out,seen=[],set()
+    for c in cards:
+        key=g.print_identity(c['id'])
+        if key in seen:continue
+        seen.add(key);out.append(c)
+        if len(out)>=count:break
+    return out

@@ -1,0 +1,25 @@
+{
+ "format": 1,
+ "id": "gx_expansion_by_sairox_ed954222255b",
+ "name": "GX Expansion",
+ "version": "1.1.0",
+ "game": "0.2.55",
+ "requires": [],
+ "loadAfter": [],
+ "separateSave": true,
+ "defaultEra": 1,
+ "author": "Sairox",
+ "description": "Adding GX Era Cards, Characters, Opponents, Decks, etc. to the Game",
+ "changelog": [
+  {
+   "version": "1.1.0",
+   "date": "2026-12-16",
+   "notes": [
+    "GX duelists unlock in two lines: Jaden and Chazz after your first won run, then one after another.",
+    "New relics: Gemstone Gleam (Crystal Beasts) and the fused relic Ojama Clan (Ojama Gang + Tenacity of the Weak).",
+    "13 shop and duel reward categories for the GX archetypes.",
+    "Much smaller download: pictures of official cards come with the launcher instead of the mod."
+   ]
+  }
+ ]
+}
