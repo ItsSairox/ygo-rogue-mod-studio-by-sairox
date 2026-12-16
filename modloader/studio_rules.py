@@ -157,20 +157,34 @@ def relic_effects_lua(specs):
 # its duelist (characters.json "era"; the game's own duelists are era 0) and every earlier one. Opponents, the shop's
 # packs and single cards and the opponents' guaranteed packs of later eras stay locked.
 # In a standard run the era relics open them, one era at a time and in order (Andi: "dass die reihenfolge erzwungen ist"):
-#   Era Rift <Era> (era_rift_gx, era_rift_5ds, era_rift_zexal) opens that era's opponents,
-#   Time Machine <Era> (time_machine_*) opens that era's packs and single cards.
-# A part is offered only for an era after the run's, and only once the part of the era before it is owned. The run's
-# parts fuse into Era Rift / Time Machine (every era after the run's that is installed: the recipe is the run's, set by
-# era_recipes before the game fuses); Era Rift + Time Machine + Duelist's Catalogue fuse into Time Traveler, which also
-# lets Duelist's Catalogue sell character packs of later eras. A run of the last installed era has no era relics.
+#   Era Gate <Era> (era_gate_gx, era_gate_5ds, era_gate_zexal) opens that era's opponents, packs and single cards
+#   (Studio 0.7.1, Andi: one purchase instead of Era Rift + Time Machine, "das Ära-Tor").
+# A gate is offered only for an era after the run's, and only once the gate of the era before it is owned. The run's
+# gates fuse into Era Gate (every era after the run's that is installed: the recipe is the run's, set by era_recipes
+# before the game fuses); Era Gate + Duelist's Catalogue fuse into Time Traveler, which also lets Duelist's Catalogue
+# sell character packs of later eras. A run of the last installed era has no era relics.
+# Runs from 0.7.0: an owned Era Rift / Time Machine (or one of their parts) becomes the Era Gate (era_migrate).
 # An Era Journey (Era Mode, run "era_mode") moves through the eras itself and never offers them; tag runs are left alone.
-ERA_LINES=('era_rift','time_machine')
+ERA_LINES=('era_gate',)
 ERA_RELICS=ERA_LINES+('time_traveler',)
 PART_ERAS={'gx':1,'5ds':2,'zexal':3}
 _NO_RECIPE=('studio_no_era_left',)   # a recipe nothing fuses: the run has no later era
 
+OLD_ERA_RELICS={**{f'{l}_{s}':f'era_gate_{s}' for l in ('era_rift','time_machine') for s in PART_ERAS},'era_rift':'era_gate','time_machine':'era_gate'}
+
+def era_migrate(run):
+    """0.7.0 runs: Era Rift / Time Machine and their parts count as the Era Gate of the same era."""
+    arts=run.get('artifacts') if isinstance(run,dict) else None
+    if not isinstance(arts,list) or not any(a in OLD_ERA_RELICS for a in arts):return
+    out=[]
+    for a in arts:
+        a=OLD_ERA_RELICS.get(a,a)
+        if a not in out or a not in OLD_ERA_RELICS.values():out.append(a)
+    arts[:]=out
+
 def _owns(run,key):
     import relic_fusions
+    era_migrate(run)
     era_recipes(run)
     return relic_fusions.have(run.get('artifacts') or [],key)
 
@@ -243,15 +257,15 @@ def part_of(key):
     return None
 
 def era_open(run,era,line):
-    """Whether `era` is open in this run for `line` ('era_rift': opponents, 'time_machine': shop)."""
+    """Whether `era` is open in this run (opponents and shop alike since the Era Gate; `line` stays for callers)."""
     j=_journey_era(run)
     if j is not None:return era<=j
     if not _standard(run) or era<=run_era(run):return True
-    if _owns(run,line) or _owns(run,'time_traveler'):return True
-    return any(e==era and _owns(run,k) for k,e in era_parts(line))
+    if _owns(run,'era_gate') or _owns(run,'time_traveler'):return True
+    return any(e==era and _owns(run,k) for k,e in era_parts('era_gate'))
 
 def era_recipes(run):
-    """The run's recipes for Era Rift and Time Machine: their parts of every installed era after the run's."""
+    """The run's recipe for Era Gate: the gates of every installed era after the run's."""
     import relic_fusions
     from content import ARTIFACTS
     era=run_era(run) if isinstance(run,dict) else 0
@@ -268,11 +282,11 @@ def era_recipes(run):
 
 def era_opponents(run,ids):
     if not _standard(run):return ids
-    out=[i for i in ids if era_open(run,character_era(i),'era_rift')]
+    out=[i for i in ids if era_open(run,character_era(i),'era_gate')]
     return out or ids
 
 def _draft_ok(run,era):
-    return era<=run_era(run) or _owns(run,'time_traveler') if _standard(run) else era_open(run,era,'time_machine')
+    return era<=run_era(run) or _owns(run,'time_traveler') if _standard(run) else era_open(run,era,'era_gate')
 
 def era_pack_ok(run,pid):
     """A pack the shop may sell this run (the game's own top-ups too: ensure_shop_packs, restock)."""
@@ -284,7 +298,7 @@ def era_pack_ok(run,pid):
         if pid==(CHARACTERS[run.get('shop_pack_character',run.get('character',0))] or {}).get('pack'):return True
     except (IndexError,TypeError):pass
     era=pack_era(pid)
-    return _draft_ok(run,era) if p.get('draft_only') else era_open(run,era,'time_machine')
+    return _draft_ok(run,era) if p.get('draft_only') else era_open(run,era,'era_gate')
 
 def _era_packs(run,exclude,draft=False):
     from content import PACKS
@@ -302,8 +316,8 @@ def era_shop(run,items,rng):
         if kind=='pack' and iid in PACK_BY_ID and not era_pack_ok(run,iid):
             options=_era_packs(run,present,bool(PACK_BY_ID[iid].get('draft_only')))
             if options:item['id']=rng.choice(options);present.add(item['id'])
-        elif kind=='single' and not any(era_open(run,e,'time_machine') for e in card_eras(iid)):
-            options=sorted({int(c) for p in PACKS if not p.get('draft_only') and era_open(run,int(p.get('era') or 0),'time_machine')
+        elif kind=='single' and not any(era_open(run,e,'era_gate') for e in card_eras(iid)):
+            options=sorted({int(c) for p in PACKS if not p.get('draft_only') and era_open(run,int(p.get('era') or 0),'era_gate')
                             for c in list(p.get('common') or [])+list(p.get('rare') or []) if str(c).isdigit() and int(c) not in present})
             if options:item['id']=rng.choice(options);present.add(item['id'])
 
@@ -312,7 +326,7 @@ def era_routes(run,rng):
     if not _standard(run):return
     from content import PACK_BY_ID
     for reward in (run.get('route_rewards') or {}).values():
-        if isinstance(reward,dict) and reward.get('pack') in PACK_BY_ID and not era_open(run,pack_era(reward['pack']),'time_machine'):
+        if isinstance(reward,dict) and reward.get('pack') in PACK_BY_ID and not era_open(run,pack_era(reward['pack']),'era_gate'):
             options=_era_packs(run,set())
             if options:reward['pack']=rng.choice(options)
 

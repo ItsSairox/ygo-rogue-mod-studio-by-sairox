@@ -1,5 +1,12 @@
 # Changelog
 
+## Mod Studio 0.7.1 (YGO-Rogue 0.2.63)
+
+- Era relics (Era Relics 1.1.0): Era Rift and Time Machine became one relic per era. Era Gate GX, 5D's and ZEXAL (90 coins, offered as before: one era at a time and in order) open the era's opponents and its packs, single cards and guaranteed packs at once. A run's gates fuse into Era Gate, and Era Gate + Duelist's Catalogue fuse into Time Traveler. Runs from 0.7.0: an owned Era Rift, Time Machine or one of their parts counts as the Era Gate.
+- Era Mode 0.2.0: the Era Journey follows the installed mods. The Studio builds it in the game: 9 duels for every era with opponents from Duel Monsters on, without a gap, so a 5D's mod or a modder's own era extends it without a new Era Mode. A duelist's "era_name" (Mod Maker: "Name of the era") names a new era; the Maker lists the eras up to GO RUSH!!.
+- Release workflow: a commit already tested green on Windows is built and attached without a second full test.
+- Tested on Windows before release: a third test era built from GX duelists (27 duels, its own name), the Era Gates' order, fusions and old runs, and everything of 0.7.0.
+
 ## Mod Studio 0.7.0 (YGO-Rogue 0.2.63) and Launcher 1.3.0
 
 One release with everything since 0.6.0 (0.6.1 was never published on its own).

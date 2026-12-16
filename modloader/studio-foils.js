@@ -113,7 +113,7 @@ export function foilReport(state,content,screen,engine){
  if(!counts.divine)delete counts.divine;
  const packs=content?.packs||[],weighted=packs.filter(p=>p.rarity_draw_weights),withNonCommon=weighted.filter(p=>Object.values(p.rarities||{}).some(v=>['Rare','Super Rare','Ultra Rare','Secret Rare','Ultimate Rare','Ghost Rare'].includes(Array.isArray(v)?v[0]:v)));
  let css=false;try{css=getComputedStyle(document.documentElement).getPropertyValue('--studio-foil-protocol').trim()==='3'}catch{}
- return {studio:'0.7.0',screen,css,pythonProtocol:state?.studioFoilProtocol??null,runLoaded:!!run,hasPerCopyMetadata:!!run&&Object.hasOwn(run,'pool_foils'),counts,weightedPacks:weighted.length,weightedPacksWithNonCommon:withNonCommon.length,startingPackIds:run?.pack_ids||[],duelTracking:engine?.studioFoilObjects??null,trackedDuelCards:engine?.studioFoilMap?.size??null};
+ return {studio:'0.7.1',screen,css,pythonProtocol:state?.studioFoilProtocol??null,runLoaded:!!run,hasPerCopyMetadata:!!run&&Object.hasOwn(run,'pool_foils'),counts,weightedPacks:weighted.length,weightedPacksWithNonCommon:withNonCommon.length,startingPackIds:run?.pack_ids||[],duelTracking:engine?.studioFoilObjects??null,trackedDuelCards:engine?.studioFoilMap?.size??null};
 }
 export function foilCheckMarkup(state,content,screen,src,engine){
  const r=foilReport(state,content,screen,engine),n=values.slice(1).reduce((a,v)=>a+(r.counts[v]||0),0),shown=values.filter(v=>v in r.counts);

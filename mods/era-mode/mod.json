@@ -2,7 +2,7 @@
  "format": 1,
  "id": "era_mode_by_sairox",
  "name": "Era Mode",
- "version": "0.1.0",
+ "version": "0.2.0",
  "author": "Sairox",
  "description": "Era Journey: the Vagabund travels through the eras of Duel Monsters. Start with a Duel Monsters duelist, and after every 9 duels pick a duelist of the next era or keep your own.",
  "separateSave": true,
@@ -15,6 +15,13 @@
   "gx_expansion_by_sairox_ed954222255b"
  ],
  "changelog": [
+  {
+   "version": "0.2.0",
+   "date": "2026-12-16",
+   "notes": [
+    "The Era Journey follows the installed era mods (9 duels per era); mods can name their own era."
+   ]
+  },
   {
    "version": "0.1.0",
    "date": "2026-12-16",

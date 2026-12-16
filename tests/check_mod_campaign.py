@@ -91,7 +91,7 @@ try:
             int(int(metric.split(':')[1]) in p['won_as'])
 except Exception as e:
     failures.append(f'unlock rules cannot be read: {e}')
-# Eras in standard runs (Studio 0.7): a run plays its duelist's era and every earlier one; Era Rift, Time Machine and
+# Eras in standard runs (Studio 0.7): a run plays its duelist's era and every earlier one; Era Gate and
 # Time Traveler open the later ones.
 import random, relic_fusions, approved_relics, studio_rules
 eras_installed = sorted({int(c.get('era') or 0) for c in content.CHARACTERS})
@@ -127,49 +127,48 @@ if len(eras_installed) > 1:
         if seen['opponents'] != past: failures.append(f'standard run with {name}: opponents of eras {sorted(seen["opponents"])}, expected {sorted(past)}')
         if seen['packs'] - past or 0 not in seen['packs']: failures.append(f'standard run with {name}: shop packs of eras {sorted(seen["packs"])}')
         if not seen['singles'] & past: failures.append(f'standard run with {name}: no shop singles of eras {sorted(past)}')
-    if 'era_rift_gx' in content.ARTIFACTS:   # the Era Relics mod
-        # The parts: offered only for a later era, Era Rift GX opens the GX opponents, Time Machine GX its packs.
+    if 'era_gate_gx' in content.ARTIFACTS:   # the Era Relics mod
+        # The gates: offered only for a later era; Era Gate GX opens the GX opponents and its packs at once.
         yugi = campaign.new_run(0, rng); jaden = campaign.new_run(era1, rng)
-        for key in ('era_rift_gx', 'time_machine_gx'):
-            if not studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is not offered in a Duel Monsters run')
-            if studio_rules.relic_allowed(jaden, key): failures.append(f'{key} is offered in a GX run (no later era is installed)')
-        for key in ('era_rift', 'time_machine', 'time_traveler'):
+        if not studio_rules.relic_allowed(yugi, 'era_gate_gx'): failures.append('era_gate_gx is not offered in a Duel Monsters run')
+        if studio_rules.relic_allowed(jaden, 'era_gate_gx'): failures.append('era_gate_gx is offered in a GX run (no later era is installed)')
+        for key in ('era_gate', 'time_traveler'):
             if studio_rules.relic_allowed(yugi, key): failures.append(f'{key} is offered on its own (only by fusing)')
-        r, seen = play(0, ['era_rift_gx'], rolls=6)
-        report('Era Rift GX', seen)
-        if 'era_rift' not in r['artifacts']: failures.append(f'Era Rift GX did not become Era Rift in a run with only GX after it: {r["artifacts"]}')
-        if seen['opponents'] != {0, 1}: failures.append(f'Era Rift GX: opponents of eras {sorted(seen["opponents"])} only')
-        if seen['packs'] - {0}: failures.append('Era Rift GX opened the shop too')
-        if studio_rules.relic_allowed(r, 'era_rift_gx'): failures.append('Era Rift GX is offered again after Era Rift')
-        r, seen = play(0, ['time_machine_gx'], rolls=6)
-        report('Time Machine GX', seen)
-        if seen['packs'] != {0, 1}: failures.append(f'Time Machine GX: shop packs of eras {sorted(seen["packs"])} only')
-        if seen['opponents'] != {0}: failures.append('Time Machine GX opened the opponents too')
+        r, seen = play(0, ['era_gate_gx'], rolls=6)
+        report('Era Gate GX', seen)
+        if 'era_gate' not in r['artifacts']: failures.append(f'Era Gate GX did not become Era Gate in a run with only GX after it: {r["artifacts"]}')
+        if seen['opponents'] != {0, 1}: failures.append(f'Era Gate GX: opponents of eras {sorted(seen["opponents"])} only')
+        if seen['packs'] != {0, 1}: failures.append(f'Era Gate GX: shop packs of eras {sorted(seen["packs"])} only')
+        if studio_rules.relic_allowed(r, 'era_gate_gx'): failures.append('Era Gate GX is offered again after Era Gate')
+        # A 0.7.0 run with Era Rift GX / Time Machine counts as one with the Era Gate.
+        old = campaign.new_run(0, rng); old['artifacts'] += ['era_rift_gx', 'time_machine']
+        if not studio_rules.era_open(old, 1, 'era_gate') or 'era_gate' not in old['artifacts'] or {'era_rift_gx', 'time_machine'} & set(old['artifacts']):
+            failures.append(f'a 0.7.0 run with Era Rift GX and Time Machine did not get the Era Gate: {old["artifacts"]}')
         r, seen = play(0, ['duelist_catalogue'], rolls=8)
         report("Duelist's Catalogue", seen)
         if seen['draft'] != {0}: failures.append(f"Duelist's Catalogue in a Duel Monsters run sells character packs of eras {sorted(seen['draft'])}, expected only 0")
         r, seen = play(era1, ['duelist_catalogue'], rolls=8)
         report("Duelist's Catalogue (GX run)", seen)
         if 1 not in seen['draft'] or seen['draft'] - {0, 1}: failures.append(f"Duelist's Catalogue in a GX run: character packs of eras {sorted(seen['draft'])}")
-        r, seen = play(0, ['era_rift_gx', 'time_machine_gx', 'duelist_catalogue'], rolls=8)
+        r, seen = play(0, ['era_gate_gx', 'duelist_catalogue'], rolls=8)
         report('Time Traveler', seen)
-        if 'time_traveler' not in r['artifacts']: failures.append(f"Era Rift + Time Machine + Duelist's Catalogue did not fuse: {r['artifacts']}")
+        if 'time_traveler' not in r['artifacts']: failures.append(f"Era Gate + Duelist's Catalogue did not fuse: {r['artifacts']}")
         if not approved_relics.has(r, 'duelist_catalogue'): failures.append("Time Traveler does not carry Duelist's Catalogue")
         if seen['opponents'] != {0, 1} or seen['packs'] != {0, 1} or 1 not in seen['draft']: failures.append(f'Time Traveler: {era_report["Time Traveler"]}')
-        # The order with a later era installed too (a 5D's part, as the 5D's mod would add it): 5D's only after GX, and Era
-        # Rift then needs both.
+        # The order with a later era installed too (a 5D's gate, as the 5D's mod would add it): 5D's only after GX, and
+        # Era Gate then needs both.
         y = campaign.new_run(0, rng); after = campaign.new_run(0, rng)
-        content.ARTIFACTS['era_rift_5ds'] = ('Era Rift 5Ds', 60, 'test')   # only the era checks see it: no run starts meanwhile
+        content.ARTIFACTS['era_gate_5ds'] = ('Era Gate 5Ds', 90, 'test')   # only the era checks see it: no run starts meanwhile
         try:
-            if studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is offered before Era Rift GX')
-            y['artifacts'].append('era_rift_gx'); relic_fusions.fuse(y)
-            if 'era_rift' in y['artifacts']: failures.append('Era Rift fused from the GX part alone while 5Ds is installed')
-            if not studio_rules.relic_allowed(y, 'era_rift_5ds'): failures.append('Era Rift 5Ds is not offered after Era Rift GX')
-            y['artifacts'].append('era_rift_5ds'); relic_fusions.fuse(y)
-            if 'era_rift' not in y['artifacts']: failures.append(f'Era Rift GX + 5Ds did not fuse: {y["artifacts"]}')
-            if not studio_rules.relic_allowed(jaden, 'era_rift_5ds'): failures.append('a GX run does not start the chain at 5Ds')
+            if studio_rules.relic_allowed(y, 'era_gate_5ds'): failures.append('Era Gate 5Ds is offered before Era Gate GX')
+            y['artifacts'].append('era_gate_gx'); relic_fusions.fuse(y)
+            if 'era_gate' in y['artifacts']: failures.append('Era Gate fused from the GX gate alone while 5Ds is installed')
+            if not studio_rules.relic_allowed(y, 'era_gate_5ds'): failures.append('Era Gate 5Ds is not offered after Era Gate GX')
+            y['artifacts'].append('era_gate_5ds'); relic_fusions.fuse(y)
+            if 'era_gate' not in y['artifacts']: failures.append(f'Era Gate GX + 5Ds did not fuse: {y["artifacts"]}')
+            if not studio_rules.relic_allowed(jaden, 'era_gate_5ds'): failures.append('a GX run does not start the chain at 5Ds')
         finally:
-            content.ARTIFACTS.pop('era_rift_5ds', None)
+            content.ARTIFACTS.pop('era_gate_5ds', None)
             studio_rules.era_recipes(after)
 # What the game lists as mod problems in Python (relics, shop categories, rules...), and the mods' relics as built.
 import mod_hooks, shop_rewards
@@ -359,11 +358,11 @@ for e, ids in seen.items():
     check(any(era_of(i) == e for i in ids), f'era {e} never offers a duelist of its own era')
 # The era relics of standard runs are never offered in an Era Journey.
 import archetype_relics
-picked = archetype_relics.sample(['era_rift', 'time_machine', 'time_traveler', 'stone'], 4, r, rng)
-check(not set(picked) & {'era_rift', 'time_machine', 'time_traveler'}, f'an Era Journey offers {picked}')
-items = [dict(kind='artifact', id='time_machine', price=90, sold=False)]
+picked = archetype_relics.sample(['era_gate', 'era_gate_gx', 'time_traveler', 'stone'], 4, r, rng)
+check(not set(picked) & {'era_gate', 'era_gate_gx', 'time_traveler'}, f'an Era Journey offers {picked}')
+items = [dict(kind='artifact', id='era_gate', price=90, sold=False)]
 mod_shop_items.stock(r, items, rng)
-check(not items, 'Time Machine is sold in an Era Journey')
+check(not items, 'Era Gate is sold in an Era Journey')
 # A duelist of a later era cannot start the journey.
 jaden = next(i for i in content.PLAYABLE_IDS if era_of(i) == 1)
 bad = campaign.new_run(jaden, rng, mode='era-journey')

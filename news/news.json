@@ -1,6 +1,29 @@
 {
  "releases": [
   {
+   "version": "0.7.1",
+   "date": "2026-12-16",
+   "title": "Era Gates and an Era Mode that grows with your mods",
+   "blocks": [
+    {
+     "h": "Era Gate"
+    },
+    {
+     "p": "Era Rift and Time Machine became one relic per era: Era Gate GX (and later 5D's and ZEXAL) opens the era's opponents, packs and cards at once for 90 coins. Still one era at a time and in order. A run's gates fuse into Era Gate, and Era Gate + Duelist's Catalogue into Time Traveler. Runs in progress keep what they opened."
+    },
+    {
+     "media": "era-relics.png",
+     "caption": "The Era Relics mod"
+    },
+    {
+     "h": "Era Mode"
+    },
+    {
+     "p": "The Era Journey now follows your installed mods: every era a mod brings opponents for adds 9 duels, with no new Era Mode needed. Modders can name their own era in the Mod Maker."
+    }
+   ]
+  },
+  {
    "version": "0.7.0",
    "date": "2026-12-16",
    "title": "Eras, Era Mode and standard mods",

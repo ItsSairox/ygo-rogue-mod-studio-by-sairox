@@ -2,18 +2,17 @@
 
 A run plays the era of its duelist and every earlier one: the past always exists, the future only once you live it. A Yami Yugi run meets only Duel Monsters duelists. The era relics open later eras in standard runs, **one era at a time and in order**.
 
-## Two lines
+## Era Gates
 
-{{relic:era_rift_gx}} {{relic:time_machine_gx}}
+{{relic:era_gate_gx}}
 
-- **Era Rift** parts open the **opponents** of an era.
-- **Time Machine** parts open its **packs and single cards** in the shop and as guaranteed packs.
+Each **Era Gate** opens one era at once: its **opponents**, and its **packs and single cards** in the shop and as guaranteed packs.
 
-A part is only offered for an era after your run's, and only once you own the part of the era before it. The 5D's and ZEXAL parts appear with their mods.
+A gate is only offered for an era after your run's, and only once you own the gate of the era before it. The 5D's and ZEXAL gates appear with their mods.
 
 ## Fusions
 
-The parts of a run fuse into **Era Rift** and **Time Machine**. Then Era Rift, Time Machine and Duelist's Catalogue fuse into **Time Traveler**, which also lets Duelist's Catalogue sell character packs of later eras.
+The gates of a run fuse into **Era Gate**. Then Era Gate and Duelist's Catalogue fuse into **Time Traveler**, which also lets Duelist's Catalogue sell character packs of later eras.
 
 {{relic:time_traveler}}
 

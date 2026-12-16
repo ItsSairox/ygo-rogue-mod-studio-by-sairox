@@ -1,7 +1,7 @@
 /* Standalone guard: runs before the game module or its imports. No save/cache deletion. */
 (()=>{
  'use strict';
- const version='0.7.0',entry=document.currentScript?.dataset.entry;
+ const version='0.7.1',entry=document.currentScript?.dataset.entry;
  const startPath='/studio-start.html',gamePath='/studio-game-'+version+'.html';
  const report=document.getElementById('studio-launch-report'),button=document.getElementById('studio-launch');
  const lines=['Studio '+version,'Origin: '+location.origin];

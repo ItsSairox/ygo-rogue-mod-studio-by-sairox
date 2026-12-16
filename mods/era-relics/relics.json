@@ -1,84 +1,47 @@
 {
  "add": [
   {
-   "key": "era_rift_gx",
-   "name": "Era Rift GX",
+   "key": "era_gate_gx",
+   "name": "Era Gate GX",
    "era": 1,
-   "price": 60,
+   "price": 90,
    "tag": "other",
    "art": "Dimensional Fissure",
-   "description": "Opponents of the GX era can appear in this run. Only offered in runs of an earlier era, after the part of the era before."
+   "description": "Opponents, packs and single cards of the GX era can appear in this run (also as the opponents' guaranteed packs). Only offered in runs of an earlier era, after the gate of the era before."
   },
   {
-   "key": "time_machine_gx",
-   "name": "Time Machine GX",
-   "era": 1,
-   "price": 70,
-   "tag": "economy",
-   "art": "Time Machine",
-   "description": "Packs and single cards of the GX era can appear in the shop and as guaranteed packs. Only offered in runs of an earlier era, after the part of the era before."
-  },
-  {
-   "key": "era_rift_5ds",
-   "name": "Era Rift 5D's",
+   "key": "era_gate_5ds",
+   "name": "Era Gate 5D's",
    "era": 2,
-   "price": 60,
+   "price": 90,
    "tag": "other",
    "art": "Dimensional Fissure",
-   "description": "Opponents of the 5D's era can appear in this run. Only offered in runs of an earlier era, after the part of the era before."
+   "description": "Opponents, packs and single cards of the 5D's era can appear in this run (also as the opponents' guaranteed packs). Only offered in runs of an earlier era, after the gate of the era before."
   },
   {
-   "key": "time_machine_5ds",
-   "name": "Time Machine 5D's",
-   "era": 2,
-   "price": 70,
-   "tag": "economy",
-   "art": "Time Machine",
-   "description": "Packs and single cards of the 5D's era can appear in the shop and as guaranteed packs. Only offered in runs of an earlier era, after the part of the era before."
-  },
-  {
-   "key": "era_rift_zexal",
-   "name": "Era Rift ZEXAL",
+   "key": "era_gate_zexal",
+   "name": "Era Gate ZEXAL",
    "era": 3,
-   "price": 60,
+   "price": 90,
    "tag": "other",
    "art": "Dimensional Fissure",
-   "description": "Opponents of the ZEXAL era can appear in this run. Only offered in runs of an earlier era, after the part of the era before."
+   "description": "Opponents, packs and single cards of the ZEXAL era can appear in this run (also as the opponents' guaranteed packs). Only offered in runs of an earlier era, after the gate of the era before."
   },
   {
-   "key": "time_machine_zexal",
-   "name": "Time Machine ZEXAL",
-   "era": 3,
-   "price": 70,
-   "tag": "economy",
-   "art": "Time Machine",
-   "description": "Packs and single cards of the ZEXAL era can appear in the shop and as guaranteed packs. Only offered in runs of an earlier era, after the part of the era before."
-  },
-  {
-   "key": "era_rift",
-   "name": "Era Rift",
+   "key": "era_gate",
+   "name": "Era Gate",
    "era": 1,
    "price": 0,
    "tag": "other",
-   "art": "Time Wizard",
-   "description": "Opponents of every era can appear in this run."
-  },
-  {
-   "key": "time_machine",
-   "name": "Time Machine",
-   "era": 1,
-   "price": 0,
-   "tag": "economy",
    "art": "Time Machine",
-   "description": "Packs and single cards of every era can appear in the shop and as guaranteed packs."
+   "description": "Opponents, packs and single cards of every era can appear in this run."
   },
   {
    "key": "time_traveler",
    "name": "Time Traveler",
    "era": 1,
    "fused_from": [
-    "era_rift",
-    "time_machine",
+    "era_gate",
     "duelist_catalogue"
    ],
    "tag": "economy",

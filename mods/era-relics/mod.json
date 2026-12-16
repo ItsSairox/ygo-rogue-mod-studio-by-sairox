@@ -2,14 +2,23 @@
  "format": 1,
  "id": "era_relics_by_sairox",
  "name": "Era Relics",
- "version": "1.0.0",
+ "version": "1.1.0",
  "author": "Sairox",
- "description": "Relics that open later eras in standard runs: Era Rift (opponents), Time Machine (shop) and Time Traveler. One era at a time and in order; parts of eras that are not installed never appear. Turn the mod off to keep every run to its duelist's era and the earlier ones.",
+ "description": "Relics that open later eras in standard runs: one Era Gate per era (its opponents, packs and cards), one era at a time and in order, and Time Traveler. Gates of eras that are not installed never appear. Turn the mod off to keep every run to its duelist's era and the earlier ones.",
  "loadAfter": [
   "core_by_sairox",
   "gx_expansion_by_sairox_ed954222255b"
  ],
  "changelog": [
+  {
+   "version": "1.1.0",
+   "date": "2026-12-16",
+   "notes": [
+    "Era Rift and Time Machine became one relic per era: Era Gate GX, 5D's and ZEXAL (90 coins) open that era's opponents and its packs and cards at once.",
+    "A run's gates fuse into Era Gate; Era Gate + Duelist's Catalogue fuse into Time Traveler.",
+    "Runs in progress: an owned Era Rift or Time Machine (or one of their parts) counts as the Era Gate."
+   ]
+  },
   {
    "version": "1.0.0",
    "date": "2026-12-16",

@@ -15,7 +15,7 @@ import studio_wiki_patch as wiki_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.7.0"
+STUDIO_VERSION="0.7.1"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -139,7 +139,7 @@ def patch_campaign_bundle(raw):
  files['mod_shop_items.py']=replace_once(files['mod_shop_items.py'],"    import mod_hooks\n    if not mod_hooks.enabled():\n        return\n    shop = _load()","    import mod_hooks\n    from studio_rules import era_shop\n    era_shop(run, items, rng)\n    if not mod_hooks.enabled():\n        return\n    shop = _load()")
  files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"def sample(options,count,run,rng,favored=(),favor=1):\n remaining=list(options)","def sample(options,count,run,rng,favored=(),favor=1):\n from studio_rules import relic_allowed\n options=[k for k in options if relic_allowed(run,k)]\n remaining=list(options)")
  files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"def shop_sample(options,count,run,rng,favored=(),favor=1,prices=None,weighted_taken=0):\n remaining=list(options)","def shop_sample(options,count,run,rng,favored=(),favor=1,prices=None,weighted_taken=0):\n from studio_rules import relic_allowed\n options=[k for k in options if relic_allowed(run,k)]\n remaining=list(options)")
- # Era Rift and Time Machine fuse from the run's parts (studio_rules.era_recipes) before the game fuses or checks.
+ # Era Gate fuses from the run's gates (studio_rules.era_recipes) before the game fuses or checks.
  files['relic_fusions.py']=replace_once(files['relic_fusions.py'],' made=[]\n for key in ORDER:',' __import__(\'studio_rules\').era_recipes(run)\n made=[]\n for key in ORDER:')
  files['relic_fusions.py']=replace_once(files['relic_fusions.py'],' owned=run.get(\'artifacts\',[]);sets=[fused',' __import__(\'studio_rules\').era_recipes(run)\n owned=run.get(\'artifacts\',[]);sets=[fused')
  files['relic_fusions.py']=replace_once(files['relic_fusions.py'],"INCLUDES={'jar_of_greed':('dice_jar','cyber_jar','morphing_jar_2'),'grand_bazaar':('booster_shelf',)}","INCLUDES={'jar_of_greed':('dice_jar','cyber_jar','morphing_jar_2'),'grand_bazaar':('booster_shelf',),'time_traveler':('duelist_catalogue',)}")

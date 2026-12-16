@@ -7,7 +7,7 @@
 A pack's era is its "era" (the game's packs: 0); a card belongs to every era with a shop pack it is in."""
 import random
 
-ERA_RELICS = ('era_rift', 'time_machine', 'time_traveler')
+ERA_RELICS = ('era_gate', 'time_traveler', 'era_rift', 'time_machine')
 _card_eras = None
 
 
