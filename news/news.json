@@ -38,6 +38,16 @@
      "p": "The card preview in duels is now a 3D card: it tilts towards the pointer and the foil shine follows the angle. Performance Mode keeps the flat picture."
     },
     {
+     "h": "Mod Maker"
+    },
+    {
+     "li": [
+      "A new editor for mods in your browser, no code needed: boosters, duelists, relics, decks, achievements and more.",
+      "Custom cards with the game's own effects, including Fusion, Ritual, Synchro and Xyz Monsters.",
+      "Mods can build on other mods, and a guide in English and German is built in."
+     ]
+    },
+    {
      "h": "Launcher"
     },
     {
