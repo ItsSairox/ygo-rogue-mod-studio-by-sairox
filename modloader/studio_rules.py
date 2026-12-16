@@ -425,3 +425,20 @@ def era_journey(data):
             run_timeline._problem(f'Era Mode: the Era Journey could not follow the installed eras ({error}); it plays as built.')
         except Exception:pass
     return data
+
+
+def unlock_metric(metric):
+    """An unlock rule's metric as the game reads it: "won_as:<n>" always ends in a number. A mod duelist named by key
+    becomes its number in this start; an unknown key or a broken value becomes -1, which no run is won with."""
+    metric = str(metric or '')
+    if not metric.startswith('won_as:'):
+        return metric
+    ref = metric[7:]
+    if ref.lstrip('-').isdigit():
+        return metric
+    try:
+        import mod_hooks
+        cid = mod_hooks.CHARACTER_KEYS.get(ref)
+    except Exception:
+        cid = None
+    return 'won_as:%d' % (cid if isinstance(cid, int) else -1)

@@ -89,8 +89,21 @@ try:
         metric = str(content.PROGRESSION['unlocks'].get(str(i), {}).get('metric', ''))
         if metric.startswith('won_as:'):
             int(int(metric.split(':')[1]) in p['won_as'])
+    achievement_model.entries(p)
+    # A rule that still names a duelist by key, or one that is not installed, must not stop the campaign from
+    # loading (Andi 2026-12-16: "won_as:gx_expansion_by_sairox_ed95_..." in achievement_model.entries).
+    import mod_hooks
+    probe = next((str(i) for i in content.PLAYABLE_IDS[2:] if not content.PROGRESSION['unlocks'].get(str(i), {}).get('achievement')), None)
+    if probe:
+        saved = dict(content.PROGRESSION['unlocks'][probe])
+        for key in list(mod_hooks.CHARACTER_KEYS)[:1] + ['no_such_mod_duelist']:
+            content.PROGRESSION['unlocks'][probe] = dict(saved, metric='won_as:' + key, target=1)
+            achievement_model.entries(p)
+            m, _ = campaign.unlock_rule(int(probe))
+            int(m.split(':')[1])
+        content.PROGRESSION['unlocks'][probe] = saved
 except Exception as e:
-    failures.append(f'unlock rules cannot be read: {e}')
+    failures.append(f'unlock rules cannot be read: {e!r}')
 # Eras in standard runs (Studio 0.7): a run plays its duelist's era and every earlier one; Era Gate and
 # Time Traveler open the later ones.
 import random, relic_fusions, approved_relics, studio_rules

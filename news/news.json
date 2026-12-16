@@ -20,6 +20,12 @@
     },
     {
      "p": "The Era Journey now follows your installed mods: every era a mod brings opponents for adds 9 duels, with no new Era Mode needed. Modders can name their own era in the Mod Maker."
+    },
+    {
+     "h": "Fixes"
+    },
+    {
+     "p": "The campaign no longer stops loading when a duelist unlocks with a run won by a mod duelist. The launcher restarts by itself after an update and deletes its old exe."
     }
    ]
   },

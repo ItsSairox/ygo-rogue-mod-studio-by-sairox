@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.3.0'
+LAUNCHER_VERSION = '1.3.1'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -129,13 +129,52 @@ def load_updater(root):
 
 
 # ---- Launcher self-update -------------------------------------------------------------------------------------------
-def cleanup_old_exe():
-    old = APP.with_suffix('.old.exe')
-    if FROZEN and old.exists():
-        try:
-            old.unlink()
-        except OSError:
-            pass
+def old_exes(app=None):
+    """Leftovers of a self-update next to the launcher: "<name>.old.exe" (the replaced launcher) and "<name>.new.exe"
+    (a download that never took its place), also of a copy saved under another name ("YGO-Rogue-Launcher (1).exe")."""
+    app = Path(app or APP)
+    return sorted(p for p in app.parent.glob('*.exe')
+                  if p != app and (p.name.lower().endswith('.old.exe') or p.name.lower().endswith('.new.exe')))
+
+
+def cleanup_old_exe(app=None, tries=40, wait=0.5):
+    """Deletes the replaced launcher. Right after a self-update the old process may still be closing and Windows keeps
+    its exe locked, so this keeps trying for about 20 seconds in the background (Andi 2026-12-16: old launchers were
+    only renamed, never removed). Returns the thread, or None when there is nothing to do."""
+    if not (FROZEN or app):
+        return None
+    leftovers = old_exes(app)
+    if not leftovers:
+        return None
+
+    def work():
+        left = list(leftovers)
+        for _ in range(tries):
+            for path in list(left):
+                try:
+                    path.unlink()
+                    left.remove(path)
+                except FileNotFoundError:
+                    left.remove(path)
+                except OSError:
+                    pass
+            if not left:
+                return
+            time.sleep(wait)
+    thread = threading.Thread(target=work, daemon=True)
+    thread.start()
+    return thread
+
+
+def restart_launcher():
+    """Starts the updated launcher as a fresh process (PyInstaller: its own temp folder, not this one's)."""
+    env = dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT='1')
+    for key in ('_MEIPASS2', '_PYI_APPLICATION_HOME_DIR', '_PYI_ARCHIVE_FILE', '_PYI_PARENT_PROCESS_LEVEL'):
+        env.pop(key, None)
+    flags = 0
+    if os.name == 'nt':
+        flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    subprocess.Popen([str(APP)], cwd=str(APP.parent), env=env, close_fds=True, creationflags=flags)
 
 
 def self_update(up, compat, asset_url, log):
@@ -153,9 +192,14 @@ def self_update(up, compat, asset_url, log):
         raise up.UpdateError('Launcher download has the wrong checksum; kept the current launcher.')
     new = APP.with_suffix('.new.exe')
     new.write_bytes(data)
-    os.replace(APP, APP.with_suffix('.old.exe'))
+    old = APP.with_suffix('.old.exe')
+    try:
+        old.unlink()
+    except OSError:
+        pass
+    os.replace(APP, old)
     os.replace(new, APP)
-    log('Launcher updated. Please restart it.')
+    log('Launcher updated. Restarting ...')
     return True
 
 
@@ -485,6 +529,9 @@ class LauncherApp:
                 self.text['state'] = 'disabled'
             elif kind == 'status':
                 self.status.set(value)
+            elif kind == 'restart':
+                self.close()
+                return
             elif kind == 'progress':
                 fraction, text = value
                 self.progress['value'] = int(fraction * 1000)
@@ -610,7 +657,12 @@ class LauncherApp:
                 self.set_progress(1, 'Offline')
                 return
             if self_update(up, compat, asset_url, self.log):
-                self.events.put(('status', 'Launcher updated - please restart it.'))
+                # The new launcher starts and deletes this one's exe once this window has closed (cleanup_old_exe).
+                try:
+                    restart_launcher()
+                    self.events.put(('restart', None))
+                except OSError:
+                    self.events.put(('status', 'Launcher updated - please restart it.'))
                 return
             self.set_progress(0.05, 'Game version')
             game = self.game_updates(up, compat, game, self.phase(0.05, 0.6))

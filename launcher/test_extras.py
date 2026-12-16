@@ -137,5 +137,20 @@ class Versions(unittest.TestCase):
         self.assertEqual(versions.copy_own_mods(main, target, {'gx'}), [])
         self.assertEqual(versions.root_for(main, '0.2.63', '0.2.64'), main / 'versions/0.2.63')
 
+class OldLauncher(unittest.TestCase):
+    def test_leftovers_go_once_unlocked(self):
+        import ygo_launcher
+        tmp = Path(tempfile.mkdtemp())
+        app = tmp / 'YGO-Rogue-Launcher.exe'
+        keep = [app, tmp / 'Other-Tool.exe']
+        gone = [tmp / 'YGO-Rogue-Launcher.old.exe', tmp / 'YGO-Rogue-Launcher (1).old.exe', tmp / 'YGO-Rogue-Launcher.new.exe']
+        for p in keep + gone:
+            p.write_bytes(b'x')
+        self.assertEqual(ygo_launcher.old_exes(app), sorted(gone))
+        ygo_launcher.cleanup_old_exe(app, tries=5, wait=0.01).join(5)
+        self.assertEqual(sorted(p.name for p in tmp.iterdir()), sorted(p.name for p in keep))
+        self.assertIsNone(ygo_launcher.cleanup_old_exe(app))
+
+
 if __name__ == '__main__':
     unittest.main()

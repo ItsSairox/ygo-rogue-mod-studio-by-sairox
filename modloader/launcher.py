@@ -284,6 +284,10 @@ def patch_campaign_bundle(raw):
  old="  elif item['kind']=='pack':obtained=random_cards.open_pack(run,rng) if item['id']==random_cards.RANDOM_PACK else open_pack(item['id'],rng)\n"
  src=replace_once(src,old,old+"  if item['kind']=='pack':obtained=__import__('studio_admin').pack_cards(run,item,obtained)\n")
  src=replace_once(src,"  run['pool']+=obtained;run['purchased']","  if item['kind']=='pack':__import__('studio_admin').bought(run,item,len(run['pool']),obtained)\n  run['pool']+=obtained;run['purchased']")
+ # Studio 0.7.1: every reader of an unlock rule (end of run, achievements, character progression) gets "won_as:<n>"
+ # with a number, even when a rule still names a mod duelist by key, or one that is not installed (-1: never met).
+ # Andi 2026-12-16: "won_as:gx_expansion_by_sairox_ed95_..." stopped the campaign from loading.
+ src=replace_once(src,"  rule=PROGRESSION['unlocks'][str(i)]\n  return rule['metric'],rule['target']","  rule=PROGRESSION['unlocks'][str(i)]\n  return __import__('studio_rules').unlock_metric(rule['metric']),rule['target']")
  files['campaign_expansion.py']=src
  return json.dumps(files,ensure_ascii=False)
 
