@@ -128,6 +128,16 @@ Your mod can use the cards, duelists, decks, boosters and relics of other mods w
 When your mod is played, the game loads the needed mods first and tells the player if one is missing. **Check** also
 tells you when an entry you use is in an installed mod you did not tick yet.
 
+## Wiki pages
+
+The game has a wiki (main menu › Wiki). It makes pages for your mod by itself: duelists with their unlock, boosters with their cards and odds, relics with their fusions, and the booster finder. Under **Wiki pages** you add your own pages on top: an overview, a guide to your duelists, anything players should know.
+
+- Write in Markdown: `## Heading`, `**bold**`, `*italic*`, lists, `> note` and tables.
+- **Picture or video…** uploads PNG, JPEG, WebP, GIF, WebM or MP4 files into the mod (up to 40 MB each), so the wiki works offline. Videos play muted in a loop, like GIFs. WebM keeps them small.
+- **Cards**, **Booster**, **Duelist** and **Relic** put clickable tiles into the page.
+- Pick a language to write the same page in German, French and more. Players see their language, else English.
+- **Use as cover** puts a picture on your mod's tile in the wiki. The **summary** is the line under it.
+
 ## Check and export
 
 - **Check** (top right) or the page **Check & export** lists every problem with a sentence that says how to fix it.

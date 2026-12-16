@@ -119,6 +119,20 @@ def main(argv=None):
             page.reload()
             open_game(page, url)
             check_loaded(page, a.mod_id, 'first start')
+            # The in-game wiki (Studio 0.7): index from the running game, the booster finder, the page itself.
+            wiki = page.evaluate("""(async()=>{const t=window.shadowTest;const d=await t.command('studio-wiki',null);
+                const neos=Object.keys(d.packs.find(p=>Object.keys(p.cards).includes('89943723'))?.cards||{}).length;
+                const f=await t.command('studio-wiki-card',{id:89943723});
+                return {packs:d.packs.length,duelists:d.characters.filter(c=>c.playable).length,relics:d.relics.length,eras:d.eras.length,neos,finder:f.packs.length}})()""")
+            print('[first start] wiki:', wiki, flush=True)
+            assert wiki['packs'] > 100 and wiki['eras'] >= 2 and wiki['finder'] > 0, f'the wiki index is incomplete: {wiki}'
+            page.evaluate("""(async()=>{const m=await import('/studio-wiki.js');m.studioWikiOpen('finder');document.querySelector('[data-menu-title="Wiki"]').click()})()""")
+            page.wait_for_timeout(1500)
+            page.evaluate("""document.querySelector('[data-menu-title="Wiki"]')?.click()""")
+            page.wait_for_selector('.wiki-layout', timeout=120000)
+            page.wait_for_selector('.wiki-nav [data-wiki-go="mod"]', timeout=60000)
+            page.screenshot(path=str(a.shots / '0-wiki.png'))
+            page.evaluate("window.shadowTest&&document.querySelector('[data-do=\"title\"]')?.click()")
             unlock(page, a.character)
             run = page.evaluate(f'''(async()=>{{const t=window.shadowTest;await t.command("new",{{character:{a.character},level:0,variant:0,slot:1,replace:true}});
                 await t.command("auto");const r=t.state().run;return {{character:r.character,packs:r.pack_ids,routes:r.routes}}}})()''')

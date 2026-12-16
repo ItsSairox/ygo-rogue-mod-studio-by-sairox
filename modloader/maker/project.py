@@ -156,6 +156,11 @@ class Maker:
         self._need()
         m = self.ws.manifest
         counts = {k: len(self._own_rows(k)) for k in schema.KINDS}
+        try:
+            from maker import wiki
+            counts['wiki'] = len(wiki.listing(self.ws.project)['pages'])
+        except Exception:
+            pass
         return dict(manifest=m, folder=self.ws.project.name, counts=counts, problem=self.ws.problem)
 
     def save_manifest(self, form):
@@ -926,6 +931,56 @@ class Maker:
             if res.get('problem'):
                 out.append(f'{name}: {res["problem"]}.')
         return out
+
+    # ---- wiki pages (maker/wiki.py: wiki/<page>.md, wiki/media/, wiki/wiki.json) -----------------------------------
+    def _wiki(self, fn, *args):
+        from maker import wiki
+        with self.lock:
+            self._need()
+            try:
+                out = fn(self.ws.project, *args)
+            except wiki.WikiProblem as e:
+                raise Problem(str(e))
+            return out
+
+    def wiki_list(self):
+        from maker import wiki
+        return self._wiki(wiki.listing)
+
+    def wiki_read(self, slug, lang):
+        from maker import wiki
+        return {'text': self._wiki(wiki.read, slug, lang)}
+
+    def wiki_save(self, slug, lang, text):
+        from maker import wiki
+        self._wiki(wiki.save, slug, lang, text)
+        return self.wiki_list()
+
+    def wiki_delete(self, slug):
+        from maker import wiki
+        self._wiki(wiki.delete, slug)
+        return self.wiki_list()
+
+    def wiki_meta(self, value):
+        from maker import wiki
+        self._wiki(wiki.save_meta, value if isinstance(value, dict) else {})
+        return self.wiki_list()
+
+    def wiki_add_media(self, name, path):
+        from maker import wiki
+        if path.stat().st_size > wiki.MAX_MEDIA:
+            raise Problem('This file is larger than 40 MB. Shorten the video or make it smaller (WebM is best).')
+        return {'path': self._wiki(wiki.add_media, name, path.read_bytes())}
+
+    def wiki_media(self, rel):
+        from maker import wiki
+        p, ctype = self._wiki(wiki.media_file, rel)
+        return p.read_bytes(), ctype
+
+    def wiki_delete_media(self, rel):
+        from maker import wiki
+        self._wiki(wiki.delete_media, rel)
+        return self.wiki_list()
 
     # ---- documents (parts of a bigger file) ------------------------------------------------------------------------
     def document(self, name):
