@@ -88,6 +88,11 @@ def make_everything(m):
     # A deck and a duelist that is playable and an opponent, with a loadout and unlocks.
     main = [c['id'] for c in cards[:14] for _ in range(3)][:40]
     made['decks'] = m.save('decks', dict(key=m.blank('decks')['key'], name='Test Deck', sections=dict(main=main, extra=[], side=[]), ai_profile='native'))
+    ydk = '#created by test\n#main\n' + '\n'.join(map(str, main)) + '\n99999999\n#extra\n!side\n' + str(next(i for i in m.ws.cards if i not in main)) + '\n'
+    got = m.import_deck('Test_Ydk_Deck.ydk', ydk.encode())
+    check(got['main'] == len(main) and got['side'] == 1 and got['missing'] == [99999999] and got['name'] == 'Test Ydk Deck',
+          'a .ydk file becomes a deck, unknown cards are reported')
+    m.delete('decks', got['key'])
     c = m.blank('characters')
     sprite = m.upload_image('characters', 'sprite', c['key'], png(300, 400))
     other = next(x for x in m.ws.characters.values() if x.get('key') and x.get('playable', True))

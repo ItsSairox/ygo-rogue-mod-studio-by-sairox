@@ -145,16 +145,33 @@ async function listPage(kind) {
         h('button', { class: 'ghost small danger', onclick: async e => {
           e.stopPropagation();
           if (!await ask('Delete', `Delete "${r.name}"? This cannot be undone.`, 'Delete')) return;
-          try { await del(`record/${kind}/${encodeURIComponent(r.key)}`); toast('Deleted.'); await refresh(); listPage(kind); } catch (er) { toast(er.message, 'error'); }
+          try { await del(`record/${kind}/${encodeURIComponent(r.key)}`); toast('Deleted.'); await refresh(); if (location.hash.replace(/^#\/?/, '') === kind) listPage(kind); } catch (er) { toast(er.message, 'error'); }
         } }, 'Delete')))));
   };
   const actions = h('div', { class: 'row' }, q, era,
     kind !== 'cards' ? h('button', { class: 'primary', onclick: () => go(`${kind}/new`) }, `+ New ${k.one.toLowerCase()}`) : null,
-    kind === 'decks' ? h('span', { class: 'muted' }, 'Import .ydk files: Advanced › Files, or build them here.') : null);
+    kind === 'decks' ? ydkButton() : null);
   main.replaceChildren(h('h1', {}, k.label), help(k.help), actions,
     h('table', { class: 'table' }, h('thead', {}, h('tr', {}, kind !== 'decks' ? h('th', {}) : null, k.columns.map(([, l]) => h('th', {}, l)), h('th', {}))), body));
   draw();
   if (!rows.length) main.append(h('p', { class: 'muted' }, `No ${k.label.toLowerCase()} yet.`));
+}
+
+function ydkButton() {
+  const file = h('input', { type: 'file', accept: '.ydk,.txt', multiple: true, hidden: true, onchange: async () => {
+    let last = null;
+    for (const f of file.files) {
+      try {
+        const r = await upload('import-deck?name=' + encodeURIComponent(f.name), f);
+        last = r;
+        toast(`${r.name}: ${r.main} main, ${r.extra} extra, ${r.side} side cards.` + (r.missing.length ? ` Not in the game or this mod (left out): ${r.missing.join(', ')}` : ''), r.missing.length ? 'error' : undefined);
+      } catch (e) { toast(f.name + ': ' + e.message, 'error'); }
+    }
+    file.value = '';
+    await refresh();
+    if (last) go('decks/' + encodeURIComponent(last.key)); else if (location.hash === '#/decks') listPage('decks');
+  } });
+  return h('span', {}, file, h('button', { onclick: () => file.click(), title: 'Deck files from EDOPro, YGOPro or Dueling Nexus' }, 'Import .ydk…'));
 }
 
 // ---- one entry ---------------------------------------------------------------------------------------------------
@@ -225,7 +242,7 @@ async function cardsPage() {
             if (j.state === 'failed') return toast(j.text, 'error');
             const r = j.report || {};
             status.textContent = `Added ${r.added ?? 0}, already there ${r.duplicates ?? 0}, not found ${r.unresolved ?? 0}, not supported ${r.unsupported ?? 0}.` + (j.unresolved?.length ? ' Not found: ' + j.unresolved.map(x => x.entry || x).join(', ') : '');
-            await refresh(); cardsPage();
+            await refresh(); if (location.hash === '#/cards') cardsPage();
           };
           poll();
         } catch (e) { toast(e.message, 'error'); }

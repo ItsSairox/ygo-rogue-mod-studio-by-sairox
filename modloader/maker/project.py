@@ -351,7 +351,10 @@ class Maker:
                 n.safe_name(key + '.ydk')
                 secs = form.get('sections') or {}
                 sections = {s: [int(x) for x in secs.get(s, [])] for s in ('main', 'extra', 'side')}
-                self.ws.save_deck(key, str(form.get('name', '')), sections)
+                try:
+                    self.ws.save_deck(key, str(form.get('name', '')), sections)
+                except ValueError as e:
+                    raise Problem(str(e))
                 sf.set_deck_profile(self.ws, key, form.get('ai_profile') or 'native')
                 return key
             idf = schema.KINDS[kind]['id']
@@ -576,6 +579,32 @@ class Maker:
                 raise Problem('Fix these first:\n' + '\n'.join(p['text'] for p in problems[:30]))
             target = self.ws.export()
             return dict(path=str(target), size=target.stat().st_size, name=target.name)
+
+    def import_deck(self, filename, data):
+        """Makes a deck from a .ydk file (EDOPro, YGOPro, Dueling Nexus, ...). Cards the game does not know are left out."""
+        if len(data) > 1024 * 1024:
+            raise Problem('This is not a .ydk deck file.')
+        text = data.decode('utf-8-sig', errors='replace')
+        sections, part, missing = {'main': [], 'extra': [], 'side': []}, 'main', []
+        known = {int(i) for i in self.ws.cards}
+        for line in text.splitlines():
+            line = line.strip()
+            if line.lower() in ('#main', '#extra', '!side'):
+                part = line.lower().strip('#!')
+            elif re.fullmatch(r'\d{1,10}', line):
+                cid = int(line)
+                if cid not in known:
+                    missing.append(cid)
+                    continue
+                t = int(self.ws.cards[cid].get('data', {}).get('type', 0) or 0) if cid in self.ws.cards else 0
+                extra = bool(t & (0x40 | 0x2000 | 0x800000))  # Fusion, Synchro, Xyz
+                sections['extra' if part == 'main' and extra else 'main' if part == 'extra' and not extra else part].append(cid)
+        if not any(sections.values()):
+            raise Problem('No known cards in this file. Is it a .ydk deck? Import missing cards under Cards first.')
+        name = re.sub(r'[_]+', ' ', Path(filename).stem).strip()[:60] or 'Imported deck'
+        key = self.save('decks', dict(name=name, sections=sections, ai_profile='native'))
+        return dict(key=key, name=name, main=len(sections['main']), extra=len(sections['extra']), side=len(sections['side']),
+                    missing=sorted(set(missing)))
 
     # ---- documents (parts of a bigger file) ------------------------------------------------------------------------
     def document(self, name):

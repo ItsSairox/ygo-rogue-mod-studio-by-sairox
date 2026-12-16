@@ -178,6 +178,21 @@ def main():
             page.wait_for_function(f'document.getElementById("toast").textContent.includes("Deleted")', timeout=30000)
             check(len(api('list/characters')) == count, 'deleting the copy removes it again')
 
+            # A .ydk deck file imported on the decks page.
+            page.evaluate('location.hash = "#/decks"')
+            page.wait_for_selector('text=Import .ydk')
+            some = [c[0] for c in api('catalog')['cards'][:40]]  # Extra Deck monsters among them move to the Extra Deck
+            clear_toast()
+            page.set_input_files('#main input[type=file]', files=[{'name': 'Browser_Test.ydk', 'mimeType': 'text/plain',
+                                                                  'buffer': ('#main\n' + '\n'.join(map(str, some)) + '\n').encode()}])
+            text = toast_text()
+            nums = [int(x) for x in re.findall(r'(\d+) (?:main|extra|side)', text)]
+            check(sum(nums) == 40, 'importing a .ydk deck on the decks page works: ' + text)
+            page.wait_for_function('/#\\/decks\\/./.test(location.hash)', timeout=30000)
+            main_ok('imported deck')
+            deck_key = page.evaluate('decodeURIComponent(location.hash.split("/")[2])')
+            urllib.request.urlopen(urllib.request.Request(url.split('#')[0] + 'api/record/decks/' + deck_key, method='DELETE', headers={'X-Maker-Token': token}), timeout=60)
+
             # Check and export.
             page.evaluate('location.hash = "#/check"')
             main_ok('check')
