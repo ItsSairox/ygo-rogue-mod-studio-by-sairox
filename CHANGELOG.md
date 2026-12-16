@@ -1,9 +1,5 @@
 # Changelog
 
-## Launcher 1.0.1
-
-- The launcher exe has its own icon (Explorer, taskbar and title bar).
-
 ## Mod Studio 0.5.0 (YGO-Rogue 0.2.62)
 
 - Alpha: all online features are off. The launcher only lets the game talk to itself (rooms, Tag/Draft, cloud saves, stats, replays and mod downloads are blocked by the browser). Online play comes back once the server question is settled.
