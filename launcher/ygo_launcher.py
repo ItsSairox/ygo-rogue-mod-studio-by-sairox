@@ -94,6 +94,22 @@ def game_root():
     return None
 
 
+def stop_tree(proc):
+    """Stops a process and its children. The one-file exe starts a second process that runs the Python code (and holds
+    the game's port 4187); terminate() alone stopped only the first, so the next Play found the port taken."""
+    if proc is None or proc.poll() is not None:
+        return
+    if os.name == 'nt':
+        subprocess.run(['taskkill', '/PID', str(proc.pid), '/T', '/F'], capture_output=True,
+                       creationflags=subprocess.CREATE_NO_WINDOW)
+    else:
+        proc.terminate()
+    try:
+        proc.wait(15)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
 def python_cmd():
     """How to start a Studio script: the exe itself when frozen, else this Python."""
     return [sys.executable] if FROZEN else [sys.executable, '-B']
@@ -409,7 +425,7 @@ class LauncherApp:
             self.offer_install()
             return
         if self.game_proc and self.game_proc.poll() is None:
-            self.game_proc.terminate()
+            stop_tree(self.game_proc)
             return
         if self.base_server:
             self.base_server.shutdown()
@@ -456,7 +472,7 @@ class LauncherApp:
 
     def close(self):
         if self.game_proc and self.game_proc.poll() is None:
-            self.game_proc.terminate()
+            stop_tree(self.game_proc)
         if self.base_server:
             self.base_server.shutdown()
         self.win.destroy()

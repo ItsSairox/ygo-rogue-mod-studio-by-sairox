@@ -35,11 +35,10 @@ def start_server(python, game, log):
 
 
 def stop_server(proc):
-    proc.terminate()
-    try:
-        proc.wait(20)
-    except subprocess.TimeoutExpired:
-        proc.kill()
+    # The same way the launcher's "Stop game" does it (a one-file exe runs Python in a child process).
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'launcher'))
+    from ygo_launcher import stop_tree
+    stop_tree(proc)
 
 
 def open_game(page, url):
