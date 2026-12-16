@@ -1,0 +1,227 @@
+"""Mod Maker checks against a real game folder and a real mod (the GX mod in tests/fixtures).
+
+  python -B modloader/maker/test_maker.py --game <game folder> --mod tests/fixtures/<mod>.ygomod
+
+1. The mod opens and every entry saves unchanged (boosters, duelists, relics, and every other kind it has).
+2. One new entry of every kind is made the way the forms make it, and passes the checks.
+3. Wrong entries get a message for the person, not a crash.
+4. The export is a mod the game's own format check accepts.
+5. The server only answers its own page with the right token.
+The project the test makes is deleted at the end; a project of the same mod already in the game folder stops the test.
+"""
+import argparse, copy, io, json, shutil, subprocess, sys, tempfile, threading, urllib.request, urllib.error, zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from maker.project import Maker, Problem  # noqa: E402
+from maker import schema, server  # noqa: E402
+import native as n  # noqa: E402
+
+FAILS = []
+
+
+def check(ok, text):
+    print(('ok   ' if ok else 'FAIL ') + text, flush=True)
+    if not ok:
+        FAILS.append(text)
+
+
+def expect_problem(fn, words, text):
+    try:
+        fn()
+    except Problem as e:
+        return check(words.lower() in str(e).lower(), f'{text}: "{str(e)[:120]}"')
+    except Exception as e:  # anything else is a crash the person would see as "Something went wrong"
+        return check(False, f'{text}: crashed with {e.__class__.__name__}: {e}')
+    check(False, text + ': no message')
+
+
+def png(w=64, h=64, color=(200, 40, 40, 255)):
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new('RGBA', (w, h), color).save(buf, 'PNG')
+    return buf.getvalue()
+
+
+def roundtrip(m):
+    root = m.ws.project
+    for kind, k in schema.KINDS.items():
+        if kind in ('decks', 'cards') or not (root / k['file']).is_file():
+            continue
+        before = (root / k['file']).read_text(encoding='utf8')
+        rows = m._own_rows(kind)
+        for r in rows:
+            form = json.loads(json.dumps(m.get(kind, r[k['id']])))
+            m.save(kind, form)
+        after = (root / k['file']).read_text(encoding='utf8')
+        check(json.loads(before) == json.loads(after), f'{kind}: {len(rows)} entries open and save unchanged')
+    # Decks keep their cards and names.
+    decks = m.list('decks')[:25]
+    before = {d['key']: m.get('decks', d['key']) for d in decks}
+    for key, d in before.items():
+        m.save('decks', copy.deepcopy(d))
+    check(all(m.get('decks', k) == v for k, v in before.items()), f'decks: {len(decks)} open and save unchanged')
+
+
+def make_everything(m):
+    cards = [c for c in m.ws.cards.values() if 'Monster' in c.get('type', '') and not int(c.get('data', {}).get('type', 0)) & (0x40 | 0x2000 | 0x800000)]
+    spells = [c for c in m.ws.cards.values() if 'Spell' in c.get('type', '')]
+    ids = [c['id'] for c in cards[:12]]
+    made = {}
+    # A booster with a picture.
+    p = m.blank('packs')
+    p.update(name='Test Booster', cards=[dict(id=i, rarity=['Common', 'Rare', 'Super Rare', 'Ultra Rare'][j % 4], weight=1 if j % 3 else 0.5) for j, i in enumerate(ids)])
+    p['image'] = m.upload_image('packs', 'image', p['id'], png(200, 300))
+    made['packs'] = m.save('packs', p)
+    rec = next(r for r in m._own_rows('packs') if r['id'] == made['packs'])
+    check(len(rec['common']) == 3 and len(rec['rare']) == 9 and rec['rarities'][str(ids[1])] == ['Rare'], 'booster: cards split into common and rare lists with their rarities')
+    check(rec['slot_weights'] and rec['foil_weights'] and (m.ws.project / rec['image']).is_file(), 'booster: slot and foil odds and the picture are saved')
+    # A relic with an effect, an archetype effect and a fusion.
+    r = m.blank('relics')
+    r.update(name='Test Relic', art=cards[0]['name'], blocks=[{'when': {'k': 'duel_start'}, 'if': [], 'do': [{'k': 'gain_lp', 'n': 500}]}],
+             studio_effects=[{'kind': 'archetype_atk', 'amount': 200, 'filter': '0xf'}])
+    made['relics'] = m.save('relics', r)
+    f = m.blank('relics')
+    f.update(name='Test Fusion', fused_from=[made['relics'], 'mage'])
+    made['fusion'] = m.save('relics', f)
+    # A deck and a duelist that is playable and an opponent, with a loadout and unlocks.
+    main = [c['id'] for c in cards[:14] for _ in range(3)][:40]
+    made['decks'] = m.save('decks', dict(key=m.blank('decks')['key'], name='Test Deck', sections=dict(main=main, extra=[], side=[]), ai_profile='native'))
+    c = m.blank('characters')
+    sprite = m.upload_image('characters', 'sprite', c['key'], png(300, 400))
+    other = next(x for x in m.ws.characters.values() if x.get('key') and x.get('playable', True))
+    c.update(name='Test Duelist', sprite=sprite, pack=made['packs'], cards=[cards[0]['name']], starting_relic=made['relics'],
+             starting_packs=[made['packs'], 'character', made['packs'], made['packs']],
+             unlock={'metric': 'won_as:' + other['key'], 'target': 1, 'description': 'Win a run with ' + other['name']},
+             opponent=[[made['decks']], [made['decks']], [made['decks']]],
+             loadouts=[{'name': 'Second', 'unlock_level': 1, 'cards': [cards[1]['name']], 'starting_relic': 'random'},
+                       {'name': 'Third', 'unlock': {'metric': 'clutch_boss', 'target': 1, 'description': 'Beat a boss with 500 LP or less left'}}])
+    made['characters'] = m.save('characters', c)
+    rec = next(x for x in m._own_rows('characters') if x['key'] == made['characters'])
+    check(rec['opponent']['decks'] == [made['decks']] * 3 and rec['opponent']['deck_alternatives'] == [[made['decks']]] * 3, 'duelist: opponent tiers are saved as decks and deck_alternatives')
+    check(rec['unlock']['metric'] == 'won_as:' + other['key'] and len(rec['loadouts']) == 2, 'duelist: unlock by a fixed duelist key and two loadouts are saved')
+    # The rest of the kinds.
+    a = m.blank('achievements'); a.update(name='Test Achievement', metric='victories', target=3, description='Win 3 runs')
+    made['achievements'] = m.save('achievements', a)
+    cu = m.blank('curses'); cu.update(name='Test Curse', blocks=[{'when': {'k': 'standby', 'whose': 'you'}, 'do': [{'k': 'lose_lp', 'n': 300}]}])
+    made['curses'] = m.save('curses', cu)
+    sd = m.blank('starter_decks'); sd.update(name='Test Starter', cards=main)
+    made['starter_decks'] = m.save('starter_decks', sd)
+    sl = m.blank('sleeves'); sl.update(name='Test Sleeve', tier='gold', rule={'metric': 'achievement:' + made['achievements']})
+    sl['image'] = m.upload_image('sleeves', 'image', sl['id'], png(400, 580))
+    made['sleeves'] = m.save('sleeves', sl)
+    si = m.blank('shop_items'); si.update(name='Test Tent', text='Gain 1000 LP.', gives={'lp': 1000}, limit=2)
+    made['shop_items'] = m.save('shop_items', si)
+    m.save_document('shop_categories', {**m.document('shop_categories'), 'test_cat': {'name': 'Test Category', 'add_cards': ids[:5], 'only_cards': True, 'add_relics': [made['relics']]}, 'Dragon': {'add_relics': [made['relics']]}})
+    m.save_document('relic_weights', {**m.document('relic_weights'), made['relics']: {'weight': 2, 'deck': False}})
+    m.save_document('lines', {**m.document('lines'), made['characters']: {'start': ['Let us duel!'], 'win': ['Too easy.']}})
+    for kind in ('achievements', 'curses', 'starter_decks', 'sleeves', 'shop_items'):
+        check(any(str(x[schema.KINDS[kind]['id']]) == made[kind] for x in m._own_rows(kind)), f'{kind}: a new entry is saved')
+    problems = [p for p in m.validate() if 'Test' in p['text']]
+    check(not problems, 'new entries pass the checks' + (': ' + '; '.join(p['text'] for p in problems) if problems else ''))
+    return made, ids
+
+
+def wrong_entries(m, made, ids):
+    p = m.blank('packs'); p.update(name='Too small', cards=[dict(id=i, rarity='Common', weight=1) for i in ids[:4]])
+    expect_problem(lambda: m.save('packs', p), 'nine different cards', 'a booster with 4 cards is refused')
+    p = m.blank('packs'); p.update(name='Bad odds', cards=[dict(id=i, rarity='Common', weight=1) for i in ids[:10]], slot_weights=[{'Common': 0}] * 9)
+    expect_problem(lambda: m.save('packs', p), 'slot', 'slot odds without any weight are refused')
+    c = m.get('characters', made['characters']); c['unlock'] = {'metric': 'won_as:nobody_like_this', 'target': 1}
+    expect_problem(lambda: m.save('characters', c), 'does not exist', 'an unlock naming a missing duelist is refused')
+    c = m.get('characters', made['characters']); c['opponent'] = [[made['decks']], [], [made['decks']]]
+    expect_problem(lambda: m.save('characters', c), 'tier', 'an opponent tier without a deck is refused')
+    c = m.get('characters', made['characters']); c['loadouts'] = [{'name': str(i)} for i in range(4)]
+    expect_problem(lambda: m.save('characters', c), '4 loadouts', 'a fifth loadout is refused')
+    f = m.get('relics', made['fusion']); f['fused_from'] = ['nothing_like_this', 'mage']
+    expect_problem(lambda: m.save('relics', f), 'unknown relic', 'a fusion of a missing relic is refused')
+    s = m.get('starter_decks', made['starter_decks']); s['cards'] = s['cards'][:20]
+    expect_problem(lambda: m.save('starter_decks', s), '40 to 60', 'a starter deck of 20 cards is refused')
+    expect_problem(lambda: m.upload_image('packs', 'image', made['packs'], b'not a picture'), 'png', 'a file that is not a picture is refused')
+    expect_problem(lambda: m.write_raw('../outside.json', '{}'), 'text files', 'a file outside the mod is refused')
+    expect_problem(lambda: m.write_raw('run.json', '{broken'), 'valid json', 'broken JSON in Advanced is refused')
+    expect_problem(lambda: m.write_raw('mod.json', json.dumps({**m.ws.manifest, 'id': 'other_id'})), 'cannot be changed', 'the mod id cannot be changed in Advanced')
+
+
+def export_check(m, game):
+    out = Path(tempfile.mkdtemp()) / 'test.ygomod'
+    # The test fixture leaves out booster pictures and portraits to stay small, so only those may be missing.
+    problems = [p for p in m.validate() if not p['text'].endswith(('booster image missing', 'portrait missing'))]
+    check(not problems, 'the whole mod passes the checks' + (': ' + '; '.join(p['text'] for p in problems[:5]) if problems else ''))
+    n.export(m.ws.project, out)
+    with zipfile.ZipFile(out) as z:
+        names = set(z.namelist())
+        for f in ('mod.json', 'packs.json', 'characters.json', 'relics.json', 'achievements.json', 'curses.json', 'starter-decks.json', 'sleeves.json', 'shop.json', 'weights.json', 'lines.json'):
+            check(f in names, f'export has {f}')
+            if f in names:
+                json.loads(z.read(f))
+    # The game's own manifest and description check (android/web/mod-format.js), when Node is there.
+    fmt = Path(game) / 'android/web/mod-format.js'
+    node = shutil.which('node')
+    if node and fmt.is_file():
+        script = (f"import {{inspectMod, describeMod}} from {json.dumps(fmt.as_uri())};"
+                  "import {readFileSync} from 'fs';"
+                  "const files=new Map(JSON.parse(readFileSync(0,'utf8')).map(([k,v])=>[k,Buffer.from(v,'base64')]));"
+                  "inspectMod(files).then(r=>{console.log(JSON.stringify({id:r.manifest.id,describe:describeMod(files)}))}).catch(e=>{console.log(JSON.stringify({error:e.message}));process.exit(1)});")
+        import base64
+        with zipfile.ZipFile(out) as z:
+            payload = json.dumps([[k, base64.b64encode(z.read(k)).decode()] for k in z.namelist() if k.endswith('.json')])
+        tmp = Path(tempfile.mkdtemp()) / 'check.mjs'
+        tmp.write_text(script, encoding='utf8')
+        r = subprocess.run([node, str(tmp)], input=payload, capture_output=True, text=True, encoding='utf8')
+        ok = r.returncode == 0 and '"error"' not in r.stdout
+        check(ok, "the game's mod format check accepts the export " + (r.stdout.strip()[:300] or r.stderr.strip()[:300]))
+    else:
+        print('skip the game\'s format check (no Node or no android/web/mod-format.js)')
+    return out
+
+
+def server_check(game):
+    srv, url = server.start(game, 0, browser=False)
+    base = url.split('/#')[0]
+    token = url.split('#t=')[1]
+    def req(path, headers=None, method='GET', data=None):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(base + path, headers=headers or {}, method=method, data=data), timeout=20) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read()
+    check(req('/')[0] == 200, 'the page loads')
+    check(req('/api/schema')[0] == 403, 'the API refuses a request without the token')
+    check(req('/api/schema', {'X-Maker-Token': token})[0] == 200, 'the API answers with the token')
+    check(req('/api/schema', {'X-Maker-Token': token, 'Host': 'evil.example:80'})[0] == 403, 'the API refuses another host name')
+    check(req('/../../VERSION')[0] == 404 and req('/%2e%2e/maker/project.py')[0] == 404, 'files outside the page are not served')
+    check(req('/api/projects', {'X-Maker-Token': token})[0] == 200, 'the project list loads')
+    srv.shutdown()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--game', required=True)
+    ap.add_argument('--mod', required=True)
+    ap.add_argument('--keep', action='store_true', help='keep the test project')
+    a = ap.parse_args()
+    m = Maker(a.game)
+    mid = json.loads(n.zip_entries(Path(a.mod))['mod.json'])['id']
+    if any(x['id'] == mid for x in m.projects()):
+        sys.exit(f'A project of {mid} is already in {a.game}/mod-projects; move it away first.')
+    m.import_mod(Path(a.mod).name, Path(a.mod).read_bytes())
+    folder = m.ws.project
+    try:
+        print('Mod:', m.ws.manifest['name'], m.summary()['counts'])
+        roundtrip(m)
+        made, ids = make_everything(m)
+        wrong_entries(m, made, ids)
+        export_check(m, a.game)
+        server_check(a.game)
+    finally:
+        if not a.keep:
+            m.ws.project = None
+            shutil.rmtree(folder, ignore_errors=True)
+    print(f'\n{len(FAILS)} failed' if FAILS else '\nAll Mod Maker checks passed.')
+    sys.exit(1 if FAILS else 0)
+
+
+if __name__ == '__main__':
+    main()

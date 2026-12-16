@@ -1,0 +1,216 @@
+"""Browser test of the Mod Maker: starts the Maker server like the launcher does, imports a mod in the page, opens every
+page, edits and saves entries with the forms, duplicates and deletes a duelist, checks and exports the mod.
+
+python tests/e2e_maker.py --game <game folder> --mod tests/fixtures/<mod>.ygomod [--python <exe>] [--shots <folder>]
+The game folder needs the Studio files (modloader/). The test project is deleted at the end."""
+from pathlib import Path
+import argparse, json, os, re, shutil, subprocess, sys, threading, time, urllib.request, zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+FAILED = []
+
+
+def check(ok, text):
+    print(('ok   ' if ok else 'FAIL ') + text, flush=True)
+    if not ok:
+        FAILED.append(text)
+
+
+def start_server(python, game):
+    script = Path(game) / 'modloader/maker/server.py'
+    if not script.is_file():
+        script = ROOT / 'modloader/maker/server.py'
+    env = dict(os.environ, PYTHONIOENCODING='utf8', PYTHONUNBUFFERED='1')
+    proc = subprocess.Popen([python, str(script), '--game', str(game), '--no-browser'], stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, encoding='utf8', errors='replace', env=env)
+    found, lines = [], []
+
+    def read():
+        for line in proc.stdout:
+            lines.append(line.rstrip())
+            m = re.search(r'(http://127\.0\.0\.1:\d+/\S*)', line)
+            if m and not found:
+                found.append(m.group(1))
+    threading.Thread(target=read, daemon=True).start()
+    end = time.time() + 120
+    while not found and time.time() < end and proc.poll() is None:
+        time.sleep(0.2)
+    if not found:
+        proc.kill()
+        print('\n'.join(lines[-40:]))
+        raise SystemExit('The Mod Maker did not start.')
+    return proc, found[0], lines
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--game', required=True)
+    ap.add_argument('--mod', required=True)
+    ap.add_argument('--python', default=sys.executable)
+    ap.add_argument('--shots')
+    ap.add_argument('--chromium', help='a Chromium binary when Playwright has no browser of its own')
+    a = ap.parse_args()
+    game, mod = Path(a.game).resolve(), Path(a.mod).resolve()
+    with zipfile.ZipFile(mod) as z:
+        mod_id = json.loads(z.read('mod.json').decode('utf-8-sig'))['id']
+    projects = game / 'mod-projects'
+    if projects.is_dir() and any(json.loads((p / 'mod.json').read_text(encoding='utf-8-sig')).get('id') == mod_id
+                                 for p in projects.iterdir() if (p / 'mod.json').is_file()):
+        raise SystemExit(f'{projects} already has a project of {mod_id}; the test does not touch it.')
+    exported = game / 'mods' / f'{mod_id}.ygomod'
+    backup = exported.read_bytes() if exported.is_file() else None
+    shots = Path(a.shots) if a.shots else None
+    if shots:
+        shots.mkdir(parents=True, exist_ok=True)
+
+    from playwright.sync_api import sync_playwright
+    proc, url, log = start_server(a.python, game)
+    folder = None
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(**({'executable_path': a.chromium} if a.chromium else {}))
+            page = browser.new_page(viewport={'width': 1400, 'height': 900}, bypass_csp=True)  # the test waits with page scripts
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and not m.text.startswith('Failed to load resource') else None)
+            token = re.search(r't=([^&]+)', url).group(1)
+            api = lambda path: json.loads(urllib.request.urlopen(urllib.request.Request(url.split('#')[0] + 'api/' + path, headers={'X-Maker-Token': token}), timeout=60).read())
+
+            def shot(name):
+                if shots:
+                    page.screenshot(path=str(shots / f'maker-{name}.png'))
+
+            def clear_toast():
+                page.evaluate("document.getElementById('toast').textContent = ''")
+
+            def toast_text():
+                page.wait_for_function("document.getElementById('toast').textContent.trim() !== ''", timeout=60000)
+                return page.inner_text('#toast')
+
+            def main_ok(name):
+                page.wait_for_function("!document.getElementById('main').innerText.includes('Loading…')", timeout=60000)
+                text = page.inner_text('#main')
+                bad = [w for w in ('Something went wrong', '[object ', 'undefined', 'NaN') if w in text]
+                check(not bad, f'page {name} shows no broken text' + (f' ({", ".join(bad)})' if bad else ''))
+
+            page.goto(url)
+            page.wait_for_selector('text=My mods')
+            check(True, 'the Maker page loads')
+            shot('1-projects')
+            with page.expect_response(lambda r: 'import-mod' in r.url, timeout=300000) as resp:
+                page.set_input_files('input[type=file]', str(mod))
+            check(resp.value.ok, 'importing the .ygomod in the page works')
+            page.wait_for_url(re.compile(r'#/mod$'), timeout=300000)
+            page.wait_for_selector('#nav >> text=Boosters')
+            summary = api('summary')
+            folder = summary.get('folder') or summary.get('manifest', {}).get('folder')
+            check(summary['manifest']['id'] == mod_id, 'the imported mod is open')
+            shot('2-mod')
+
+            for kind in ('mod', 'packs', 'characters', 'relics', 'decks', 'cards', 'shop_categories', 'relic_weights', 'shop_items',
+                         'starter_decks', 'achievements', 'curses', 'sleeves', 'lines', 'check', 'advanced'):
+                page.evaluate('k => location.hash = "#/" + k', kind)
+                main_ok(kind)
+                shot('page-' + kind)
+
+            # Rename the first booster with the form and save it.
+            page.evaluate('location.hash = "#/packs"')
+            page.wait_for_selector('#main tbody tr')
+            page.click('#main tbody tr >> nth=0')
+            page.wait_for_selector('.sticky-actions >> text=Save')
+            main_ok('booster form')
+            for i in range(page.locator('.tabs .tab').count()):
+                tab = page.locator('.tabs .tab').nth(i)
+                label = tab.inner_text()
+                tab.click()
+                main_ok('booster tab ' + label)
+            page.click('.tabs .tab >> nth=0')
+            key = page.evaluate('decodeURIComponent(location.hash.split("/")[2])')
+            name = page.locator('.field:has(.label:text-is("Name")) input').first
+            name.fill('Renamed by the browser test')
+            clear_toast()
+            page.click('.sticky-actions >> text=Save')
+            text = toast_text()
+            check('Saved' in text, 'saving the booster form shows "Saved": ' + text)
+            rec = api(f'record/packs/{key}')
+            check(rec.get('name') == 'Renamed by the browser test', 'the new booster name is in the project')
+            shot('3-booster')
+
+            # Every tab of a duelist renders.
+            page.evaluate('location.hash = "#/characters"')
+            page.wait_for_selector('#main tbody tr')
+            page.click('#main tbody tr >> nth=0')
+            page.wait_for_selector('.sticky-actions >> text=Save')
+            for i in range(page.locator('.tabs .tab').count()):
+                tab = page.locator('.tabs .tab').nth(i)
+                label = tab.inner_text()
+                tab.click()
+                main_ok('duelist tab ' + label)
+            shot('4-duelist')
+
+            # A new relic made with the form.
+            page.evaluate('location.hash = "#/relics/new"')
+            page.wait_for_selector('.sticky-actions >> text=Save')
+            page.locator('.field:has(.label:text-is("Name")) input').first.fill('Browser Test Relic')
+            before = len(api('list/relics'))
+            clear_toast()
+            page.click('.sticky-actions >> text=Save')
+            check('Saved' in toast_text(), 'saving a new relic shows "Saved"')
+            page.wait_for_function('!location.hash.endsWith("/new")', timeout=30000)
+            check(len(api('list/relics')) == before + 1, 'the new relic is in the list')
+
+            # Duplicate a duelist, then delete the copy.
+            page.evaluate('location.hash = "#/characters"')
+            page.wait_for_selector('#main tbody tr')
+            count = len(api('list/characters'))
+            page.click('#main tbody tr >> nth=0 >> text=Duplicate')
+            page.wait_for_function('/#\\/characters\\/./.test(location.hash)', timeout=30000)
+            copy_key = page.evaluate('decodeURIComponent(location.hash.split("/")[2])')
+            check(len(api('list/characters')) == count + 1, 'duplicating a duelist adds one')
+            page.evaluate('location.hash = "#/characters"')
+            page.wait_for_selector('#main tbody tr')
+            copy_name = api(f'record/characters/{copy_key}')['name']
+            page.fill('#main input[type=search]', copy_name)
+            row = page.locator('#main tbody tr', has_text=copy_name).last
+            clear_toast()
+            row.locator('text=Delete').click()
+            page.locator('.modal button', has_text='Delete').click()
+            page.wait_for_function(f'document.getElementById("toast").textContent.includes("Deleted")', timeout=30000)
+            check(len(api('list/characters')) == count, 'deleting the copy removes it again')
+
+            # Check and export.
+            page.evaluate('location.hash = "#/check"')
+            main_ok('check')
+            shot('5-check')
+            problems = api('validate')
+            missing = [p for p in problems if not p['text'].endswith(('booster image missing', 'portrait missing'))]
+            check(not missing, 'the mod passes the checks' + (': ' + '; '.join(p['text'] for p in missing[:5]) if missing else ''))
+            if not problems:
+                clear_toast()
+                page.click('#btn-export')
+                text = toast_text()
+                check('Exported' in text, 'export from the page works: ' + text)
+                check(exported.is_file() and zipfile.is_zipfile(exported), 'the exported .ygomod is in mods/')
+            check(not errors, 'no script errors in the page' + (': ' + ' | '.join(errors[:5]) if errors else ''))
+            browser.close()
+    finally:
+        proc.kill()
+        for p in (game / 'mod-projects').iterdir() if (game / 'mod-projects').is_dir() else []:
+            try:
+                if json.loads((p / 'mod.json').read_text(encoding='utf-8-sig')).get('id') == mod_id:
+                    shutil.rmtree(p, ignore_errors=True)
+            except (OSError, ValueError):
+                pass
+        if backup is not None:
+            exported.write_bytes(backup)
+        elif exported.is_file():
+            exported.unlink()
+    if FAILED:
+        print(f'\n{len(FAILED)} failed')
+        print('\n'.join(log[-30:]))
+        raise SystemExit(1)
+    print('\nAll Mod Maker browser checks passed.')
+
+
+if __name__ == '__main__':
+    main()

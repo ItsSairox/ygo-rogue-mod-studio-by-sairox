@@ -168,6 +168,7 @@ class LauncherApp:
         self.root_dir = root_dir
         self.game_proc = None
         self.base_server = None
+        self.maker_proc = self.maker_url = None
         self.modded = True  # False: no Mod Studio for this game version, Play starts the base game
         self.events = queue.Queue()
         self.win = tk.Tk()
@@ -194,8 +195,8 @@ class LauncherApp:
         bar = ttk.Frame(self.win, padding=(14, 6))
         bar.grid(row=1, column=0, sticky='ew')
         self.buttons = {}
-        for col, (key, text, cmd) in enumerate([('play', 'Play', self.play), ('studio', 'Mod Studio', self.studio),
-                                                ('mods', 'Mods folder', self.open_mods),
+        for col, (key, text, cmd) in enumerate([('play', 'Play', self.play), ('maker', 'Mod Maker', self.maker),
+                                                ('studio', 'Old editor', self.studio), ('mods', 'Mods folder', self.open_mods),
                                                 ('update', 'Check updates', self.check_updates)]):
             bar.columnconfigure(col, weight=1, uniform='b')
             b = ttk.Button(bar, text=text, command=cmd, style='Big.TButton' if key == 'play' else 'TButton')
@@ -217,7 +218,7 @@ class LauncherApp:
         if self.root_dir is None:
             self.events.put(('status', 'No game found - click "Install game" to download it.'))
             self.buttons['play']['text'] = 'Install game'
-            for key in ('studio', 'update'):
+            for key in ('maker', 'studio', 'update'):
                 self.buttons[key]['state'] = 'disabled'
             self.win.after(300, self.offer_install)
         else:
@@ -279,17 +280,17 @@ class LauncherApp:
             elif kind == 'status':
                 self.status.set(value)
             elif kind == 'busy':
-                for key in ('play', 'studio', 'update'):
+                for key in ('play', 'maker', 'studio', 'update'):
                     self.buttons[key]['state'] = 'disabled' if value else 'normal'
                 if not value and not self.modded:
-                    self.buttons['studio']['state'] = 'disabled'
+                    self.buttons['studio']['state'] = self.buttons['maker']['state'] = 'disabled'
             elif kind == 'playing':
                 self.buttons['play']['text'] = 'Stop game' if value else ('Play' if self.modded else 'Play (base game)')
             elif kind == 'mode':
                 self.modded = value
                 if not (self.game_proc or self.base_server):
                     self.buttons['play']['text'] = 'Play' if value else 'Play (base game)'
-                self.buttons['studio']['state'] = 'normal' if value else 'disabled'
+                self.buttons['studio']['state'] = self.buttons['maker']['state'] = 'normal' if value else 'disabled'
             elif kind == 'installed':
                 self.buttons['play']['text'] = 'Play'
                 self.check_updates()
@@ -413,6 +414,9 @@ class LauncherApp:
 
     def follow(self, proc, name):
         for line in proc.stdout:
+            if proc is self.maker_proc and 'Mod Maker running at ' in line:
+                self.maker_url = line.split('Mod Maker running at ', 1)[1].strip()
+                line = 'Mod Maker is open in your browser. It keeps running until you close the launcher.'
             self.log(line)
         code = proc.wait()
         self.log(f'[{name} ended with code {code}]')
@@ -462,6 +466,16 @@ class LauncherApp:
         self.log('Opening the Mod Studio ...')
         self.spawn('editor.py')
 
+    def maker(self):
+        import webbrowser
+        if self.maker_proc and self.maker_proc.poll() is None:
+            if self.maker_url:
+                webbrowser.open(self.maker_url)
+            return
+        self.log('Opening the Mod Maker ...')
+        self.maker_url = None
+        self.maker_proc = self.spawn('maker/server.py')
+
     def open_mods(self):
         folder = self.root_dir / 'mods'
         folder.mkdir(exist_ok=True)
@@ -473,6 +487,8 @@ class LauncherApp:
     def close(self):
         if self.game_proc and self.game_proc.poll() is None:
             stop_tree(self.game_proc)
+        if self.maker_proc and self.maker_proc.poll() is None:
+            self.maker_proc.kill()
         if self.base_server:
             self.base_server.shutdown()
         self.win.destroy()

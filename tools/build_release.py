@@ -12,7 +12,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / 'modloader'))
 import update_studio as up  # noqa: E402
 
-TOP_FILES = ['Start-Mod-Editor.bat', 'Start-Modded-YGO.bat', 'Update-Mod-Studio.bat']
+TOP_FILES = ['Start-Mod-Editor.bat', 'Start-Mod-Maker.bat', 'Start-Modded-YGO.bat', 'Update-Mod-Studio.bat']
 DOCS = {'README.md': 'README-ModStudio.md', 'README.de.md': 'README-ModStudio.de.md', 'CHANGELOG.md': 'CHANGELOG-ModStudio.md'}
 SKIP = re.compile(r'(^|/)(test_[^/]*|tests\.py|cache/.*|__pycache__/.*|[^/]*\.log|\.studio-files\.json)$')
 

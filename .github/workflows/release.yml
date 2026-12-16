@@ -67,7 +67,7 @@ jobs:
           path: dist
       - name: Install the browser test tools
         run: |
-          python -m pip install playwright
+          python -m pip install playwright pillow
           python -m playwright install chromium
       - name: First start with only the exe (game download, submodules, Studio, build)
         shell: pwsh
@@ -109,6 +109,13 @@ jobs:
           $c = python -c "import json;print(json.load(open('campaign.json'))['first_playable'])"
           python tests/e2e_browser.py --game "$env:GAME_DIR" --mod-id gx_expansion_by_sairox_ed954222255b --character $c --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'browser test failed' }
+      - name: Mod Maker (every entry type, checks, export, the page in a browser) with the exe as Python
+        shell: pwsh
+        run: |
+          python modloader/maker/test_maker.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod
+          if ($LASTEXITCODE -ne 0) { throw 'Mod Maker check failed' }
+          python tests/e2e_maker.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --python "$env:LAUNCHER" --shots e2e-shots
+          if ($LASTEXITCODE -ne 0) { throw 'Mod Maker browser test failed' }
       - name: Era Mode (Era Journey, era choice, shop relics, reload)
         shell: pwsh
         run: |

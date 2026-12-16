@@ -131,7 +131,21 @@ class Maker:
                     packs=packs, characters=chars, relics=relics, decks=decks,
                     archetypes=[['0x%x' % code, name] for code, name in archetypes],
                     ai_profiles=[[k, v['name']] for k, v in sf.profiles(ws).items()], mods=self.installed_mods(),
-                    blocks=self.block_catalog())
+                    blocks=self.block_catalog(),
+                    shop_categories=[dict(key=k, name=v, own=False) for k, v in self.shop_category_names().items()])
+
+    def shop_category_names(self):
+        """The game's own shop categories (shop_rewards.LABELS): a mod can extend them."""
+        if getattr(self, '_shop_labels', None) is None:
+            import subprocess
+            code = 'import json,shop_rewards;print(json.dumps(shop_rewards.LABELS))'
+            try:
+                out = subprocess.check_output([sys.executable, '-c', code], cwd=self.game, text=True, encoding='utf8', timeout=60,
+                                              stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                self._shop_labels = json.loads(out.strip().splitlines()[-1])
+            except (subprocess.SubprocessError, ValueError, OSError, IndexError):
+                self._shop_labels = {}
+        return self._shop_labels
 
     def block_catalog(self):
         """The game's relic effect blocks (mod_relic_blocks.CATALOGUE): what the block editor offers."""
@@ -349,7 +363,10 @@ class Maker:
             old = next((r for r in self._own_rows(kind) if str(r.get(idf)) == key), None)
             if kind == 'cards' and old is None:
                 raise Problem('New cards come from the card import.')
-            rec = self.from_form(kind, form, old)
+            try:
+                rec = self.from_form(kind, form, old)
+            except ValueError as e:
+                raise Problem(str(e))
             if kind == 'cards':
                 rec['id'] = int(key)
                 merged = dict(old)
@@ -576,10 +593,11 @@ class Maker:
             if not isinstance(value, dict):
                 raise Problem('Nothing to save.')
             for k, row in value.items():
-                if not re.fullmatch(r'[a-z0-9_:.-]{1,60}', k):
+                known = name == 'shop_categories' and k in self.shop_category_names()
+                if not known and not re.fullmatch(r'[a-z0-9_:.-]{1,60}', k):
                     raise Problem(f'"{k}" is not a valid key (lowercase letters, digits and _).')
-                if name == 'shop_categories' and not str(row.get('name', '')).strip():
-                    raise Problem('Every shop category needs a name.')
+                if name == 'shop_categories' and not str(row.get('name', '')).strip() and k not in self.shop_category_names():
+                    raise Problem('A new shop category needs a name.')
             path = self.ws.project / d['file']
             data = n.read(path, {})
             cur = data
@@ -746,7 +764,10 @@ class Maker:
             self._need()
             if not TEXT_FILE.fullmatch(rel) or rel.startswith('reports/'):
                 raise Problem('Only text files can be saved here.')
-            n.safe_name(rel)
+            try:
+                n.safe_name(rel)
+            except ValueError:
+                raise Problem('Only text files inside the mod can be saved here.')
             if rel.endswith('.json'):
                 try:
                     json.loads(text) if text.strip() else None

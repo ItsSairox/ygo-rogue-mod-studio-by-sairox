@@ -224,13 +224,16 @@ KINDS.update({
 
 DOCUMENTS = {
     'shop_categories': dict(
-        label='Shop categories', file='weights.json', path=['shop_categories'], icon='shop',
-        help='Card groups the shop sells together (archetype rows). Relics listed here favour the category.',
+        label='Shop categories', file='weights.json', path=['shop_categories'], icon='shop', extend='shop_categories',
+        help='Card groups the shop sells together (archetype rows). Make a new category or extend one of the game\'s. '
+             'Relics listed here favour the category\'s cards after a duel.',
         item='Category', fields=[
-            F('name', 'Name', required=True),
+            F('name', 'Name (empty = keep the game\'s name)'),
             F('add_cards', 'Cards in this category', 'cards'),
-            F('only_cards', 'Only these cards (replaces the automatic list)', 'cards'),
+            F('only_cards', 'Only the cards listed here (no automatic matches by Type or archetype)', 'bool'),
+            F('remove_cards', 'Cards taken out of this category', 'cards'),
             F('add_relics', 'Relics that favour this category', 'ref', kind='relics', multi=True),
+            F('remove_relics', 'Relics that no longer favour it', 'ref', kind='relics', multi=True),
         ]),
     'relic_weights': dict(
         label='Relic weights', file='weights.json', path=['relics'], icon='scale', keyed_by='relics',

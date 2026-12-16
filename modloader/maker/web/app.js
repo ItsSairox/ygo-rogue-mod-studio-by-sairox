@@ -241,14 +241,20 @@ async function documentPage(name) {
   const ctx = { kind: name, key: name, changed: () => { dirty = true; } };
   const list = h('div', {});
   const draw = () => list.replaceChildren(...Object.entries(value).map(([key, row]) => h('details', { class: 'subitem', open: Object.keys(value).length < 4 },
-    h('summary', {}, d.keyed_by ? refName(d.keyed_by, key) : (row.name || key), h('code', { class: 'muted' }, ' ' + key),
+    h('summary', {}, d.keyed_by ? refName(d.keyed_by, key) : (row.name || (d.extend ? refName(d.extend, key) + ' (game category)' : key)), h('code', { class: 'muted' }, ' ' + key),
       h('button', { class: 'icon', title: 'Remove', onclick: e => { e.preventDefault(); delete value[key]; dirty = true; draw(); } }, '×')),
     h('div', { class: 'form-grid' }, renderFields(d.fields, row, ctx)))));
   const add = async () => {
     let key;
     if (d.keyed_by) { key = await pickRef(d.keyed_by, { title: 'Which relic?' }); if (!key) return; }
     let first = {};
-    if (!d.keyed_by) {
+    if (d.extend) {
+      const which = await new Promise(res => { const m = modal('Add a ' + d.item.toLowerCase(), h('p', {}, 'Make a new category, or add cards and relics to one of the game\'s categories?'),
+        { actions: [['Extend a game category', () => res('game')], ['New category', () => res('new'), 'primary']] }); m.box.querySelector('.modal-head button').addEventListener('click', () => res(null)); });
+      if (!which) return;
+      if (which === 'game') { key = await pickRef(d.extend, { title: 'Which game category?' }); if (!key) return; }
+    }
+    if (!d.keyed_by && !key) {
       const label = await prompt('New ' + d.item.toLowerCase(), 'Name'); if (!label || !label.trim()) return;
       key = label.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'category';
       first = { name: label.trim() };

@@ -154,7 +154,7 @@ class Workspace:
   for r in self.records('Characters'):
    for a in [r,*r.get('loadouts',[])]:
     if not set(a.get('cards',[]))<=names:errors.append(r['name']+': missing signature cards')
-    if not set(a.get('starting_packs',[]))<=self.packs.keys():errors.append(r['name']+': missing starter packs')
+    if not set(a.get('starting_packs',[]))-{'character'}<=self.packs.keys():errors.append(r['name']+': missing starter packs')
     if a.get('starting_relic','random') not in self.relics:errors.append(r['name']+': missing relic')
    if r.get('pack') not in self.packs:errors.append(r['name']+': character booster missing')
    if r.get('opponent'):

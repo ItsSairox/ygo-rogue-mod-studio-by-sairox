@@ -20,7 +20,7 @@ BRANCH = 'main'
 USER_AGENT = 'YGO-Rogue-ModStudio-Updater/1'
 MAX_DOWNLOAD = 64 * 1024 * 1024
 # A release may only write these paths. Everything else (game source, mods, projects, saves) is off limits.
-ALLOWED_TOP = {'modloader', 'Start-Mod-Editor.bat', 'Start-Modded-YGO.bat', 'Update-Mod-Studio.bat',
+ALLOWED_TOP = {'modloader', 'Start-Mod-Editor.bat', 'Start-Mod-Maker.bat', 'Start-Modded-YGO.bat', 'Update-Mod-Studio.bat',
                'README-ModStudio.md', 'README-ModStudio.de.md', 'CHANGELOG-ModStudio.md'}
 KEEP = {'modloader/cache', 'modloader/translations'}  # user data inside modloader/, never removed
 
