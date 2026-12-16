@@ -39,7 +39,7 @@ def card_rarity(p,cid):
 # Slot boosters (Studio 0.5): each of the nine slots has its own card-rarity weights, and the
 # foil of every pulled copy is rolled from the card's rarity. Card rarity follows strength;
 # the foil is luck. Ghost Rare foils only happen in the last slot.
-FINISHES=('common','rare','super','ultra','secret','ultimate','ghost')
+FINISHES=('common','rare','super','ultra','secret','ultimate','ghost','divine')
 DEFAULT_SLOTS=[{'Common':100}]*5+[{'Common':80,'Rare':20}]*2+[{'Rare':87,'Super Rare':10,'Ultra Rare':3},{'Rare':70,'Super Rare':20,'Ultra Rare':10}]
 DEFAULT_FOILS={'Common':{'common':1},'Rare':{'rare':1},'Super Rare':{'rare':75,'super':20,'ultra':5},'Ultra Rare':{'super':55,'ultra':30,'secret':10,'ultimate':4,'ghost':1}}
 
@@ -64,8 +64,10 @@ def foil_weights(raw):
 
 def roll_finish(p,cid,slot,unit):
     """unit is a number in [0,1). Ghost needs the last slot; without it the other weights are used."""
+    # A pack may fix the finish of its last card (e.g. 'divine' in admin packs).
+    if slot==8 and p.get('last_slot_finish') in FINISHES:return p['last_slot_finish']
     row=dict(foil_weights(p.get('foil_weights'))[card_rarity(p,cid)])
-    if slot!=8:row.pop('ghost',None)
+    if slot!=8:row.pop('ghost',None);row.pop('divine',None)
     if not any(row.values()):return 'common'
     total=sum(row.values());x=unit*total
     for f in FINISHES:

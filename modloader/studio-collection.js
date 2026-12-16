@@ -2,7 +2,10 @@
 // Cosmetic only: it never grants cards, changes a pool, a deck or a rule.
 import {foilLayer,foilBadge,foilName} from './studio-foils.js';
 
-const FINISHES=['common','rare','super','ultra','secret','ultimate','ghost'];
+const FINISHES=['common','rare','super','ultra','secret','ultimate','ghost','divine'];
+// Divine Rare is only shown to players who own one.
+const ownsDivine=()=>Object.values(data?.cards||{}).some(r=>r.divine);
+const listed=()=>FINISHES.filter(f=>f!=='divine'||ownsDivine());
 const FOILS=FINISHES.slice(1);
 const rank=f=>Math.max(0,FINISHES.indexOf(f));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,13 +30,13 @@ export const unlocked=id=>Object.keys(data?.cards?.[String(id)]||{}).filter(f=>F
 export const bestFinish=id=>unlocked(id).at(-1)||'common';
 
 // ---- Collection > Cards --------------------------------------------------------------
-const FILTERS=['All cards','Any foil',...FOILS.map(f=>foilName(f)),'No foil yet'];
+const filters=()=>['All cards','Any foil',...listed().slice(1).map(f=>foilName(f)),'No foil yet'];
 export function studioFoilFilterMarkup(){
- const counts=FOILS.map(f=>[f,Object.values(data?.cards||{}).filter(r=>r[f]).length]);
+ const counts=listed().slice(1).map(f=>[f,Object.values(data?.cards||{}).filter(r=>r[f]).length]);
  const total=Object.keys(data?.cards||{}).length;
- return `<label>Foils<select data-studio-foil-filter>${FILTERS.map(x=>`<option ${x===filter?'selected':''}>${esc(x)}</option>`).join('')}</select></label><small class="registration-progress studio-foil-progress" title="${counts.map(([f,n])=>`${foilName(f)}: ${n}`).join('\n')}">${total} with foils · ${counts.filter(([,n])=>n).map(([f,n])=>`${foilBadge(f)} ${n}`).join(' ')}</small>`;
+ return `<label>Foils<select data-studio-foil-filter>${filters().map(x=>`<option ${x===filter?'selected':''}>${esc(x)}</option>`).join('')}</select></label><small class="registration-progress studio-foil-progress" title="${counts.map(([f,n])=>`${foilName(f)}: ${n}`).join('\n')}">${total} with foils · ${counts.filter(([,n])=>n).map(([f,n])=>`${foilBadge(f)} ${n}`).join(' ')}</small>`;
 }
-export function setStudioFoilFilter(value){if(FILTERS.includes(value))filter=value}
+export function setStudioFoilFilter(value){if(filters().includes(value))filter=value}
 export function studioFilterRows(rows){
  if(filter==='All cards')return rows;
  if(filter==='Any foil')return rows.filter(r=>unlocked(r.id).length);
@@ -112,7 +115,7 @@ function createViewer(){
   d.querySelector('h2').textContent=name+(finish!=='common'?' · '+foilName(finish):'');
   front.innerHTML=`<img src="${esc(ctx?.image?.(id)||`assets/cards/${id}.jpg`)}" alt="${esc(name)}" draggable="false">${foilLayer(finish,'picture')}<i class="studio-viewer-glare"></i>`;
   const sleeve=ctx?.sleeve?.();back.innerHTML=sleeve?`<img src="${esc(sleeve)}" alt="" draggable="false">`:'';
-  d.querySelector('.studio-viewer-finishes').innerHTML=FINISHES.map(f=>{
+  d.querySelector('.studio-viewer-finishes').innerHTML=listed().map(f=>{
    const ok=f==='common'||own.includes(f)||f===finish;
    return `<button type="button" data-finish="${f}" class="${f===finish?'primary':''}" ${ok?'':'disabled title="Pull this foil in a run to unlock it"'}>${foilBadge(f)}<span>${ok?'':'🔒 '}${esc(foilName(f))}</span></button>`;
   }).join('');

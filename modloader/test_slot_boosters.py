@@ -51,6 +51,15 @@ class SlotBoosters(unittest.TestCase):
         self.assertEqual(set(seen['Super Rare']), {'rare', 'super', 'ultra'})
         self.assertEqual(set(seen['Ultra Rare']), {'super', 'ultra', 'secret', 'ultimate', 'ghost'})
 
+    def test_last_slot_finish(self):
+        p = make_pack(last_slot_finish='divine')
+        for k in range(500):
+            u = (k + .5) / 500
+            for cid in (1, 41, 71, 91):
+                self.assertEqual(rules.roll_finish(p, cid, 8, u), 'divine')
+                for slot in range(8): self.assertNotEqual(rules.roll_finish(p, cid, slot, u), 'divine')
+        self.assertNotIn('divine', {rules.roll_finish(make_pack(), 91, 8, (k + .5) / 500) for k in range(500)})
+
     def test_record_pack(self):
         p = make_pack(); run = {'pool': list(range(1, 10)) * 30}
         cards = [1, 2, 3, 4, 5, 41, 42, 71, 91]
