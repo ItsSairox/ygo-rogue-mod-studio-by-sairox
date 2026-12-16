@@ -83,6 +83,14 @@ def patch_campaign_bundle(raw):
         if missing:raise ValueError(f'{c["name"]} names decks that do not exist: {", ".join(missing)}')
         rows=[dict(character=cid,name=c['name'],tier=t+1,deck=group[0],alternatives=group) for t,group in enumerate(groups)]
 '''+src[end:]
+ # Studio 0.7: a mod duelist unlocked by a run won with another mod duelist names it by key ("won_as:<key>"). The game
+ # reads won_as metrics as numbers in three places, so keys become this start's numbers once every duelist is added.
+ marker="    # Mod duelists' progress follows them to this start's numbers (mod_saves.py)."
+ src=replace_once(src,marker,"""    for _rule in content.PROGRESSION['unlocks'].values():
+        _metric = str(_rule.get('metric', ''))
+        if _metric.startswith('won_as:') and not _metric[7:].lstrip('-').isdigit():
+            _rule['metric'] = 'won_as:%d' % CHARACTER_KEYS.get(_metric[7:], -1)
+"""+marker)
  files['mod_hooks.py']=src
  src=files['content.py']
  src=replace_once(src,'def opponent_record(round_index,index,loop=0):','def opponent_record(round_index,index,loop=0,run=None):')

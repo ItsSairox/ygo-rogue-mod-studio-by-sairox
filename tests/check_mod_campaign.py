@@ -67,7 +67,30 @@ for idx in playable:
         runs += 1
     except Exception as e:
         failures.append(f'new run as {content.CHARACTERS[idx].get("name", idx)}: {e}')
+# Unlock rules: the game reads "won_as:<n>" as a number at the end of every run (campaign_expansion, achievement_model,
+# character_progression); a mod duelist named by key must have become this start's number, and name a real duelist.
+unlock_rules = 0
+for cid, rule in content.PROGRESSION['unlocks'].items():
+    metric = str(rule.get('metric', ''))
+    if metric.startswith('won_as:'):
+        unlock_rules += 1
+        try:
+            n = int(metric.split(':')[1])
+            if not 0 <= n < len(content.CHARACTERS):
+                failures.append(f'unlock of {content.CHARACTERS[int(cid)]["name"]}: {metric} names no duelist')
+        except ValueError:
+            failures.append(f'unlock of {content.CHARACTERS[int(cid)]["name"]}: {metric} is not a duelist number')
+try:
+    import achievement_model
+    p = _profile()
+    for i in content.PLAYABLE_IDS:
+        metric = str(content.PROGRESSION['unlocks'].get(str(i), {}).get('metric', ''))
+        if metric.startswith('won_as:'):
+            int(int(metric.split(':')[1]) in p['won_as'])
+except Exception as e:
+    failures.append(f'unlock rules cannot be read: {e}')
 print(json.dumps({'mod_characters': len(mod_ids), 'decks_read': read, 'runs_started': runs, 'playable': len(playable),
+                  'unlock_rules': unlock_rules,
                   'first_playable': playable[0] if playable else None, 'failures': failures}))
 """
 
