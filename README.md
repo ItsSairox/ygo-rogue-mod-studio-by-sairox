@@ -11,6 +11,12 @@ Deutsch: [README.de.md](README.de.md)
 ## Install (recommended: launcher)
 Put `YGO-Rogue-Launcher.exe` from the newest GitHub release into the game folder and start it. It installs and updates the Mod Studio by itself and has buttons for **Play**, **Mod Studio** and **Mods folder**. Python is built in, nothing else to install.
 
+**Game updates.** At every start the launcher also looks for a new game version (the newest stable release of the original game on GitHub):
+- If a Mod Studio for the new version exists, the launcher updates the game and the Studio automatically.
+- If there is no Mod Studio for it yet, the launcher says so and only updates the game when you confirm it. Until a matching Studio is released, the game then starts in **base game mode**: no mods and no Mod Studio. The launcher switches back to the modded game by itself once the Studio is out.
+
+A game update never touches `mods/`, `mod-projects/`, `modloader/` or your saves.
+
 ## Install without the launcher
 1. Download `Update-Mod-Studio.bat` and the `modloader/update_studio.py` file (or the newest release ZIP) into the game folder.
 2. Run `Update-Mod-Studio.bat`. It reads the game version, downloads the matching Studio release from GitHub, checks it and installs it.
@@ -28,6 +34,7 @@ Options: `--check` only reports, `--force` reinstalls, `--source <folder>` insta
 |---|---|
 | 0.2.55 | 0.4.22 |
 | 0.2.62 | 0.5.0 |
+| 0.2.63 | 0.6.0 |
 
 ## Size limits
 Since 0.2.62 the game itself accepts mods up to 2 GB, but only 64 MB through the mod folder. The Studio launcher raises the mod-folder limit to 2 GB as well.

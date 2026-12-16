@@ -252,7 +252,7 @@ def choose_cards(parent,ws,title,initial=(),duplicates=False):
 
 class Editor(tk.Tk):
  def __init__(self,game=n.ROOT):
-  super().__init__();self.title('YGO-Rogue • Mod Studio 0.5.0');self.geometry('1320x820');self.minsize(1080,690);self.configure(bg=BG);self.ws=Workspace(game);self.busy=False;self.jobs=queue.Queue();self.page='Projects';self.kind=None;self.relic_catalog=None
+  super().__init__();self.title('YGO-Rogue • Mod Studio 0.6.0');self.geometry('1320x820');self.minsize(1080,690);self.configure(bg=BG);self.ws=Workspace(game);self.busy=False;self.jobs=queue.Queue();self.page='Projects';self.kind=None;self.relic_catalog=None
   style=ttk.Style(self);style.theme_use('clam');style.configure('.',font=('Segoe UI',10));style.configure('TFrame',background=BG);style.configure('TLabel',background=BG,foreground=INK);style.configure('Title.TLabel',font=('Segoe UI',20,'bold'));style.configure('Sub.TLabel',font=('Segoe UI',12,'bold'));style.configure('TButton',padding=(9,6));style.configure('Treeview',rowheight=27,background='white',fieldbackground='white');style.configure('Treeview.Heading',font=('Segoe UI',10,'bold'));style.map('Treeview',background=[('selected',ACCENT)],foreground=[('selected','white')]);style.configure('TNotebook',background=BG)
   top=tk.Frame(self,bg=NAV,height=66);top.pack(fill='x');tk.Label(top,text='YGO-ROGUE  /  MOD STUDIO',font=('Segoe UI',15,'bold'),bg=NAV,fg='white',padx=18,pady=14).pack(side='left');self.project_label=tk.StringVar(value='No project open');tk.Label(top,textvariable=self.project_label,bg=NAV,fg='#b6cadd',font=('Segoe UI',11)).pack(side='left',padx=18);ttk.Button(top,text='Export mod',command=lambda:self.guard(self.export)).pack(side='right',padx=16)
   shell=ttk.Frame(self);shell.pack(fill='both',expand=True);nav=tk.Frame(shell,bg=NAV,width=206);nav.pack(side='left',fill='y');nav.pack_propagate(False);self.nav={}
@@ -551,7 +551,7 @@ class Editor(tk.Tk):
   def refresh():lb.delete(0,'end');[lb.insert('end',x.get('name','Variant')+'  ·  LVL '+str(x.get('unlock_level',2))) for x in loadouts]
   def variant(edit=False):
    ix=lb.curselection()[0] if edit and lb.curselection() else None
-   if ix is None and len(loadouts)>=2:raise ValueError('Native 0.2.62 supports up to two additional loadouts.')
+   if ix is None and len(loadouts)>=2:raise ValueError('Native 0.2.63 supports up to two additional loadouts.')
    a=copy.deepcopy(loadouts[ix]) if ix is not None else {};v,body=self.edit_window('Starter gear variant','760x560');vn=field(body,'Name',a.get('name',''));lvl=field(body,'Challenge Level',a.get('unlock_level',2),[str(i) for i in range(7)]);cs,_=self.card_group(body,'Signature Cards',[names[x] for x in a.get('cards',[]) if x in names]);rr=Reference(body,'Starting relic',self.refs('relics'),a.get('starting_relic',relic.get()));pp=[Reference(body,f'Starter pack {i+1}',self.refs('packs'),(a.get('starting_packs',[])+[x.get() for x in packs])[i]) for i in range(4)]
    def savev():
     if not vn.get().strip() or not all(x.get() in self.ws.packs for x in pp):raise ValueError('Name and four valid boosters required.')

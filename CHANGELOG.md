@@ -1,5 +1,12 @@
 # Changelog
 
+## Mod Studio 0.6.0 (YGO-Rogue 0.2.63) and Launcher 1.1.0
+
+- Ported to game version 0.2.63. The game now treats Synchro and Xyz Monsters as Extra Deck cards itself, so the Studio's own Extra Deck patches were removed.
+- Launcher: updates the game too. A new game version with a matching Mod Studio is installed automatically, together with the Studio. A new game version without a Studio is only installed after you confirm it, and the game then runs in base game mode (no mods) until the Studio catches up. Base game mode stays offline like the modded game.
+- Launcher: own icon (Explorer, taskbar and title bar).
+- Tested: all Studio tests, a game update from 0.2.62 to 0.2.63 with the base game started to the title screen, and a real browser run with the GX mod (Jaden run, starter packs with foils, foil collection, first duel; 550 Synchro cards in the engine).
+
 ## Mod Studio 0.5.0 (YGO-Rogue 0.2.62)
 
 - Alpha: all online features are off. The launcher only lets the game talk to itself (rooms, Tag/Draft, cloud saves, stats, replays and mod downloads are blocked by the browser). Online play comes back once the server question is settled.

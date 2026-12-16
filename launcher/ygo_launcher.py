@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.0.1'
+LAUNCHER_VERSION = '1.1.0'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -126,6 +126,8 @@ class LauncherApp:
         self.tk, self.ttk = tk, ttk
         self.root_dir = root_dir
         self.game_proc = None
+        self.base_server = None
+        self.modded = True  # False: no Mod Studio for this game version, Play starts the base game
         self.events = queue.Queue()
         self.win = tk.Tk()
         self.win.title(f'YGO-Rogue Launcher {LAUNCHER_VERSION}')
@@ -193,8 +195,20 @@ class LauncherApp:
             elif kind == 'busy':
                 for key in ('play', 'studio', 'update'):
                     self.buttons[key]['state'] = 'disabled' if value else 'normal'
+                if not value and not self.modded:
+                    self.buttons['studio']['state'] = 'disabled'
             elif kind == 'playing':
-                self.buttons['play']['text'] = 'Stop game' if value else 'Play'
+                self.buttons['play']['text'] = 'Stop game' if value else ('Play' if self.modded else 'Play (base game)')
+            elif kind == 'mode':
+                self.modded = value
+                if not (self.game_proc or self.base_server):
+                    self.buttons['play']['text'] = 'Play' if value else 'Play (base game)'
+                self.buttons['studio']['state'] = 'normal' if value else 'disabled'
+            elif kind == 'ask':
+                import tkinter.messagebox as mb
+                title, text, holder, done = value
+                holder.append(mb.askyesno(title, text, icon='warning', default='no', parent=self.win))
+                done.set()
         self.win.after(100, self.pump)
 
     def background(self, fn):
@@ -209,6 +223,62 @@ class LauncherApp:
                 self.events.put(('busy', False))
         threading.Thread(target=run, daemon=True).start()
 
+    def ask(self, title, text):
+        """Yes/No dialog from a worker thread (shown by the Tk thread)."""
+        holder, done = [], threading.Event()
+        self.events.put(('ask', (title, text, holder, done)))
+        done.wait()
+        return bool(holder and holder[0])
+
+    def update_game(self, version):
+        import game_update as gu
+        last = [0]
+
+        def progress(done):
+            mb = done // (1024 * 1024)
+            if mb >= last[0] + 10:
+                last[0] = mb
+                self.events.put(('status', f'Downloading game {version}: {mb} MB ...'))
+        gu.update_game(self.root_dir, version, out=self.log, progress=progress)
+
+    def game_updates(self, up, compat, game):
+        """Andi, 2026-12-16: a new game version with a matching Mod Studio is installed automatically. A new game
+        version without one is only installed after the player confirms it, and the game then runs as the base game."""
+        import game_update as gu
+        try:
+            latest = gu.latest_game()
+        except gu.GameUpdateError as e:
+            self.log(str(e))
+            return game
+        if gu.version_key(latest) <= gu.version_key(game):
+            self.log(f'Game {game} is the newest version.')
+            return game
+        if latest in compat.get('games', {}):
+            self.log(f'New game version {latest} - a matching Mod Studio exists, updating the game and the Studio ...')
+            self.update_game(latest)
+            return latest
+        self.log(f'New game version {latest} is out, but there is no Mod Studio for it yet.')
+        if not self.ask('New game version without Mod Studio',
+                        f'Game version {latest} is available, but there is no matching Mod Studio (mod loader) '
+                        f'for it yet.\n\nIf you update now, the game will only start in BASE GAME MODE: '
+                        f'no mods and no Mod Studio until a matching version is released. The launcher then '
+                        f'installs it automatically.\n\nIf you keep {game}, you can keep playing with mods.\n\n'
+                        f'Update the game to {latest} now?'):
+            self.log(f'Kept game {game}. Click "Check updates" later to update.')
+            return game
+        self.update_game(latest)
+        return latest
+
+    def show_mode(self, game):
+        import game_update as gu
+        modded = gu.studio_supports(self.root_dir, game)
+        self.events.put(('mode', modded))
+        if modded:
+            self.events.put(('status', f'Game {game} - Mod Studio {load_updater(self.root_dir).installed_studio(self.root_dir)}'))
+        else:
+            self.log(f'BASE GAME MODE: there is no Mod Studio for game {game} yet. Play starts the game without mods.')
+            self.events.put(('status', f'Game {game} - BASE GAME MODE (no mods): no Mod Studio for this version yet'))
+
     def check_updates(self):
         def work():
             up = load_updater(self.root_dir)
@@ -220,19 +290,20 @@ class LauncherApp:
                 compat = json.loads(up._get(compat_url, 1024 * 1024))
             except up.UpdateError as e:
                 self.log(str(e))
-                self.events.put(('status', f'Game {game} - offline, using the installed Mod Studio '
-                                           f'{up.installed_studio(self.root_dir) or "(none)"}'))
+                self.show_mode(game)
+                self.log('Offline: no update check.')
                 return
             if self_update(up, compat, asset_url, self.log):
                 self.events.put(('status', 'Launcher updated - please restart it.'))
                 return
+            game = self.game_updates(up, compat, game)
+            up = load_updater(self.root_dir)
             try:
                 up.run(self.root_dir, source=os.environ.get('YGO_STUDIO_SOURCE'),
                        repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), out=self.log)
             except up.UpdateError as e:
                 self.log(str(e))
-            have = up.installed_studio(self.root_dir)
-            self.events.put(('status', f'Game {game} - Mod Studio {have or "not installed"}'))
+            self.show_mode(game)
         self.background(work)
 
     def spawn(self, script, *args):
@@ -260,10 +331,31 @@ class LauncherApp:
         if self.game_proc and self.game_proc.poll() is None:
             self.game_proc.terminate()
             return
+        if self.base_server:
+            self.base_server.shutdown()
+            self.base_server.server_close()
+            self.base_server = None
+            self.log('Base game stopped.')
+            self.events.put(('playing', False))
+            return
+        if not self.modded:
+            self.play_base_game()
+            return
         self.log('Starting the modded game ...')
         self.game_proc = self.spawn('launcher.py', '--build')
         if self.game_proc:
             self.events.put(('playing', True))
+
+    def play_base_game(self):
+        def work():
+            import game_update as gu, webbrowser
+            if gu.build_missing(self.root_dir):
+                gu.build_game(self.root_dir, python_cmd(), out=self.log)
+            self.base_server, url = gu.serve_base_game(self.root_dir)
+            self.log(f'Base game (no mods) running at {url}')
+            self.events.put(('playing', True))
+            webbrowser.open(url)
+        self.background(work)
 
     def studio(self):
         self.log('Opening the Mod Studio ...')
@@ -280,6 +372,8 @@ class LauncherApp:
     def close(self):
         if self.game_proc and self.game_proc.poll() is None:
             self.game_proc.terminate()
+        if self.base_server:
+            self.base_server.shutdown()
         self.win.destroy()
 
     def run(self):

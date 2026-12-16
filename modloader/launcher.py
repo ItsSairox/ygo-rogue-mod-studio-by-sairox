@@ -1,4 +1,4 @@
-"""Local-only adapter for YGO-Rogue 0.2.62. No original files are patched on disk."""
+"""Local-only adapter for YGO-Rogue 0.2.63. No original files are patched on disk."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -12,7 +12,7 @@ import studio_foil_patch as foil_patch
 import studio_collection_patch as collection_patch
 PORT=4187
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.5.0"
+STUDIO_VERSION="0.6.0"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -42,7 +42,6 @@ def replace_once(source,old,new):
 
 def patch_campaign_bundle(raw):
  files=json.loads(raw)
- files['campaign.py']=replace_once(files['campaign.py'],"return bool(BY_ID[cid]['data']['type'] & 64)","return bool(BY_ID[cid]['data']['type'] & (0x40|0x2000|0x800000))")
  files['campaign.py']=replace_once(files['campaign.py'],'0x40|0x80|0x2000000','0x40|0x80|0x2000|0x800000|0x2000000')
  # A declarative shop/choice eligibility predicate: selected cards, duplicates count, hierarchical setcode matching.
  src=files['campaign_expansion.py']
@@ -198,7 +197,6 @@ def original_transform(name,source):
   # Old editor archives used a separate Character booster flag. Honor it as native draft_only.
   source=replace_once(source," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};"," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};\n if(out.character_booster===true)out.draft_only=true;delete out.character_booster;")
   source=replace_once(source,"'Fusion Monster':0x41,","'Fusion Monster':0x41,'Synchro Monster':0x2001,'XYZ Monster':0x800001,")
-  source=replace_once(source,'Number(card.data?.type)&0x40','Number(card.data?.type)&(0x40|0x2000|0x800000)')
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
  if name=='mobile.js':
   return source.replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")
@@ -217,7 +215,7 @@ def original_transform(name,source):
   source=source.replace(old,old+"""
  return {
   list:async()=>{const r=await fetch('/__ygomod/list',{cache:'no-store'});if(!r.ok)throw Error('Mod folder unavailable');return r.json()},
-  // 0.2.62 reads a streamed ZIP as a Blob in slices (up to 2 GB), like Android's modsFolderFileUrl.
+  // 0.2.63 reads a streamed ZIP as a Blob in slices (up to 2 GB), like Android's modsFolderFileUrl.
   read:null,
   stream:async name=>{const r=await fetch('/__ygomod/file?name='+encodeURIComponent(name),{cache:'no-store'});if(!r.ok)throw Error('it could not be read.');return r.blob()},
   open:null,choose:null,reset:null
@@ -285,7 +283,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.62','foils':True,'offline':OFFLINE,'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.63','foils':True,'offline':OFFLINE,'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/__ygomod/list':
    self.reply(json.dumps({'path':str(MODS),'files':archives()}).encode(),'application/json');return
   if u.path=='/__ygomod/file':
@@ -376,7 +374,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
  version=(ROOT/'VERSION').read_text().strip()
- if version!='0.2.62':raise SystemExit('This adapter is for YGO-Rogue 0.2.62; found '+version)
+ if version!='0.2.63':raise SystemExit('This adapter is for YGO-Rogue 0.2.63; found '+version)
  for n in TRANSFORMED:transform(n,(WEB/n).read_text(encoding='utf8'))
  required=['content.json','campaign-files.json','build.json','system-strings.js','assets/rogue-duelist-logo.png']
  missing=[n for n in required if not (WEB/n).is_file()]

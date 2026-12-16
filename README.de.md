@@ -9,6 +9,12 @@ Mod-Editor und lokaler Launcher für **Yu-Gi-Oh! Rogue Duelist** (Fangame). Kart
 ## Installation (empfohlen: Launcher)
 `YGO-Rogue-Launcher.exe` aus dem neuesten GitHub-Release in den Spielordner legen und starten. Er installiert und aktualisiert das Mod Studio selbst und hat Knöpfe für **Play**, **Mod Studio** und **Mods folder**. Python ist eingebaut, sonst muss nichts installiert werden.
 
+**Spiel-Updates.** Bei jedem Start sucht der Launcher auch nach einer neuen Spielversion (das neueste stabile Release des Originalspiels auf GitHub):
+- Gibt es für die neue Version ein Mod Studio, aktualisiert der Launcher Spiel und Studio automatisch.
+- Gibt es noch keins, sagt der Launcher das und aktualisiert das Spiel nur, wenn du es bestätigst. Bis ein passendes Studio erscheint, startet das Spiel dann im **Basegame-Modus**: ohne Mods und ohne Mod Studio. Sobald das Studio da ist, wechselt der Launcher von selbst zurück zum Spiel mit Mods.
+
+Ein Spiel-Update fasst `mods/`, `mod-projects/`, `modloader/` und Spielstände nie an.
+
 ## Installation ohne Launcher
 1. `Update-Mod-Studio.bat` und `modloader/update_studio.py` (oder das neueste Release-ZIP) in den Spielordner legen.
 2. `Update-Mod-Studio.bat` starten. Es liest die Spielversion, lädt das passende Studio-Release von GitHub, prüft es und installiert es.

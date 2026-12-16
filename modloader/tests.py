@@ -1,11 +1,11 @@
-"""Run from the installed overlay, using the original 0.2.62 local source data."""
+"""Run from the installed overlay, using the original 0.2.63 local source data."""
 import tempfile, pathlib, json, shutil, subprocess
 import native as n
 import launcher as l
 
 def main():
  game=n.ROOT
- assert (game/'VERSION').read_text().strip()=='0.2.62'
+ assert (game/'VERSION').read_text().strip()=='0.2.63'
  with tempfile.TemporaryDirectory() as td:
   t=pathlib.Path(td)
   p=t/'project';n.new_project(p,'Integration test')
@@ -26,7 +26,7 @@ def main():
    subprocess.run(['node','--check',str(t/name.replace('.js','.mjs'))],check=True)
   # Run actual native merger without modifying the original game tree.
   (t/'package.json').write_text('{"type":"module"}')
-  # 0.2.62 splits the mod system over many modules: copy all of them, transformed where the launcher patches them.
+  # 0.2.63 splits the mod system over many modules: copy all of them, transformed where the launcher patches them.
   for src in (game/'android/web').glob('*.js'):
    (t/src.name).write_text(l.transform(src.name,src.read_text(encoding='utf8')),encoding='utf8')
   script=r"""
@@ -36,7 +36,7 @@ import {loadOrder} from './mod-format.js';
 import {modCards,patchEngineData,patchContent} from './mod-merge.js';
 const m=(id,requires=[])=>({manifest:{id,name:id,requires,loadAfter:[]}});
 assert.deepEqual(loadOrder([m('z',['s']),m('s',['g']),m('g')]).order.map(x=>x.manifest.id),['g','s','z']);
-// 0.2.62 keeps such mods in the order and reports them as problems instead.
+// 0.2.63 keeps such mods in the order and reports them as problems instead.
 assert.equal(loadOrder([m('z',['s'])]).problems.length,1);
 assert.ok(loadOrder([m('s',['z']),m('z',['s'])]).problems.length>0);
 const bytes=fs.readFileSync(process.argv[2]);

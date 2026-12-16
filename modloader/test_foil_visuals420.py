@@ -20,7 +20,7 @@ def main():
     start=mobile.index('function pile(player,');end=mobile.index('\nconst phases=',start);pile=mobile[start:end]
     # Native board renderer is executed with controlled state; it produces the actual zone and pile DOM.
     script=f'const F={foil};const {{foilLayer,foilButton,foilPicture}}=F;const img={json.dumps(img)};'+'''
-    const engine={pending:null};const M={},R={},B={},L={MZONE:4,SZONE:8};const autoPlaces=()=>false,selectionEntries=()=>[],pickSet=new Set(),legalCardActions=()=>[],card=()=>({name:'Test',atk:1000,defense:800}),cardFrame=()=> 'normal',image=()=>img,fieldBack=()=>img,esc=x=>x||'',statText=x=>x,cardCountersMarkup=()=>'',levelChangeMarkup=()=>'',extraSummonReady=()=>false,backFor=()=>img;
+    const engine={pending:null};const M={},R={},B={},L={MZONE:4,SZONE:8};const autoPlaces=()=>false,canDragIntoBattle=()=>false,selectionEntries=()=>[],pickSet=new Set(),legalCardActions=()=>[],card=()=>({name:'Test',atk:1000,defense:800}),cardFrame=()=> 'normal',image=()=>img,fieldBack=()=>img,esc=x=>x||'',statText=x=>x,cardCountersMarkup=()=>'',levelChangeMarkup=()=>'',extraSummonReady=()=>false,backFor=()=>img;
     const snapshot={players:[{locked:0,grave:[{code:1,position:1,studioFoil:'ultra'}]},{locked:0}]};
     '''+zone+'\n'+pile+'''
     const cardRow=(studioFoil,position=1)=>({code:1,position,attack:1000,defense:800,studioFoil});
