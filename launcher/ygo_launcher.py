@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.0.0'
+LAUNCHER_VERSION = '1.0.1'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -129,6 +129,11 @@ class LauncherApp:
         self.events = queue.Queue()
         self.win = tk.Tk()
         self.win.title(f'YGO-Rogue Launcher {LAUNCHER_VERSION}')
+        if FROZEN and sys.platform == 'win32':
+            try:  # Tk reads the icon embedded in the exe, so the title bar matches the taskbar and Explorer
+                self.win.iconbitmap(default=sys.executable)
+            except tk.TclError:
+                pass
         self.win.minsize(520, 360)
         self.win.geometry('720x480')
         self.win.columnconfigure(0, weight=1)

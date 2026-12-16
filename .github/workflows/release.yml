@@ -28,6 +28,10 @@ jobs:
         run: |
           $out = & dist/YGO-Rogue-Launcher.exe -c "import sqlite3, tkinter, PIL.Image, http.server; print('ok')" | Out-String
           if ($out.Trim() -ne 'ok') { throw "interpreter mode failed: $out" }
+      - name: Check the exe icon
+        run: |
+          python -m pip install pefile
+          python -c "import pefile; pe=pefile.PE('dist/YGO-Rogue-Launcher.exe'); g=[e for e in pe.DIRECTORY_ENTRY_RESOURCE.entries if e.id==pefile.RESOURCE_TYPE['RT_GROUP_ICON']]; d=g[0].directory.entries[0].directory.entries[0].data.struct; n=int.from_bytes(pe.get_data(d.OffsetToData, d.Size)[4:6],'little'); assert n==7, n; print('icon sizes:', n)"
       - name: Build Studio ZIP
         run: python tools/build_release.py --game 0.2.62 --no-compat
       - name: Check that the ZIP matches compat.json
