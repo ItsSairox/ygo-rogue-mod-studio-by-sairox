@@ -325,10 +325,31 @@ def era_routes(run,rng):
     """campaign.routes: the opponents' guaranteed packs of locked eras are swapped too."""
     if not _standard(run):return
     from content import PACK_BY_ID
-    for reward in (run.get('route_rewards') or {}).values():
-        if isinstance(reward,dict) and reward.get('pack') in PACK_BY_ID and not era_open(run,pack_era(reward['pack']),'era_gate'):
+    rewards=[r for r in (run.get('route_rewards') or {}).values() if isinstance(r,dict)]
+    for reward in rewards:
+        if reward.get('pack') in PACK_BY_ID and not era_open(run,pack_era(reward['pack']),'era_gate'):
             options=_era_packs(run,set())
             if options:reward['pack']=rng.choice(options)
+    # A SHOP BOOST category whose cards all come from locked eras (Andi 2026-12-16: "Cloudian" in a Yami Yugi run)
+    # becomes another category with cards of the run's open eras.
+    used={r.get('key') for r in rewards}
+    for reward in rewards:
+        if reward.get('key') and not category_open(run,reward['key']):
+            import shop_rewards
+            keys=[k for k in shop_rewards.reward_keys() if k not in used]
+            rng.shuffle(keys)
+            new=next((k for k in keys if category_open(run,k)),None)
+            if new:
+                used.add(new)
+                reward['key']=new
+                reward['label']=shop_rewards.LABELS.get(new,new+' monsters')
+
+def category_open(run,key):
+    """Whether a shop category has a card of an era open in this run."""
+    import shop_rewards
+    try:cards=shop_rewards.category_cards(key)
+    except Exception:return True
+    return not cards or any(era_open(run,e,'era_gate') for c in cards for e in card_eras(c))
 
 def relic_allowed(run,key):
     """Era relics: parts in standard runs only, for a later era, in order; the fused ones only by fusing."""

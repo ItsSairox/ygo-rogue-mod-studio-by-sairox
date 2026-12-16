@@ -122,6 +122,9 @@ if len(eras_installed) > 1:
             for _ in range(rolls):
                 campaign.routes(r, rng)
                 seen['opponents'] |= {studio_rules.character_era(i) for i in r['routes']}
+                for rw in (r.get('route_rewards') or {}).values():
+                    if isinstance(rw, dict) and rw.get('key') and not studio_rules.category_open(r, rw['key']):
+                        seen.setdefault('locked_categories', set()).add(rw['key'])
                 campaign.restock(r, rng)
                 for it in r['shop']:
                     if it['kind'] == 'pack' and it['id'] in content.PACK_BY_ID and it['id'] != own:
@@ -149,6 +152,7 @@ if len(eras_installed) > 1:
         if seen['opponents'] != past: failures.append(f'standard run with {name}: opponents of eras {sorted(seen["opponents"])}, expected {sorted(past)}')
         if seen['packs'] - past or 0 not in seen['packs']: failures.append(f'standard run with {name}: shop packs of eras {sorted(seen["packs"])}')
         if not seen['singles'] & past: failures.append(f'standard run with {name}: no shop singles of eras {sorted(past)}')
+        if seen.get('locked_categories'): failures.append(f'standard run with {name}: SHOP BOOST categories of locked eras: {sorted(seen["locked_categories"])}')
         if seen.get('locked_singles'): failures.append(f'standard run with {name}: shop singles of locked eras: {sorted(map(str, seen["locked_singles"]))[:10]}')
     if 'era_gate_gx' in content.ARTIFACTS:   # the Era Relics mod
         # The gates: offered only for a later era; Era Gate GX opens the GX opponents and its packs at once.
@@ -170,7 +174,7 @@ if len(eras_installed) > 1:
         r, seen = play(0, ['duelist_catalogue'], rolls=8)
         report("Duelist's Catalogue", seen)
         if seen['draft'] != {0}: failures.append(f"Duelist's Catalogue in a Duel Monsters run sells character packs of eras {sorted(seen['draft'])}, expected only 0")
-        r, seen = play(era1, ['duelist_catalogue'], rolls=8)
+        r, seen = play(era1, ['duelist_catalogue'], rolls=16)
         report("Duelist's Catalogue (GX run)", seen)
         if 1 not in seen['draft'] or seen['draft'] - {0, 1}: failures.append(f"Duelist's Catalogue in a GX run: character packs of eras {sorted(seen['draft'])}")
         r, seen = play(0, ['era_gate_gx', 'duelist_catalogue'], rolls=8)

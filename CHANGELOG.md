@@ -7,6 +7,7 @@
 - Fix: the campaign could stop loading with "invalid literal for int()" when a duelist's unlock named a mod duelist by key ("won_as:gx_expansion_by_sairox_..."). Every reader of unlock rules now gets the duelist's number, and a duelist that is not installed simply counts as not won.
 - Fix: official cards that a mod adds and that the base game lacks (GX starting cards such as Flamvell Guard) showed a drawn stand-in instead of the picture the launcher downloaded.
 - Fix: the Millennium Puzzle packs (every card of their kind) also held the cards of later eras' mod packs, so a Yami Yugi run pulled GX cards from the Purple Millennium Puzzle. They now hold only Duel Monsters era cards.
+- Fix: an opponent's SHOP BOOST could name a category whose cards all come from a locked era (Cloudian in a Yami Yugi run). Such a category becomes one with cards of the run's open eras.
 - Launcher 1.3.1: after updating itself the launcher restarts on its own, and the new one deletes the old exe (also leftovers from earlier updates such as `YGO-Rogue-Launcher.old.exe`) instead of leaving it renamed next to it.
 - Launcher 1.3.1: on the first start after a fresh install it says that the game is built once (a few minutes) instead of standing at 85% without a word.
 - Launcher 1.3.1: it updates the Studio with its own updater. An older installed Studio's updater could refuse a newer release (0.6.0 to 0.7.0 stopped at "Release writes outside the Mod Studio files: Start-Mod-Maker.bat").
