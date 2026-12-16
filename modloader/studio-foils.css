@@ -163,3 +163,8 @@
 @keyframes studio-divine-blink{0%,100%{opacity:0}50%{opacity:1}}
 .studio-rarity-divine{background:radial-gradient(circle at 30% 40%,#fff9 0 1px,#0000 1.5px) 0 0/9px 7px,radial-gradient(circle at 70% 70%,#ffe08a 0 .8px,#0000 1.3px) 0 0/11px 9px,linear-gradient(110deg,#2a1260,#7a4cff 40%,#c9a6ff 55%,#ffe08a 70%,#7a4cff 85%,#2a1260)!important;text-shadow:0 1px 2px #1a0c3a,0 0 6px #b48cff!important}
 @media(prefers-reduced-motion:reduce){.studio-divine-sparks *,.studio-divine-sparks .studio-foil-surface::before,.studio-divine-sparks .studio-foil-surface::after,.studio-ink-divine .studio-foil-surface::before{animation:none!important}}
+/* Performance Mode (the game's html.performance-mode): the same still foils as reduced motion. */
+html.performance-mode .studio-ink{animation:none!important}
+html.performance-mode .studio-foil-surface::before,html.performance-mode .studio-foil-surface::after,html.performance-mode .studio-foil-circuit,html.performance-mode .studio-foil-circuit::before,html.performance-mode .studio-foil-circuit::after{animation:none!important}
+html.performance-mode .studio-foil-surface::before,html.performance-mode .studio-foil-surface::after,html.performance-mode .studio-foil-circuit,html.performance-mode .studio-foil-circuit::before{animation:none!important;transform:none!important;scale:none!important;opacity:.72!important}
+html.performance-mode .studio-divine-sparks *,html.performance-mode .studio-divine-sparks .studio-foil-surface::before,html.performance-mode .studio-divine-sparks .studio-foil-surface::after,html.performance-mode .studio-ink-divine .studio-foil-surface::before{animation:none!important}
