@@ -74,7 +74,7 @@ class Transform(unittest.TestCase):
     @unittest.skipUnless((GAME/'android/web/mobile.js').exists(),'game files not found')
     def test_mobile_js(self):
         s=launcher.transform('mobile.js',(GAME/'android/web/mobile.js').read_text(encoding='utf8'))
-        for needle in ('studioFoilFilterMarkup()','studioTileFoil(r.id)','studioViewerButton(id,finish)','studioFoilMarker(main[0],setup.decks[0].extra)','studioCollectionInit({command'):
+        for needle in ('studioFoilFilterMarkup()','studioTileFoil(r.id)','studioViewerButton(id,finish)','studioFoilMarker(main[0],setup.decks[0].extra)','studioCollectionInit({command','studioPreviewCard(image(c.id),finish,'):
             self.assertIn(needle,s)
         css=launcher.transform('mobile.css',(GAME/'android/web/mobile.css').read_text(encoding='utf8'))
         self.assertIn('dialog.studio-viewer',css)
