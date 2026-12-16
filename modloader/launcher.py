@@ -118,6 +118,10 @@ def patch_campaign_bundle(raw):
  # Strength tiers (Studio 0.5): a mod opponent with "studio_tiers" (e.g. [2,3]) only appears in those tiers, so a duelist
  # whose decks are all weak stays out of tier 3, and one with only strong decks stays out of tier 1.
  src=replace_once(src," return list(GAME_DECKS)+([] if loop else"," return [i for i in GAME_DECKS if not (isinstance(i,int) and 0<=i<len(CHARACTERS)) or tier in CHARACTERS[i].get('studio_tiers',(1,2,3))]+([] if loop else")
+ # Studio 0.7 (Andi, 2026-12-16): admin packs ("admin_only", the Core Mod's god boosters) are never offered: no shop,
+ # drop, draft or reward list sees them, like retired boosters. They stay in PACK_BY_ID, so a pack given by an admin
+ # action still opens; ADMIN_PACKS lists them.
+ src=replace_once(src,"PACK_BY_ID.update({old:PACK_BY_ID[new] for old,new in PACK_ALIASES.items()})\n","PACK_BY_ID.update({old:PACK_BY_ID[new] for old,new in PACK_ALIASES.items()})\nADMIN_PACKS=[p for p in PACKS if p.get('admin_only')]\nPACKS[:]=[p for p in PACKS if not p.get('admin_only')]\n")
  files['content.py']=src
  src=files['campaign_expansion.py']
  src=replace_once(src,'  # Reserve the premium slot first; exclude already-pulled identities everywhere.', '''  if 'rarity_draw_weights' in p:

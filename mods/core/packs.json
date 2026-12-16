@@ -1,0 +1,170 @@
+{
+ "add": [
+  {
+   "id": "core_by_sairox_god_booster",
+   "name": "God Booster",
+   "era": 0,
+   "size": 9,
+   "draft_only": false,
+   "admin_only": true,
+   "wiki_hidden": true,
+   "common": [
+    83764718,
+    12580477,
+    53129443,
+    44095762,
+    4031928,
+    72302403,
+    5318639,
+    44519536,
+    8124921,
+    7902349,
+    57728570
+   ],
+   "rare": [
+    10000020,
+    10000000,
+    10000010,
+    21208154,
+    62180201,
+    57793869,
+    33396948,
+    23995346,
+    89631139,
+    46986414,
+    74677422,
+    70903634
+   ],
+   "rarities": {
+    "83764718": [
+     "Common"
+    ],
+    "12580477": [
+     "Common"
+    ],
+    "53129443": [
+     "Common"
+    ],
+    "44095762": [
+     "Common"
+    ],
+    "4031928": [
+     "Common"
+    ],
+    "72302403": [
+     "Common"
+    ],
+    "5318639": [
+     "Common"
+    ],
+    "44519536": [
+     "Common"
+    ],
+    "8124921": [
+     "Common"
+    ],
+    "7902349": [
+     "Common"
+    ],
+    "57728570": [
+     "Common"
+    ],
+    "10000020": [
+     "Ultra Rare"
+    ],
+    "10000000": [
+     "Ultra Rare"
+    ],
+    "10000010": [
+     "Ultra Rare"
+    ],
+    "21208154": [
+     "Ultra Rare"
+    ],
+    "62180201": [
+     "Ultra Rare"
+    ],
+    "57793869": [
+     "Ultra Rare"
+    ],
+    "33396948": [
+     "Super Rare"
+    ],
+    "23995346": [
+     "Super Rare"
+    ],
+    "89631139": [
+     "Super Rare"
+    ],
+    "46986414": [
+     "Super Rare"
+    ],
+    "74677422": [
+     "Super Rare"
+    ],
+    "70903634": [
+     "Super Rare"
+    ]
+   },
+   "rarity_draw_weights": {
+    "Common": 40,
+    "Rare": 0,
+    "Super Rare": 40,
+    "Ultra Rare": 20
+   },
+   "slot_weights": [
+    {
+     "Common": 100
+    },
+    {
+     "Common": 100
+    },
+    {
+     "Common": 100
+    },
+    {
+     "Common": 100
+    },
+    {
+     "Common": 50,
+     "Super Rare": 50
+    },
+    {
+     "Common": 50,
+     "Super Rare": 50
+    },
+    {
+     "Super Rare": 100
+    },
+    {
+     "Super Rare": 100
+    },
+    {
+     "Super Rare": 40,
+     "Ultra Rare": 60
+    }
+   ],
+   "last_slot_finish": "divine",
+   "foil_weights": {
+    "Common": {
+     "rare": 1
+    },
+    "Super Rare": {
+     "super": 50,
+     "ultra": 35,
+     "secret": 15
+    },
+    "Ultra Rare": {
+     "ultra": 40,
+     "secret": 30,
+     "ultimate": 20,
+     "ghost": 10
+    },
+    "Rare": {
+     "rare": 1
+    }
+   },
+   "image": "assets/packs/core_by_sairox_god_booster.jpg"
+  }
+ ]
+}

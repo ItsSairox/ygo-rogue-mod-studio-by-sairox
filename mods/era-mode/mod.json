@@ -6,7 +6,21 @@
  "author": "Sairox",
  "description": "Era Journey: the Vagabund travels through the eras of Duel Monsters. Start with a Duel Monsters duelist, and after every 9 duels pick a duelist of the next era or keep your own.",
  "separateSave": true,
- "requires": ["gx_expansion_by_sairox_ed954222255b"],
- "loadAfter": ["gx_expansion_by_sairox_ed954222255b"],
- "changelog": [{"version": "0.1.0", "date": "2026-12-16", "notes": ["First test version: Duel Monsters and GX, 18 duels."]}]
+ "requires": [
+  "core_by_sairox",
+  "gx_expansion_by_sairox_ed954222255b"
+ ],
+ "loadAfter": [
+  "core_by_sairox",
+  "gx_expansion_by_sairox_ed954222255b"
+ ],
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-16",
+   "notes": [
+    "First test version: Duel Monsters and GX, 18 duels."
+   ]
+  }
+ ]
 }

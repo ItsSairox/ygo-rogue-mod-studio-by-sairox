@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 MODS = REPO / 'mods'
 DIST = REPO / 'dist/mods'
 # Built in this order: Era Mode reads the era mods.
-PLAIN = ('gx-expansion', 'era-relics')
+PLAIN = ('core', 'gx-expansion', 'era-relics')
 ERA_MODS = ('gx-expansion',)
 
 

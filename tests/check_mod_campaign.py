@@ -225,6 +225,21 @@ for p in content.PACKS:
     for cid in mine:
         if not got[cid]:
             failures.append(f'{p["name"]}: the variant {cid} ({g.BY_ID[cid]["name"]}) never came out of 1500 packs')
+# Admin packs (Core Mod, "admin_only"): never offered, but they open, and "last_slot_finish" fixes card 9's foil.
+admin_ids = {str(p['id']) for p in getattr(content, 'ADMIN_PACKS', [])}
+report['admin_packs'] = sorted(admin_ids)
+for pid in admin_ids:
+    p = content.PACK_BY_ID.get(pid)
+    if p is None or any(q['id'] == pid for q in content.PACKS):
+        failures.append(f'admin pack {pid}: missing from PACK_BY_ID or still in PACKS')
+        continue
+    for k in range(50):
+        cards = campaign.open_pack(pid, rng)
+        if len(cards) != int(p.get('size') or 9):
+            failures.append(f'admin pack {pid}: {len(cards)} cards'); break
+        last = cards[-1]['id'] if isinstance(cards[-1], dict) else cards[-1]
+        if p.get('last_slot_finish') and studio_foils.pack_finish(p, last, run=foil_run, index=k, slot=len(cards) - 1) != p['last_slot_finish']:
+            failures.append(f'admin pack {pid}: card 9 is not {p["last_slot_finish"]}'); break
 # Shop singles: a run with every era open (a GX duelist) restocked again and again.
 run = campaign.new_run(next(i for i in content.PLAYABLE_IDS if int(content.CHARACTERS[i].get('era') or 0) == 1), rng)
 seen = collections.Counter(); by_name = collections.Counter(); doubles = 0; shops = 0
@@ -238,6 +253,8 @@ for rd in range(1, 9):
         for it in run['shop']:
             if it['kind'] == 'single' and it['id'] in variants:
                 seen[it['id']] += 1
+            if it['kind'] == 'pack' and str(it['id']) in admin_ids:
+                failures.append(f'the shop offered the admin pack {it["id"]}')
 # A name with many prints must not come up much more often than a name with one print of the same weight.
 multi = {g.print_identity(i) for i in variants}
 def per_name(keys):
@@ -458,6 +475,8 @@ def main(argv=None):
             return 1
         var = json.loads(r.stdout.strip().splitlines()[-1])
         print('Card variants:', json.dumps(var['report']))
+        if any(Path(m).name.startswith('core_by_sairox') for m in a.mod) and not var['report'].get('admin_packs'):
+            var['failures'].append('the Core Mod is loaded but has no admin pack')
         for f in var['failures']:
             print('  FAIL:', f)
             ok = False

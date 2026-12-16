@@ -4,8 +4,12 @@
  "name": "GX Expansion",
  "version": "1.1.0",
  "game": "0.2.55",
- "requires": [],
- "loadAfter": [],
+ "requires": [
+  "core_by_sairox"
+ ],
+ "loadAfter": [
+  "core_by_sairox"
+ ],
  "separateSave": true,
  "defaultEra": 1,
  "author": "Sairox",

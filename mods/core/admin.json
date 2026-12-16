@@ -1,0 +1,27 @@
+{
+ "cards": [],
+ "packs": [
+  {
+   "id": "core_by_sairox_god_booster",
+   "name": "God Booster"
+  }
+ ],
+ "relics": [],
+ "foils": [
+  "common",
+  "rare",
+  "super",
+  "ultra",
+  "secret",
+  "ultimate",
+  "ghost",
+  "divine"
+ ],
+ "rarities": [
+  "Common",
+  "Rare",
+  "Super Rare",
+  "Ultra Rare"
+ ],
+ "media": []
+}
