@@ -168,3 +168,15 @@ html.performance-mode .studio-ink{animation:none!important}
 html.performance-mode .studio-foil-surface::before,html.performance-mode .studio-foil-surface::after,html.performance-mode .studio-foil-circuit,html.performance-mode .studio-foil-circuit::before,html.performance-mode .studio-foil-circuit::after{animation:none!important}
 html.performance-mode .studio-foil-surface::before,html.performance-mode .studio-foil-surface::after,html.performance-mode .studio-foil-circuit,html.performance-mode .studio-foil-circuit::before{animation:none!important;transform:none!important;scale:none!important;opacity:.72!important}
 html.performance-mode .studio-divine-sparks *,html.performance-mode .studio-divine-sparks .studio-foil-surface::before,html.performance-mode .studio-divine-sparks .studio-foil-surface::after,html.performance-mode .studio-ink-divine .studio-foil-surface::before{animation:none!important}
+
+/* Still foils (Performance Mode, reduced motion): each layer keeps its own brightness instead of one shared .72, and the
+   passing glare bands, which would otherwise stand still across the middle of the card, are left out. */
+@media(prefers-reduced-motion:reduce){.studio-foil-secret .studio-foil-surface::before{opacity:.28!important}.studio-foil-secret .studio-foil-circuit::before{opacity:0!important}.studio-foil-ultimate .studio-foil-surface::before{opacity:.5!important}.studio-foil-ultimate .studio-foil-circuit::before{opacity:0!important}.studio-foil-divine .studio-foil-surface::before{opacity:.3!important}.studio-foil-divine .studio-foil-surface::after{opacity:0!important}.studio-ink-divine .studio-foil-surface::before{opacity:.85!important}.studio-divine-sparks .studio-foil-circuit::before{opacity:.5!important}}
+html.performance-mode .studio-foil-secret .studio-foil-surface::before{opacity:.28!important}
+html.performance-mode .studio-foil-secret .studio-foil-circuit::before{opacity:0!important}
+html.performance-mode .studio-foil-ultimate .studio-foil-surface::before{opacity:.5!important}
+html.performance-mode .studio-foil-ultimate .studio-foil-circuit::before{opacity:0!important}
+html.performance-mode .studio-foil-divine .studio-foil-surface::before{opacity:.3!important}
+html.performance-mode .studio-foil-divine .studio-foil-surface::after{opacity:0!important}
+html.performance-mode .studio-ink-divine .studio-foil-surface::before{opacity:.85!important}
+html.performance-mode .studio-divine-sparks .studio-foil-circuit::before{opacity:.5!important}
