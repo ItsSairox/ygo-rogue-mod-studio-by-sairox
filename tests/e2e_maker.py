@@ -113,6 +113,14 @@ def main():
                 main_ok(kind)
                 shot('page-' + kind)
 
+            # The guide, in both languages.
+            for lang, title in (('English', 'Mod Maker guide'), ('Deutsch', 'Anleitung zum Mod Maker')):
+                page.evaluate('location.hash = "#/guide"')
+                page.click(f'button:text-is("{lang}")')
+                page.wait_for_function('t => document.querySelector(".guide h1")?.textContent === t', arg=title, timeout=30000)
+                check(page.locator('.guide h2').count() >= 10, f'the guide ({lang}) shows its chapters')
+            shot('guide')
+
             # Rename the first booster with the form and save it.
             page.evaluate('location.hash = "#/packs"')
             page.wait_for_selector('#main tbody tr')

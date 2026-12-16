@@ -5,6 +5,7 @@ import { state, loadCatalog } from './state.js';
 import { renderFields, advanced, unlockText, blockText } from './form.js';
 import { pickRef, refName, eraName, deckBuilder, cardTile, card } from './pickers.js';
 import './card-form.js';
+import { guidePage } from './guide.js';
 
 const main = document.getElementById('main'), nav = document.getElementById('nav');
 let dirty = false;
@@ -25,6 +26,7 @@ async function leave() { if (!dirty) return true; if (await ask('Unsaved changes
 function drawNav(current) {
   const open = !!state.summary;
   nav.replaceChildren(h('button', { class: 'nav-item' + (current === 'projects' ? ' on' : ''), onclick: () => go('projects') }, 'My mods'),
+    h('button', { class: 'nav-item' + (current === 'guide' ? ' on' : ''), onclick: () => go('guide') }, 'Guide'),
     ...(open ? NAV : []).map(([k, label]) => k === '#' ? h('div', { class: 'nav-group' }, label) : h('button', { class: 'nav-item' + (current === k ? ' on' : ''), onclick: () => go(k) }, label,
       state.summary.counts[k] !== undefined ? h('small', {}, state.summary.counts[k]) : null)));
   document.getElementById('project-name').textContent = open ? `${state.summary.manifest.name} · v${state.summary.manifest.version}` : 'No mod open';
@@ -33,11 +35,12 @@ function drawNav(current) {
 
 async function route() {
   const [page, key, extra] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-  if (!state.summary && page && page !== 'projects') return go('projects');
+  if (!state.summary && page && page !== 'projects' && page !== 'guide') return go('projects');
   drawNav(page || 'projects');
   main.replaceChildren(h('p', { class: 'muted' }, 'Loading…'));
   try {
     if (!page || page === 'projects') return await projectsPage();
+    if (page === 'guide') return await guidePage(main);
     if (page === 'mod') return await modPage();
     if (page === 'check') return await checkPage();
     if (page === 'advanced') return await advancedPage(key ? [key, extra].filter(Boolean).join('/') : null);
