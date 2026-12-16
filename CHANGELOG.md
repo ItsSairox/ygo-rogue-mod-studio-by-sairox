@@ -1,5 +1,10 @@
 # Changelog
 
+## Mod Studio 0.7.2 (YGO-Rogue 0.2.64)
+
+- The Mod Studio for game version 0.2.64 (Turkish, menu and deck editor fixes, Damage Step relic blocks). Everything of 0.7.1 works the same; all Studio patches apply unchanged to the new game files.
+- Game 0.2.63 keeps Mod Studio 0.7.1 (launcher version choice).
+
 ## Mod Studio 0.7.1 (YGO-Rogue 0.2.63) and Launcher 1.3.1
 
 - Era relics (Era Relics 1.1.0): Era Rift and Time Machine became one relic per era. Era Gate GX, 5D's and ZEXAL (90 coins, offered as before: one era at a time and in order) open the era's opponents and its packs, single cards and guaranteed packs at once. A run's gates fuse into Era Gate, and Era Gate + Duelist's Catalogue fuse into Time Traveler. Runs from 0.7.0: an owned Era Rift, Time Machine or one of their parts counts as the Era Gate.

@@ -1,6 +1,16 @@
 {
  "releases": [
   {
+   "version": "0.7.2",
+   "date": "2026-12-16",
+   "title": "Ready for game version 0.2.64",
+   "blocks": [
+    {
+     "p": "The Mod Studio now runs on game version 0.2.64, with every mod and every change of 0.7.1. Just start the launcher: it updates the game and the Studio together. Want to stay on 0.2.63? Pick it in the version choice."
+    }
+   ]
+  },
+  {
    "version": "0.7.1",
    "date": "2026-12-16",
    "title": "Era Gates, an Era Mode that grows with your mods, and fixes",

@@ -5,7 +5,7 @@ import launcher as l
 
 def main():
  game=n.ROOT
- assert (game/'VERSION').read_text().strip()=='0.2.63'
+ assert (game/'VERSION').read_text().strip()=='0.2.64'
  with tempfile.TemporaryDirectory() as td:
   t=pathlib.Path(td)
   p=t/'project';n.new_project(p,'Integration test')
