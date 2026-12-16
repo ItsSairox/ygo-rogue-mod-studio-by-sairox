@@ -96,6 +96,47 @@ class GameUpdateTest(unittest.TestCase):
             server.server_close()
 
 
+class SubmoduleTest(unittest.TestCase):
+    """A ZIP download of the game has empty submodule folders (Andi, 2026-12-16: git submodule update, exit 128)."""
+
+    def test_fills_empty_submodules_from_pinned_commits(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / 'game'
+            make_game(root, '0.2.63')
+            (root / '.gitmodules').write_text(
+                '[submodule "third_party/CardScripts"]\n\tpath = third_party/CardScripts\n'
+                '\turl = https://github.com/ProjectIgnis/CardScripts.git\n'
+                '[submodule "third_party/BabelCDB"]\n\tpath = third_party/BabelCDB\n'
+                '\turl = https://github.com/ProjectIgnis/BabelCDB.git\n')
+            (root / 'third_party/BabelCDB').mkdir(parents=True)
+            (root / 'third_party/CardScripts').mkdir()
+            zips = {}
+            for name, marker in (('BabelCDB', 'cards.cdb'), ('CardScripts', 'constant.lua')):
+                buf = io.BytesIO()
+                with zipfile.ZipFile(buf, 'w') as z:
+                    z.writestr(f'{name}-abc/{marker}', name)
+                    z.writestr(f'{name}-abc/sub/x.txt', 'x')
+                zips[name] = buf.getvalue()
+            urls = []
+
+            def fake(req, timeout=None):
+                urls.append(req.full_url)
+                if 'api.github.com' in req.full_url:
+                    raise OSError('offline')
+                r = io.BytesIO(zips['BabelCDB' if 'BabelCDB' in req.full_url else 'CardScripts'])
+                r.__enter__ = lambda *a: r
+                return mock.MagicMock(__enter__=lambda *a: r, __exit__=lambda *a: None)
+            self.assertEqual(len(gu.missing_submodules(root)), 2)
+            with mock.patch('urllib.request.urlopen', fake):
+                filled = gu.ensure_submodules(root, out=lambda *_: None)
+            self.assertEqual(sorted(filled), ['third_party/BabelCDB', 'third_party/CardScripts'])
+            self.assertEqual((root / 'third_party/BabelCDB/cards.cdb').read_text(), 'BabelCDB')
+            self.assertTrue((root / 'third_party/CardScripts/sub/x.txt').is_file())
+            self.assertIn(f'https://codeload.github.com/ProjectIgnis/BabelCDB/zip/{gu.KNOWN_PINS["third_party/BabelCDB"]}', urls)
+            self.assertEqual(gu.missing_submodules(root), [])
+            self.assertEqual(gu.ensure_submodules(root, out=lambda *_: None), [])  # nothing to do the second time
+
+
 class LauncherDecisionTest(unittest.TestCase):
     """The rule from Andi (2026-12-16) inside LauncherApp.game_updates, without Tk."""
 

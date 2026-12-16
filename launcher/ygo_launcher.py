@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.1.0'
+LAUNCHER_VERSION = '1.1.1'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -341,10 +341,15 @@ class LauncherApp:
         if not self.modded:
             self.play_base_game()
             return
-        self.log('Starting the modded game ...')
-        self.game_proc = self.spawn('launcher.py', '--build')
-        if self.game_proc:
-            self.events.put(('playing', True))
+
+        def work():
+            import game_update as gu
+            gu.prepare_build(self.root_dir, out=self.log)  # a ZIP download of the game lacks the EDOPro submodules
+            self.log('Starting the modded game ...')
+            self.game_proc = self.spawn('launcher.py', '--build')
+            if self.game_proc:
+                self.events.put(('playing', True))
+        self.background(work)
 
     def play_base_game(self):
         def work():

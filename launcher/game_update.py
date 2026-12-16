@@ -140,6 +140,128 @@ def update_game(root, version, out=print, progress=None, repo=GAME_REPO):
         Path(tmp).unlink(missing_ok=True)
 
 
+# ---- Submodules (EDOPro card databases and scripts) -------------------------------------------------------------------
+# A ZIP download of the game (GitHub's "Download ZIP" or a release's source code) has empty third_party/ folders: GitHub
+# leaves git submodules out. The build needs them and would run `git submodule update`, which fails outside a git clone
+# (Andi, 2026-12-16: exit status 128). The launcher fills them in from the pinned commits instead.
+# Pinned commits of v0.2.63, used when the GitHub API cannot be asked (offline from api.github.com or rate limited).
+KNOWN_PINS = {'third_party/BabelCDB': '0c8d40030c6ea38a40997120f70b38f64ec6dd2f',
+              'third_party/CardScripts': '1e28935380407e8f4e5a7edf50875b4b38fe56a6'}
+# A file each submodule has once it is checked out (the same checks as tools/card_databases.py and card_scripts.py).
+SUBMODULE_MARKERS = {'third_party/BabelCDB': 'cards.cdb', 'third_party/CardScripts': 'constant.lua'}
+MAX_SUBMODULE_ZIP = 512 * 1024 ** 2
+
+
+def submodules(root):
+    """[(path, GitHub owner/name)] from .gitmodules."""
+    path = Path(root) / '.gitmodules'
+    if not path.is_file():
+        return []
+    out, current = [], {}
+    for line in path.read_text(encoding='utf8').splitlines() + ['[end]']:
+        line = line.strip()
+        if line.startswith('['):
+            m = re.match(r'https://github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?/?$', current.get('url', ''))
+            if current.get('path') and m:
+                out.append((current['path'], m.group(1)))
+            current = {}
+        elif '=' in line:
+            k, v = line.split('=', 1)
+            current[k.strip()] = v.strip()
+    return out
+
+
+def missing_submodules(root):
+    root = Path(root)
+    return [(p, r) for p, r in submodules(root) if p in SUBMODULE_MARKERS and not (root / p / SUBMODULE_MARKERS[p]).is_file()]
+
+
+def pinned_commit(path, version, repo=GAME_REPO, timeout=30):
+    import json
+    url = f'https://api.github.com/repos/{repo}/contents/{path}?ref=v{version}'
+    req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT, 'Accept': 'application/vnd.github+json'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read(1024 * 1024))
+        if data.get('type') == 'submodule' and re.fullmatch(r'[0-9a-f]{40}', data.get('sha', '')):
+            return data['sha']
+    except (OSError, ValueError):
+        pass
+    return KNOWN_PINS.get(path)
+
+
+def _download(url, target, limit, progress=None):
+    req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+    done = 0
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r, open(target, 'wb') as f:
+            while chunk := r.read(1 << 20):
+                done += len(chunk)
+                if done > limit:
+                    raise GameUpdateError(f'Download larger than {limit // (1024 * 1024)} MB: {url}')
+                f.write(chunk)
+                if progress:
+                    progress(done)
+    except OSError as e:
+        raise GameUpdateError(f'Download failed: {url}\n  {e}') from None
+    return done
+
+
+def extract_into(zip_path, dest):
+    """Extracts a GitHub ZIP (one top folder) into dest, with the same path checks as a game update."""
+    dest = Path(dest)
+    with zipfile.ZipFile(zip_path) as z:
+        infos = [i for i in z.infolist() if not i.is_dir()]
+        if len({PurePosixPath(i.filename).parts[0] for i in infos}) != 1:
+            raise GameUpdateError(f'Unexpected ZIP layout: {zip_path}')
+        for info in infos:
+            p = PurePosixPath(info.filename.replace('\\', '/'))
+            if p.is_absolute() or '..' in p.parts or ':' in info.filename:
+                raise GameUpdateError(f'Unsafe path in download: {info.filename}')
+            if (info.external_attr >> 16) & 0o170000 == 0o120000 or len(p.parts) < 2:
+                continue
+            target = dest.joinpath(*p.parts[1:])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(info) as src, open(target, 'wb') as dst:
+                shutil.copyfileobj(src, dst, 1 << 20)
+
+
+def ensure_submodules(root, out=print, repo=GAME_REPO):
+    """Downloads the pinned commit of each empty submodule folder. Returns the paths it filled in."""
+    root = Path(root)
+    version = installed_game(root)
+    filled = []
+    for path, upstream in missing_submodules(root):
+        sha = pinned_commit(path, version, repo=repo)
+        if not sha:
+            raise GameUpdateError(f'{path} is missing and its version is unknown. Download the game again from GitHub.')
+        out(f'Downloading {path} ({upstream} {sha[:7]}); a ZIP download of the game does not include it ...')
+        fd, tmp = tempfile.mkstemp(prefix='submodule-', suffix='.zip', dir=root)
+        os.close(fd)
+        try:
+            size = _download(f'https://codeload.github.com/{upstream}/zip/{sha}', tmp, MAX_SUBMODULE_ZIP)
+            staging = root / (path + '.download')
+            shutil.rmtree(staging, ignore_errors=True)
+            extract_into(tmp, staging)
+            if not (staging / SUBMODULE_MARKERS.get(path, '')).is_file():
+                raise GameUpdateError(f'The download of {path} is incomplete.')
+            final = root / path
+            shutil.rmtree(final, ignore_errors=True)
+            final.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(staging, final)
+            out(f'  {path}: {size // (1024 * 1024)} MB')
+            filled.append(path)
+        finally:
+            Path(tmp).unlink(missing_ok=True)
+            shutil.rmtree(root / (path + '.download'), ignore_errors=True)
+    return filled
+
+
+def prepare_build(root, out=print):
+    """Everything the game build needs that a ZIP download lacks. Safe to call before every start."""
+    ensure_submodules(root, out=out)
+
+
 # ---- Base game mode -------------------------------------------------------------------------------------------------
 def build_missing(root):
     web = Path(root) / 'android/web'
@@ -148,6 +270,7 @@ def build_missing(root):
 
 def build_game(root, python_cmd, out=print):
     """Generates the web build files (same step as the Studio's --build)."""
+    prepare_build(root, out=out)
     out('Building the game files for this version (first start after an update takes a while) ...')
     flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
     proc = subprocess.run(python_cmd + [str(Path(root) / 'tools/build_android.py'), '--sync-only'], cwd=root,
