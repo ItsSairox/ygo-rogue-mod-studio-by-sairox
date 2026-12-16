@@ -126,9 +126,9 @@ def main(argv=None):
                 return {packs:d.packs.length,duelists:d.characters.filter(c=>c.playable).length,relics:d.relics.length,eras:d.eras.length,neos,finder:f.packs.length}})()""")
             print('[first start] wiki:', wiki, flush=True)
             assert wiki['packs'] > 100 and wiki['eras'] >= 2 and wiki['finder'] > 0, f'the wiki index is incomplete: {wiki}'
-            page.evaluate("""(async()=>{const m=await import('/studio-wiki.js');m.studioWikiOpen('finder');document.querySelector('[data-menu-title="Wiki"]').click()})()""")
+            page.evaluate("""(async()=>{const m=await import('/studio-wiki.js');m.studioWikiOpen('finder');[...document.querySelectorAll('.menu-card')].find(b=>b.dataset.menuTitle==='Wiki'||b.querySelector('h3')?.textContent.trim()==='Wiki').click()})()""")
             page.wait_for_timeout(1500)
-            page.evaluate("""document.querySelector('[data-menu-title="Wiki"]')?.click()""")
+            page.evaluate("""[...document.querySelectorAll('.menu-card')].find(b=>b.dataset.menuTitle==='Wiki'||b.querySelector('h3')?.textContent.trim()==='Wiki')?.click()""")
             page.wait_for_selector('.wiki-layout', timeout=120000)
             page.wait_for_selector('.wiki-nav [data-wiki-go="mod"]', timeout=60000)
             page.screenshot(path=str(a.shots / '0-wiki.png'))
