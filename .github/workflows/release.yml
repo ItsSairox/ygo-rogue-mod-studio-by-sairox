@@ -21,6 +21,8 @@ jobs:
           python-version: '3.12'
       - name: Install build tools
         run: python -m pip install pyinstaller pillow
+      - name: Launcher tests
+        run: python launcher/test_game_update.py
       - name: Build launcher exe
         run: python launcher/build_exe.py
       - name: Smoke test (interpreter mode)
