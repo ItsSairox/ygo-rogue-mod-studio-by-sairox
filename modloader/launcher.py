@@ -12,7 +12,7 @@ import studio_foil_patch as foil_patch
 import studio_collection_patch as collection_patch
 PORT=4187
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.6.0"
+STUDIO_VERSION="0.6.1"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -174,6 +174,9 @@ def patch_campaign_bundle(raw):
  files['studio_cpu.py']=Path(__file__).with_name('studio_cpu.py').read_text(encoding='utf8')
  src=files['deck_files.py']
  src=replace_once(src,' result=dict(fallback);result.update(main=[],extra=[],side=[])',' result=dict(fallback);result.update(deck=name,main=[],extra=[],side=[])')
+ # Opponent decks are not bound to the Ultimate Collector limited list (Andi, 2026-12-16: "die gegnerdecks sind nicht
+ # an die banlist gebunden"); 3 copies of a name stay the maximum. Before, a mod deck with 3 Exiled Force stopped the run.
+ src=replace_once(src,"maximum=3 if fallback.get('ignore_limited_list') else","maximum=3 if True or fallback.get('ignore_limited_list') else")
  files['deck_files.py']=src
  src=files['campaign_expansion.py']
  src=replace_once(src,"  rng.shuffle(enemy)\n  run['new_cards_from']=len(run['pool'])", "  rng.shuffle(enemy)\n  if not (fallen or run.get('encore_active') or run.get('secret_challenge') or run.get('history_mode')=='tag' or deck_round(run)==0 and not run.get('loop')):\n   from studio_cpu import profile_for\n   selected_deck=opponent_record(deck_round(run),run['opponent'],run.get('loop',0),run=run).get('deck')\n   profile=profile_for(selected_deck)\n   if profile:request['studio_cpu_profile']=profile\n  run['new_cards_from']=len(run['pool'])")
@@ -193,6 +196,12 @@ def original_transform(name,source):
   source=replace_once(source,'const rank=rankedDecision(this,m);',"const rank=rankedDecision(this,m);const activationRank=(a,b)=>{const profile=p===1?this.studioCpuProfile:null;if(!profile)return rank(a,b);const score=x=>{const type=Number(this.data[x.c?.code]?.type||0);const key=type&1?'monster':type&2?'spell':type&4?'trap':null;return x.score>0&&Number.isFinite(x.score)&&key?x.score*Number(profile[key]||1):x.score};return rank({...a,score:score(a)},{...b,score:score(b)})};")
   source=replace_once(source,'.filter(x=>x.score!==null&&x.score>=80).sort(rank)', '.filter(x=>x.score!==null&&x.score>=80).sort(activationRank)')
   return replace_once(source,'.filter(x=>Number.isFinite(x.score)&&x.score>=0&&!this.effectYesRepeats({code:x.c.code,player:p})).sort(rank)', '.filter(x=>Number.isFinite(x.score)&&x.score>=0&&!this.effectYesRepeats({code:x.c.code,player:p})).sort(activationRank)')
+ if name=='mod-store.js':
+  # Studio 0.4.x kept every file of an installed mod as a Blob in IndexedDB. Since 0.2.62 the game reads text files
+  # (cards/cards.json ...) as bytes, so such an old record failed with "is not valid JSON: ... not of type
+  # 'ArrayBuffer'" (Andi, 2026-12-16). Turn its text Blobs back into bytes when the mod is read; pictures and sounds
+  # may stay Blobs (0.2.62's own large-mod format).
+  return replace_once(source," return meta?{...record,...meta,files:record.files}:record;\n}"," if(record.files instanceof Map)for(const [path,value] of record.files)if(typeof Blob!=='undefined'&&value instanceof Blob&&/\\.(json|ydk|lua|js|mjs|py|css|md|txt|csv)$/i.test(path))record.files.set(path,new Uint8Array(await value.arrayBuffer()));\n return meta?{...record,...meta,files:record.files}:record;\n}")
  if name=='mod-merge.js':
   # Old editor archives used a separate Character booster flag. Honor it as native draft_only.
   source=replace_once(source," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};"," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};\n if(out.character_booster===true)out.draft_only=true;delete out.character_booster;")
@@ -245,7 +254,7 @@ def patch_report(web=None):
   return PATCH_MISSES
  finally:PATCH_MISSES=None;CURRENT_FILE=''
 
-TRANSFORMED=('mod-loader.js','mod-folder.js','mod-merge.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES
+TRANSFORMED=('mod-loader.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES
 
 def archives():
  MODS.mkdir(exist_ok=True)
@@ -370,6 +379,9 @@ def duplicate_archives():
   except (OSError,ValueError,KeyError,zipfile.BadZipFile):continue
  return {mid:files for mid,files in ids.items() if len(files)>1}
 
+# Runs tools/build_android.py with shutil.copy2 retrying briefly on Windows file locks (Andi, 2026-12-16: WinError 32).
+BUILD_WRAPPER="import os,runpy,shutil,sys,time\n_copy2=shutil.copy2\ndef copy2(*a,**k):\n # Windows (WinError 32): a virus scanner or the indexer may hold a freshly written file for a moment. Retry.\n for i in range(8):\n  try:return _copy2(*a,**k)\n  except PermissionError:\n   if i==7:raise\n   time.sleep(0.5*(i+1))\nshutil.copy2=copy2\npath=sys.argv[1];sys.argv=sys.argv[1:];sys.path.insert(0,os.path.dirname(path));runpy.run_path(path,run_name='__main__')"
+
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
@@ -380,7 +392,7 @@ def main():
  missing=[n for n in required if not (WEB/n).is_file()]
  if missing and a.build:
   if not (ROOT/'assets/music/soundtrack.json').is_file():raise SystemExit('Full source assets are missing. Add the original assets/ folder before building.')
-  subprocess.run([sys.executable,str(ROOT/'tools/build_android.py'),'--sync-only'],cwd=ROOT,check=True)
+  subprocess.run([sys.executable,'-c',BUILD_WRAPPER,str(ROOT/'tools/build_android.py'),'--sync-only'],cwd=ROOT,check=True)
   missing=[n for n in required if not (WEB/n).is_file()]
  print('YGO-Rogue Mod Studio',STUDIO_VERSION,'— native mod adapter. Mods folder:',MODS)
  if missing:

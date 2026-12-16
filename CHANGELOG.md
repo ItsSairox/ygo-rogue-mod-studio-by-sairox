@@ -1,5 +1,15 @@
 # Changelog
 
+## Mod Studio 0.6.1 (YGO-Rogue 0.2.63) and Launcher 1.2.0
+
+- Launcher: the exe alone is enough. On a first start without a game it downloads the newest game and installs it (next to the exe in `YGO-Rogue-Duelist/`, or a folder you choose), then the Mod Studio.
+- Launcher: a game downloaded as a ZIP works. The launcher fills in the EDOPro card databases and scripts the ZIP leaves out, and says plainly when the game folder is incomplete (for example while it is still being extracted).
+- Launcher: a file that Windows holds for a moment (WinError 32, often a virus scanner) no longer stops the game build; the copy is retried.
+- Launcher: the exe icon is stored in the classic format, so Explorer shows it too.
+- Mods installed by Studio 0.4.x (every file stored as a Blob in the browser) load again instead of failing with "cards/cards.json is not valid JSON".
+- Opponent decks are not bound to the Ultimate Collector limited list; 3 copies of a card stay the maximum.
+- Tested on Windows before release: install with only the exe (path with spaces and brackets), game build, GX mod with no message, every GX opponent deck over all 9 rounds, every GX playable duelist, first duel, old browser data, restart.
+
 ## Mod Studio 0.6.0 (YGO-Rogue 0.2.63) and Launcher 1.1.0
 
 - Ported to game version 0.2.63. The game now treats Synchro and Xyz Monsters as Extra Deck cards itself, so the Studio's own Extra Deck patches were removed.

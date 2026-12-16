@@ -286,12 +286,16 @@ def build_missing(root):
     return [n for n in BUILD_REQUIRED if not (web / n).is_file()]
 
 
+# Runs tools/build_android.py with shutil.copy2 retrying briefly on Windows file locks (Andi, 2026-12-16: WinError 32).
+BUILD_WRAPPER = "import os,runpy,shutil,sys,time\n_copy2=shutil.copy2\ndef copy2(*a,**k):\n # Windows (WinError 32): a virus scanner or the indexer may hold a freshly written file for a moment. Retry.\n for i in range(8):\n  try:return _copy2(*a,**k)\n  except PermissionError:\n   if i==7:raise\n   time.sleep(0.5*(i+1))\nshutil.copy2=copy2\npath=sys.argv[1];sys.argv=sys.argv[1:];sys.path.insert(0,os.path.dirname(path));runpy.run_path(path,run_name='__main__')"
+
+
 def build_game(root, python_cmd, out=print):
     """Generates the web build files (same step as the Studio's --build)."""
     prepare_build(root, out=out)
     out('Building the game files for this version (first start after an update takes a while) ...')
     flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
-    proc = subprocess.run(python_cmd + [str(Path(root) / 'tools/build_android.py'), '--sync-only'], cwd=root,
+    proc = subprocess.run(python_cmd + ['-c', BUILD_WRAPPER, str(Path(root) / 'tools/build_android.py'), '--sync-only'], cwd=root,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf8',
                           errors='replace', creationflags=flags)
     for line in proc.stdout.splitlines()[-5:]:

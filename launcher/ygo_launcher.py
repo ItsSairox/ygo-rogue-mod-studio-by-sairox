@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.1.2'
+LAUNCHER_VERSION = '1.2.0'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -59,14 +59,39 @@ def interpreter_mode(argv):
     return None
 
 
+CONFIG = APP.with_name('YGO-Rogue-Launcher.json')
+DEFAULT_INSTALL = APP.parent / 'YGO-Rogue-Duelist'
+
+
+def remembered_root():
+    try:
+        import json
+        path = Path(json.loads(CONFIG.read_text(encoding='utf8'))['game_root'])
+        return path if (path / 'VERSION').is_file() else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def remember_root(root):
+    import json
+    try:
+        CONFIG.write_text(json.dumps({'game_root': str(root)}, indent=1), encoding='utf8')
+    except OSError:
+        pass
+
+
 def game_root():
-    """The folder with VERSION: next to the exe, or one level up (exe in a launcher/ subfolder), or --game-root."""
+    """The game folder (the folder with VERSION): --game-root, the folder the launcher installed the game into, next to
+    the exe, one level up, or YGO-Rogue-Duelist/ next to the exe. None: no game yet (the launcher offers to install it)."""
     if '--game-root' in sys.argv:
         return Path(sys.argv[sys.argv.index('--game-root') + 1]).resolve()
-    for base in (APP.parent, APP.parent.parent):
+    remembered = remembered_root()
+    if remembered:
+        return remembered
+    for base in (APP.parent, APP.parent.parent, DEFAULT_INSTALL):
         if (base / 'VERSION').is_file():
             return base
-    return APP.parent
+    return None
 
 
 def python_cmd():
@@ -173,7 +198,52 @@ class LauncherApp:
 
         self.win.protocol('WM_DELETE_WINDOW', self.close)
         self.win.after(100, self.pump)
-        self.check_updates()
+        if self.root_dir is None:
+            self.events.put(('status', 'No game found - click "Install game" to download it.'))
+            self.buttons['play']['text'] = 'Install game'
+            for key in ('studio', 'update'):
+                self.buttons[key]['state'] = 'disabled'
+            self.win.after(300, self.offer_install)
+        else:
+            self.check_updates()
+
+    # ---- First start without a game: download and install it (Andi, 2026-12-16: the exe alone must be enough) ----
+    def offer_install(self):
+        import tkinter.messagebox as mb
+        from tkinter import filedialog
+        self.log('No game found next to the launcher.')
+        if mb.askyesno('Install Yu-Gi-Oh! Rogue Duelist',
+                       'No game was found next to the launcher.\n\nDownload the newest version of the game (about '
+                       f'1.2 GB) and install it into\n\n{DEFAULT_INSTALL}\n\nChoose "No" to pick another folder.',
+                       parent=self.win):
+            target = DEFAULT_INSTALL
+        else:
+            chosen = filedialog.askdirectory(parent=self.win, title='Folder for the game (an empty folder)')
+            if not chosen:
+                self.log('Not installed. Click "Install game" when you are ready.')
+                return
+            target = Path(chosen)
+        self.install_game(target)
+
+    def install_game(self, target):
+        def work():
+            import game_update as gu
+            target.mkdir(parents=True, exist_ok=True)
+            version = gu.latest_game()
+            self.log(f'Installing game {version} into {target} ...')
+            last = [0]
+
+            def progress(done):
+                mb = done // (1024 * 1024)
+                if mb >= last[0] + 10:
+                    last[0] = mb
+                    self.events.put(('status', f'Downloading game {version}: {mb} MB ...'))
+            gu.update_game(target, version, out=self.log, progress=progress)
+            gu.prepare_build(target, out=self.log)
+            remember_root(target)
+            self.root_dir = target
+            self.events.put(('installed', None))
+        self.background(work)
 
     # thread-safe logging: worker threads put, the Tk thread prints
     def log(self, line):
@@ -204,6 +274,9 @@ class LauncherApp:
                 if not (self.game_proc or self.base_server):
                     self.buttons['play']['text'] = 'Play' if value else 'Play (base game)'
                 self.buttons['studio']['state'] = 'normal' if value else 'disabled'
+            elif kind == 'installed':
+                self.buttons['play']['text'] = 'Play'
+                self.check_updates()
             elif kind == 'ask':
                 import tkinter.messagebox as mb
                 title, text, holder, done = value
@@ -280,6 +353,10 @@ class LauncherApp:
             self.events.put(('status', f'Game {game} - BASE GAME MODE (no mods): no Mod Studio for this version yet'))
 
     def check_updates(self):
+        if self.root_dir is None:
+            self.offer_install()
+            return
+
         def work():
             up = load_updater(self.root_dir)
             game = up.game_version(self.root_dir)
@@ -328,6 +405,9 @@ class LauncherApp:
             self.events.put(('playing', False))
 
     def play(self):
+        if self.root_dir is None:
+            self.offer_install()
+            return
         if self.game_proc and self.game_proc.poll() is None:
             self.game_proc.terminate()
             return
@@ -389,14 +469,37 @@ def main():
     code = interpreter_mode(sys.argv)
     if code is not None:
         return code
+    if '--setup' in sys.argv:
+        return setup_cli(sys.argv)
     cleanup_old_exe()
-    root = game_root()
-    if not (root / 'VERSION').is_file():
-        import tkinter.messagebox as mb
-        mb.showerror('YGO-Rogue Launcher', f'Put the launcher into the game folder (the folder with VERSION).\n\nNow in: {root}')
-        return 1
-    LauncherApp(root).run()
+    LauncherApp(game_root()).run()
     return 0
+
+
+def setup_cli(argv):
+    """`YGO-Rogue-Launcher.exe --setup DIR [--game-version X]`: what the window does on a first start, without a window
+    (the Windows end-to-end test uses it): install or update the game in DIR, fill in its submodules, install the
+    matching Mod Studio (YGO_STUDIO_SOURCE: a local folder with compat.json and the ZIP) and build the game files."""
+    attach_std_streams()
+    import game_update as gu
+    target = Path(argv[argv.index('--setup') + 1]).resolve()
+    target.mkdir(parents=True, exist_ok=True)
+    version = argv[argv.index('--game-version') + 1] if '--game-version' in argv else gu.latest_game()
+    have = gu.installed_game(target) if (target / 'VERSION').is_file() else None
+    if have != version:
+        gu.update_game(target, version)
+    gu.prepare_build(target)
+    up = load_updater(target)
+    try:
+        up.run(target, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO))
+    except up.UpdateError as e:
+        print(e)
+    if not gu.studio_supports(target, version):
+        print(f'No Mod Studio for game {version}: base game only.')
+        gu.build_game(target, python_cmd())
+        return 0
+    proc = subprocess.run(python_cmd() + [str(target / 'modloader/launcher.py'), '--build', '--check'], cwd=target)
+    return proc.returncode
 
 
 if __name__ == '__main__':

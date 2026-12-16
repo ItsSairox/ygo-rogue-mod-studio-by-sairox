@@ -44,8 +44,90 @@ jobs:
         with:
           name: release
           path: dist/*
+
+  # Andi, 2026-12-16: "das muss stabil laufen wenn ichs publiziere". Nothing is attached to a release unless the real
+  # exe gets through a player's first start on Windows: only the exe, a folder with spaces and brackets, the game
+  # downloaded from GitHub as a ZIP, the build, the GX mod (no message, every opponent deck, every playable duelist),
+  # the first duel, old browser data and a restart.
+  e2e-windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+      - name: Install the browser test tools
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+      - name: First start with only the exe (game download, submodules, Studio, build)
+        shell: pwsh
+        run: |
+          $base = Join-Path $env:RUNNER_TEMP 'My Games (1)'
+          New-Item -ItemType Directory -Force $base | Out-Null
+          Copy-Item dist/YGO-Rogue-Launcher.exe $base
+          $src = Join-Path $env:RUNNER_TEMP 'studio-src'
+          New-Item -ItemType Directory -Force $src | Out-Null
+          Copy-Item compat.json, (Get-ChildItem dist/YGO-Rogue-Mod-Studio-*.zip).FullName $src
+          $game = python -c "import json;g=json.load(open('compat.json'))['games'];print(max(g,key=lambda v:tuple(map(int,v.split('.')))))"
+          $dir = Join-Path $base 'YGO Rogue (Duelist)'
+          "GAME_DIR=$dir" >> $env:GITHUB_ENV
+          "LAUNCHER=$(Join-Path $base 'YGO-Rogue-Launcher.exe')" >> $env:GITHUB_ENV
+          $env:YGO_STUDIO_SOURCE = $src
+          foreach ($run in 1, 2) {   # the second run is a restart: nothing to download, everything still works
+            $p = Start-Process -FilePath (Join-Path $base 'YGO-Rogue-Launcher.exe') -ArgumentList "--setup `"$dir`" --game-version $game" -Wait -PassThru -NoNewWindow -RedirectStandardOutput "setup-$run.log" -RedirectStandardError "setup-$run.err"
+            Get-Content "setup-$run.log" -Tail 40; Get-Content "setup-$run.err" -Tail 40
+            if ($p.ExitCode -ne 0) { throw "setup run $run failed with exit code $($p.ExitCode)" }
+          }
+          if (-not (Test-Path (Join-Path $dir 'android/web/content.json'))) { throw 'the game was not built' }
+          if (-not (Test-Path (Join-Path $dir 'third_party/BabelCDB/cards.cdb'))) { throw 'the card databases are missing' }
+      - name: The newest game version can be read
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath $env:LAUNCHER -ArgumentList '-c "import game_update as g;print(g.latest_game())"' -Wait -PassThru -NoNewWindow -RedirectStandardOutput latest.log -RedirectStandardError latest.err
+          Get-Content latest.log, latest.err
+          if ($p.ExitCode -ne 0) { throw 'latest_game failed' }
+      - name: GX mod against the real campaign (messages, every opponent deck, every playable duelist)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force (Join-Path $env:GAME_DIR 'mods') | Out-Null
+          Copy-Item tests/fixtures/*.ygomod (Join-Path $env:GAME_DIR 'mods')
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --json campaign.json
+          if ($LASTEXITCODE -ne 0) { throw 'mod campaign check failed' }
+      - name: Browser (first start, first duel, old browser data, restart) with the exe as Python
+        shell: pwsh
+        run: |
+          $c = python -c "import json;print(json.load(open('campaign.json'))['first_playable'])"
+          python tests/e2e_browser.py --game "$env:GAME_DIR" --mod-id gx_expansion_by_sairox_ed954222255b --character $c --python "$env:LAUNCHER" --shots e2e-shots
+          if ($LASTEXITCODE -ne 0) { throw 'browser test failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-windows
+          path: |
+            setup-*.log
+            setup-*.err
+            campaign.json
+            e2e-shots
+  publish:
+    needs: e2e-windows
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
       - name: Attach to GitHub release
-        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
