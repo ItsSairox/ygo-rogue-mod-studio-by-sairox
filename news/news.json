@@ -35,6 +35,9 @@
      "caption": "Every foil finish, recorded in the game"
     },
     {
+     "p": "The card preview in duels is now a 3D card: it tilts towards the pointer and the foil shine follows the angle. Performance Mode keeps the flat picture."
+    },
+    {
      "h": "Launcher"
     },
     {

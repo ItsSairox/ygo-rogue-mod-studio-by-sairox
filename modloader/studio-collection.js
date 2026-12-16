@@ -182,3 +182,46 @@ export async function studioSandboxFoils(){
   return '\n-- STUDIO_FOILS '+JSON.stringify(rows)+'\n';
  };
 }
+
+// ---- Duel card preview in 3D ---------------------------------------------------------
+// The duel's preview picture becomes a card you can tilt: the pointer over the preview
+// panel tilts it and the shine follows, like the 3D viewer. Performance Mode keeps the
+// normal 2D picture. Nothing runs while the pointer is elsewhere: the card rests, and its
+// foil animations play as usual.
+const performanceMode=()=>typeof document!=='undefined'&&document.documentElement.classList.contains('performance-mode');
+export function studioPreviewCard(src,finish,flat){
+ if(performanceMode())return flat;
+ return `<div class="studio-foil-picture-wrap studio-tilt" data-studio-tilt><div class="studio-tilt-card"><img src="${esc(src)}" alt="" draggable="false">${foilLayer(finish,'picture')}<i class="studio-viewer-glare"></i></div></div>`;
+}
+const tilt={el:null,anims:[],raf:0,x:0,y:0,tx:0,ty:0,active:false};
+function tiltCollect(card){
+ tilt.anims=card.getAnimations({subtree:true}).filter(a=>a.animationName&&!LIVE.has(a.animationName));
+}
+function tiltFrame(){
+ tilt.raf=0;const card=tilt.el;if(!card?.isConnected){tilt.el=null;return}
+ tilt.x+=(tilt.tx-tilt.x)*.18;tilt.y+=(tilt.ty-tilt.y)*.18;
+ card.style.transform=`rotateX(${(-tilt.y*18).toFixed(2)}deg) rotateY(${(tilt.x*24).toFixed(2)}deg)`;
+ card.style.setProperty('--gx',`${50-tilt.x*45}%`);card.style.setProperty('--gy',`${50+tilt.y*45}%`);
+ card.style.setProperty('--ga',String(tilt.active?.25+.3*Math.min(1,Math.hypot(tilt.x,tilt.y)):0));
+ if(tilt.active){const p=Math.min(1,Math.max(0,.5+tilt.x*.42-tilt.y*.18));
+  for(const a of tilt.anims){const [s,e]=SCRUB[a.animationName]||[0,1],dur=Number(a.effect?.getTiming?.().duration)||0;if(dur>0)try{a.currentTime=(s+(e-s)*p)*dur}catch{}}}
+ if(Math.abs(tilt.tx-tilt.x)>.002||Math.abs(tilt.ty-tilt.y)>.002)tilt.raf=requestAnimationFrame(tiltFrame);
+ else if(!tilt.active){card.style.transform='';for(const a of tilt.anims)try{a.play()}catch{};tilt.anims=[]}
+}
+function tiltTo(card,x,y,active){
+ if(tilt.el!==card){if(tilt.el)for(const a of tilt.anims)try{a.play()}catch{};tilt.el=card;tilt.anims=[];tilt.x=tilt.y=0}
+ if(active&&!tilt.active){tiltCollect(card);for(const a of tilt.anims)try{a.pause()}catch{}}
+ tilt.active=active;tilt.tx=x;tilt.ty=y;if(!tilt.raf)tilt.raf=requestAnimationFrame(tiltFrame);
+}
+if(typeof document!=='undefined'){
+ document.addEventListener('pointermove',e=>{
+  const card=e.target.closest?.('.inspection')?.querySelector(':scope > [data-studio-tilt] > .studio-tilt-card');
+  if(!card){if(tilt.active&&tilt.el)tiltTo(tilt.el,0,0,false);return}
+  if(performanceMode())return;
+  const r=card.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const x=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width*.55))),y=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height*.55)));
+  tiltTo(card,x,y,true);
+ },{passive:true});
+ // Back to rest when the pointer leaves the preview panel or the window.
+ document.addEventListener('pointerout',e=>{if(!tilt.el||!tilt.active)return;const to=e.relatedTarget;if(!to||!to.closest?.('.inspection'))tiltTo(tilt.el,0,0,false)},{passive:true});
+}
