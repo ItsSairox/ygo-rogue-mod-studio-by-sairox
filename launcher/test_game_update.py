@@ -69,6 +69,15 @@ class GameUpdateTest(unittest.TestCase):
         self.assertEqual((self.root / 'campaign.py').read_text(), '# old')
         self.assertFalse((self.t / 'escape.txt').exists())
 
+    def test_incomplete_game_folder_is_reported(self):
+        for n in gu.REQUIRED_GAME_FILES:
+            (self.root / n).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / n).touch()
+        self.assertEqual(gu.missing_game_files(self.root), [])
+        (self.root / 'tools/build_android.py').unlink()
+        with self.assertRaisesRegex(gu.GameUpdateError, 'still extracting'):
+            gu.prepare_build(self.root, out=lambda *_: None)
+
     def test_studio_supports(self):
         self.assertTrue(gu.studio_supports(self.root, '0.2.63'))
         self.assertFalse(gu.studio_supports(self.root, '0.2.64'))

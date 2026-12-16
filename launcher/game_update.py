@@ -257,8 +257,26 @@ def ensure_submodules(root, out=print, repo=GAME_REPO):
     return filled
 
 
+# Files the game build and the Studio need. A missing one means the game folder is incomplete, most often because a ZIP
+# is still being extracted (Windows extracts alphabetically, tools/ comes last; Andi, 2026-12-16).
+REQUIRED_GAME_FILES = ('VERSION', 'campaign.py', 'content.py', 'android/web/index.html', 'android/web/mobile.js',
+                       'assets/music/soundtrack.json', 'data/custom-cards.json', 'tools/build_android.py',
+                       'tools/card_databases.py', 'tools/card_scripts.py')
+
+
+def missing_game_files(root):
+    root = Path(root)
+    return [n for n in REQUIRED_GAME_FILES if not (root / n).is_file()]
+
+
 def prepare_build(root, out=print):
     """Everything the game build needs that a ZIP download lacks. Safe to call before every start."""
+    missing = missing_game_files(root)
+    if missing:
+        raise GameUpdateError(
+            f'The game folder is incomplete, these files are missing: {", ".join(missing)}.\n'
+            f'  If you are still extracting the game ZIP, wait until it has finished and start again.\n'
+            f'  Otherwise download the game again and extract all of it into {Path(root)}.')
     ensure_submodules(root, out=out)
 
 
