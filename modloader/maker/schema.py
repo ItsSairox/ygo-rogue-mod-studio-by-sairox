@@ -164,6 +164,42 @@ KINDS = {
         ])]),
 }
 
+# Custom cards: what the game's cards/cards.json takes (docs/modding/MODDING.md, "Cards").
+CARD_TYPES = [['Normal Monster', 'Normal Monster (no effect)'], ['Effect Monster', 'Effect Monster'],
+              ['Flip Effect Monster', 'Flip Effect Monster'], ['Fusion Monster', 'Fusion Monster'],
+              ['Ritual Monster', 'Ritual Monster'], ['Ritual Effect Monster', 'Ritual Effect Monster'],
+              ['Spirit Monster', 'Spirit Monster'], ['Toon Monster', 'Toon Monster'], ['Union Effect Monster', 'Union Monster'],
+              ['Gemini Monster', 'Gemini Monster'], ['Token', 'Token (only made by effects)'], ['Spell Card', 'Spell Card'],
+              ['Trap Card', 'Trap Card']]
+MONSTER_RACES = ['Aqua', 'Beast', 'Beast-Warrior', 'Creator God', 'Cyberse', 'Dinosaur', 'Divine-Beast', 'Dragon', 'Fairy', 'Fiend',
+                 'Fish', 'Insect', 'Machine', 'Plant', 'Psychic', 'Pyro', 'Reptile', 'Rock', 'Sea Serpent', 'Spellcaster', 'Thunder',
+                 'Warrior', 'Winged Beast', 'Wyrm', 'Zombie']
+SPELL_RACES = ['Normal', 'Quick-Play', 'Continuous', 'Equip', 'Field', 'Ritual']
+TRAP_RACES = ['Normal', 'Continuous', 'Counter']
+ATTRIBUTES = ['DARK', 'LIGHT', 'EARTH', 'WATER', 'FIRE', 'WIND', 'DIVINE']
+CHAIN_ASK = [['any', 'whenever possible'], ['summon', 'a monster is Summoned'], ['attack', 'an attack is declared'],
+             ['chain', 'in answer to a chain'], ['damage_step', 'in the Damage Step'], ['before_battle', "end of the opponent's Main Phase 1"],
+             ['battle_start', 'start of the Battle Phase'], ['draw_phase', 'Draw Phase'], ['standby', 'Standby Phase'],
+             ['end_phase', 'End Phase'], ['set', 'a card is Set'], ['destroyed', 'a card is destroyed'], ['to_grave', 'a card goes to the GY'],
+             ['damage', 'damage is taken'], ['recover', 'LP are gained'], ['draw', 'a card is drawn'], ['position', 'a position changes']]
+CARD_TEXT_HELP = 'Leave it empty: the game writes the text from the effects, in every language. Text you write here is shown instead.'
+KINDS['cards']['custom_sections'] = [
+    dict(title='Card', fields=[
+        F('name', 'Name', required=True), F('era', 'Era', 'era'),
+        F('type', 'Card', 'card_basics'),
+        F('archetypes', 'Archetypes', 'archetypes', help='The card is in every archetype its name says ("Red-Eyes ..."). Add more here, or a new archetype of your mod.'),
+        F('desc', 'Card text', 'textarea', help=CARD_TEXT_HELP),
+    ]),
+    dict(title='Effects', fields=[F('effects', 'Effects', 'card_effects')]),
+    dict(title='Summoning', fields=[
+        F('materials', 'Fusion Materials', 'materials', help='At least 2. Polymerization and other Fusion Spells then Fusion Summon it.'),
+        F('ritual_for', 'Ritual Monster it summons', 'card_ritual', help='Only for a Ritual Spell: the player Tributes monsters whose Levels add up to that monster\'s Level.'),
+        F('chain_ask', 'When "Chain sometimes" asks about this card', 'checks', options=CHAIN_ASK,
+          help='Without a choice the game asks when a monster is Summoned, an attack is declared or an effect is activated.'),
+    ]),
+    dict(title='Picture', fields=[F('art', 'Card picture', 'card_art')]),
+]
+
 SLEEVE_TIERS = [['', 'Plain'], ['bronze', 'Bronze'], ['silver', 'Silver'], ['gold', 'Gold'], ['rainbow', 'Rainbow']]
 KINDS.update({
     'achievements': dict(
@@ -273,4 +309,5 @@ def check_weights(row, keys, label):
 def public():
     """The schema as the browser reads it."""
     return dict(kinds=KINDS, documents=DOCUMENTS, eras=ERAS, rarities=RARITIES, finishes=FINISHES, metrics=METRICS,
-                studio_effects=STUDIO_EFFECTS)
+                studio_effects=STUDIO_EFFECTS, card_types=CARD_TYPES, monster_races=MONSTER_RACES, spell_races=SPELL_RACES,
+                trap_races=TRAP_RACES, attributes=ATTRIBUTES)

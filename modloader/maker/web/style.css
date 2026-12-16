@@ -123,3 +123,26 @@ table.weights { display: block; overflow-x: auto; max-width: 100%; }
 #toast.show { opacity: 1; } #toast.error { background: var(--err); }
 .nav-group { color: #7f96b2; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; padding: 14px 18px 4px; min-height: 8px; }
 .form-grid.inner { background: #f6f8fb; border-radius: 8px; padding: 10px; margin: 0; }
+
+/* custom cards */
+.inline.stack { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; font-size: 13px; }
+.inline.stack .label { color: var(--muted); }
+input.small { width: 90px; } input.wide-input { min-width: 360px; }
+.checks { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.card-effects .effect-head { align-items: center; gap: 10px; }
+.card-effects .effect-head select { margin-right: auto; }
+.card-effects .lane-label { width: 80px; }
+.lane-conds .lane-label { color: #2463a5; } .lane-costs .lane-label { color: #9a5b00; } .lane-acts .lane-label { color: #2e7d32; } .lane-limits .lane-label, .lane-others .lane-label { color: var(--muted); }
+.cblock { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; background: #fbfcfe; }
+.cblock.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+.cblock-head { display: flex; gap: 8px; align-items: flex-start; }
+.cblock-text { flex: 1; font-weight: 600; }
+.cblock-params { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: flex-end; margin-top: 4px; }
+.cblock-params details.more summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.pill.warn { background: var(--warn); }
+.card-preview { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin-top: 12px; }
+.card-preview h3 { margin: 0 0 6px; font-size: 14px; }
+.card-text { white-space: pre-wrap; margin: 0; }
+.error-text { color: var(--err); margin: 0; }
+img.card-pic { width: 220px; border-radius: 6px; }
+.card-effects .lane-label { flex-shrink: 0; }

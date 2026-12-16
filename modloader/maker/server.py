@@ -93,7 +93,7 @@ class Handler(BaseHTTPRequestHandler):
                 rel = (query.get('p') or [''])[0]
                 data, ctype = m.thumbnail(m.asset_path(rel), int((query.get('s') or ['400'])[0]))
                 return self.send(200, data, ctype)
-            raw = self.body() if method == 'POST' and parts[0] not in ('import-mod', 'import-deck') else b''
+            raw = self.body() if method == 'POST' and parts[0] not in ('import-mod', 'import-deck', 'upload') else b''
             args = json.loads(raw or b'{}') if raw else {}
             if method == 'POST' and parts[0] == 'import-mod':
                 return self.send(200, m.import_mod((query.get('name') or ['mod.ygomod'])[0], self.body()))
@@ -123,6 +123,8 @@ class Handler(BaseHTTPRequestHandler):
                 return m.summary()
             if p0 == 'mods':
                 return m.installed_mods()
+            if p0 == 'card-blocks':
+                return m.card_blocks()
             if p0 == 'catalog':
                 return m.catalog()
             if p0 == 'list':
@@ -155,6 +157,8 @@ class Handler(BaseHTTPRequestHandler):
             if p0 == 'document':
                 m.save_document(parts[1], a.get('value'))
                 return {'ok': True}
+            if p0 == 'card-preview':
+                return m.card_preview(a)
             if p0 == 'import-cards':
                 return {'job': m.import_cards(a.get('lines', []), a.get('era'), bool(a.get('images', True)))}
             if p0 == 'export':

@@ -128,6 +128,54 @@ def make_everything(m):
     return made, ids
 
 
+def custom_cards(m, made):
+    """New cards of the mod's own: stats, effects from the game's blocks with the game's text, a Fusion, a Ritual Spell,
+    an artwork the Maker draws the card around, and refusals of what the game cannot build."""
+    B = m.card_blocks()
+    check(len(B['blocks']) > 1000 and {'n', 'side', 'zone', 'filter'} <= set(B['params']), f"the game's card blocks load ({len(B['blocks'])} blocks)")
+    c = m.blank('cards')
+    check(c['_custom'] and 201_000_000 <= int(c['id']) <= 299_999_999, 'a new card gets an ID of the mod\'s own range')
+    c.update(name='Test Sprite', type='Effect Monster', race='Fairy', attribute='LIGHT', level=4, atk=1500, defense=1000,
+             effects=[{'kind': 'activated', 'conds': [{'k': 'summoned'}], 'costs': [{'k': 'lp', 'n': 500}], 'acts': [{'k': 'draw', 'n': 2}],
+                       'limits': [{'k': 'hopt'}], 'others': []},
+                      {'kind': 'activated', 'conds': [], 'costs': [], 'limits': [{'k': 'opt'}], 'others': [],
+                       'acts': [{'k': 'move_target', 'side': 'opp', 'zone': 'mzone', 'kind': 'monster', 'n': 1, 'to': 'destroy', 'filter': 'monster your opponent controls'}]}])
+    pv = m.card_preview(c)
+    check(not pv['problem'] and 'draw 2 cards' in pv['text'] and 'destroy it' in pv['text'], 'the game writes the card text from the blocks: ' + (pv['text'] or str(pv['problem'])))
+    made['card'] = m.save('cards', c)
+    rec = next(r for r in m.ws.records('Cards') if str(r['id']) == made['card'])
+    check(rec['data']['type'] == 0x21 and rec['data']['race'] == 0x4 and rec['data']['attribute'] == 0x10 and not rec.get('image'),
+          'the card is saved with the engine data the game expects')
+    value = m.upload_image('cards', 'art', made['card'], png(500, 500))
+    art = m.ws.project / 'cards/art' / f"{made['card']}.png"
+    check(value == 'artwork' and art.is_file() and m.ws.has_art(int(made['card'])), 'a square artwork becomes a whole card picture')
+    value = m.upload_image('cards', 'art', made['card'], png(421, 614))
+    check(value == 'whole' and not (m.ws.project / 'reports/maker-art' / f"{made['card']}.png").exists(), 'a whole card picture is used as it is')
+    f = m.blank('cards')
+    f.update(name='Test Fusion', type='Fusion Monster', race='Dragon', attribute='DARK', level=7, atk=2500, defense=2000,
+             materials=[{'k': 'code', 'v': int(made['card'])}, {'k': 'race', 'v': 'Dragon'}])
+    made['fusion_card'] = m.save('cards', f)
+    check(m.card_preview(f)['text'].startswith('"Test Sprite" + 1 Dragon monster'), 'a Fusion Monster gets its materials line')
+    r = m.blank('cards')
+    r.update(name='Test Ritual', type='Ritual Monster', race='Spellcaster', attribute='DARK', level=6, atk=2300, defense=2000)
+    made['ritual_card'] = m.save('cards', r)
+    sp = m.blank('cards')
+    sp.update(name='Test Ritual Spell', type='Spell Card', race='Ritual', ritual_for=int(made['ritual_card']))
+    made['ritual_spell'] = m.save('cards', sp)
+    check('Test Ritual' in m.card_preview(sp)['text'], 'a Ritual Spell names its Ritual Monster')
+    bad = m.get('cards', made['card'])
+    bad['effects'] = [{'kind': 'activated', 'acts': [{'k': 'no_such_block'}]}]
+    expect_problem(lambda: m.save('cards', bad), 'unknown', 'an effect with a block the game does not know is refused')
+    bad = m.get('cards', made['fusion_card'])
+    bad['materials'] = bad['materials'][:1]
+    expect_problem(lambda: m.save('cards', bad), '2 fusion materials', 'a Fusion Monster with one material is refused')
+    bad = m.blank('cards')
+    bad.update(name='Test Bad Level', level=20)
+    expect_problem(lambda: m.save('cards', bad), 'level', 'a Level above 12 is refused')
+    problems = [p['text'] for p in m.validate() if 'Test' in p['text']]
+    check(not problems, 'the new cards pass the checks' + (': ' + '; '.join(problems) if problems else ''))
+
+
 def wrong_entries(m, made, ids):
     p = m.blank('packs'); p.update(name='Too small', cards=[dict(id=i, rarity='Common', weight=1) for i in ids[:4]])
     expect_problem(lambda: m.save('packs', p), 'nine different cards', 'a booster with 4 cards is refused')
@@ -217,6 +265,7 @@ def main():
         print('Mod:', m.ws.manifest['name'], m.summary()['counts'])
         roundtrip(m)
         made, ids = make_everything(m)
+        custom_cards(m, made)
         wrong_entries(m, made, ids)
         export_check(m, a.game)
         server_check(a.game)

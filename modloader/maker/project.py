@@ -31,6 +31,67 @@ def _int(v, default=None):
         return default
 
 
+# ---- custom cards (cards/cards.json "add" with the mod's own IDs) ------------------------------------------------------
+CUSTOM_LO, CUSTOM_HI = 201_000_000, 299_999_999
+# Engine type bits as the game's mod-merge.js typeBits gives them.
+MONSTER_TYPES = {'Token': 0x4011, 'Normal Monster': 0x11, 'Effect Monster': 0x21, 'Flip Effect Monster': 0x200021,
+                 'Fusion Monster': 0x41, 'Ritual Monster': 0x81, 'Ritual Effect Monster': 0xA1, 'Spirit Monster': 0x221,
+                 'Toon Monster': 0x400021, 'Union Effect Monster': 0x421, 'Gemini Monster': 0x821}
+SPELL_KINDS = {'Normal': 0, 'Quick-Play': 0x10000, 'Continuous': 0x20000, 'Equip': 0x40000, 'Field': 0x80000, 'Ritual': 0x80}
+TRAP_KINDS = {'Normal': 0, 'Continuous': 0x20000, 'Counter': 0x100000}
+RACE_BITS = {'Warrior': 0x1, 'Spellcaster': 0x2, 'Fairy': 0x4, 'Fiend': 0x8, 'Zombie': 0x10, 'Machine': 0x20, 'Aqua': 0x40,
+             'Pyro': 0x80, 'Rock': 0x100, 'Winged Beast': 0x200, 'Plant': 0x400, 'Insect': 0x800, 'Thunder': 0x1000,
+             'Dragon': 0x2000, 'Beast': 0x4000, 'Beast-Warrior': 0x8000, 'Dinosaur': 0x10000, 'Fish': 0x20000,
+             'Sea Serpent': 0x40000, 'Reptile': 0x80000, 'Psychic': 0x100000, 'Divine-Beast': 0x200000, 'Creator God': 0x400000,
+             'Wyrm': 0x800000, 'Cyberse': 0x1000000}
+ATTR_BITS = {'EARTH': 0x1, 'WATER': 0x2, 'FIRE': 0x4, 'WIND': 0x8, 'LIGHT': 0x10, 'DARK': 0x20, 'DIVINE': 0x40}
+CHAIN_ASK = ['any', 'summon', 'attack', 'damage_step', 'chain', 'before_battle', 'battle_start', 'draw_phase', 'standby',
+             'end_phase', 'set', 'destroyed', 'to_grave', 'damage', 'recover', 'draw', 'position']
+
+
+def is_custom(cid):
+    return str(cid).isdigit() and CUSTOM_LO <= int(cid) <= CUSTOM_HI
+
+
+def type_bits(card):
+    kind = card.get('type')
+    if kind == 'Spell Card':
+        return 0x2 | SPELL_KINDS.get(card.get('race'), 0)
+    if kind == 'Trap Card':
+        return 0x4 | TRAP_KINDS.get(card.get('race'), 0)
+    base = MONSTER_TYPES.get(kind, 0x21)
+    return base | 0x20 if kind == 'Fusion Monster' and card.get('effects') else base
+
+
+def custom_card(rec):
+    """A custom card as the game reads it: fields that do not fit its kind dropped, the engine data filled in."""
+    rec = {k: v for k, v in rec.items() if v is not None and not k.startswith('_')}
+    kind = rec.get('type') or 'Effect Monster'
+    monster = kind not in ('Spell Card', 'Trap Card')
+    if not monster:
+        rec.update(attribute='', level=0, atk=0, defense=0)
+        rec.pop('materials', None)
+        if not (kind == 'Spell Card' and rec.get('race') == 'Ritual'):
+            rec.pop('ritual_for', None)
+    else:
+        rec.pop('ritual_for', None)
+        if kind != 'Fusion Monster':
+            rec.pop('materials', None)
+    if kind == 'Normal Monster':
+        rec['effects'] = []
+    for k in ('effects', 'archetypes', 'materials', 'chain_ask'):
+        if not rec.get(k):
+            rec.pop(k, None)
+    rec.pop('image', None)
+    rec['desc'] = str(rec.get('desc') or '')
+    old = rec.get('data') or {}
+    rec['data'] = dict(code=int(rec['id']), alias=0, setcodes=old.get('setcodes', []), type=type_bits(rec),
+                       level=int(rec.get('level') or 0), attribute=ATTR_BITS.get(rec.get('attribute'), 0),
+                       race=RACE_BITS.get(rec.get('race'), 0) if monster else 0, attack=int(rec.get('atk') or 0),
+                       defense=int(rec.get('defense') or 0), lscale=0, rscale=0, link_marker=0)
+    return rec
+
+
 class Maker:
     def __init__(self, game):
         self.ws = Workspace(game)
@@ -191,6 +252,8 @@ class Maker:
         return data if isinstance(data, list) else []
 
     def new_key(self, kind):
+        if kind == 'cards':
+            return str(self.free_card_id())
         if kind in KIND_WS:
             return self.ws.new_id(KIND_WS[kind])
         base = re.sub(r'[^a-z0-9]', '', self.ws.manifest['id'].split('_')[0])[:12] or 'mod'
@@ -269,12 +332,20 @@ class Maker:
             rec.update(cards=[])
         elif kind == 'shop_items':
             rec.update(price=30, chance=1)
+        elif kind == 'cards':
+            rec.update(id=int(key), type='Effect Monster', race='Warrior', attribute='DARK', level=4, atk=1000, defense=1000,
+                       desc='', era=era, effects=[], archetypes=[])
         form = self.to_form(kind, rec)
         form['_new'] = True
         return form
 
     def to_form(self, kind, rec):
-        if kind == 'packs':
+        if kind == 'cards':
+            rec['_custom'] = is_custom(rec.get('id'))
+            if rec['_custom']:
+                rec['archetypes'] = [a.get('name', a.get('code')) if isinstance(a, dict) else a for a in rec.get('archetypes') or []]
+                rec['_art'] = (self.ws.project / 'reports/maker-art' / f"{rec['id']}.png").is_file()
+        elif kind == 'packs':
             ids = list(dict.fromkeys(rec.get('common', []) + rec.get('rare', [])))
             w = rec.get('rarity_weights', {})
             rec['cards'] = [dict(id=i, rarity=rules.card_rarity(rec, i), weight=float(w.get(str(i), 1))) for i in ids]
@@ -365,7 +436,11 @@ class Maker:
                 raise Problem('Give it a name.')
             old = next((r for r in self._own_rows(kind) if str(r.get(idf)) == key), None)
             if kind == 'cards' and old is None:
-                raise Problem('New cards come from the card import.')
+                if not is_custom(key):
+                    raise Problem('New cards come from the card import.')
+                if int(key) in self.ws.cards:
+                    raise Problem(f'The card ID {key} is taken. Make the card again.')
+                old = {}
             try:
                 rec = self.from_form(kind, form, old)
             except ValueError as e:
@@ -375,14 +450,23 @@ class Maker:
                 merged = dict(old)
                 merged.update(rec)
                 rec = merged
+                if is_custom(key):
+                    rec = custom_card(rec)
+                    names = {v.casefold(): c for c, v in self.ws.set_names.items()}
+                    rec['data']['setcodes'] = [names[str(a).casefold()] for a in rec.get('archetypes', []) if str(a).casefold() in names]
             errors = self.check_record(kind, rec)
             if errors:
                 raise Problem('\n'.join(errors))
             if kind == 'cards':
                 data = n.read(self.ws.project / 'cards/cards.json', {'add': []})
-                data['add'] = [rec if int(r['id']) == int(key) else r for r in data['add']]
+                if any(int(r['id']) == int(key) for r in data.setdefault('add', [])):
+                    data['add'] = [rec if int(r['id']) == int(key) else r for r in data['add']]
+                else:
+                    data['add'].append(rec)
                 n.save(self.ws.project / 'cards/cards.json', data)
                 self.ws.refresh()
+                if is_custom(key):
+                    self.render_card_art(rec)
             else:
                 rec[idf] = key
                 self._write(kind, rec)
@@ -443,6 +527,8 @@ class Maker:
         name = r.get('name') or r.get('key') or r.get('id')
         if 'era' in r and r['era'] not in dict(schema.ERAS):
             out.append(f'{name}: pick an era.')
+        if kind == 'cards' and is_custom(r.get('id')):
+            out += self.card_problems(r)
         if kind == 'packs':
             ids = r.get('common', []) + r.get('rare', [])
             if len({ws.cards[i]['name'].casefold() for i in ids if i in ws.cards}) < 9:
@@ -606,6 +692,140 @@ class Maker:
         return dict(key=key, name=name, main=len(sections['main']), extra=len(sections['extra']), side=len(sections['side']),
                     missing=sorted(set(missing)))
 
+    # ---- custom cards ----------------------------------------------------------------------------------------------
+    def free_card_id(self):
+        import zlib
+        own = {int(r['id']) for r in self.ws.records('Cards')}
+        start = CUSTOM_LO + (zlib.crc32(self.ws.manifest['id'].encode()) % 9800) * 10_000
+        cid = start
+        while cid in self.ws.cards or cid in own:
+            cid += 1
+            if cid > CUSTOM_HI:
+                cid = CUSTOM_LO
+            if cid == start:
+                raise Problem('No free card ID left.')
+        return cid
+
+    def _card_engine(self, request, timeout=120):
+        import subprocess
+        script = Path(__file__).with_name('card_blocks.py')
+        try:
+            out = subprocess.run([sys.executable, str(script), str(self.game)], input=json.dumps(request, default=list).encode('utf-8'),
+                                 capture_output=True, timeout=timeout, cwd=str(self.game),
+                                 creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            data = json.loads(out.stdout.decode('utf-8') or '{}')
+        except (subprocess.SubprocessError, OSError, ValueError) as e:
+            raise Problem(f'The game\'s card blocks could not be read ({e.__class__.__name__}).')
+        if data.get('error'):
+            raise Problem('The game\'s card blocks could not be read:\n' + str(data['error'])[-600:])
+        return data
+
+    LIMIT_TEXT = {'opt': 'Once per turn', 'hopt': 'Once per turn for each card with this name', 'once_duel': 'Once per Duel',
+                  'coin': 'Toss a coin: on Heads do the actions', 'call': 'Call a coin toss: if right, do the actions',
+                  'dice_mult': 'Roll a die and multiply the amounts by it', 'dice_branch': 'Roll a die: different actions per result',
+                  'upkeep': 'Pay {n} LP during each of your Standby Phases or destroy this card',
+                  'curse_damage': 'Its controller takes {n} damage during each of their Standby Phases'}
+
+    def card_blocks(self):
+        if getattr(self, '_card_blocks', None) is None:
+            data = self._card_engine({'cmd': 'catalog'})
+            for b in data['blocks']:
+                if not b['text'] and b['k'] in self.LIMIT_TEXT:
+                    b['text'] = self.LIMIT_TEXT[b['k']]
+                elif not b['text']:
+                    b['text'] = b['label'] or b['k'].replace('_', ' ')
+            data['chain_ask'] = CHAIN_ASK
+            self._card_blocks = data
+        return self._card_blocks
+
+    def card_preview(self, form):
+        """The card text the game writes from the blocks, and what would stop the card from working."""
+        self._need()
+        rec = custom_card({**form, 'id': int(form.get('id') or 0) or CUSTOM_LO})
+        cards = [dict(id=i, name=c['name'], type=c.get('type', ''), level=c.get('level', 0)) for i, c in self.ws.cards.items() if i != rec['id']]
+        return self._card_engine({'cmd': 'preview', 'card': rec, 'cards': cards})
+
+    def render_card_art(self, rec, text=None):
+        """The whole card picture from the uploaded artwork (reports/maker-art/<id>.png), with the current name and text."""
+        src = self.ws.project / 'reports/maker-art' / f"{rec['id']}.png"
+        if not src.is_file():
+            return False
+        from PIL import Image
+        from maker.card_render import render
+        if text is None:
+            text = rec.get('desc') or ''
+            if not text and (rec.get('effects') or rec.get('materials') or rec.get('ritual_for')):
+                try:
+                    text = self.card_preview(rec).get('text') or ''
+                except Problem:
+                    text = ''
+        with Image.open(src) as art:
+            im = render(rec, art, text)
+        dest = self.ws.project / 'cards/art' / f"{rec['id']}.png"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        im.save(dest, 'PNG')
+        for ext in ('jpg', 'jpeg', 'webp'):
+            dest.with_suffix('.' + ext).unlink(missing_ok=True)
+        self.ws.art_paths.pop(int(rec['id']), None)
+        self.thumbs.clear()
+        return True
+
+    def upload_card_art(self, key, data):
+        """A whole card picture is used as it is; any other picture is an artwork the Maker draws the card around."""
+        if not is_custom(key):
+            raise Problem('Only the mod\'s own new cards take a picture here.')
+        from PIL import Image, ImageOps
+        with Image.open(BytesIO(data)) as im:
+            im = ImageOps.exif_transpose(im).convert('RGB')
+            w, h = im.size
+            whole = .60 <= w / h <= .82 and w >= 300
+            im.thumbnail((1400, 1400))
+            if whole:
+                dest = self.ws.project / 'cards/art' / f'{key}.png'
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                im.save(dest, 'PNG')
+                for ext in ('jpg', 'jpeg', 'webp'):
+                    dest.with_suffix('.' + ext).unlink(missing_ok=True)
+                (self.ws.project / 'reports/maker-art' / f'{key}.png').unlink(missing_ok=True)
+            else:
+                src = self.ws.project / 'reports/maker-art' / f'{key}.png'
+                src.parent.mkdir(parents=True, exist_ok=True)
+                im.save(src, 'PNG')
+        self.ws.art_paths.pop(int(key), None)
+        self.thumbs.clear()
+        if not whole:
+            rec = next((r for r in self.ws.records('Cards') if int(r['id']) == int(key)), None)
+            if rec:
+                self.render_card_art(rec)
+        return 'whole' if whole else 'artwork'
+
+    def card_problems(self, r):
+        name = r.get('name') or r.get('id')
+        out = []
+        kind = r.get('type')
+        monster = kind not in ('Spell Card', 'Trap Card')
+        if kind not in MONSTER_TYPES and monster:
+            out.append(f'{name}: pick a card type.')
+        if monster and kind != 'Token' and r.get('race') not in RACE_BITS:
+            out.append(f'{name}: pick a Type (Dragon, Warrior, ...).')
+        if monster and r.get('attribute') not in ATTR_BITS:
+            out.append(f'{name}: pick an Attribute.')
+        if monster and not 1 <= int(r.get('level') or 0) <= 12:
+            out.append(f'{name}: the Level must be 1 to 12.')
+        if monster and not all(0 <= int(r.get(k) or 0) <= 99999 for k in ('atk', 'defense')):
+            out.append(f'{name}: ATK and DEF must be 0 or more.')
+        if kind == 'Spell Card' and r.get('race') not in SPELL_KINDS or kind == 'Trap Card' and r.get('race') not in TRAP_KINDS:
+            out.append(f'{name}: pick what kind of {"Spell" if kind == "Spell Card" else "Trap"} it is.')
+        if kind == 'Fusion Monster' and len(r.get('materials') or []) < 2:
+            out.append(f'{name}: a Fusion Monster needs at least 2 Fusion Materials.')
+        if out:
+            return out
+        if r.get('effects') or r.get('materials') or r.get('ritual_for'):
+            res = self.card_preview(r)
+            if res.get('problem'):
+                out.append(f'{name}: {res["problem"]}.')
+        return out
+
     # ---- documents (parts of a bigger file) ------------------------------------------------------------------------
     def document(self, name):
         self._need()
@@ -650,6 +870,8 @@ class Maker:
                 raise Problem('Use a PNG, JPEG, WebP or GIF picture.')
             if not re.fullmatch(r'[A-Za-z0-9_-]{1,60}', str(key)):
                 raise Problem('Save the entry first.')
+            if kind == 'cards':
+                return self.upload_card_art(key, data)
             from PIL import Image, ImageOps
             mid = self.ws.manifest['id']
             spec = self.field_spec(kind, field)

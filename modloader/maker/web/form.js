@@ -5,8 +5,8 @@ import { upload, assetImage, cardImage } from './api.js';
 import { state } from './state.js';
 import { pickCards, pickRef, refName, cardTile, card, cardByName, deckBuilder, eraName } from './pickers.js';
 
-const W = {};
-const WIDE = new Set(['gives', 'list', 'blocks', 'pack_cards', 'slot_weights', 'foil_weights', 'tiers', 'unlock', 'cards', 'cardnames', 'studio_effects', 'textarea']);
+export const W = {};
+export const WIDE = new Set(['gives', 'list', 'blocks', 'pack_cards', 'slot_weights', 'foil_weights', 'tiers', 'unlock', 'cards', 'cardnames', 'studio_effects', 'textarea']);
 export function renderFields(fields, rec, ctx) {
   return fields.map(f => {
     const widget = W[f.type] || W.text;

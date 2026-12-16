@@ -4,6 +4,7 @@ import { h, toast, modal, ask, help, debounce, fold, prompt } from './ui.js';
 import { state, loadCatalog } from './state.js';
 import { renderFields, advanced, unlockText, blockText } from './form.js';
 import { pickRef, refName, eraName, deckBuilder, cardTile, card } from './pickers.js';
+import './card-form.js';
 
 const main = document.getElementById('main'), nav = document.getElementById('nav');
 let dirty = false;
@@ -184,10 +185,11 @@ async function editPage(kind, key) {
   dirty = isNew;
   const ctx = { kind, key: String(id), changed: () => { dirty = true; }, redraw: () => draw() };
   const tabs = h('div', { class: 'tabs' }), body = h('div', {});
+  const sections = rec._custom && k.custom_sections ? k.custom_sections : k.sections;
   let tab = 0;
   const draw = () => {
-    tabs.replaceChildren(...k.sections.map((s, i) => h('button', { class: 'tab' + (i === tab ? ' on' : ''), onclick: () => { tab = i; draw(); } }, s.title)));
-    body.replaceChildren(h('div', { class: 'form-grid' }, renderFields(k.sections[tab].fields, rec, ctx)), advanced(rec, ctx));
+    tabs.replaceChildren(...sections.map((s, i) => h('button', { class: 'tab' + (i === tab ? ' on' : ''), onclick: () => { tab = i; draw(); } }, s.title)));
+    body.replaceChildren(h('div', { class: 'form-grid' }, renderFields(sections[tab].fields, rec, ctx)), advanced(rec, ctx));
   };
   const save = async () => {
     try {
@@ -195,6 +197,7 @@ async function editPage(kind, key) {
       dirty = false; toast('Saved.');
       await refresh();
       if (isNew) go(`${kind}/${encodeURIComponent(res.key)}`);
+      else if (kind === 'cards' && rec._custom) editPage(kind, key);   // the Maker may have redrawn the card picture
     } catch (e) { toast(e.message, 'error'); }
   };
   main.replaceChildren(h('div', { class: 'crumbs' }, h('a', { href: '#/' + kind }, k.label), ' › ', rec.name || `New ${k.one.toLowerCase()}`),
@@ -231,6 +234,8 @@ async function cardsPage() {
   const grid = h('div', { class: 'grid' });
   const draw = () => { const s = fold(q.value); grid.replaceChildren(...rows.filter(r => !s || fold(r.name).includes(s)).slice(0, 300).map(r => cardTile(+r.key, { onclick: () => go('cards/' + r.key) }))); };
   main.replaceChildren(h('h1', {}, 'Cards'), help(state.schema.kinds.cards.help),
+    h('div', { class: 'panel' }, h('h2', {}, 'Make your own card'), h('p', { class: 'muted' }, 'A new card with your picture, stats and effects built from the game\'s blocks. No code needed.'),
+      h('button', { class: 'primary', onclick: () => go('cards/new') }, '+ New card')),
     h('div', { class: 'panel' }, h('h2', {}, 'Import cards'), lines, h('div', { class: 'row' }, h('label', { class: 'inline' }, 'Era', era), h('label', { class: 'check' }, imgs, 'Download artworks'),
       h('button', { class: 'primary', onclick: async () => {
         try {
