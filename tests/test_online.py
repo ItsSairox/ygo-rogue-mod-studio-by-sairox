@@ -281,6 +281,15 @@ def browser_checks(game, python):
             page.on('requestfailed', lambda r: blocked.append(r.url))
             page.goto(f'http://127.0.0.1:{port}{l.GAME_PATH}')
             page.wait_for_function('()=>!!window.studioOnline', timeout=120000)
+            # With mods installed the game asks first ("Start modded?"): answer like a player. The duel-log question waits for it.
+            for _ in range(120):
+                if page.evaluate('()=>!!document.querySelector(".studio-online-layer")'):
+                    break
+                for label in ('Start modded', 'Start sooner'):
+                    button = page.get_by_text(label, exact=True)
+                    if button.count() and button.first.is_visible():
+                        button.first.click()
+                page.wait_for_timeout(1000)
             # The duel-log question comes once, nothing pre-ticked.
             page.wait_for_selector('text=Help improve the CPU?', timeout=30000)
             page.click('text=Yes, send duel logs')
@@ -306,15 +315,6 @@ def browser_checks(game, python):
             text = page.inner_text('.studio-announce')
             loaded = page.wait_for_function('()=>{const i=document.querySelector(".studio-announce img");return i&&i.complete&&i.naturalWidth===1}', timeout=10000)
             check(text.strip() == '<b>Hallo</b> zusammen' and bool(loaded), f'browser: announcement as plain text with the picture ({text!r})')
-            # With mods installed the game may ask first ("Start modded?"): answer like a player.
-            for _ in range(20):
-                if page.evaluate('()=>!!window.shadowTest||!!document.querySelector(".title,.title-version")'):
-                    break
-                for label in ('Start modded', 'Start sooner'):
-                    button = page.get_by_text(label, exact=True)
-                    if button.count() and button.first.is_visible():
-                        button.first.click()
-                page.wait_for_timeout(1000)
             # The room version carries the Studio mark.
             version = page.evaluate('async()=>{const L=await import("/mod-loader.js");const {replayVersion}=await import("/replay-version.js");return L.roomVersion(replayVersion)}')
             check(bool(re.search(r'\+s[0-9a-f]{12}$', version)) and len(version) <= 64, f'browser: room version {version}')

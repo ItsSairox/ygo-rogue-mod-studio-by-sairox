@@ -180,11 +180,18 @@ function openSettings(){
    el('div',{className:'row'},el('button',{className:'primary',textContent:'Close',onclick:close})));
  });
 }
+function otherDialogOpen(){
+ if(document.querySelector('.studio-online-layer'))return true;
+ if([...document.querySelectorAll('dialog')].some(d=>d.open))return true;
+ return [...document.querySelectorAll('[role=dialog],[aria-modal=true]')].some(e=>!e.closest('.studio-online-layer')&&e.getClientRects().length>0);
+}
 function start(){
  if(!ROOMS||!globalThis.document?.body)return;
  ensureStyle();
  document.body.append(el('button',{className:'studio-online-button',textContent:'Online',title:'Online settings (Mod Studio)',onclick:openSettings}));
- if(consent()===null)setTimeout(()=>{if(consent()===null)askConsent()},2500);
+ // The duel-log question waits until no other dialog of the game is open (e.g. "Start with mods?"), so two
+ // dialogs never cover each other.
+ if(consent()===null){let quiet=0;const wait=setInterval(()=>{if(consent()!==null){clearInterval(wait);return}quiet=otherDialogOpen()?0:quiet+1;if(quiet>=3){clearInterval(wait);askConsent()}},1000)}
 }
 globalThis.studioOnline={user,askName,showAnnouncement,consent,askConsent,sendDuelLog,openSettings,config:CONFIG};
 if(globalThis.document){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}
