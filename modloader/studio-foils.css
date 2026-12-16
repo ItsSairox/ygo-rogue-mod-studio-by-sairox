@@ -77,6 +77,9 @@
 .studio-ink-rare .studio-foil-surface::after,.studio-ink-ghost .studio-foil-surface::after{filter:url(#studio-ink-silver) drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
 .studio-ink-ultra .studio-foil-surface::after,.studio-ink-ultimate .studio-foil-surface::after{filter:url(#studio-ink-gold) drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
 .studio-ink-secret .studio-foil-surface::after{filter:url(#studio-ink-pink) drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
+/* Measured lettering (studio-foils.js paints only the letters of the name, already in metal colour). The band
+   (INK_BAND) runs up to the attribute, so long names are inked to their last letter. Wins over the filter rules above. */
+.studio-ink[data-ink-mask] .studio-foil-surface::after{content:'';inset:3.3% 11% 89.2% 5%;clip-path:none;background:var(--studio-ink-img) 0 0/100% 100% no-repeat;filter:drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
 /* The shine moves on the ink layer itself, so the filter chain above can stay static. */
 .studio-ink-rare,.studio-ink-ghost{animation:studio-ink-glint 3.2s ease-in-out infinite}
 .studio-ink-ultra{animation:studio-ink-glint 2.6s ease-in-out infinite}

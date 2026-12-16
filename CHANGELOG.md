@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: foil card names (Rare, Ultra, Secret, Ultimate, Ghost and Divine lettering) looked wrong on many cards. The lettering was cut out of the name band with fixed brightness thresholds, so the box border and the edge of the attribute were gilded too, a light name box got tinted, and on dark or white frames (Xyz, Dark Synchro, Synchro) the whole band turned into a metal bar. The Studio now reads each card picture once, finds the letters against the band's own background colour (dark or light letters) and leaves out the attribute and border lines; the band also reaches up to the attribute, so long names (German Kapitälchen names included) are inked to their last letter. Pictures that cannot be read fall back to the old way.
+
 ## Mod Studio 0.7.2 (YGO-Rogue 0.2.64)
 
 - The Mod Studio for game version 0.2.64 (Turkish, menu and deck editor fixes, Damage Step relic blocks). Everything of 0.7.1 works the same; all Studio patches apply unchanged to the new game files.
