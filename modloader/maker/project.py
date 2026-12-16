@@ -1,0 +1,767 @@
+"""The Mod Maker's model: one open project in mod-projects/, the cards, packs, duelists, relics and decks it can name
+(game + required mods + its own), and every read and write the browser asks for. Built on the Studio's Workspace, so
+projects of the old Mod Editor open unchanged and exports are byte-for-byte the same format."""
+from pathlib import Path
+from io import BytesIO
+from collections import OrderedDict
+import base64, copy, json, re, sys, threading, uuid, traceback
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import native as n  # noqa: E402
+from workspace import Workspace, FILES  # noqa: E402
+import studio_rules as rules  # noqa: E402
+import studio_features as sf  # noqa: E402
+from maker import schema  # noqa: E402
+
+KIND_WS = {'packs': 'Booster', 'characters': 'Characters', 'relics': 'Relics', 'decks': 'Decks', 'cards': 'Cards'}
+IMAGE_TYPES = {b'\x89PNG': 'png', b'\xff\xd8\xff': 'jpg', b'RIFF': 'webp', b'GIF8': 'gif'}
+TEXT_FILE = re.compile(r'^(?!reports/)[A-Za-z0-9_./ -]+\.(json|js|mjs|py|lua|css|md|txt|ydk)$')
+MAX_UPLOAD = 20 * 1024 * 1024
+
+
+class Problem(ValueError):
+    """A message for the person, shown as it is."""
+
+
+def _int(v, default=None):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return default
+
+
+class Maker:
+    def __init__(self, game):
+        self.ws = Workspace(game)
+        self.game = self.ws.game
+        self.lock = threading.RLock()
+        self.jobs = {}
+        self.thumbs = OrderedDict()
+
+    # ---- projects -------------------------------------------------------------------------------------------------
+    def projects(self):
+        out = []
+        for p, m in self.ws.projects():
+            out.append(dict(folder=p.name, id=m['id'], name=m['name'], version=m.get('version', ''),
+                            era=m.get('defaultEra', 0), open=bool(self.ws.project and p == self.ws.project)))
+        return out
+
+    def _need(self):
+        if not self.ws.project:
+            raise Problem('Open or create a mod first.')
+
+    def open(self, folder):
+        with self.lock:
+            p = self.ws.root / folder
+            if not folder or '/' in folder or '\\' in folder or not (p / 'mod.json').is_file():
+                raise Problem('This mod project does not exist.')
+            self.ws.open(p)
+            return self.summary()
+
+    def new(self, name, era=0):
+        with self.lock:
+            if not str(name or '').strip():
+                raise Problem('Give the mod a name.')
+            self.ws.new(str(name), _int(era, 0))
+            return self.summary()
+
+    def import_mod(self, filename, data):
+        with self.lock:
+            tmp = self.ws.root / ('.import-' + uuid.uuid4().hex + '.ygomod')
+            tmp.write_bytes(data)
+            try:
+                self.ws.import_mod(tmp)
+            finally:
+                tmp.unlink(missing_ok=True)
+            return self.summary()
+
+    def summary(self):
+        self._need()
+        m = self.ws.manifest
+        counts = {k: len(self._own_rows(k)) for k in schema.KINDS}
+        return dict(manifest=m, folder=self.ws.project.name, counts=counts, problem=self.ws.problem)
+
+    def save_manifest(self, form):
+        with self.lock:
+            self._need()
+            name = str(form.get('name', '')).strip()
+            if not name:
+                raise Problem('The mod needs a name.')
+            era = _int(form.get('defaultEra'), 0)
+            if era not in dict(schema.ERAS):
+                raise Problem('Pick an era.')
+            requires = [str(x) for x in form.get('requires', []) if n.ID.fullmatch(str(x))]
+            values = dict(name=name[:60], version=str(form.get('version') or '1.0.0')[:20],
+                          author=str(form.get('author', ''))[:60], description=str(form.get('description', ''))[:600],
+                          defaultEra=era, separateSave=bool(form.get('separateSave', True)), requires=requires,
+                          loadAfter=sorted(set(requires) | {x for x in form.get('loadAfter', []) if n.ID.fullmatch(str(x))}))
+            if isinstance(form.get('changelog'), list):
+                values['changelog'] = [dict(version=str(e.get('version', ''))[:20], date=str(e.get('date', ''))[:20],
+                                            notes=[str(x)[:300] for x in (e.get('notes') or []) if str(x).strip()][:40])
+                                       for e in form['changelog'] if isinstance(e, dict) and str(e.get('version', '')).strip()][:50]
+            self.ws.set_manifest(**values)
+            return self.summary()
+
+    def installed_mods(self):
+        mine = self.ws.manifest['id'] if self.ws.project else None
+        return [dict(id=k, name=m.get('name', k), version=m.get('version', '')) for k, (m, p) in sorted(self.ws.installed().items()) if k != mine]
+
+    # ---- what can be named --------------------------------------------------------------------------------------
+    def catalog(self):
+        self._need()
+        ws = self.ws
+        own = {k: {str(r[schema.KINDS[k]['id']]) for r in self._own_rows(k)} for k in ('packs', 'characters', 'relics')}
+        cards = []
+        for i, c in ws.cards.items():
+            t = int(c.get('data', {}).get('type', 0) or 0)
+            cards.append([i, c['name'], c.get('type', ''), c.get('race', ''), c.get('attribute', ''), c.get('level', 0),
+                          c.get('atk', 0), c.get('defense', 0), c.get('era', 0), ws.archetypes(i),
+                          1 if t & (0x40 | 0x2000 | 0x800000) else 0, ws.source.get(i, '')])
+        packs = [dict(key=str(k), name=p.get('name', k), era=p.get('era', 0), own=str(k) in own['packs'],
+                      draft_only=bool(p.get('draft_only'))) for k, p in ws.packs.items()]
+        chars = [dict(key=str(k), name=c.get('name', k), era=c.get('era', 0), own=str(k) in own['characters'],
+                      playable=c.get('playable', True), mod_key=c.get('key') if not str(k).isdigit() else None)
+                 for k, c in ws.characters.items()]
+        relics = [dict(key=k, name=r.get('name', k), own=k in own['relics']) for k, r in ws.relics.items() if k not in ('random', 'none')]
+        decks = [dict(key=k, name=ws.deck_name(k) if self._own_deck(k) else k, own=self._own_deck(k)) for k in sorted(ws.decks)]
+        archetypes = sorted({(code, name) for code, name in ws.set_names.items()}, key=lambda x: x[1].casefold())
+        return dict(cards=cards, card_columns=['id', 'name', 'type', 'race', 'attribute', 'level', 'atk', 'def', 'era',
+                                               'archetypes', 'extra', 'source'],
+                    packs=packs, characters=chars, relics=relics, decks=decks,
+                    archetypes=[['0x%x' % code, name] for code, name in archetypes],
+                    ai_profiles=[[k, v['name']] for k, v in sf.profiles(ws).items()], mods=self.installed_mods(),
+                    blocks=self.block_catalog())
+
+    def block_catalog(self):
+        """The game's relic effect blocks (mod_relic_blocks.CATALOGUE): what the block editor offers."""
+        if getattr(self, '_blocks', None) is None:
+            try:
+                import importlib.util
+                spec = importlib.util.spec_from_file_location('game_relic_blocks', self.game / 'mod_relic_blocks.py')
+                mod = importlib.util.module_from_spec(spec)
+                sys.path.insert(0, str(self.game))
+                try:
+                    spec.loader.exec_module(mod)
+                finally:
+                    sys.path.remove(str(self.game))
+                out = {}
+                for group, rows in mod.CATALOGUE.items():
+                    out[group] = [dict(k=k, text=v.get('text', k), params={p: (list(t) if isinstance(t, tuple) else t) for p, t in v.get('params', {}).items()},
+                                       choices={p: list(c) for p, c in (v.get('choices') or {}).items()})
+                                  for k, v in rows.items()]
+                pairs = lambda d: [[k, v[0] if isinstance(v, (tuple, list)) else v] for k, v in d.items()]
+                choices = dict(whose=pairs(mod.WHOSE_TEXT), side=[['you', 'your'], ['opponent', "your opponent's"]],
+                               attributes=list(mod.ATTRIBUTES), races=list(mod.RACE_CONST),
+                               monster_kinds=pairs(mod.MONSTER_KINDS), to=pairs(mod.TO_LABELS),
+                               **{'from': pairs(mod.FROM), 'from_field': pairs(mod.FROM_FIELD)})
+                for k, v in mod.PARAM_CHOICES.items():
+                    choices[k] = [list(x) for x in v]
+                for k, v in mod.TOKEN_CHOICES.items():
+                    choices['token_' + k] = [list(x) if isinstance(x, (tuple, list)) else [x, x] for x in (v.items() if isinstance(v, dict) else v)]
+                out['choices'] = choices
+                out['token_params'] = {p: (list(t) if isinstance(t, tuple) else t) for p, t in mod.TOKEN_PARAMS.items()}
+                self._blocks = out
+            except Exception:
+                traceback.print_exc()
+                self._blocks = dict(when=[], **{'if': []}, do=[], choices={})
+        return self._blocks
+
+    def _own_rows(self, kind):
+        if kind in KIND_WS:
+            return self.ws.records(KIND_WS[kind])
+        k = schema.KINDS[kind]
+        data = n.read(self.ws.project / k['file'], {}) or {}
+        for part in k.get('path', ['add']):
+            data = data.get(part, []) if isinstance(data, dict) else []
+        return data if isinstance(data, list) else []
+
+    def new_key(self, kind):
+        if kind in KIND_WS:
+            return self.ws.new_id(KIND_WS[kind])
+        base = re.sub(r'[^a-z0-9]', '', self.ws.manifest['id'].split('_')[0])[:12] or 'mod'
+        key = f'{base}_{uuid.uuid4().hex[:10]}'
+        return key.replace('_', '-') if kind == 'sleeves' else key
+
+    def _own_deck(self, key):
+        return bool(self.ws.project) and (self.ws.project / 'decks' / f'{key}.ydk').is_file()
+
+    # ---- records ---------------------------------------------------------------------------------------------------
+    def list(self, kind):
+        self._need()
+        if kind not in schema.KINDS:
+            raise Problem('Unknown kind ' + kind)
+        rows = []
+        if kind == 'decks':
+            prof = n.read(self.ws.project / 'weights.json', {}).get('studio_deck_ai', {})
+            for r in self._own_rows('decks'):
+                s = self.ws.read_deck(r['id'])
+                rows.append(dict(key=r['id'], name=r['name'], main=len(s['main']), extra=len(s['extra']), ai_profile=prof.get(r['id'], 'native')))
+            return rows
+        idf = schema.KINDS[kind]['id']
+        for r in self._own_rows(kind):
+            row = dict(key=str(r.get(idf)), name=r.get('name', ''), era=r.get('era', self.ws.manifest.get('defaultEra', 0)))
+            if kind == 'packs':
+                row.update(draft_only=bool(r.get('draft_only')), cards=len(set(r.get('common', []) + r.get('rare', []))), image=r.get('image', ''))
+            elif kind == 'characters':
+                row.update(playable=r.get('playable', True), opponent=bool(r.get('opponent')), unlock=bool(r.get('unlock')), image=r.get('sprite', ''))
+            elif kind == 'relics':
+                row.update(price=r.get('price', ''), fused_from=len(r.get('fused_from') or []), image=r.get('art', ''))
+            elif kind == 'cards':
+                row.update(type=r.get('type', ''), archetypes=len(r.get('data', {}).get('setcodes', []) or []))
+            else:
+                k = schema.KINDS[kind]
+                for c, _ in k['columns']:
+                    v = r.get(c)
+                    row[c] = len(v) if isinstance(v, list) else v
+                if k.get('image_field'):
+                    row['image'] = r.get(k['image_field'], '')
+            rows.append(row)
+        return rows
+
+    def get(self, kind, key):
+        self._need()
+        if kind == 'decks':
+            if not self._own_deck(key):
+                raise Problem('This deck is not part of the mod.')
+            return dict(key=key, name=self.ws.deck_name(key), sections=self.ws.read_deck(key),
+                        ai_profile=sf.deck_profile(self.ws, key))
+        idf = schema.KINDS[kind]['id']
+        rec = next((r for r in self._own_rows(kind) if str(r.get(idf)) == str(key)), None)
+        if rec is None:
+            raise Problem('Not found: ' + str(key))
+        return self.to_form(kind, copy.deepcopy(rec))
+
+    def blank(self, kind):
+        self._need()
+        era = self.ws.manifest.get('defaultEra', 0)
+        if kind == 'decks':
+            return dict(key=self.ws.new_id('Decks'), name='', sections=dict(main=[], extra=[], side=[]), ai_profile='native', new=True)
+        key = self.new_key(kind)
+        idf = schema.KINDS[kind]['id']
+        rec = {idf: key, 'name': ''}
+        if kind in ('packs', 'characters', 'relics'):
+            rec['era'] = era
+        if kind == 'packs':
+            rec.update(size=9, draft_only=False, common=[], rare=[], slot_weights=copy.deepcopy(rules.DEFAULT_SLOTS),
+                       foil_weights=copy.deepcopy(rules.DEFAULT_FOILS), rarity_draw_weights=dict(rules.DEFAULT_WEIGHTS))
+        elif kind == 'characters':
+            rec.update(playable=True, boss_allowed=True, starting_relic='random', loadouts=[])
+        elif kind == 'relics':
+            rec.update(price=80, tag='other')
+        elif kind == 'achievements':
+            rec.update(metric='victories', target=1)
+        elif kind == 'starter_decks':
+            rec.update(cards=[])
+        elif kind == 'shop_items':
+            rec.update(price=30, chance=1)
+        form = self.to_form(kind, rec)
+        form['_new'] = True
+        return form
+
+    def to_form(self, kind, rec):
+        if kind == 'packs':
+            ids = list(dict.fromkeys(rec.get('common', []) + rec.get('rare', [])))
+            w = rec.get('rarity_weights', {})
+            rec['cards'] = [dict(id=i, rarity=rules.card_rarity(rec, i), weight=float(w.get(str(i), 1))) for i in ids]
+            for k in ('common', 'rare', 'rarities', 'rarity_weights'):
+                rec.pop(k, None)
+        elif kind == 'characters':
+            opp = rec.get('opponent')
+            if opp:
+                try:
+                    rec['opponent'] = rules.tier_groups(opp)
+                except ValueError:
+                    rec['opponent'] = [list(g) for g in (opp.get('deck_alternatives') or [[d] for d in opp.get('decks', [])])]
+                    rec['opponent'] = (rec['opponent'] + [[], [], []])[:3]
+            else:
+                rec['opponent'] = None
+        return rec
+
+    def from_form(self, kind, form, old):
+        rec = {k: v for k, v in form.items() if not k.startswith('_')}
+        idf = schema.KINDS[kind]['id']
+        if kind == 'packs':
+            entries = rec.pop('cards', None) or []
+            seen = set()
+            for e in entries:
+                if _int(e.get('id')) is None or e.get('rarity') not in schema.RARITIES:
+                    raise Problem('Every card of the booster needs a rarity.')
+                if int(e['id']) in seen:
+                    raise Problem('A card is in the booster twice.')
+                seen.add(int(e['id']))
+            rec['common'] = [int(e['id']) for e in entries if e['rarity'] == 'Common']
+            rec['rare'] = [int(e['id']) for e in entries if e['rarity'] != 'Common']
+            rec['rarities'] = {str(int(e['id'])): [e['rarity']] for e in entries}
+            # Only weights other than 1 are written, as the Studio always did.
+            rec['rarity_weights'] = {str(int(e['id'])): float(e.get('weight', 1) or 0) for e in entries if float(e.get('weight', 1) or 0) != 1}
+            rec.setdefault('size', 9)
+            rec.setdefault('rarity_draw_weights', dict(rules.DEFAULT_WEIGHTS))
+            rec.pop('character_booster', None)
+        elif kind == 'characters':
+            tiers = rec.pop('opponent', None)
+            oldopp = dict((old or {}).get('opponent') or {})
+            if tiers and any(tiers):
+                groups = [[str(d) for d in g if str(d).strip()] for g in tiers]
+                rules.tier_groups(dict(deck_alternatives=groups))
+                oldopp.update(decks=[g[0] for g in groups], deck_alternatives=groups)
+                rec['opponent'] = oldopp
+            if not rec.get('unlock'):
+                rec.pop('unlock', None)
+            loadouts = rec.get('loadouts') or []
+            if len(loadouts) > 3:
+                raise Problem('A duelist has 4 loadouts at most: the main one and 3 more.')
+            for lo in loadouts:
+                if not str(lo.get('name', '')).strip():
+                    raise Problem('Every loadout needs a name.')
+                if not lo.get('unlock'):
+                    lo.pop('unlock', None)
+                for k in [k for k, v in lo.items() if v in (None, '', [])]:
+                    lo.pop(k)
+        elif kind == 'relics':
+            if not rec.get('fused_from'):
+                rec.pop('fused_from', None)
+                rec.pop('needed', None)
+            if not rec.get('unlock'):
+                rec.pop('unlock', None)
+        for k in [k for k, v in rec.items() if v is None or v == '' or (v == [] and k not in ('common', 'rare', 'cards', 'loadouts'))]:
+            if k != idf:
+                rec.pop(k)
+        return rec
+
+    def save(self, kind, form):
+        with self.lock:
+            self._need()
+            if kind == 'decks':
+                key = str(form.get('key') or self.ws.new_id('Decks'))
+                n.safe_name(key + '.ydk')
+                secs = form.get('sections') or {}
+                sections = {s: [int(x) for x in secs.get(s, [])] for s in ('main', 'extra', 'side')}
+                self.ws.save_deck(key, str(form.get('name', '')), sections)
+                sf.set_deck_profile(self.ws, key, form.get('ai_profile') or 'native')
+                return key
+            idf = schema.KINDS[kind]['id']
+            key = str(form.get(idf) or '')
+            if not key or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', key):
+                raise Problem('This entry has no valid key.')
+            if not str(form.get('name', '')).strip():
+                raise Problem('Give it a name.')
+            old = next((r for r in self._own_rows(kind) if str(r.get(idf)) == key), None)
+            if kind == 'cards' and old is None:
+                raise Problem('New cards come from the card import.')
+            rec = self.from_form(kind, form, old)
+            if kind == 'cards':
+                rec['id'] = int(key)
+                merged = dict(old)
+                merged.update(rec)
+                rec = merged
+            errors = self.check_record(kind, rec)
+            if errors:
+                raise Problem('\n'.join(errors))
+            if kind == 'cards':
+                data = n.read(self.ws.project / 'cards/cards.json', {'add': []})
+                data['add'] = [rec if int(r['id']) == int(key) else r for r in data['add']]
+                n.save(self.ws.project / 'cards/cards.json', data)
+                self.ws.refresh()
+            else:
+                rec[idf] = key
+                self._write(kind, rec)
+            return key
+
+    def _write(self, kind, rec):
+        """Replaces the entry where it stands (new ones go last), so a save never reorders the mod's file."""
+        k = schema.KINDS[kind]
+        idf = k['id']
+        path = self.ws.project / k['file']
+        data = n.read(path, {}) or {}
+        cur = data
+        parts = k.get('path', ['add'])
+        for part in parts[:-1]:
+            cur = cur.setdefault(part, {})
+        rows = cur.setdefault(parts[-1], [])
+        for i, r in enumerate(rows):
+            if str(r.get(idf)) == str(rec[idf]):
+                rows[i] = rec
+                break
+        else:
+            rows.append(rec)
+        n.save(path, data)
+        self.ws.refresh()
+
+    def delete(self, kind, key):
+        with self.lock:
+            self._need()
+            if kind in KIND_WS:
+                return self.ws.delete(KIND_WS[kind], key)
+            k = schema.KINDS[kind]
+            path = self.ws.project / k['file']
+            data = n.read(path, {}) or {}
+            cur = data
+            parts = k.get('path', ['add'])
+            for part in parts[:-1]:
+                cur = cur.get(part, {})
+            cur[parts[-1]] = [r for r in cur.get(parts[-1], []) if str(r.get(k['id'])) != str(key)]
+            n.save(path, data)
+            self.ws.refresh()
+
+    def duplicate(self, kind, key):
+        with self.lock:
+            form = self.get(kind, key)
+            new = self.new_key(kind)
+            if kind == 'decks':
+                form['key'] = new
+                form['name'] = form['name'] + ' (copy)'
+                return self.save(kind, form)
+            form[schema.KINDS[kind]['id']] = new
+            form['name'] = form['name'] + ' (copy)'
+            return self.save(kind, form)
+
+    # ---- checks ----------------------------------------------------------------------------------------------------
+    def check_record(self, kind, r):
+        """Problems with one entry, each a sentence for the person."""
+        ws, out = self.ws, []
+        name = r.get('name') or r.get('key') or r.get('id')
+        if 'era' in r and r['era'] not in dict(schema.ERAS):
+            out.append(f'{name}: pick an era.')
+        if kind == 'packs':
+            ids = r.get('common', []) + r.get('rare', [])
+            if len({ws.cards[i]['name'].casefold() for i in ids if i in ws.cards}) < 9:
+                out.append(f'{name}: a booster needs at least nine different cards.')
+            missing = [i for i in ids if i not in ws.cards]
+            if missing:
+                out.append(f'{name}: {len(missing)} cards are not available (import them or add the mod that has them).')
+            for field, fn in (('slot_weights', rules.slot_weights), ('foil_weights', rules.foil_weights),
+                              ('rarity_draw_weights', rules.rarity_weights)):
+                if field in r:
+                    try:
+                        fn(r[field])
+                    except ValueError as e:
+                        out.append(f'{name}: {e}')
+            if 'slot_weights' in r and ids:
+                have = {rules.card_rarity(r, i) for i in ids}
+                for i, row in enumerate(r['slot_weights'], 1):
+                    if not any(v > 0 and k in have for k, v in row.items()):
+                        out.append(f'{name}: slot {i} only rolls rarities the booster has no cards of.')
+                        break
+            for c in r.get('characters', []) or []:
+                if str(c) not in ws.characters:
+                    out.append(f'{name}: unknown duelist {c}.')
+        elif kind == 'characters':
+            if r.get('pack') not in ws.packs and r.get('pack') != r.get('_pending_pack'):
+                out.append(f'{name}: pick a character pack.')
+            names = {c['name'] for c in ws.cards.values()}
+            for lo in [r, *(r.get('loadouts') or [])]:
+                miss = [c for c in (lo.get('cards') or []) + (lo.get('starter_core') or []) if c not in names]
+                if miss:
+                    out.append(f'{name}: unknown cards {", ".join(miss[:5])}.')
+                for p in lo.get('starting_packs') or []:
+                    if p != 'character' and str(p) not in ws.packs:
+                        out.append(f'{name}: unknown starting pack {p}.')
+                for rel in [lo.get('starting_relic')] + list(lo.get('more_starting_relics') or []):
+                    if rel and rel not in ws.relics and rel != 'random_archetype':
+                        out.append(f'{name}: unknown relic {rel}.')
+            if r.get('opponent'):
+                groups = r['opponent'].get('deck_alternatives') or [[d] for d in r['opponent'].get('decks', [])]
+                for g in groups:
+                    for d in g:
+                        if d not in ws.decks:
+                            out.append(f'{name}: the opponent deck {d} does not exist.')
+            out += self.check_unlock(name, r.get('unlock'))
+            for lo in r.get('loadouts') or []:
+                out += self.check_unlock(name + ' / ' + str(lo.get('name')), lo.get('unlock'))
+        elif kind == 'relics':
+            fused = r.get('fused_from') or []
+            if fused:
+                if len(fused) < 2:
+                    out.append(f'{name}: a fusion needs at least two relics.')
+                for k in fused:
+                    if k not in ws.relics:
+                        out.append(f'{name}: unknown relic {k} in the fusion.')
+                if str(r.get('key', '')).startswith('cursed_'):
+                    out.append(f'{name}: a relic cannot be both a shadow relic and a fusion.')
+            if r.get('studio_effects'):
+                for e in r['studio_effects']:
+                    if e.get('kind') in ('archetype_atk', 'archetype_szone_atk') and not str(e.get('filter', '')).startswith('0x'):
+                        out.append(f'{name}: pick an archetype for "{e.get("kind")}".')
+                    if not 0 <= (_int(e.get('amount'), -1)) <= 10000:
+                        out.append(f'{name}: an archetype effect needs an amount from 0 to 10000.')
+            for b in r.get('blocks') or []:
+                if not isinstance(b, dict) or not b.get('do'):
+                    out.append(f'{name}: every effect needs at least one action.')
+                    break
+            out += self.check_unlock(name, r.get('unlock'))
+        elif kind == 'curses':
+            if not re.fullmatch(r'[a-z0-9_]{2,40}', str(r.get('key', ''))):
+                out.append(f'{name}: the key must be 2-40 lowercase letters, digits or _.')
+        elif kind == 'sleeves':
+            if not re.fullmatch(r'(?=.*[a-z])[a-z0-9-]{1,64}', str(r.get('id', ''))):
+                out.append(f'{name}: the id must be lowercase letters, digits and -.')
+        elif kind == 'starter_decks':
+            cards = r.get('cards') or []
+            if not 40 <= len(cards) <= 60:
+                out.append(f'{name}: a starter deck needs 40 to 60 cards (now {len(cards)}).')
+            from collections import Counter
+            many = [i for i, c in Counter(cards).items() if c > 3]
+            if many:
+                out.append(f'{name}: 3 copies at most ({", ".join(ws.cards.get(i, {}).get("name", str(i)) for i in many[:3])}).')
+            if any(i not in ws.cards for i in cards):
+                out.append(f'{name}: some cards are not available.')
+        elif kind == 'achievements':
+            m = str(r.get('metric', ''))
+            if not (m in dict(schema.METRICS) or m.startswith(('mod:', 'won_as:'))):
+                out.append(f'{name}: pick what the achievement counts.')
+        elif kind == 'shop_items':
+            out += self.check_unlock(name, r.get('unlock'))
+        return out
+
+    def check_unlock(self, name, u):
+        if not u:
+            return []
+        if not isinstance(u, dict):
+            return [f'{name}: the unlock condition is not valid.']
+        if u.get('achievement'):
+            return []
+        m = str(u.get('metric', ''))
+        if m.startswith('won_as:'):
+            who = m[7:]
+            if who not in self.ws.characters and not any(c.get('key') == who for c in self.ws.characters.values()):
+                return [f'{name}: the duelist {who} in the unlock condition does not exist.']
+            return []
+        if m not in dict(schema.METRICS) and not m.startswith('mod:'):
+            return [f'{name}: pick an unlock condition.']
+        if _int(u.get('target'), 0) < 1:
+            return [f'{name}: the unlock target must be at least 1.']
+        return []
+
+    def validate(self):
+        self._need()
+        out = []
+        for kind in ('packs', 'characters', 'relics', 'achievements', 'curses', 'starter_decks', 'sleeves', 'shop_items'):
+            for r in self._own_rows(kind):
+                out += [dict(kind=kind, key=str(r.get(schema.KINDS[kind]['id'])), text=t) for t in self.check_record(kind, r)]
+        seen = {(x['kind'], x['text']) for x in out}
+        for t in self.ws.validate():
+            if not any(t.split(':')[0] in x['text'] for x in out):
+                out.append(dict(kind='', key='', text=t))
+        for file in self.raw_files():
+            if file['path'].endswith('.json'):
+                try:
+                    n.read(self.ws.project / file['path'])
+                except ValueError as e:
+                    out.append(dict(kind='file', key=file['path'], text=f'{file["path"]} is not valid JSON: {e}'))
+        del seen
+        return out
+
+    def export(self):
+        with self.lock:
+            problems = self.validate()
+            if problems:
+                raise Problem('Fix these first:\n' + '\n'.join(p['text'] for p in problems[:30]))
+            target = self.ws.export()
+            return dict(path=str(target), size=target.stat().st_size, name=target.name)
+
+    # ---- documents (parts of a bigger file) ------------------------------------------------------------------------
+    def document(self, name):
+        self._need()
+        d = schema.DOCUMENTS[name]
+        data = n.read(self.ws.project / d['file'], {})
+        for k in d['path']:
+            data = data.get(k, {}) if isinstance(data, dict) else {}
+        return data
+
+    def save_document(self, name, value):
+        with self.lock:
+            self._need()
+            d = schema.DOCUMENTS[name]
+            if not isinstance(value, dict):
+                raise Problem('Nothing to save.')
+            for k, row in value.items():
+                if not re.fullmatch(r'[a-z0-9_:.-]{1,60}', k):
+                    raise Problem(f'"{k}" is not a valid key (lowercase letters, digits and _).')
+                if name == 'shop_categories' and not str(row.get('name', '')).strip():
+                    raise Problem('Every shop category needs a name.')
+            path = self.ws.project / d['file']
+            data = n.read(path, {})
+            cur = data
+            for k in d['path'][:-1]:
+                cur = cur.setdefault(k, {})
+            if value:
+                cur[d['path'][-1]] = value
+            else:
+                cur.pop(d['path'][-1], None)
+            n.save(path, data)
+            self.ws.refresh()
+
+    # ---- pictures --------------------------------------------------------------------------------------------------
+    def upload_image(self, kind, field, key, data):
+        """Stores a picture where the game looks for it and returns the value the field keeps."""
+        with self.lock:
+            self._need()
+            if len(data) > MAX_UPLOAD:
+                raise Problem('The picture is larger than 20 MB.')
+            if not any(data.startswith(sig) for sig in IMAGE_TYPES):
+                raise Problem('Use a PNG, JPEG, WebP or GIF picture.')
+            if not re.fullmatch(r'[A-Za-z0-9_-]{1,60}', str(key)):
+                raise Problem('Save the entry first.')
+            from PIL import Image, ImageOps
+            mid = self.ws.manifest['id']
+            spec = self.field_spec(kind, field)
+            if spec and spec.get('dir'):
+                folder = spec['dir'].replace('{mod}', mid)
+                name = f'{key}_{uuid.uuid4().hex[:8]}' if spec.get('unique') else str(key)
+                rel = f'{folder}/{name}.png'
+                style = spec.get('value', 'path')
+                value = rel if style == 'path' else rel.removeprefix('assets/') if style == 'assets' else f'{name}.png'
+            elif kind == 'packs':
+                rel, value = f'assets/packs/{key}.png', f'assets/packs/{key}.png'
+            elif kind == 'relics':
+                rel, value = f'assets/relics/{key}.png', f'{key}.png'
+            elif kind == 'manifest':
+                rel, value = 'icon.png', 'icon.png'
+            else:
+                sub = {'background': 'character-backgrounds', 'duel_background': 'backgrounds'}.get(field, 'characters')
+                suffix = '' if field in ('sprite', 'background', 'duel_background') else '_' + uuid.uuid4().hex[:8]
+                value = f'mods/{mid}/{sub}/{key}{suffix}.png'
+                rel = 'assets/' + value
+            dest = self.ws.project / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(BytesIO(data)) as im:
+                im = ImageOps.exif_transpose(im)
+                im.thumbnail((2048, 2048))
+                im.convert('RGBA').save(dest, 'PNG')
+            if kind == 'packs':
+                dest.with_suffix('.jpg').unlink(missing_ok=True)
+            self.thumbs.clear()
+            return value
+
+    def field_spec(self, kind, key):
+        k = schema.KINDS.get(kind) or schema.DOCUMENTS.get(kind)
+        if not k:
+            return None
+        fields = [f for sec in k.get('sections', []) for f in sec['fields']] + k.get('fields', [])
+        for f in fields:
+            if f['key'] == key and f['type'] == 'image':
+                return f
+        for f in fields:
+            for sub in f.get('fields', []):
+                if sub['key'] == key and sub['type'] == 'image':
+                    return sub
+        return None
+
+    def asset_path(self, rel):
+        self._need()
+        n.safe_name(rel)
+        p = (self.ws.project / rel).resolve()
+        if not p.is_relative_to(self.ws.project.resolve()) or not p.is_file():
+            alt = self.game / rel
+            if rel.startswith('assets/') and alt.is_file():
+                return alt
+            raise Problem('Picture not found.')
+        return p
+
+    def thumbnail(self, source, size):
+        key = (str(source), size)
+        if key in self.thumbs:
+            self.thumbs.move_to_end(key)
+            return self.thumbs[key]
+        from PIL import Image, ImageOps
+        with Image.open(source) as im:
+            im = ImageOps.exif_transpose(im)
+            im.thumbnail((size, size))
+            buf = BytesIO()
+            if im.mode in ('RGBA', 'LA', 'P'):
+                im.convert('RGBA').save(buf, 'PNG')
+                out = (buf.getvalue(), 'image/png')
+            else:
+                im.convert('RGB').save(buf, 'JPEG', quality=85)
+                out = (buf.getvalue(), 'image/jpeg')
+        self.thumbs[key] = out
+        while len(self.thumbs) > 600:
+            self.thumbs.popitem(last=False)
+        return out
+
+    def card_image(self, cid, size=200):
+        self._need()
+        cid = int(cid)
+        if cid not in self.ws.cards:
+            raise Problem('Unknown card.')
+        src = self.ws.card_art(cid)
+        if isinstance(src, Path) and not src.is_file():
+            raise Problem('No picture for this card.')
+        return self.thumbnail(src, size)
+
+    # ---- cards -----------------------------------------------------------------------------------------------------
+    def import_cards(self, lines, era=None, images=True):
+        self._need()
+        lines = [str(x).strip() for x in lines if str(x).strip()]
+        if not lines:
+            raise Problem('Enter card names or IDs, one per line.')
+        if len(lines) > 5000:
+            raise Problem('Import at most 5000 cards at once.')
+        job = uuid.uuid4().hex[:10]
+        self.jobs[job] = dict(state='running', text='Starting…', report=None)
+        src = self.ws.project / 'reports' / f'import-{job}.txt'
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text('\n'.join(lines), encoding='utf8')
+
+        def run():
+            try:
+                with self.lock:
+                    rep = n.import_cards(self.game, self.ws.project, src, images=images, cropped=images,
+                                         era=_int(era, self.ws.manifest.get('defaultEra', 0)),
+                                         progress=lambda s: self.jobs[job].update(text=str(s)))
+                    self.ws.refresh()
+                self.jobs[job].update(state='done', text='Done', report={k: (len(v) if isinstance(v, list) else v) for k, v in rep.items()},
+                                      unresolved=rep.get('unresolved', [])[:50], unsupported=rep.get('unsupported', [])[:50])
+            except Exception as e:
+                traceback.print_exc()
+                self.jobs[job].update(state='failed', text=str(e))
+            finally:
+                src.unlink(missing_ok=True)
+        threading.Thread(target=run, daemon=True).start()
+        return job
+
+    # ---- advanced: the mod's files as text -------------------------------------------------------------------------
+    def raw_files(self):
+        self._need()
+        root = self.ws.project
+        out = []
+        for p in sorted(root.rglob('*')):
+            if p.is_file() and not p.name.endswith('.tmp'):
+                rel = p.relative_to(root).as_posix()
+                if TEXT_FILE.fullmatch(rel) and not rel.startswith(('decks/', 'cards/scripts/')) or rel.startswith(('code/', 'relics/')):
+                    out.append(dict(path=rel, size=p.stat().st_size))
+        return out
+
+    def read_raw(self, rel):
+        self._need()
+        if not TEXT_FILE.fullmatch(rel):
+            raise Problem('Only text files can be opened here.')
+        n.safe_name(rel)
+        p = self.ws.project / rel
+        return p.read_text(encoding='utf-8-sig') if p.is_file() else ''
+
+    def write_raw(self, rel, text):
+        with self.lock:
+            self._need()
+            if not TEXT_FILE.fullmatch(rel) or rel.startswith('reports/'):
+                raise Problem('Only text files can be saved here.')
+            n.safe_name(rel)
+            if rel.endswith('.json'):
+                try:
+                    json.loads(text) if text.strip() else None
+                except ValueError as e:
+                    raise Problem(f'This is not valid JSON: {e}')
+                if rel == 'mod.json':
+                    m = json.loads(text)
+                    if m.get('id') != self.ws.manifest['id']:
+                        raise Problem('The mod id cannot be changed.')
+            p = self.ws.project / rel
+            if not text.strip():
+                p.unlink(missing_ok=True)
+            else:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                tmp = p.with_name(p.name + '.' + uuid.uuid4().hex + '.tmp')
+                tmp.write_text(text, encoding='utf8')
+                tmp.replace(p)
+            self.ws.refresh()
