@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- New: the card preview in duels is a 3D card. Move the pointer over the preview and the card tilts towards it; the foil shine follows the angle, like in the 3D viewer. Performance Mode keeps the flat picture.
+
 ## Mod Studio 0.6.0 (YGO-Rogue 0.2.63) and Launcher 1.1.0
 
 - Ported to game version 0.2.63. The game now treats Synchro and Xyz Monsters as Extra Deck cards itself, so the Studio's own Extra Deck patches were removed.

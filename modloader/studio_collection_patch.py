@@ -24,7 +24,7 @@ def bundle(files,r):
 
 def transform(name,s,r):
     if name=='mobile.js':
-        s="import {studioCollectionInit,studioCollectionRefresh,studioFoilFilterMarkup,setStudioFoilFilter,studioFilterRows,studioTileAttr,studioTileFoil,studioViewerButton,studioSandboxFoils} from './studio-collection.js';\n"+s
+        s="import {studioCollectionInit,studioCollectionRefresh,studioFoilFilterMarkup,setStudioFoilFilter,studioFilterRows,studioTileAttr,studioTileFoil,studioViewerButton,studioSandboxFoils,studioPreviewCard} from './studio-collection.js';\n"+s
         s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,',
             "studioCollectionInit({command,image,cardName:id=>card(id)?.name,sleeve:()=>{try{return chosenSleeveImage(content,state.settings,state.profile)}catch{return ''}}});\n"
             "document.addEventListener('change',e=>{if(!e.target.matches('[data-studio-foil-filter]'))return;setStudioFoilFilter(e.target.value);collectionPage=0;renderCollection()});\n"
@@ -40,6 +40,8 @@ def transform(name,s,r):
         # Free Duels: the player's cards show their unlocked foils (Mod Maker test duels stay plain).
         s=r(s,"const relics=await command('sandbox-setup',","const studioFoilMarker=setup.modTest?null:await studioSandboxFoils();\n  const relics=await command('sandbox-setup',")
         s=r(s,"relics.passives+(setup.destiny?.passives?","relics.passives+(studioFoilMarker?studioFoilMarker(main[0],setup.decks[0].extra):'')+(setup.destiny?.passives?")
+        # Duel card preview: a tiltable 3D card unless Performance Mode is on.
+        s=r(s,'return `${foilPicture(`<img src="${image(c.id)}">`,finish)}<h3>','return `${studioPreviewCard(image(c.id),finish,foilPicture(`<img src="${image(c.id)}">`,finish))}<h3>')
         return s
     if name=='mobile.css':return s+'\n'+(HERE/'studio-collection.css').read_text(encoding='utf8')
     return s
