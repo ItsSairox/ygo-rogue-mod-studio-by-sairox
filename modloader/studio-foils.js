@@ -99,9 +99,10 @@ export function foilForQuery(engine,p,loc,seq,code){
 export const foilCount=run=>(run?.pool||[]).reduce((n,_,i)=>n+Number(finishAt(run,i)!=='common'),0);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Cards and artworks a mod marks "wiki_hidden" (cards/cards.json or mod.json): never counted in any progress.
-let hiddenFrom=null,hiddenSet=new Set();
+let hiddenFrom=null,hiddenLength=0,hiddenSet=new Set();
 export function hiddenCards(cards){
- if(cards!==hiddenFrom){hiddenFrom=cards;hiddenSet=new Set((cards||[]).filter(c=>c?.wiki_hidden).map(c=>Number(c.id)))}
+ // content.cards also grows in place (randomized run cards), so its length is part of the key.
+ if(cards!==hiddenFrom||cards?.length!==hiddenLength){hiddenFrom=cards;hiddenLength=cards?.length;hiddenSet=new Set((cards||[]).filter(c=>c?.wiki_hidden).map(c=>Number(c.id)))}
  return hiddenSet;
 }
 export function foilReport(state,content,screen,engine){

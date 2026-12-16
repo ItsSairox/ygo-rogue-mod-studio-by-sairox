@@ -47,6 +47,18 @@ export function studioCountedCards(list){
  if(countedCache?.list!==list||countedCache.h!==h)countedCache={list,h,out:list.filter(c=>!h.has(Number(c.id)))};
  return countedCache.out;
 }
+// Anywhere else a card list is shown (pack contents, deck editors, card picks): the same rule, one card at a time.
+export function studioShowCard(id){
+ const h=hidden();if(!h.has(Number(id)))return true;
+ return ownsCard(id,ctx?.registered);
+}
+// A pack holding nothing but hidden, unowned cards is left out of the Collection too.
+export function studioShowPack(p){
+ const ids=[...(p?.common||[]),...(p?.rare||[])];
+ return !ids.length||ids.some(studioShowCard);
+}
+export const studioShownEntries=list=>Array.isArray(list)?list.filter(x=>studioShowCard(x?.id)):list;
+globalThis.studioShowCard=studioShowCard;
 const countedFoils=()=>{const h=hidden();return Object.entries(data?.cards||{}).filter(([id])=>!h.has(Number(id))).map(([,r])=>r)};
 const filters=()=>['All cards','Any foil',...listed().slice(1).map(f=>foilName(f)),'No foil yet'];
 export function studioFoilFilterMarkup(){
