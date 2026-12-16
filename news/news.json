@@ -3,7 +3,7 @@
   {
    "version": "0.7.1",
    "date": "2026-12-16",
-   "title": "Era Gates and an Era Mode that grows with your mods",
+   "title": "Era Gates, an Era Mode that grows with your mods, and fixes",
    "blocks": [
     {
      "h": "Era Gate"
@@ -22,10 +22,22 @@
      "p": "The Era Journey now follows your installed mods: every era a mod brings opponents for adds 9 duels, with no new Era Mode needed. Modders can name their own era in the Mod Maker."
     },
     {
+     "h": "Eras everywhere"
+    },
+    {
+     "p": "A Duel Monsters run now only meets cards of its open eras in every corner of the shop: the Millennium Puzzle packs hold only Duel Monsters cards, and an opponent's SHOP BOOST no longer names a category of a locked era (like Cloudian in a Yami Yugi run)."
+    },
+    {
      "h": "Fixes"
     },
     {
-     "p": "The campaign no longer stops loading when a duelist unlocks with a run won by a mod duelist. The launcher restarts by itself after an update and deletes its old exe."
+     "p": "The campaign no longer stops loading when a duelist unlocks with a run won by a mod duelist. Official cards that only a mod adds (GX starting cards, Rock cards and more) show their real picture instead of a drawn stand-in."
+    },
+    {
+     "h": "Launcher 1.3.1"
+    },
+    {
+     "p": "After updating itself the launcher restarts on its own and deletes its old exe. It updates the Mod Studio with its own updater, so an old installed Studio can no longer block the update. On the first start after a fresh install it says that the game is built once, which takes a few minutes."
     }
    ]
   },
