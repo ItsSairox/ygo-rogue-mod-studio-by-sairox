@@ -20,6 +20,36 @@ START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
 GAME_PATH=f"/studio-game-{STUDIO_VERSION}.html"
+# Studio 0.7 online (Andi, 2026-12-16): the game goes online only with the Studio's own servers, named in
+# <game folder>/mods/.launcher/online.json as {"rooms": "https://…", "replays": "https://…", "stats": "https://…"}.
+# Without that file (or with a bad one) everything stays offline as before. Thronior's servers are never used.
+ONLINE_FILE=MODS/'.launcher'/'online.json'
+THRONIOR_HOSTS=('hadow--un--esktop.workers.dev',)
+def online_servers(path=None):
+ """The three server addresses from online.json ({rooms, replays, stats}, https origins), or None = offline."""
+ try:data=json.loads(Path(path or ONLINE_FILE).read_text(encoding='utf-8-sig'))
+ except (OSError,ValueError):return None
+ if not isinstance(data,dict):return None
+ out={}
+ for key in ('rooms','replays','stats'):
+  raw=data.get(key)
+  if not isinstance(raw,str):return None
+  try:u=urlsplit(raw.strip());port=u.port
+  except ValueError:return None
+  host=(u.hostname or '').lower()
+  # The tests (tests/test_online.py) use a local fake server: plain http on this computer, only with this switch.
+  if os.environ.get('YGO_STUDIO_ONLINE_TEST')=='1' and u.scheme=='http' and host=='127.0.0.1' and port and not (u.username or u.password or u.query or u.fragment or u.path not in ('','/')):
+   out[key]=f'http://127.0.0.1:{port}';continue
+  if u.scheme!='https' or not host or u.username or u.password or port or u.query or u.fragment or u.path not in ('','/'):return None
+  if not all(part and all(c.isalnum() or c=='-' for c in part) for part in host.split('.')) or '.' not in host:return None
+  if any(host==t or host.endswith('.'+t) for t in THRONIOR_HOSTS):return None
+  out[key]='https://'+host
+ return out
+ONLINE=online_servers()
+def online_csp(servers):
+ origins=list(dict.fromkeys(servers.values()))
+ return "connect-src 'self' blob: data: "+' '.join(f"{o} {'wss' if o.startswith('https:') else 'ws'}:{o.split(':',1)[1]}" for o in origins)
+STUDIO_MARK=__import__('hashlib').sha256(f'studio-{STUDIO_VERSION}|'.encode()).hexdigest()[:12]
 BOOT_FILES={"studio-start.js":"text/javascript; charset=utf-8","studio-start.html":"text/html; charset=utf-8"}
 
 EXTRA_MASK=0x40|0x2000|0x800000
@@ -235,6 +265,23 @@ def patch_campaign_bundle(raw):
  foil_patch.bundle(files,replace_once)
  collection_patch.bundle(files,replace_once)
  wiki_patch.bundle(files,replace_once)
+ # Studio 0.7 online (Andi, 2026-12-16): the admin panel's run manipulators in Tag runs (studio_admin.py).
+ files['mod_hooks.py']=replace_once(files['mod_hooks.py'],'packs=content.PACKS, modCoinRules=coin_rules,',"packs=content.PACKS, adminPacks=getattr(content,'ADMIN_PACKS',[]), modCoinRules=coin_rules,")
+ files['studio_admin.py']=Path(__file__).with_name('studio_admin.py').read_text(encoding='utf8')
+ if 'tag_campaign.py' in files:
+  src=files['tag_campaign.py']
+  src=replace_once(src,"  else:raise ValueError('Unknown room tool action.')","  elif kind in __import__('studio_admin').KINDS:__import__('studio_admin').queue(self,action)\n  else:raise ValueError('Unknown room tool action.')")
+  src=replace_once(src,"   run['routes']=[i for i in run['routes'] if i not in excluded]\n","   run['routes']=[i for i in run['routes'] if i not in excluded]\n   if boss and seat==0:__import__('studio_admin').boss(self,run,excluded)\n")
+  old="  for key in ('gold','lp','artifacts','shop','round','curses','cursed_offer','cursed_artifacts','shop_rerolls','relic_locks','relic_skips','relic_banishes'):self.shared[key]=deepcopy(host.get(key))"
+  src=replace_once(src,old,old+"\n  __import__('studio_admin').after_duel(self,host,winner)")
+  # A booster bought in Tag may use up the queued rarity/foil: the buyer's run hands it back to the team.
+  src=replace_once(src,"   for key in ('gold','lp','artifacts','shop','fusion_events','greed_relic_taken','relic_locks'):self.shared[key]","   for key in ('gold','lp','artifacts','shop','fusion_events','greed_relic_taken','relic_locks','studio_admin'):self.shared[key]")
+  files['tag_campaign.py']=src
+ src=files['campaign_expansion.py']
+ old="  elif item['kind']=='pack':obtained=random_cards.open_pack(run,rng) if item['id']==random_cards.RANDOM_PACK else open_pack(item['id'],rng)\n"
+ src=replace_once(src,old,old+"  if item['kind']=='pack':obtained=__import__('studio_admin').pack_cards(run,item,obtained)\n")
+ src=replace_once(src,"  run['pool']+=obtained;run['purchased']","  if item['kind']=='pack':__import__('studio_admin').bought(run,item,len(run['pool']),obtained)\n  run['pool']+=obtained;run['purchased']")
+ files['campaign_expansion.py']=src
  return json.dumps(files,ensure_ascii=False)
 
 def original_transform(name,source):
@@ -266,7 +313,27 @@ def original_transform(name,source):
  if name=='mod-loader.js':
   # The browser has no ShadowDesktop/ShadowNative bridge; the Studio server serves the mods folder (mod-folder.js).
   old="if(typeof globalThis.ShadowDesktop?.modsFolder==='function'||typeof globalThis.ShadowNative?.modsFolderList==='function'){"
-  return replace_once(source,old,'if(true){')
+  source=replace_once(source,old,'if(true){')
+  # Studio 0.7 online: rooms, the room list and Quick Match pair only equal room versions. "+s" + 12 hex of SHA-256 over
+  # the Studio version and every active mod's id@version (Core Mod included), so Studio players meet only Studio players
+  # with the same mods and versions (in-game "+m" stays as it is).
+  old="state.hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ids))),n=>n.toString(16).padStart(2,'0')).join('');"
+  source=replace_once(source,old,old+f"state.studioMark=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('studio-{STUDIO_VERSION}|'+state.mods.map(m=>m.id+'@'+m.manifest.version).sort().join('|')))),n=>n.toString(16).padStart(2,'0')).join('').slice(0,12);")
+  return replace_once(source,"export const roomVersion=version=>state.active?`${version}+m${state.hash.slice(0,12)}`:version;","export const roomVersion=version=>(state.active?`${version}+m${state.hash.slice(0,12)}`:version)+'+s'+(state.active&&state.studioMark||'"+STUDIO_MARK+"');")
+ if name=='official-build.js':
+  # online.json: the Studio's servers instead of Thronior's (servers.js signs requests to exactly these hosts).
+  old=next((line for line in source.splitlines() if line.startswith('export const servers={')),'export const servers={')
+  if not need(source,old) or not ONLINE:return source
+  return source.replace(old,'export const servers='+json.dumps(ONLINE)+';',1)
+ if name=='room-admin.js':
+  # The admin panel's run manipulators (studio_admin.py) are run changes: the Tag host applies them (TagSession.admin).
+  return replace_once(source,"const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool']);","const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool','next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card']);")
+ if name=='hub-socket.js':
+  # Announcements reach every room hub (Tag, Draft, Collector, spectators): studio-online.js shows them.
+  return replace_once(source,"   this.onMessage(e.data);","   globalThis.studioHubMessage?.(e.data);\n   this.onMessage(e.data);")
+ if name=='replays.js':
+  # The duel log (studio-online.js): only with the player's consent, once per finished duel.
+  return replace_once(source,"export function saveRecording(engine){clearTimeout(engine.replaySaveTimer);","export function saveRecording(engine){clearTimeout(engine.replaySaveTimer);if(engine?.replayRecord?.ended)globalThis.studioDuelLog?.(engine);")
  if name=='mod-folder.js':
   # Keep original IndexedDB install/trust and seen logic; adapt the folder I/O to HTTP.
   old='function bridge(){'
@@ -283,11 +350,56 @@ def original_transform(name,source):
   return source
  return source
 
+def online_transform(name,source):
+ if name=='mobile.js':
+  # Admin packs (Core Mod god boosters, "admin_only") are not in content.packs; the admin panel can still put one in a
+  # Tag shop (studio_admin.py), so the shop and the pack opening find its name and picture in content.adminPacks.
+  source=replace_once(source,"const packInfo=id=>content.packs.find(p=>p.id===id)||","const packInfo=id=>content.packs.find(p=>p.id===id)||(content.adminPacks||[]).find(p=>p.id===id)||")
+  source=replace_once(source,"packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,RANDOM_PACK]}:content","packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,...(content.adminPacks||[]),RANDOM_PACK]}:content.adminPacks?.length?{...content,packs:[...content.packs,...content.adminPacks]}:content")
+ return source
+
 def transform(name,source):
  global CURRENT_FILE
  CURRENT_FILE=name
- try:return wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once)
+ try:return online_transform(name,wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once))
  finally:CURRENT_FILE=''
+
+def online_page(html,servers):
+ """The page's own security policy names Thronior's servers: with online.json it names exactly the Studio's servers."""
+ import re
+ html,n=re.subn(r"connect-src [^;\"]*",online_csp(servers),html,count=1)
+ if not n:raise PatchMiss('index.html: connect-src not found')
+ return replace_once(html,'<script src="studio-start.js',f'<script type="module" src="studio-online.js?v={STUDIO_VERSION}"></script><script src="studio-start.js')
+
+def online_script(servers):
+ src=Path(__file__).with_name('studio-online.js').read_text(encoding='utf8')
+ config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.63'})
+ return replace_once(src,"/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''}",config)
+
+CORE_MOD_IDS=('core_by_sairox',)
+MEDIA_TYPES={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.mp3':'audio/mpeg','.ogg':'audio/ogg','.wav':'audio/wav'}
+def core_media(path):
+ """A picture or sound of the installed Core Mod for an announcement (core:<path>): (bytes, type) or None."""
+ import re
+ if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_ ./-]{0,200}',path or '') or '..' in path or '//' in path:return None
+ kind=MEDIA_TYPES.get(Path(path).suffix.lower())
+ if not kind:return None
+ for folder in [MODS/mid for mid in CORE_MOD_IDS]:
+  if folder.is_dir() and not folder.is_symlink():
+   p=folder/path
+   try:
+    if p.resolve().is_relative_to(folder.resolve()) and p.is_file() and p.stat().st_size<=20*1024*1024:return p.read_bytes(),kind
+   except OSError:pass
+ for row in archives():
+  try:
+   with zipfile.ZipFile(MODS/row['name']) as z:
+    names=z.namelist();manifest=[x for x in names if x=='mod.json' or (x.endswith('/mod.json') and x.count('/')==1)]
+    if len(manifest)!=1 or z.getinfo(manifest[0]).file_size>65536:continue
+    if json.loads(z.read(manifest[0])).get('id') not in CORE_MOD_IDS:continue
+    name=manifest[0][:-len('mod.json')]+path
+    if name in names and z.getinfo(name).file_size<=20*1024*1024:return z.read(name),kind
+  except (OSError,ValueError,KeyError,zipfile.BadZipFile):continue
+ return None
 
 def patch_report(web=None):
  """Every patch anchor that is missing in this game version: [(file, anchor)]. Empty = the Studio supports it."""
@@ -304,7 +416,7 @@ def patch_report(web=None):
   return PATCH_MISSES
  finally:PATCH_MISSES=None;CURRENT_FILE=''
 
-TRANSFORMED=('mod-loader.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES+collection_patch.FILES
+TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES+collection_patch.FILES
 
 def archives():
  MODS.mkdir(exist_ok=True)
@@ -332,7 +444,8 @@ class Handler(SimpleHTTPRequestHandler):
  def end_headers(self):
   # Alpha (Andi, 2026-12-16: "disable alle online modi bis wir sicherheit haben"): the modded game may only talk to
   # this launcher. The browser blocks every other connection: rooms/Tag/Draft, cloud saves, stats, replays, mod downloads.
-  if OFFLINE:self.send_header('Content-Security-Policy',"connect-src 'self' blob: data:")
+  if ONLINE:self.send_header('Content-Security-Policy',online_csp(ONLINE))
+  elif OFFLINE:self.send_header('Content-Security-Policy',"connect-src 'self' blob: data:")
   self.send_header('Cache-Control','no-store');self.send_header('X-YGO-Studio',STUDIO_VERSION);self.send_header('X-YGO-Launch',getattr(self.server,'launch_id',''));super().end_headers()
  def reply(self,data,typ):
   self.send_response(200);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
@@ -342,7 +455,16 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.63','foils':True,'offline':OFFLINE,'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.63','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+  if u.path=='/studio-online.js':
+   if not ONLINE:self.send_error(404);return
+   self.reply(online_script(ONLINE).encode(),'text/javascript; charset=utf-8');return
+  if u.path=='/__ygomod/core':
+   data=core_media(parse_qs(u.query).get('path',[''])[0])
+   if data is None:self.send_error(404);return
+   self.reply(data[0],data[1]);return
+  if u.path=='/multiplayer-config.json' and ONLINE:
+   self.reply(json.dumps({'_comment':'Mod Studio: mods/.launcher/online.json','signalingUrl':ONLINE['rooms'],'replaysUrl':ONLINE['replays'],'statsUrl':ONLINE['stats']}).encode(),'application/json');return
   if u.path=='/__ygomod/list':
    self.reply(json.dumps({'path':str(MODS),'files':archives()}).encode(),'application/json');return
   if u.path=='/__ygomod/file':
@@ -363,6 +485,7 @@ class Handler(SimpleHTTPRequestHandler):
    html=replace_once(html,'mobile.css?v=reward-persistent-1','mobile.css?v=studio-'+STUDIO_VERSION)
    html=replace_once(html,'<script type="module" src="mobile.js?v=reward-persistent-1"></script>',f'<script src="studio-start.js?v={STUDIO_VERSION}" data-entry="mobile.js?v=studio-{STUDIO_VERSION}"></script>')
    html=html.replace('<title>Yu-Gi-Oh: Rogue Duelist</title>',f'<title>Yu-Gi-Oh: Rogue Duelist | Studio {STUDIO_VERSION}</title>')
+   if ONLINE:html=online_page(html,ONLINE)
    self.reply(html.encode(),'text/html; charset=utf-8');return
   if name=='campaign-files.json':
    try:self.reply(patch_campaign_bundle((WEB/name).read_text(encoding='utf8')).encode(),'application/json')

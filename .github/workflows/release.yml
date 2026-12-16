@@ -137,6 +137,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Era Journey campaign check failed' }
           python tests/e2e_era.py --game "$env:GAME_DIR" --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'Era Mode browser test failed' }
+      - name: Online side (a local fake server; never Thronior's or real servers)
+        shell: pwsh
+        run: |
+          python tests/test_online.py --game "$env:GAME_DIR" --browser --python "$env:LAUNCHER"
+          if ($LASTEXITCODE -ne 0) { throw 'online test failed' }
       - name: Patch notes media (recorded from the installed game)
         shell: pwsh
         run: |
