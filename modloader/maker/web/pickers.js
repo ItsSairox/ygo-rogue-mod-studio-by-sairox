@@ -22,7 +22,7 @@ function cardFilters(onchange) {
   const era = h('select', { onchange }, h('option', { value: '' }, 'All eras'), state.schema.eras.map(([v, n]) => h('option', { value: v }, n)));
   const arch = h('select', { onchange }, h('option', { value: '' }, 'All archetypes'), state.archetypeNames.map(n => h('option', { value: n }, n)));
   const attr = h('select', { onchange }, h('option', { value: '' }, 'All Attributes'), ['DARK', 'LIGHT', 'EARTH', 'WATER', 'FIRE', 'WIND', 'DIVINE'].map(x => h('option', { value: x }, x)));
-  const own = h('select', { onchange }, h('option', { value: '' }, 'Every source'), h('option', { value: 'mod' }, 'Only this mod'), h('option', { value: 'base' }, 'Only the base game'));
+  const own = h('select', { onchange }, h('option', { value: '' }, 'Every source'), h('option', { value: 'mod' }, 'Only this mod'), h('option', { value: 'base' }, 'Only the base game'), h('option', { value: 'deps' }, 'Only needed mods'));
   const test = c => {
     const s = fold(q.value.trim());
     if (s && !fold(c[1]).includes(s) && String(c[0]) !== s) return false;
@@ -32,6 +32,7 @@ function cardFilters(onchange) {
     if (attr.value && c[4] !== attr.value) return false;
     if (own.value === 'mod' && c[11] !== state.summary?.manifest?.name) return false;
     if (own.value === 'base' && c[11] !== 'Base game') return false;
+    if (own.value === 'deps' && (c[11] === 'Base game' || c[11] === state.summary?.manifest?.name)) return false;
     return true;
   };
   return { el: h('div', { class: 'filters' }, q, kind, era, arch, attr, own), test };
@@ -71,7 +72,7 @@ export function pickCards({ title = 'Choose cards', single = false, initial = []
 
 // Named things: packs, characters, relics, decks. options: [{key, name, sub}]
 export function refOptions(kind, extra = []) {
-  const list = (state.catalog[kind] || []).map(x => ({ key: x.key, name: x.name, sub: [x.own ? 'This mod' : (kind === 'decks' || /^\d+$/.test(x.key) || !x.key.includes('_') ? 'Game' : 'Mod'), x.era !== undefined ? eraName(x.era) : '', x.draft_only ? 'Character pack' : ''].filter(Boolean).join(' · ') }));
+  const list = (state.catalog[kind] || []).map(x => ({ key: x.key, name: x.name, sub: [x.own ? 'This mod' : x.source ? 'From ' + x.source : 'Game', x.era !== undefined ? eraName(x.era) : '', x.draft_only ? 'Character pack' : ''].filter(Boolean).join(' · ') }));
   return [...extra.map(([key, name]) => ({ key, name, sub: '' })), ...list];
 }
 export const eraName = v => (state.schema.eras.find(e => e[0] === Number(v)) || [v, String(v)])[1];

@@ -215,6 +215,45 @@ def synchro_xyz(m, made):
     expect_problem(lambda: m.save('cards', bad), 'synchro materials', 'a Synchro Monster without materials is refused')
 
 
+def dependencies(game, mod):
+    """A new mod that builds on another: install its file, tick it, use its cards and relics without copying them."""
+    m = Maker(game)
+    rows = n.zip_entries(Path(mod))
+    dep = json.loads(rows['mod.json'])
+    dest = Path(game) / 'mods' / f"{dep['id']}.ygomod"
+    had = dest.is_file()
+    m.new('Dependency Test')
+    folder = m.ws.project
+    try:
+        r = m.install_mod(Path(mod).name, Path(mod).read_bytes())
+        check(r['id'] == dep['id'] and dest.is_file(), 'a mod file is installed into mods/ from the Maker')
+        expect_problem(lambda: m.install_mod('x.ygomod', b'not a zip'), 'not a mod file', 'a file that is not a mod is refused')
+        ids = [int(c['id']) for c in json.loads(rows['cards/cards.json'])['add'][:12]]
+        p = m.blank('packs'); p.update(name='Dep Booster', cards=[dict(id=i, rarity=['Common', 'Rare', 'Super Rare', 'Ultra Rare'][j % 4], weight=1) for j, i in enumerate(ids)])
+        expect_problem(lambda: m.save('packs', p), dep['name'], 'cards of an installed mod that is not needed yet point to that mod')
+        m.save_manifest(dict(m.ws.manifest, requires=[dep['id']]))
+        cat = m.catalog()
+        from_dep = [c for c in cat['cards'] if c[11] == dep['name']]
+        relic = next((x for x in cat['relics'] if x['source'] == dep['name']), None)
+        check(len(from_dep) >= 12 and relic, f"the needed mod's cards ({len(from_dep)}) and relics show up with their source")
+        info = next(x for x in m.installed_mods() if x['id'] == dep['id'])
+        check(info['needed'] and info['counts']['cards'] >= 12, 'the list of mods says what the needed mod brings')
+        made = m.save('packs', p)
+        check(made and not m.ws.problem, 'a booster of the needed mod\'s cards is saved')
+        f = m.blank('relics'); f.update(name='Dep Fusion', fused_from=[relic['key'], 'mage'], description='Both at once.')
+        m.save('relics', f)
+        problems = [x['text'] for x in m.validate() if 'image missing' not in x['text']]
+        check(not problems, 'the mod that builds on another passes the checks' + (': ' + '; '.join(problems[:3]) if problems else ''))
+        m.save_manifest(dict(m.ws.manifest, requires=[dep['id'], 'no_such_mod_here']))
+        check('not installed' in m.summary()['problem'] and any(c[11] == dep['name'] for c in m.catalog()['cards']),
+              'a missing needed mod is named, the other needed mods still load')
+    finally:
+        m.ws.project = None
+        shutil.rmtree(folder, ignore_errors=True)
+        if not had:
+            dest.unlink(missing_ok=True)
+
+
 def wrong_entries(m, made, ids):
     p = m.blank('packs'); p.update(name='Too small', cards=[dict(id=i, rarity='Common', weight=1) for i in ids[:4]])
     expect_problem(lambda: m.save('packs', p), 'nine different cards', 'a booster with 4 cards is refused')
@@ -308,6 +347,7 @@ def main():
         custom_cards(m, made)
         wrong_entries(m, made, ids)
         out = export_check(m, a.game)
+        dependencies(a.game, a.mod)
         if a.export:
             shutil.copyfile(out, a.export)
         server_check(a.game)

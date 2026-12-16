@@ -96,16 +96,47 @@ async function modPage() {
     { key: 'defaultEra', label: 'Era of new content', type: 'era', help: 'New boosters, duelists, relics and imported cards start in this era.' },
     { key: 'separateSave', label: 'Own save file (recommended when the mod adds duelists)', type: 'bool' },
   ];
-  const deps = h('div', { class: 'list' }, mods.length ? mods.map(x => h('label', { class: 'check' },
-    h('input', { type: 'checkbox', checked: (m.requires || []).includes(x.id), onchange: e => { m.requires = (m.requires || []).filter(y => y !== x.id).concat(e.target.checked ? [x.id] : []); dirty = true; } }),
-    `${x.name} (v${x.version})`)) : h('p', { class: 'muted' }, 'No other mods installed in mods/.'));
+  // Needed mods: their cards, duelists, decks, boosters and relics show up in every picker of this mod (nothing is
+  // copied); the game loads them first and says so when one is missing.
+  const deps = h('div', { class: 'dep-list' });
+  const KINDS_TEXT = { cards: 'cards', characters: 'duelists', relics: 'relics', packs: 'boosters', decks: 'decks' };
+  const drawDeps = list => deps.replaceChildren(list.length ? list.map(x => {
+    const brings = Object.entries(x.counts || {}).filter(([, v]) => v).map(([k, v]) => `${v} ${KINDS_TEXT[k] || k}`).join(', ');
+    const missing = (x.requires || []).filter(id => !list.some(y => y.id === id));
+    return h('label', { class: 'dep' + ((m.requires || []).includes(x.id) ? ' on' : '') },
+      h('input', { type: 'checkbox', checked: (m.requires || []).includes(x.id), onchange: e => {
+        m.requires = (m.requires || []).filter(y => y !== x.id).concat(e.target.checked ? [x.id] : []); dirty = true;
+        e.target.closest('.dep').classList.toggle('on', e.target.checked);
+      } }),
+      h('div', {}, h('b', {}, x.name), h('span', { class: 'muted' }, ` v${x.version}` + (x.author ? ` · ${x.author}` : '')),
+        x.through ? h('span', { class: 'pill' }, 'loaded through another needed mod') : null,
+        h('div', { class: 'muted small' }, brings ? 'Brings ' + brings + '.' : 'Changes the game, adds no entries of its own.'),
+        (x.requires || []).length ? h('div', { class: 'muted small' }, 'Needs: ' + x.requires.map(id => list.find(y => y.id === id)?.name || id + ' (not installed)').join(', ')) : null,
+        missing.length ? h('div', { class: 'error-text small' }, 'Install the mods it needs too.') : null));
+  }) : h('p', { class: 'muted' }, 'No other mods installed yet. Add one with the button below.'));
+  drawDeps(mods);
+  const modFile = h('input', { type: 'file', accept: '.ygomod,.zip', multiple: true, hidden: true, onchange: async () => {
+    for (const f of modFile.files) {
+      try {
+        const r = await upload('install-mod?name=' + encodeURIComponent(f.name), f);
+        if (!(m.requires || []).includes(r.id)) { m.requires = (m.requires || []).concat([r.id]); dirty = true; }
+        drawDeps(r.mods);
+        toast(`${r.name} v${r.version} is installed and ticked. Save to keep it as a needed mod.`);
+      } catch (e) { toast(f.name + ': ' + e.message, 'error'); }
+    }
+    modFile.value = '';
+  } });
+  const depProblem = state.summary.problem ? h('p', { class: 'error-text' }, state.summary.problem) : null;
   const log = { changelog: structuredClone(m.changelog || []) };
   for (const e of log.changelog) e.notes_text = (e.notes || []).join('\n');
   const changelog = renderFields([{ key: 'changelog', label: 'Patch notes', type: 'list', item: 'Version', fields: [
     { key: 'version', label: 'Version' }, { key: 'date', label: 'Date', placeholder: '2026-12-16' }, { key: 'notes_text', label: 'What changed (one point per line)', type: 'textarea' }] }],
   log, ctx);
   main.replaceChildren(h('h1', {}, 'Mod'), h('div', { class: 'form-grid' }, renderFields(fields, m, ctx)),
-    h('h2', {}, 'Needs these mods'), help('Your mod can use the cards, duelists, decks and relics of the mods it needs. They load first.'), deps,
+    h('h2', {}, 'Needs these mods'),
+    help('Tick a mod to build on it: its cards, duelists, decks, boosters and relics appear in all lists here, without copying them. The game loads it before your mod and tells players when it is missing. Mods it needs come along on their own.'),
+    depProblem, deps, h('div', { class: 'row' }, modFile, h('button', { onclick: () => modFile.click() }, 'Add a mod file…'),
+      h('span', { class: 'muted small' }, 'Copies a .ygomod into the game\'s mods folder, so you can build on it.')),
     h('h2', {}, 'Patch notes'), ...changelog,
     h('p', { class: 'muted' }, 'Technical id: ', h('code', {}, m.id)),
     h('div', { class: 'sticky-actions' }, h('button', { class: 'primary', onclick: async () => {

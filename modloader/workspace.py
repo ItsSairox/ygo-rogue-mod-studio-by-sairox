@@ -9,7 +9,7 @@ METRICS={'':'Available immediately','wins':'Duels won','runs':'Runs played','vic
 class Workspace:
  def __init__(self,game):
   self.game=Path(game).resolve(); self.root=self.game/'mod-projects'; self.root.mkdir(exist_ok=True); (self.game/'mods').mkdir(exist_ok=True)
-  self.project=None;self.cards={};self.packs={};self.relics={};self.decks={};self.characters={};self.source={};self.catalog=None
+  self.project=None;self.origin={};self.dependencies=[];self.cards={};self.packs={};self.relics={};self.decks={};self.characters={};self.source={};self.catalog=None
  def projects(self):
   result=[]
   for p in sorted(self.root.iterdir()):
@@ -54,13 +54,15 @@ class Workspace:
     self.catalog={'packs':n.read(self.game/'data/packs.json',[]),'characters':[],'relics':[]}
   return self.catalog
  def refresh(self):
-  self.problem='';self.dependency_weights=[];self.dependency_art={};self.art_paths={};self.set_names=n.set_names(self.game);cat=self.base_catalog();self.cards={};self.source={};self.packs={str(x['id']):x for x in cat['packs']};self.characters={str(x['id']):x for x in cat['characters']};self.relics={x['key']:x for x in cat['relics']};self.relics.update({x:{'key':x,'name':x} for x in ('random','none')});self.decks={p.stem:p for p in (self.game/'data/decks').glob('*.ydk')}
+  self.problem='';self.origin={};self.dependencies=[];self.dependency_weights=[];self.dependency_art={};self.art_paths={};self.set_names=n.set_names(self.game);cat=self.base_catalog();self.cards={};self.source={};self.packs={str(x['id']):x for x in cat['packs']};self.characters={str(x['id']):x for x in cat['characters']};self.relics={x['key']:x for x in cat['relics']};self.relics.update({x:{'key':x,'name':x} for x in ('random','none')});self.decks={p.stem:p for p in (self.game/'data/decks').glob('*.ydk')}
   for k,v in n.read(self.game/'data/decks/index.json',{}).items():self.decks[k]=self.game/'data/decks'/f'{v}.ydk'
   for name in ('era-cards','custom-cards'):
    for c in n.read(self.game/'data'/f'{name}.json',[]):self.cards[int(c['id'])]=c;self.source[int(c['id'])]='Base game'
   if not self.project:return
-  try:deps=n.mod_index(self.game,self.project)
-  except ValueError as e:self.problem=str(e);deps=[]
+  problems=[]
+  try:deps=n.mod_index(self.game,self.project,problems)
+  except ValueError as e:problems.append(str(e));deps=[]
+  self.problem=' '.join(problems);self.origin={};self.dependencies=[m for m,_ in deps]
   for m,rows in deps:
    self.dependency_weights.append(json.loads(rows.get('weights.json',b'{}')))
    for path,blob in rows.items():
@@ -70,9 +72,14 @@ class Workspace:
   self._merge(self.manifest,lambda f:n.read(self.project/f,{}),[(p.relative_to(self.project).as_posix(),p) for p in (self.project/'decks').glob('*.ydk')])
  def _merge(self,m,get,decks):
   for c in get('cards/cards.json').get('add',[]):self.cards[int(c['id'])]={**c,'era':c.get('era',m.get('defaultEra',0))};self.source[int(c['id'])]=m['name']
-  for file,key,store in [('packs.json','id',self.packs),('characters.json','key',self.characters),('relics.json','key',self.relics)]:
-   for r in get(file).get('add',[]):store[str(r[key])]=r
-  for path,p in decks:self.decks[Path(path).stem]=p
+  own=m.get('id')==(self.manifest.get('id') if self.project else None)
+  for file,key,store,kind in [('packs.json','id',self.packs,'packs'),('characters.json','key',self.characters,'characters'),('relics.json','key',self.relics,'relics')]:
+   for r in get(file).get('add',[]):
+    store[str(r[key])]=r
+    if not own:self.origin[(kind,str(r[key]))]=m['name']
+  for path,p in decks:
+   self.decks[Path(path).stem]=p
+   if not own:self.origin[('decks',Path(path).stem)]=m['name']
  def card_art(self,i):
   from io import BytesIO
   from image_repair import resolve

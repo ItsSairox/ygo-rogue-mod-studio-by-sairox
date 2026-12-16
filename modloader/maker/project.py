@@ -176,8 +176,76 @@ class Maker:
             return self.summary()
 
     def installed_mods(self):
+        """The mods in <game>/mods a project can need: what each brings, and which are needed through another one."""
         mine = self.ws.manifest['id'] if self.ws.project else None
-        return [dict(id=k, name=m.get('name', k), version=m.get('version', '')) for k, (m, p) in sorted(self.ws.installed().items()) if k != mine]
+        direct = set(self.ws.manifest.get('requires') or []) if self.ws.project else set()
+        loaded = {m['id'] for m in self.ws.dependencies}
+        out = []
+        for k, (m, p) in sorted(self.ws.installed().items(), key=lambda x: str(x[1][0].get('name', x[0])).casefold()):
+            if k == mine:
+                continue
+            c = self._mod_contents(p)
+            out.append(dict(id=k, name=m.get('name', k), version=m.get('version', ''), author=m.get('author', ''),
+                            description=m.get('description', ''), requires=list(m.get('requires') or []), file=p.name,
+                            counts={x: len(v) for x, v in c.items() if x != 'card_names'},
+                            needed=k in direct, through=k in loaded and k not in direct))
+        return out
+
+    def _mod_contents(self, path):
+        """Ids and keys a mod file adds, cached by file time (for the list of mods and for "this is in mod X" hints)."""
+        cache = self.__dict__.setdefault('_contents', {})
+        stamp = (str(path), path.stat().st_mtime_ns)
+        if stamp not in cache:
+            c = dict(cards=set(), card_names=set(), packs=set(), characters=set(), relics=set(), decks=set())
+            try:
+                rows = n.zip_entries(path)
+                get = lambda f: json.loads(rows.get(f, b'{}')).get('add', [])
+                for card in get('cards/cards.json'):
+                    c['cards'].add(int(card['id'])); c['card_names'].add(card.get('name'))
+                for f, key, kind in (('packs.json', 'id', 'packs'), ('characters.json', 'key', 'characters'), ('relics.json', 'key', 'relics')):
+                    c[kind] = {str(r.get(key)) for r in get(f)}
+                c['decks'] = {Path(x).stem for x in rows if re.fullmatch(r'(?:data/)?decks/[^/]+\.ydk', x)}
+            except (ValueError, KeyError, OSError, AttributeError, TypeError):
+                pass
+            cache[stamp] = c
+        return cache[stamp]
+
+    def elsewhere(self, kind, values):
+        """' They are in the mod X: ...' when entries the project names are in an installed mod it does not need yet."""
+        if not self.ws.project:
+            return ''
+        loaded = {m['id'] for m in self.ws.dependencies} | {self.ws.manifest['id']}
+        names = [m.get('name', k) for k, (m, p) in sorted(self.ws.installed().items())
+                 if k not in loaded and any(v in self._mod_contents(p)[kind] for v in values)]
+        if not names:
+            return ''
+        return f' They are in the mod {" / ".join(names)}: tick it under Mod, "Needs these mods".'
+
+    def install_mod(self, filename, data):
+        """Put a .ygomod file into <game>/mods, so a project can need it (an older file of the same mod is replaced)."""
+        with self.lock:
+            tmp = self.ws.game / 'mods' / ('.install-' + uuid.uuid4().hex + '.part')  # not *.ygomod: the game would try to load it
+            tmp.write_bytes(data)
+            try:
+                try:
+                    rows = n.zip_entries(tmp)
+                    m = json.loads(rows['mod.json'])
+                    mid = str(m['id'])
+                except (ValueError, KeyError, OSError, __import__('zipfile').BadZipFile):
+                    raise Problem('This is not a mod file (.ygomod).')
+                if not n.ID.fullmatch(mid):
+                    raise Problem('This mod file has an invalid id.')
+                if self.ws.project and mid == self.ws.manifest['id']:
+                    raise Problem('This is the mod you are making. Export it instead.')
+                for k, (old, p) in self.ws.installed().items():
+                    if k == mid:
+                        p.unlink()
+                dest = self.ws.game / 'mods' / f'{mid}.ygomod'
+                tmp.replace(dest)
+            finally:
+                tmp.unlink(missing_ok=True)
+            self.ws.refresh() if self.ws.project else None
+            return dict(id=mid, name=m.get('name', mid), version=m.get('version', ''), mods=self.installed_mods())
 
     # ---- what can be named --------------------------------------------------------------------------------------
     def catalog(self):
@@ -190,13 +258,14 @@ class Maker:
             cards.append([i, c['name'], c.get('type', ''), c.get('race', ''), c.get('attribute', ''), c.get('level', 0),
                           c.get('atk', 0), c.get('defense', 0), c.get('era', 0), ws.archetypes(i),
                           1 if t & (0x40 | 0x2000 | 0x800000) else 0, ws.source.get(i, '')])
+        src = lambda kind, k: ws.origin.get((kind, str(k)), '')
         packs = [dict(key=str(k), name=p.get('name', k), era=p.get('era', 0), own=str(k) in own['packs'],
-                      draft_only=bool(p.get('draft_only'))) for k, p in ws.packs.items()]
+                      draft_only=bool(p.get('draft_only')), source=src('packs', k)) for k, p in ws.packs.items()]
         chars = [dict(key=str(k), name=c.get('name', k), era=c.get('era', 0), own=str(k) in own['characters'],
-                      playable=c.get('playable', True), mod_key=c.get('key') if not str(k).isdigit() else None)
+                      playable=c.get('playable', True), mod_key=c.get('key') if not str(k).isdigit() else None, source=src('characters', k))
                  for k, c in ws.characters.items()]
-        relics = [dict(key=k, name=r.get('name', k), own=k in own['relics']) for k, r in ws.relics.items() if k not in ('random', 'none')]
-        decks = [dict(key=k, name=ws.deck_name(k) if self._own_deck(k) else k, own=self._own_deck(k)) for k in sorted(ws.decks)]
+        relics = [dict(key=k, name=r.get('name', k), own=k in own['relics'], source=src('relics', k)) for k, r in ws.relics.items() if k not in ('random', 'none')]
+        decks = [dict(key=k, name=ws.deck_name(k) if self._own_deck(k) else k, own=self._own_deck(k), source=src('decks', k)) for k in sorted(ws.decks)]
         archetypes = sorted({(code, name) for code, name in ws.set_names.items()}, key=lambda x: x[1].casefold())
         return dict(cards=cards, card_columns=['id', 'name', 'type', 'race', 'attribute', 'level', 'atk', 'def', 'era',
                                                'archetypes', 'extra', 'source'],
@@ -546,7 +615,7 @@ class Maker:
                 out.append(f'{name}: a booster needs at least nine different cards.')
             missing = [i for i in ids if i not in ws.cards]
             if missing:
-                out.append(f'{name}: {len(missing)} cards are not available (import them or add the mod that has them).')
+                out.append(f'{name}: {len(missing)} cards are not available (import them or add the mod that has them).' + self.elsewhere('cards', missing))
             for field, fn in (('slot_weights', rules.slot_weights), ('foil_weights', rules.foil_weights),
                               ('rarity_draw_weights', rules.rarity_weights)):
                 if field in r:
@@ -562,7 +631,7 @@ class Maker:
                         break
             for c in r.get('characters', []) or []:
                 if str(c) not in ws.characters:
-                    out.append(f'{name}: unknown duelist {c}.')
+                    out.append(f'{name}: unknown duelist {c}.' + self.elsewhere('characters', [str(c)]))
         elif kind == 'characters':
             if r.get('pack') not in ws.packs and r.get('pack') != r.get('_pending_pack'):
                 out.append(f'{name}: pick a character pack.')
@@ -570,19 +639,19 @@ class Maker:
             for lo in [r, *(r.get('loadouts') or [])]:
                 miss = [c for c in (lo.get('cards') or []) + (lo.get('starter_core') or []) if c not in names]
                 if miss:
-                    out.append(f'{name}: unknown cards {", ".join(miss[:5])}.')
+                    out.append(f'{name}: unknown cards {", ".join(miss[:5])}.' + self.elsewhere('card_names', miss))
                 for p in lo.get('starting_packs') or []:
                     if p != 'character' and str(p) not in ws.packs:
-                        out.append(f'{name}: unknown starting pack {p}.')
+                        out.append(f'{name}: unknown starting pack {p}.' + self.elsewhere('packs', [str(p)]))
                 for rel in [lo.get('starting_relic')] + list(lo.get('more_starting_relics') or []):
                     if rel and rel not in ws.relics and rel != 'random_archetype':
-                        out.append(f'{name}: unknown relic {rel}.')
+                        out.append(f'{name}: unknown relic {rel}.' + self.elsewhere('relics', [rel]))
             if r.get('opponent'):
                 groups = r['opponent'].get('deck_alternatives') or [[d] for d in r['opponent'].get('decks', [])]
                 for g in groups:
                     for d in g:
                         if d not in ws.decks:
-                            out.append(f'{name}: the opponent deck {d} does not exist.')
+                            out.append(f'{name}: the opponent deck {d} does not exist.' + self.elsewhere('decks', [d]))
             out += self.check_unlock(name, r.get('unlock'))
             for lo in r.get('loadouts') or []:
                 out += self.check_unlock(name + ' / ' + str(lo.get('name')), lo.get('unlock'))
@@ -596,7 +665,7 @@ class Maker:
                     out.append(f'{name}: a fusion needs at least two relics.')
                 for k in fused:
                     if k not in ws.relics:
-                        out.append(f'{name}: unknown relic {k} in the fusion.')
+                        out.append(f'{name}: unknown relic {k} in the fusion.' + self.elsewhere('relics', [k]))
                 if str(r.get('key', '')).startswith('cursed_'):
                     out.append(f'{name}: a relic cannot be both a shadow relic and a fusion.')
             if r.get('studio_effects'):

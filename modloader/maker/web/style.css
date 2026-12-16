@@ -146,3 +146,9 @@ input.small { width: 90px; } input.wide-input { min-width: 360px; }
 .error-text { color: var(--err); margin: 0; }
 img.card-pic { width: 220px; border-radius: 6px; }
 .card-effects .lane-label { flex-shrink: 0; }
+/* Needed mods (page Mod) */
+.dep-list { display: grid; gap: 8px; margin: 8px 0 12px; }
+.dep { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+.dep.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.dep .pill { margin-left: 8px; }
+div.small, span.small, p.small { font-size: 13px; }

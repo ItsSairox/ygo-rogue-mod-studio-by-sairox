@@ -73,21 +73,34 @@ def export(path,target):
  except ValueError:tmp.unlink();raise
  tmp.replace(target)
  return target
-def mod_index(game,project):
+def _version(v):
+ return tuple(int(x) if x.isdigit() else 0 for x in re.split(r'[.-]',str(v or '0')))
+def mod_index(game,project,problems=None):
+ """The mods the project requires (and what they require), in load order. With a problems list, a missing or broken
+ mod is reported there and the rest still load (the Mod Maker); without one it is an error (old editor, export)."""
  out={}
+ def report(text):
+  if problems is None:raise ValueError(text)
+  problems.append(text)
  for f in sorted((game/'mods').glob('*')):
   if f.suffix.lower() not in ('.ygomod','.zip'):continue
-  rows=zip_entries(f);m=json.loads(rows['mod.json'])
+  try:rows=zip_entries(f);m=json.loads(rows['mod.json'])
+  except (ValueError,KeyError,OSError,zipfile.BadZipFile) as e:
+   if problems is not None:continue  # not every file in mods/ is ours to judge
+   raise
   mid=m['id']
-  if mid in out:raise ValueError('Duplicate mod ID in mods/: '+mid)
+  if mid in out:
+   # Two files of one mod (e.g. the launcher's standard copy and a download): the newer version wins.
+   if problems is None:raise ValueError('Duplicate mod ID in mods/: '+mid)
+   if _version(m.get('version'))<=_version(out[mid][0].get('version')):continue
   out[mid]=(m,rows)
  current=manifest(project)
  seen=set();stack=[];result=[]
  def visit(mid):
-  if mid in stack:raise ValueError('Dependency cycle: '+' -> '.join(stack+[mid]))
+  if mid in stack:return report('These mods need each other in a circle: '+' -> '.join(stack+[mid]))
   if mid in seen:return
-  if mid==current['id']:raise ValueError('Mod depends on itself')
-  if mid not in out:raise ValueError('Missing dependency archive: '+mid)
+  if mid==current['id']:return report('The mod cannot need itself.')
+  if mid not in out:return report(f'The needed mod {mid} is not installed (put its .ygomod file into mods/ or remove it under Mod).')
   m,rows=out[mid];stack.append(mid)
   for dep in m.get('requires',[]):visit(dep)
   stack.pop();seen.add(mid);result.append((m,rows))

@@ -93,10 +93,12 @@ class Handler(BaseHTTPRequestHandler):
                 rel = (query.get('p') or [''])[0]
                 data, ctype = m.thumbnail(m.asset_path(rel), int((query.get('s') or ['400'])[0]))
                 return self.send(200, data, ctype)
-            raw = self.body() if method == 'POST' and parts[0] not in ('import-mod', 'import-deck', 'upload') else b''
+            raw = self.body() if method == 'POST' and parts[0] not in ('import-mod', 'import-deck', 'upload', 'install-mod') else b''
             args = json.loads(raw or b'{}') if raw else {}
             if method == 'POST' and parts[0] == 'import-mod':
                 return self.send(200, m.import_mod((query.get('name') or ['mod.ygomod'])[0], self.body()))
+            if method == 'POST' and parts[0] == 'install-mod':
+                return self.send(200, m.install_mod((query.get('name') or ['mod.ygomod'])[0], self.body()))
             if method == 'POST' and parts[0] == 'import-deck':
                 return self.send(200, m.import_deck((query.get('name') or ['deck.ydk'])[0], self.body()))
             if method == 'POST' and parts[0] == 'upload':
