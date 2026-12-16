@@ -304,7 +304,7 @@ def patch_report(web=None):
   return PATCH_MISSES
  finally:PATCH_MISSES=None;CURRENT_FILE=''
 
-TRANSFORMED=('mod-loader.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES
+TRANSFORMED=('mod-loader.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES+collection_patch.FILES
 
 def archives():
  MODS.mkdir(exist_ok=True)
