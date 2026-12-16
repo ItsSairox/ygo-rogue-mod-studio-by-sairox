@@ -353,6 +353,17 @@ def original_transform(name,source):
  if name=='replays.js':
   # The duel log (studio-online.js): only with the player's consent, once per finished duel.
   return replace_once(source,"export function saveRecording(engine){clearTimeout(engine.replaySaveTimer);","export function saveRecording(engine){clearTimeout(engine.replaySaveTimer);if(engine?.replayRecord?.ended)globalThis.studioDuelLog?.(engine);")
+ if name=='localized-cards.js':
+  # Studio 0.7.3: the type line of a translated card picture names Synchro, Xyz and Tuner (Andi 2026-12-16: "Der weiße
+  # Stein der Legende" read [Drache/Effekt], nowhere did a Tuner say Tuner). The game only knew the GX-era kinds.
+  # RENDER +100: pictures cached with the old line are drawn again.
+  source=replace_once(source,"const RENDER=4;","const RENDER=104;")
+  source=replace_once(source,"[[0x40,'Fusion'],[0x80,'Ritual'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x200000,'Flip']]",
+   "[[0x40,'Fusion'],[0x80,'Ritual'],[0x2000,'Synchro'],[0x800000,'Xyz'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x1000,'Tuner'],[0x200000,'Flip']]")
+  return replace_once(source,"flavor:!(type&0x20)&&parts.length===2&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2&&!(type&0x8020c0)}")
+ if name=='card-inspection.js':
+  # Studio 0.7.3: Synchro and Xyz Monsters are named so in the card window (before: "Effect Monster").
+  return replace_once(source,"if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':","if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':")
  if name=='mod-folder.js':
   # Keep original IndexedDB install/trust and seen logic; adapt the folder I/O to HTTP.
   old='function bridge(){'
@@ -435,7 +446,7 @@ def patch_report(web=None):
   return PATCH_MISSES
  finally:PATCH_MISSES=None;CURRENT_FILE=''
 
-TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES+collection_patch.FILES
+TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js','localized-cards.js','card-inspection.js')+foil_patch.FILES+collection_patch.FILES
 
 def archives():
  MODS.mkdir(exist_ok=True)

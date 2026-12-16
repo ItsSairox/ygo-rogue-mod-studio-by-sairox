@@ -127,11 +127,11 @@ jobs:
           $p = Start-Process -FilePath $env:LAUNCHER -ArgumentList '-c "import game_update as g;print(g.latest_game())"' -Wait -PassThru -NoNewWindow -RedirectStandardOutput latest.log -RedirectStandardError latest.err
           Get-Content latest.log, latest.err
           if ($p.ExitCode -ne 0) { throw 'latest_game failed' }
-      - name: GX mod against the real campaign (messages, every opponent deck, every playable duelist)
+      - name: GX mod against the real campaign (messages, every opponent deck, every playable duelist, every Tuner in a Synchro Summon)
         shell: pwsh
         run: |
           $mods = Join-Path $env:GAME_DIR 'mods'
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --relic-duels --json campaign.json
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --relic-duels --tuner-duels --json campaign.json
           if ($LASTEXITCODE -ne 0) { throw 'mod campaign check failed' }
       - name: Browser (first start, first duel, old browser data, restart) with the exe as Python
         shell: pwsh
