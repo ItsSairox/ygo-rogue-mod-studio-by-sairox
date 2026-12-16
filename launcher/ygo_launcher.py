@@ -116,10 +116,14 @@ def python_cmd():
 
 
 def load_updater(root):
-    """update_studio.py from the installed Studio, else the copy bundled in the exe (first install)."""
+    """The exe's own update_studio.py first, else the installed Studio's (running from source). The exe updates itself
+    to the newest release first, so its copy knows the newest Studio's files; an older installed Studio's copy may not
+    (Andi 2026-12-16: Studio 0.6.0's updater refused 0.7.0 for "Start-Mod-Maker.bat")."""
     import importlib.util
-    for path in (root / 'modloader/update_studio.py', Path(getattr(sys, '_MEIPASS', APP.parent)) / 'update_studio.py',
-                 APP.parent.parent / 'modloader/update_studio.py'):
+    bundled = Path(getattr(sys, '_MEIPASS', '')) / 'update_studio.py' if FROZEN else None
+    for path in (bundled, root / 'modloader/update_studio.py', APP.parent.parent / 'modloader/update_studio.py'):
+        if path is None:
+            continue
         if path.is_file():
             spec = importlib.util.spec_from_file_location('update_studio', path)
             mod = importlib.util.module_from_spec(spec)
