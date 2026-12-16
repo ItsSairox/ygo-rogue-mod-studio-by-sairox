@@ -12,6 +12,26 @@ permissions:
   contents: write
 
 jobs:
+  # Andi, 2026-12-16 ("spart mir auch tokens"): a release of a commit that this workflow already tested green (a manual
+  # run or a tag push of the same commit) is not tested again; it is built and attached, with the tested run's patch
+  # notes media. Any other commit goes through the full Windows test below.
+  tested:
+    runs-on: ubuntu-latest
+    outputs:
+      run_id: ${{ steps.find.outputs.run_id }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?head_sha=${{ github.sha }}&status=success&per_page=20" \
+            --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.event == "workflow_dispatch" or .event == "push")][0].id // empty')
+          if [ -n "$id" ] && gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name == "news" and (.expired | not)) | .id' | grep -q .; then
+            echo "Commit ${{ github.sha }} was tested green in run $id; not testing again."
+            echo "run_id=$id" >> "$GITHUB_OUTPUT"
+          else
+            echo "No green tested run of ${{ github.sha }}; the full Windows test runs."
+          fi
   build:
     runs-on: windows-latest
     steps:
@@ -53,7 +73,8 @@ jobs:
   # downloaded from GitHub as a ZIP, the build, the GX mod (no message, every opponent deck, every playable duelist),
   # the first duel, old browser data and a restart.
   e2e-windows:
-    needs: build
+    needs: [build, tested]
+    if: needs.tested.outputs.run_id == ''
     runs-on: windows-latest
     timeout-minutes: 120
     steps:
@@ -166,8 +187,10 @@ jobs:
             campaign.json
             e2e-shots
   publish:
-    needs: e2e-windows
-    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build, tested, e2e-windows]
+    if: >-
+      always() && startsWith(github.ref, 'refs/tags/') && needs.build.result == 'success' &&
+      (needs.e2e-windows.result == 'success' || (needs.e2e-windows.result == 'skipped' && needs.tested.outputs.run_id != ''))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -175,9 +198,17 @@ jobs:
           name: release
           path: dist
       - uses: actions/download-artifact@v4
+        if: needs.tested.outputs.run_id == ''
         with:
           name: news
           path: dist/news
+      - uses: actions/download-artifact@v4
+        if: needs.tested.outputs.run_id != ''
+        with:
+          name: news
+          path: dist/news
+          run-id: ${{ needs.tested.outputs.run_id }}
+          github-token: ${{ github.token }}
       - name: Attach to GitHub release
         uses: softprops/action-gh-release@v2
         with:
