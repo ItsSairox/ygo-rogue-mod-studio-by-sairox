@@ -95,7 +95,7 @@ jobs:
           if (-not (Test-Path (Join-Path $dir 'android/web/content.json'))) { throw 'the game was not built' }
           if (-not (Test-Path (Join-Path $dir 'third_party/BabelCDB/cards.cdb'))) { throw 'the card databases are missing' }
           # The standard mods and the pictures of the official cards they use (downloaded once, not on the restart).
-          foreach ($m in 'gx_expansion_by_sairox_ed954222255b', 'era_relics_by_sairox', 'era_mode_by_sairox') {
+          foreach ($m in 'core_by_sairox', 'gx_expansion_by_sairox_ed954222255b', 'era_relics_by_sairox', 'era_mode_by_sairox') {
             if (-not (Test-Path (Join-Path $dir "mods/$m.ygomod"))) { throw "standard mod $m was not installed" }
           }
           if (-not (Test-Path (Join-Path $dir 'android/web/assets/cards/89631140.jpg'))) { throw 'the GX card pictures were not downloaded' }
@@ -110,7 +110,7 @@ jobs:
         shell: pwsh
         run: |
           $mods = Join-Path $env:GAME_DIR 'mods'
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --relic-duels --json campaign.json
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --relic-duels --json campaign.json
           if ($LASTEXITCODE -ne 0) { throw 'mod campaign check failed' }
       - name: Browser (first start, first duel, old browser data, restart) with the exe as Python
         shell: pwsh
@@ -125,7 +125,7 @@ jobs:
           $gx = Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod'
           python modloader/maker/test_maker.py --game "$env:GAME_DIR" --mod $gx --export maker-test.ygomod
           if ($LASTEXITCODE -ne 0) { throw 'Mod Maker check failed' }
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod maker-test.ygomod --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --card-duels
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod maker-test.ygomod --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --card-duels
           if ($LASTEXITCODE -ne 0) { throw 'the Mod Maker test mod failed in the game (campaign or Synchro/Xyz duels)' }
           python tests/e2e_maker.py --game "$env:GAME_DIR" --mod $gx --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'Mod Maker browser test failed' }
@@ -133,7 +133,7 @@ jobs:
         shell: pwsh
         run: |
           $mods = Join-Path $env:GAME_DIR 'mods'
-          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --mod (Join-Path $mods 'era_mode_by_sairox.ygomod') --era
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --mod (Join-Path $mods 'era_mode_by_sairox.ygomod') --era
           if ($LASTEXITCODE -ne 0) { throw 'Era Journey campaign check failed' }
           python tests/e2e_era.py --game "$env:GAME_DIR" --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'Era Mode browser test failed' }

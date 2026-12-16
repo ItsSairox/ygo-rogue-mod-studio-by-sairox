@@ -38,6 +38,12 @@
      "p": "The card preview in duels is now a 3D card: it tilts towards the pointer and the foil shine follows the angle. Performance Mode keeps the flat picture."
     },
     {
+     "h": "Wiki"
+    },
+    {
+     "p": "A wiki in the game (main menu > Wiki), made from your installed mods and fully offline: a booster finder that shows where every card comes from and how likely it is, pages on duelists, boosters, relics, opponents, game modes, eras and foils, and the mods' own pages with pictures and videos."
+    },
+    {
      "h": "Mod Maker"
     },
     {
@@ -52,7 +58,7 @@
     },
     {
      "li": [
-      "Brings the standard mods along and keeps them up to date: GX Expansion, Era Relics and Era Mode. Switch them on and off in the game as before.",
+      "Brings the standard mods along and keeps them up to date: Sairox Core, GX Expansion, Era Relics and Era Mode. Switch them on and off in the game as before.",
       "Downloads the pictures of official cards your mods use, so the mods themselves stay small (GX: 43 MB instead of 500 MB).",
       "New look with these patch notes and a progress bar."
      ]
