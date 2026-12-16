@@ -54,6 +54,17 @@
      ]
     },
     {
+     "h": "Online"
+    },
+    {
+     "li": [
+      "Online play now runs on our own servers. It switches on once they are live; until then the game stays offline as before.",
+      "Rooms and Quick Match only pair players with the same mods.",
+      "Pick a player name the first time you go online.",
+      "Optional and anonymous: share your duel logs to help improve the CPU. You are asked once, and you can change it any time in the options. Duels with custom cards are never sent."
+     ]
+    },
+    {
      "h": "Launcher"
     },
     {
