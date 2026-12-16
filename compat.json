@@ -14,7 +14,7 @@
     "0.2.63": {
       "studio": "0.7.0",
       "asset": "YGO-Rogue-Mod-Studio-0.7.0.zip",
-      "sha256": "4e605ff69a6a525c8490158d15eb3cd053730b40d8cd87500d12d3f91a98097a",
+      "sha256": "3d583e4b364c5a49d80f13a74d4acdeefb7ac257bae3f2b3e418ea86f65d8093",
       "mods": [
         {
           "id": "core_by_sairox",
@@ -29,8 +29,8 @@
           "name": "GX Expansion",
           "version": "1.1.0",
           "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-          "sha256": "b5eaa7dba450b0d28a4be4bf62c2ae01ba5032cb2b75b39a4c95598b55a76997",
-          "size": 49425608
+          "sha256": "bd1a2e4f1db92723b6797cb6e16021436d9093442f5de08838a1dc1bbacf73fc",
+          "size": 49425412
         },
         {
           "id": "era_relics_by_sairox",

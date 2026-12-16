@@ -83,7 +83,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_2c8b2f06245e",
      "gx_expansion_by_sairox_ed95_0d3f355bbd35",
-     "gx_expansion_by_sairox_ed95_9693282133cd"
+     "gx_expansion_by_sairox_ed95_996989adb6e0"
     ],
     "deck_alternatives": [
      [
@@ -97,7 +97,6 @@
       "gx_expansion_by_sairox_ed95_45c4b2f9dce9"
      ],
      [
-      "gx_expansion_by_sairox_ed95_9693282133cd",
       "gx_expansion_by_sairox_ed95_996989adb6e0"
      ]
     ]
@@ -659,7 +658,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_120e88812bf7",
      "gx_expansion_by_sairox_ed95_120e88812bf7",
-     "gx_expansion_by_sairox_ed95_120e88812bf7"
+     "gx_expansion_by_sairox_ed95_e4baf079da2b"
     ],
     "deck_alternatives": [
      [
@@ -673,7 +672,6 @@
       "gx_expansion_by_sairox_ed95_37635892031d"
      ],
      [
-      "gx_expansion_by_sairox_ed95_120e88812bf7",
       "gx_expansion_by_sairox_ed95_e4baf079da2b",
       "gx_expansion_by_sairox_ed95_37635892031d"
      ]
@@ -1153,7 +1151,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_17b76cf6ec7a",
      "gx_expansion_by_sairox_ed95_edb366a23224",
-     "gx_expansion_by_sairox_ed95_47b3646811ba"
+     "gx_expansion_by_sairox_ed95_edb366a23224"
     ],
     "deck_alternatives": [
      [
@@ -1164,15 +1162,14 @@
       "gx_expansion_by_sairox_ed95_edb366a23224"
      ],
      [
-      "gx_expansion_by_sairox_ed95_47b3646811ba"
+      "gx_expansion_by_sairox_ed95_edb366a23224"
      ]
     ]
    },
    "loadouts": [],
    "studio_tiers": [
     1,
-    2,
-    3
+    2
    ]
   },
   {
@@ -1630,7 +1627,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
      "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
-     "gx_expansion_by_sairox_ed95_d18a1e0fa6ad"
+     "gx_expansion_by_sairox_ed95_936f3e25d2a7"
     ],
     "deck_alternatives": [
      [
@@ -1644,7 +1641,6 @@
       "gx_expansion_by_sairox_ed95_c7bf046c2bb1"
      ],
      [
-      "gx_expansion_by_sairox_ed95_d18a1e0fa6ad",
       "gx_expansion_by_sairox_ed95_936f3e25d2a7",
       "gx_expansion_by_sairox_ed95_c7bf046c2bb1"
      ]
@@ -2057,7 +2053,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_7004b8b32324",
      "gx_expansion_by_sairox_ed95_7004b8b32324",
-     "gx_expansion_by_sairox_ed95_df8933eeedd6"
+     "gx_expansion_by_sairox_ed95_7004b8b32324"
     ],
     "deck_alternatives": [
      [
@@ -2069,14 +2065,14 @@
       "gx_expansion_by_sairox_ed95_876701b352a7"
      ],
      [
-      "gx_expansion_by_sairox_ed95_df8933eeedd6"
+      "gx_expansion_by_sairox_ed95_7004b8b32324",
+      "gx_expansion_by_sairox_ed95_876701b352a7"
      ]
     ]
    },
    "loadouts": [],
    "studio_tiers": [
-    2,
-    3
+    2
    ]
   },
   {
@@ -2887,7 +2883,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
      "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
-     "gx_expansion_by_sairox_ed95_fdea42dfc8a2"
+     "gx_expansion_by_sairox_ed95_5e5de5d01e2a"
     ],
     "deck_alternatives": [
      [
@@ -2903,9 +2899,6 @@
       "gx_expansion_by_sairox_ed95_5e5de5d01e2a"
      ],
      [
-      "gx_expansion_by_sairox_ed95_fdea42dfc8a2",
-      "gx_expansion_by_sairox_ed95_b4df594eb2ce",
-      "gx_expansion_by_sairox_ed95_baf22855c7de",
       "gx_expansion_by_sairox_ed95_5e5de5d01e2a"
      ]
     ]
@@ -3169,7 +3162,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
      "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
-     "gx_expansion_by_sairox_ed95_b6b43f9bcfab"
+     "gx_expansion_by_sairox_ed95_d217da6b2de7"
     ],
     "deck_alternatives": [
      [
@@ -3183,7 +3176,6 @@
       "gx_expansion_by_sairox_ed95_f0a3c66625c1"
      ],
      [
-      "gx_expansion_by_sairox_ed95_b6b43f9bcfab",
       "gx_expansion_by_sairox_ed95_d217da6b2de7",
       "gx_expansion_by_sairox_ed95_f0a3c66625c1"
      ]
