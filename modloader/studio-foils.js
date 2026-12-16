@@ -11,16 +11,18 @@ function artFor(layer){
  const host=layer.parentElement;if(!host)return '';
  const winner=host.dataset?.winner;const imgs=[...host.querySelectorAll(':scope > img, :scope img')];
  const img=winner!=null&&host.matches('.reward-reel-strip')?host.querySelectorAll(':scope > img')[Number(winner)]:imgs[0];
- return img?.currentSrc||img?.src||'';
+ return img?.src||img?.currentSrc||'';
 }
+// The game reuses card elements (a hand slot gets the next card's picture), so a layer is inked again whenever its
+// card's picture changes; otherwise it kept the old card's lettering over the new card.
 function inkAll(root=document){
- for(const layer of root.querySelectorAll?.('.studio-ink:not([data-inked])')||[]){
-  const src=artFor(layer);if(!src)continue;
-  layer.dataset.inked='1';layer.style.setProperty('--studio-art',`url("${src.replace(/["\\]/g,'\\$&')}")`);
+ for(const layer of root.querySelectorAll?.('.studio-ink')||[]){
+  const src=artFor(layer);if(!src||layer.dataset.inked===src)continue;
+  layer.dataset.inked=src;layer.style.setProperty('--studio-art',`url("${src.replace(/["\\]/g,'\\$&')}")`);
  }
 }
 if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'){
- const start=()=>{if(!document.querySelector('svg[data-studio-ink]'))document.body.insertAdjacentHTML('afterbegin',INK_DEFS);inkAll();new MutationObserver(()=>inkAll()).observe(document.body,{childList:true,subtree:true})};
+ const start=()=>{if(!document.querySelector('svg[data-studio-ink]'))document.body.insertAdjacentHTML('afterbegin',INK_DEFS);inkAll();new MutationObserver(()=>inkAll()).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']})};
  if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
 }
 const normalize=v=>values.includes(v)?v:'common';
