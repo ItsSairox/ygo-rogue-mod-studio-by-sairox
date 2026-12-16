@@ -9,7 +9,7 @@
 5. The server only answers its own page with the right token.
 The project the test makes is deleted at the end; a project of the same mod already in the game folder stops the test.
 """
-import argparse, copy, io, json, shutil, subprocess, sys, tempfile, threading, urllib.request, urllib.error, zipfile
+import argparse, copy, io, json, re, shutil, subprocess, sys, tempfile, threading, urllib.request, urllib.error, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -283,6 +283,8 @@ def export_check(m, game):
     n.export(m.ws.project, out)
     with zipfile.ZipFile(out) as z:
         names = set(z.namelist())
+        heavy = [x for x in names if x.startswith('assets/artworks/') or re.fullmatch(r'cards/art/\d{1,8}\.\w+', x)]
+        check(not heavy, 'the export leaves out pictures of official cards and art crops' + (': ' + ', '.join(heavy[:3]) if heavy else ''))
         for f in ('mod.json', 'packs.json', 'characters.json', 'relics.json', 'achievements.json', 'curses.json', 'starter-decks.json', 'sleeves.json', 'shop.json', 'weights.json', 'lines.json'):
             check(f in names, f'export has {f}')
             if f in names:

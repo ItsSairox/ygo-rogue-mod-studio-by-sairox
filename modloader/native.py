@@ -55,10 +55,32 @@ def archive_name(rel,files,path):
  m=re.fullmatch(r'assets/packs/([^/]+)\.png',rel)
  if m:return f'assets/packs/{m[1]}.jpg'
  return rel
+OFFICIAL_MAX=99999999  # official cards have 8-digit passwords; the launcher fetches their pictures itself
+def export_skip(rel):
+ """Files a mod does not need to carry: pictures of official cards (cards/art/<8-digit id>), the editor's art crops."""
+ parts=rel.split('/')
+ if parts[0]=='reports' or rel.startswith('assets/artworks/'):return True
+ m=re.fullmatch(r'cards/art/(\d+)\.(?:jpg|jpeg|png|webp)',rel,re.I)
+ return bool(m and int(m[1])<=OFFICIAL_MAX)
+def pack_picture(p,width=600):
+ """Booster art for the mod: at most `width` pixels wide; JPEG unless it really uses transparency (then PNG)."""
+ from PIL import Image
+ try:
+  with Image.open(p) as im:
+   im.load();alpha=im.mode in ('RGBA','LA') or (im.mode=='P' and 'transparency' in im.info)
+   if alpha:
+    im=im.convert('RGBA');alpha=im.getchannel('A').getextrema()[0]<255
+   if im.width>width:im=im.resize((width,round(im.height*width/im.width)),Image.Resampling.LANCZOS)
+   out=io.BytesIO()
+   if alpha:im.save(out,format='PNG',optimize=True)
+   else:im.convert('RGB').save(out,format='JPEG',quality=88,optimize=True)
+   data=out.getvalue()
+   return data if len(data)<p.stat().st_size else p.read_bytes()
+ except (OSError,ValueError):return p.read_bytes()
 def export(path,target):
  manifest(path);target=Path(target)
  if target.resolve().is_relative_to(path.resolve()):raise ValueError('Export outside the project folder')
- files=[p for p in path.rglob('*') if p.is_file() and not p.is_symlink() and not p.name.endswith('.tmp') and p.relative_to(path).parts[0]!='reports']
+ files=[p for p in path.rglob('*') if p.is_file() and not p.is_symlink() and not p.name.endswith('.tmp') and not export_skip(p.relative_to(path).as_posix())]
  # A booster with a PNG drops its old JPEG: both would be stored as assets/packs/<id>.jpg.
  files=[p for p in files if not (p.suffix.lower()=='.jpg' and p.parent.relative_to(path).as_posix()=='assets/packs' and p.with_suffix('.png').is_file())]
  check_limits(len(files),sum(p.stat().st_size for p in files))
@@ -68,7 +90,10 @@ def export(path,target):
  target.parent.mkdir(parents=True,exist_ok=True)
  tmp=target.with_suffix('.tmp')
  with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,allowZip64=False) as z:
-  for p in files:z.write(p,archive_name(p.relative_to(path).as_posix(),files,path))
+  for p in files:
+   rel=p.relative_to(path).as_posix()
+   if rel.startswith('assets/packs/') and p.suffix.lower() in ('.png','.jpg','.jpeg'):z.writestr(archive_name(rel,files,path),pack_picture(p))
+   else:z.write(p,archive_name(rel,files,path))
  try:check_limits(len(files),0,tmp.stat().st_size)
  except ValueError:tmp.unlink();raise
  tmp.replace(target)
