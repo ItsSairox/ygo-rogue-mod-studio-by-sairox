@@ -153,6 +153,9 @@ def patch_campaign_bundle(raw):
  # drop, draft or reward list sees them, like retired boosters. They stay in PACK_BY_ID, so a pack given by an admin
  # action still opens; ADMIN_PACKS lists them.
  src=replace_once(src,"PACK_BY_ID.update({old:PACK_BY_ID[new] for old,new in PACK_ALIASES.items()})\n","PACK_BY_ID.update({old:PACK_BY_ID[new] for old,new in PACK_ALIASES.items()})\nADMIN_PACKS=[p for p in PACKS if p.get('admin_only')]\nPACKS[:]=[p for p in PACKS if not p.get('admin_only')]\n")
+ # Studio 0.7.1 (Andi 2026-12-16: GX cards in the Purple Millennium Puzzle of a Yami Yugi run): the four Millennium
+ # Puzzle packs hold every card of the Duel Monsters era, not the cards of later eras' mod packs (packs.json "era").
+ src=replace_once(src," for p in sorted(PACKS,key=lambda p:p['id'] not in kinds):\n"," for p in sorted([p for p in PACKS if not int(p.get('era') or 0)],key=lambda p:p['id'] not in kinds):\n")
  files['content.py']=src
  # Studio 0.7.1 (Andi, 2026-12-16): Era Mode's Era Journey is built from the installed era mods whenever the game reads
  # the mods' timelines (studio_rules.era_journey), so a 5D's mod or a modder's own era extends it without a rebuild.

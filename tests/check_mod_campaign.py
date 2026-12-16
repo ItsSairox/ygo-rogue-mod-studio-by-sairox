@@ -134,6 +134,11 @@ if len(eras_installed) > 1:
                             seen.setdefault('locked_singles', set()).add(content.CARD_BY_ID.get(it['id'], {}).get('name', it['id']) if hasattr(content, 'CARD_BY_ID') else it['id'])
         return r, seen
     era1 = next(i for i in content.PLAYABLE_IDS if studio_rules.character_era(i) == 1)
+    # The Millennium Puzzle packs (every card of their kind) hold only Duel Monsters era cards.
+    for pid in ('WC4-20', 'WC4-21', 'WC4-22', 'WC4-23'):
+        pack = content.PACK_BY_ID.get(pid) or {}
+        later = [c for c in list(pack.get('common') or []) + list(pack.get('rare') or []) if 0 not in studio_rules.card_eras(c)]
+        if later: failures.append(f'{pack.get("name", pid)} holds {len(later)} cards of later eras, e.g. {later[:5]}')
     def report(name, seen):
         era_report[name] = {k: sorted(v) for k, v in seen.items()}
         return era_report[name]
