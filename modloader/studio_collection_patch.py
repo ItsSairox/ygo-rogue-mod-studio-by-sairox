@@ -23,13 +23,21 @@ def bundle(files,r):
     return files
 
 def transform(name,s,r):
+    if name=='mod-merge.js':
+        # "wiki_hidden": true on a card (cards/cards.json) or a whole mod (mod.json) marks it on the content card,
+        # so the Collection can hide it until it is owned.
+        return r(s,'const fresh=added.map(a=>a.card)','const fresh=added.map(a=>a.mod?.manifest?.wiki_hidden===true?{...a.card,wiki_hidden:true}:a.card)')
     if name=='mobile.js':
-        s="import {studioCollectionInit,studioCollectionRefresh,studioFoilFilterMarkup,setStudioFoilFilter,studioFilterRows,studioTileAttr,studioTileFoil,studioViewerButton,studioSandboxFoils,studioPreviewCard} from './studio-collection.js';\n"+s
+        s="import {studioCollectionInit,studioCollectionRefresh,studioFoilFilterMarkup,setStudioFoilFilter,studioFilterRows,studioTileAttr,studioTileFoil,studioViewerButton,studioSandboxFoils,studioPreviewCard,studioVisibleCards,studioCountedCards} from './studio-collection.js';\n"+s
         s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,',
-            "studioCollectionInit({command,image,cardName:id=>card(id)?.name,sleeve:()=>{try{return chosenSleeveImage(content,state.settings,state.profile)}catch{return ''}}});\n"
+            "studioCollectionInit({command,image,cards:()=>content.cards,cardName:id=>card(id)?.name,sleeve:()=>{try{return chosenSleeveImage(content,state.settings,state.profile)}catch{return ''}}});\n"
             "document.addEventListener('change',e=>{if(!e.target.matches('[data-studio-foil-filter]'))return;setStudioFoilFilter(e.target.value);collectionPage=0;renderCollection()});\n"
             " window.shadowTest={cloudSyncAsk,command,state:()=>state,")
         # Collection > Cards: foil filter, progress, and each card shows its best unlocked foil.
+        # Hidden cards and artworks ("wiki_hidden"): not in the Collection until owned, and never in its progress.
+        s=r(s,'const collectionCards=()=>{','const studioAllCollectionCards=()=>{')
+        s=r(s,'return collectionCache.list};','return collectionCache.list};const collectionCards=()=>studioVisibleCards(studioAllCollectionCards(),registeredCard);')
+        s=r(s,'${collectionCards().filter(c=>registeredCard(c.id)).length} / ${collectionCards().length} registered','${studioCountedCards(studioAllCollectionCards()).filter(c=>registeredCard(c.id)).length} / ${studioCountedCards(studioAllCollectionCards()).length} registered')
         s=r(s,'function renderCollection(){',"function renderCollection(){if(collectionKind==='cards')studioCollectionRefresh(()=>{if(screen==='collection'&&collectionKind==='cards'&&!modal.open)renderCollection()});")
         s=r(s,"if(collectionKind==='cards'&&collectionRegistration!=='All cards')","if(collectionKind==='cards')rows=studioFilterRows(rows);if(collectionKind==='cards'&&collectionRegistration!=='All cards')")
         s=r(s,'<label>Registration<select data-collection-filter="registration">','${studioFoilFilterMarkup()}<label>Registration<select data-collection-filter="registration">')

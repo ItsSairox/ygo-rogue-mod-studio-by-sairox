@@ -98,9 +98,15 @@ export function foilForQuery(engine,p,loc,seq,code){
 // Read-only diagnostics from live campaign state, rather than a second foil roll.
 export const foilCount=run=>(run?.pool||[]).reduce((n,_,i)=>n+Number(finishAt(run,i)!=='common'),0);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Cards and artworks a mod marks "wiki_hidden" (cards/cards.json or mod.json): never counted in any progress.
+let hiddenFrom=null,hiddenSet=new Set();
+export function hiddenCards(cards){
+ if(cards!==hiddenFrom){hiddenFrom=cards;hiddenSet=new Set((cards||[]).filter(c=>c?.wiki_hidden).map(c=>Number(c.id)))}
+ return hiddenSet;
+}
 export function foilReport(state,content,screen,engine){
- const run=state?.run,counts=Object.fromEntries(values.map(v=>[v,0]));
- for(let i=0;i<(run?.pool||[]).length;i++)counts[finishAt(run,i)]++;
+ const run=state?.run,counts=Object.fromEntries(values.map(v=>[v,0])),hidden=hiddenCards(content?.cards);
+ for(let i=0;i<(run?.pool||[]).length;i++)if(!hidden.has(Number(run.pool[i])))counts[finishAt(run,i)]++;
  if(!counts.divine)delete counts.divine;
  const packs=content?.packs||[],weighted=packs.filter(p=>p.rarity_draw_weights),withNonCommon=weighted.filter(p=>Object.values(p.rarities||{}).some(v=>['Rare','Super Rare','Ultra Rare','Secret Rare','Ultimate Rare','Ghost Rare'].includes(Array.isArray(v)?v[0]:v)));
  let css=false;try{css=getComputedStyle(document.documentElement).getPropertyValue('--studio-foil-protocol').trim()==='3'}catch{}
