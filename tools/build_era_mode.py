@@ -56,7 +56,7 @@ def modes(last):
         'id': 'era-journey', 'name': 'Era Journey', 'timeline': 'era-journey', 'endless': False, 'unlocks': True,
         'description': (f'The Vagabund travels {eras}: {9 * (last + 1)} duels. Pick a Duel Monsters duelist: the Vagabund '
                         'takes their packs and cards and picks 1 of 3 relics. After every 9 duels, follow a duelist of '
-                        'the next era or stay. Relics are sold only after boss duels.'),
+                        'the next era (their starting cards and a character pack) or stay (two free character packs). Relics are sold only after boss duels.'),
         'rules': [{'when': 'run_start', 'do': {'python': 'modes/era_start.py'}}]}]}
 
 

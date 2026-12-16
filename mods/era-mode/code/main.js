@@ -21,9 +21,11 @@ export default function (api) {
     return new Promise(resolve => {
       let done = false;
       const pick = value => { if (done) return; done = true; resolve(value); };
-      const option = (d, value, label) => `<button type="button" class="era-pick" data-era-pick="${esc(value)}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;min-width:130px">${portrait(d)}<b>${esc(d.name)}</b><small>${esc(label)}</small></button>`;
-      const body = `<p>A new era begins: <b>${esc(offer.era_name)}</b>. The Vagabund can follow a new duelist (their starting cards and one of their character packs; their pack becomes your character pack in the shop) or stay with ${esc(offer.host.name)} (one free character pack).</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${offer.options.map(d => option(d, d.id, 'Follow')).join('')}${option(offer.host, 'keep', 'Stay (free pack)')}</div>`;
+      const option = (d, value, label) => `<button type="button" class="era-pick" data-era-pick="${esc(value)}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;min-width:130px;max-width:190px">${portrait(d)}<b>${esc(d.name)}</b><small>${esc(label)}</small></button>`;
+      const follow = d => `${d.starting_cards ? `${d.starting_cards} starting cards + ` : ''}1 character pack; their pack becomes your shop pack`;
+      const body = `<p>A new era begins: <b>${esc(offer.era_name)}</b>. Follow a new duelist or stay with ${esc(offer.host.name)}:</p>
+        <ul><li><b>Follow</b>: the duelist's starting cards and one of their character packs. Their pack becomes the character pack in your shop.</li><li><b>Stay</b>: two free character packs of ${esc(offer.host.name)}. Your shop keeps their pack.</li></ul>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${offer.options.map(d => option(d, d.id, 'Follow: ' + follow(d))).join('')}${option(offer.host, 'keep', 'Stay: 2 free character packs')}</div>`;
       api.dialog(`Era ${offer.era + 1}: ${offer.era_name}`, body, false);
       const m = modal();
       m.querySelectorAll('[data-era-pick]').forEach(b => b.addEventListener('click', e => {

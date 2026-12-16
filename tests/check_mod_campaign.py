@@ -240,6 +240,14 @@ for pid in admin_ids:
         last = cards[-1]['id'] if isinstance(cards[-1], dict) else cards[-1]
         if p.get('last_slot_finish') and studio_foils.pack_finish(p, last, run=foil_run, index=k, slot=len(cards) - 1) != p['last_slot_finish']:
             failures.append(f'admin pack {pid}: card 9 is not {p["last_slot_finish"]}'); break
+# Mod relics as starting relics (GX: Jesse Andersen starts with Gemstone Gleam).
+for i in content.PLAYABLE_IDS:
+    want = content.CHARACTERS[i].get('starting_relic')
+    if isinstance(want, str) and want.startswith('gx_'):
+        got = campaign.new_run(i, rng).get('artifacts') or []
+        report.setdefault('mod_starting_relics', {})[content.CHARACTERS[i]['name']] = want
+        if want not in got:
+            failures.append(f"{content.CHARACTERS[i]['name']} starts without {want}: {got}")
 # Shop singles: a run with every era open (a GX duelist) restocked again and again.
 run = campaign.new_run(next(i for i in content.PLAYABLE_IDS if int(content.CHARACTERS[i].get('era') or 0) == 1), rng)
 seen = collections.Counter(); by_name = collections.Counter(); doubles = 0; shops = 0
@@ -315,6 +323,14 @@ for rd in range(duels):
         offer = command('offer')
         check(len(offer['options']) == 3 and all(era_of(d['id']) == era for d in offer['options']), f'era {era} offer: {offer}')
         before = len(r['pool'])
+        # Staying gives two character packs of the current duelist (Andi, 2026-12-16); tried on a copy of the run.
+        import copy
+        saved = copy.deepcopy(r)
+        stay = command('choose', {'pick': 'keep'})
+        size = int(content.PACK_BY_ID[stay['pack']].get('size') or 9) if stay['pack'] in content.PACK_BY_ID else 0
+        check(len(stay['cards']) == 2 * size, f"staying gave {len(stay['cards'])} cards, not two packs of {size}")
+        check(all(d.get('starting_cards', 0) >= 0 for d in offer['options']), 'the offer does not say how many starting cards')
+        r.clear(); r.update(saved); backend.run = r
         got = command('choose', {'pick': offer['options'][0]['id']})
         check(r['era_mode']['era'] == era and r['shop_pack_character'] == offer['options'][0]['id'], 'the choice did not change the duelist')
         check(len(r['pool']) > before, 'the choice gave no cards')

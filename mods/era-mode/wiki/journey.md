@@ -11,7 +11,7 @@ Start a new run, pick a **Duel Monsters** duelist and choose **Era Journey**. Th
 After every 9 duels the next era opens. You choose:
 
 - **Follow** one of 3 duelists of the next era: their starting cards and a character pack join your pool, and their pack becomes the shop's character pack.
-- **Stay** with your duelist and take a free character pack.
+- **Stay** with your duelist and take two free character packs.
 
 Your deck, relics and gold always come along.
 

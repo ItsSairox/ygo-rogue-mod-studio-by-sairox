@@ -11,7 +11,7 @@ Starte einen neuen Run, wähle einen Duellanten aus **Duel Monsters** und dann *
 Nach jeweils 9 Duellen öffnet sich die nächste Ära. Du entscheidest:
 
 - **Folgen**: einer von 3 Duellanten der nächsten Ära. Seine Startkarten und ein Charakter-Pack kommen in deinen Pool, und sein Pack wird zum Charakter-Pack im Shop.
-- **Bleiben**: bei deinem Duellanten, dafür gibt es ein Charakter-Pack gratis.
+- **Bleiben**: bei deinem Duellanten, dafür gibt es zwei Charakter-Packs gratis.
 
 Dein Deck, deine Relikte und dein Gold kommen immer mit.
 

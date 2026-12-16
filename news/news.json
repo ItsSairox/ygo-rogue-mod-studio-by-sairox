@@ -25,7 +25,7 @@
      "h": "Era Mode"
     },
     {
-     "p": "The Vagabund travels through the eras: pick a Duel Monsters duelist, and after every 9 duels follow a duelist of the next era or stay."
+     "p": "The Vagabund travels through the eras: pick a Duel Monsters duelist, and after every 9 duels follow a duelist of the next era (their starting cards and a character pack) or stay (two free character packs)."
     },
     {
      "h": "Studio foils"
@@ -82,7 +82,9 @@
       "GX duelists unlock in two lines, starting after your first won run.",
       "New relics: Gemstone Gleam for Crystal Beasts and the fused relic Ojama Clan.",
       "Shop and duel reward categories for 13 GX archetypes.",
-      "Alternate artworks no longer make a card more common in the shop."
+      "Alternate artworks no longer make a card more common in the shop.",
+      "Balance: Bastion Misawa's booster gives three of its strongest cards to weaker boosters (Brionac to Adrian Gecko, Cyber Dragon to Vellian Crowler, Elemental HERO Stratos to Axel Brodie).",
+      "Gemstone Gleam costs 90 and is Jesse Andersen's starting relic."
      ]
     },
     {

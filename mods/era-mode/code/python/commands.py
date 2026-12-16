@@ -9,6 +9,7 @@ import random
 import sys
 
 ERA_NAMES = ['Duel Monsters', 'GX', "5D's", 'ZEXAL']
+PACKS_FOR_STAYING = 2
 SPECIAL = ('copycat', 'engine_deck', 'randomized', 'one_character_packs', 'random_packs')
 
 
@@ -22,8 +23,15 @@ def _run():
 
 def _duelist(i):
     import content
+    import campaign as g
     c = content.CHARACTERS[i]
-    return dict(id=i, name=c.get('name', ''), sprite=c.get('sprite', ''), pack=c.get('pack', ''))
+    return dict(id=i, name=c.get('name', ''), sprite=c.get('sprite', ''), pack=c.get('pack', ''),
+                starting_cards=len(_starting_cards(c, g)))
+
+
+def _starting_cards(c, g):
+    """A duelist's starting cards: its signature cards and starter core."""
+    return [g.BY_NAME[n]['id'] for n in list(c.get('cards') or []) + list(c.get('starter_core') or []) if n in g.BY_NAME]
 
 
 def _candidates(era, exclude):
@@ -67,14 +75,16 @@ def choose(run, value):
             raise ValueError('This duelist is not on offer.')
         c = content.CHARACTERS[pick]
         # The new duelist's starting cards (its signature cards and starter core), then one of its character packs.
-        cards = [g.BY_NAME[n]['id'] for n in list(c.get('cards') or []) + list(c.get('starter_core') or []) if n in g.BY_NAME]
+        cards = _starting_cards(c, g)
         state['host'] = pick
         run['shop_pack_character'] = pick
         run['defeated_opponents'] = list(dict.fromkeys(list(run.get('defeated_opponents') or []) + [pick]))
     host = content.CHARACTERS[state['host']]
     pack = host.get('pack', '')
+    # Following a duelist gives one of their character packs; staying gives two (Andi, 2026-12-16).
     if pack in content.PACK_BY_ID:
-        cards += g.open_pack(pack, random)
+        for _ in range(PACKS_FOR_STAYING if pick == 'keep' else 1):
+            cards += g.open_pack(pack, random)
     run['pool'] = list(run.get('pool') or []) + cards
     state['changes'] = list(state.get('changes') or []) + [dict(era=era, pick='keep' if pick == 'keep' else state['host'])]
     state['era'] = era
