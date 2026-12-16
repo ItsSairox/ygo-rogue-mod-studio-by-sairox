@@ -291,6 +291,11 @@ def patch_campaign_bundle(raw):
  files['campaign_expansion.py']=src
  return json.dumps(files,ensure_ascii=False)
 
+def studio_card_art():
+ """Official card pictures in the game's assets/cards (the game's own and the ones the launcher downloaded)."""
+ try:return sorted(int(p.stem) for p in (WEB/'assets/cards').glob('*.jpg') if p.stem.isdigit() and int(p.stem)<=99999999)
+ except OSError:return []
+
 def original_transform(name,source):
  if name=='duel.js':
   # The native AI checks legality/eligibility first; change only the ranking of its activation candidates.
@@ -326,6 +331,10 @@ def original_transform(name,source):
   # with the same mods and versions (in-game "+m" stays as it is).
   old="state.hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ids))),n=>n.toString(16).padStart(2,'0')).join('');"
   source=replace_once(source,old,old+f"state.studioMark=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('studio-{STUDIO_VERSION}|'+state.mods.map(m=>m.id+'@'+m.manifest.version).sort().join('|')))),n=>n.toString(16).padStart(2,'0')).join('').slice(0,12);")
+  # Studio 0.7.1: an official card a mod adds without its own picture uses the picture the launcher downloaded into
+  # assets/cards (card_images.py), not the game's drawn stand-in (Andi 2026-12-16: GX starting cards without art).
+  source=replace_once(source,"  const id=Number(card.id);if(before.has(id)||state.cardArt.has(id))continue;","  const id=Number(card.id);if(before.has(id)||state.cardArt.has(id)||STUDIO_CARD_ART.has(id))continue;")
+  source+='\nconst STUDIO_CARD_ART=new Set('+json.dumps(studio_card_art())+');\n'
   return replace_once(source,"export const roomVersion=version=>state.active?`${version}+m${state.hash.slice(0,12)}`:version;","export const roomVersion=version=>(state.active?`${version}+m${state.hash.slice(0,12)}`:version)+'+s'+(state.active&&state.studioMark||'"+STUDIO_MARK+"');")
  if name=='official-build.js':
   # online.json: the Studio's servers instead of Thronior's (servers.js signs requests to exactly these hosts).
