@@ -22,5 +22,6 @@ Dein Deck, deine Relikte und dein Gold kommen immer mit.
 - Die Reise öffnet die Ären selbst: Gegner, Packs und Karten der aktuellen und aller früheren Ären. [Ära-Relikte](wiki:eras) gibt es dabei nie.
 - Relikte werden nur nach Boss-Duellen verkauft.
 - Der Run endet nach der letzten installierten Ära. Mit Duel Monsters und GX sind das **18 Duelle**.
+- Der Era Mode wächst mit deinen Mods: Jede Ära, für die eine Mod Gegner mitbringt (ohne Lücke), bringt 9 Duelle mehr. Eine Mod kann ihrer Ära einen eigenen Namen geben (im Mod Maker "Name of the era" bei einem Duellanten).
 
 ![Die GX-Route](media/08-era-gx-route.webp)

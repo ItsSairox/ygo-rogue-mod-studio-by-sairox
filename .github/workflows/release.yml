@@ -158,6 +158,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Era Journey campaign check failed' }
           python tests/e2e_era.py --game "$env:GAME_DIR" --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'Era Mode browser test failed' }
+      - name: Era Mode follows an era it was not built with (a test mod with a third era)
+        shell: pwsh
+        run: |
+          $mods = Join-Path $env:GAME_DIR 'mods'
+          python tests/make_era_test_mod.py --gx (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --out era_test.ygomod
+          if ($LASTEXITCODE -ne 0) { throw 'could not build the era test mod' }
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_mode_by_sairox.ygomod') --mod era_test.ygomod --era
+          if ($LASTEXITCODE -ne 0) { throw 'Era Mode did not follow the third era' }
       - name: Online side (a local fake server; never Thronior's or real servers)
         shell: pwsh
         run: |

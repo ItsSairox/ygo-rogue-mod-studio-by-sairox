@@ -9,6 +9,25 @@ import random
 import sys
 
 ERA_NAMES = ['Duel Monsters', 'GX', "5D's", 'ZEXAL']
+
+
+def _era_name(era):
+    """The era's name: the Studio's (a mod may name its own era), else the anime's."""
+    try:
+        import studio_rules
+        return studio_rules.era_name(era)
+    except (ImportError, AttributeError):
+        return ERA_NAMES[era] if 0 <= era < len(ERA_NAMES) else f'Era {era + 1}'
+
+
+def _last_era():
+    try:
+        import studio_rules
+        return studio_rules.journey_last_era()
+    except (ImportError, AttributeError):
+        return len(ERA_NAMES) - 1
+
+
 PACKS_FOR_STAYING = 2
 SPECIAL = ('copycat', 'engine_deck', 'randomized', 'one_character_packs', 'random_packs')
 
@@ -43,7 +62,7 @@ def _candidates(era, exclude):
 
 def _next_era(run):
     """The era the coming duels belong to: one more for every 9 duels played."""
-    return min(3, int(run.get('round', 0)) // 9)
+    return min(_last_era(), int(run.get('round', 0)) // 9)
 
 
 def offer(run):
@@ -57,7 +76,7 @@ def offer(run):
         state['offer_era'] = era
         import campaign as g
         g.save(run)
-    return dict(era=era, era_name=ERA_NAMES[era], host=_duelist(state['host']),
+    return dict(era=era, era_name=_era_name(era), host=_duelist(state['host']),
                 options=[_duelist(i) for i in state['offer']])
 
 
@@ -91,7 +110,7 @@ def choose(run, value):
     state.pop('offer', None)
     state.pop('offer_era', None)
     g.save(run)
-    return dict(era=era, era_name=ERA_NAMES[era], host=_duelist(state['host']), cards=cards, pack=pack)
+    return dict(era=era, era_name=_era_name(era), host=_duelist(state['host']), cards=cards, pack=pack)
 
 
 def dispatch(name, value, save):
@@ -103,6 +122,6 @@ def dispatch(name, value, save):
     if name == 'state':
         state = run['era_mode']
         import content
-        return dict(era=state['era'], era_name=ERA_NAMES[state['era']], host=_duelist(state['host']),
+        return dict(era=state['era'], era_name=_era_name(state['era']), host=_duelist(state['host']),
                     routes=[dict(_duelist(i), era=int(content.CHARACTERS[i].get('era') or 0)) for i in run.get('routes') or []])
     raise ValueError(f'Unknown Era Mode command {name}')

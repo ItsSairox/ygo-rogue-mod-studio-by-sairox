@@ -10,7 +10,7 @@ Fields the form does not know stay in the record untouched (round trip), and sho
 """
 import math
 
-ERAS = [[0, 'Duel Monsters'], [1, 'GX'], [2, "5D's"], [3, 'ZEXAL']]
+ERAS = [[0, 'Duel Monsters'], [1, 'GX'], [2, "5D's"], [3, 'ZEXAL'], [4, 'ARC-V'], [5, 'VRAINS'], [6, 'SEVENS'], [7, 'GO RUSH!!']]
 RARITIES = ['Common', 'Rare', 'Super Rare', 'Ultra Rare']
 FINISHES = [['common', 'Normal (N)'], ['rare', 'Rare (R)'], ['super', 'Super Rare (SR)'], ['ultra', 'Ultra Rare (UR)'],
             ['secret', 'Secret Rare (ScR)'], ['ultimate', 'Ultimate Rare (UtR)'], ['ghost', 'Ghost Rare (GR)']]
@@ -98,6 +98,9 @@ KINDS = {
         sections=[
             dict(title='Basics', fields=[
                 F('name', 'Name', required=True), F('era', 'Era', 'era'),
+                F('era_name', 'Name of the era (optional)', help='Era Mode shows this name for the era, e.g. for your own era. '
+                  'Leave empty to use the usual name. One duelist of the era is enough. Era Mode\'s journey grows by 9 duels '
+                  'for each era that has opponents, without a gap.'),
                 F('sprite', 'Portrait', 'image', dir='assets/mods/{mod}/characters', value='assets', required=True),
                 F('background', 'Background picture (character screen)', 'image', dir='assets/mods/{mod}/character-backgrounds', value='assets'),
                 F('playable', 'Playable', 'bool', default=True),

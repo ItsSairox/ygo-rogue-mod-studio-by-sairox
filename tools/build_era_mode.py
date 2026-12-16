@@ -3,6 +3,8 @@
 The run timeline is written here from the era mods' duelists: each era plays 9 duels (a boss every third one), and its
 opponents are the duelists of that era and every earlier one: the past always exists, the future only once the journey
 reaches it. Duel Monsters (era 0) is the game itself, so each era's duels leave out the duelists of every later era. The run ends after the last era whose mod is given.
+This built timeline is only the start: the Studio rebuilds it in the game from the installed era mods
+(studio_rules.era_journey), so a new era mod extends the journey without a new Era Mode.
 
   python tools/build_era_mode.py --era-mod GX.ygomod [--era-mod 5Ds.ygomod ...] --out dist/era_mode.ygomod
 """
@@ -51,10 +53,9 @@ def timeline(eras):
 
 
 def modes(last):
-    eras = ', '.join(ERA_NAMES[:last + 1])
     return {'modes': [{
         'id': 'era-journey', 'name': 'Era Journey', 'timeline': 'era-journey', 'endless': False, 'unlocks': True,
-        'description': (f'The Vagabund travels {eras}: {9 * (last + 1)} duels. Pick a Duel Monsters duelist: the Vagabund '
+        'description': ('The Vagabund travels through every era your mods add, 9 duels each. Pick a Duel Monsters duelist: the Vagabund '
                         'takes their packs and cards and picks 1 of 3 relics. After every 9 duels, follow a duelist of '
                         'the next era (their starting cards and a character pack) or stay (two free character packs). Relics are sold only after boss duels.'),
         'rules': [{'when': 'run_start', 'do': {'python': 'modes/era_start.py'}}]}]}

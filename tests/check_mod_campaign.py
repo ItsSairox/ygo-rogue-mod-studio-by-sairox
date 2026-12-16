@@ -309,6 +309,10 @@ check(r.get('era_mode', {}).get('era') == 0, 'no era state')
 check(len((r.get('relic_offer') or {}).get('options') or []) == 3, f"no 3-relic choice at the start: {r.get('relic_offer')}")
 check('mage' not in r['artifacts'], 'Yami Yugi\'s starting relic stayed')
 check([n for n, d in enumerate(j['duels']) if d['boss']] == [n for n in range(duels) if n % 3 == 2], 'bosses are not every 3rd duel')
+import studio_rules
+last_era = studio_rules.journey_last_era()
+check(duels == 9 * (last_era + 1), f'{duels} duels for {last_era + 1} installed eras')
+check([d['name'] for d in j['duels'][::9]] == [studio_rules.era_name(e) + ' 1/9' for e in range(last_era + 1)], f"era names: {[d['name'] for d in j['duels'][::9]]}")
 backend = types.ModuleType('mobile_backend'); backend.run = r; sys.modules['mobile_backend'] = backend
 def command(name, value=None):
     out = mod_hooks.command('era_mode_by_sairox:' + name, value)
@@ -331,6 +335,7 @@ for rd in range(duels):
         check(len(stay['cards']) == 2 * size, f"staying gave {len(stay['cards'])} cards, not two packs of {size}")
         check(all(d.get('starting_cards', 0) >= 0 for d in offer['options']), 'the offer does not say how many starting cards')
         r.clear(); r.update(saved); backend.run = r
+        check(offer['era_name'] == studio_rules.era_name(era), f"era {era} is called {offer['era_name']}")
         got = command('choose', {'pick': offer['options'][0]['id']})
         check(r['era_mode']['era'] == era and r['shop_pack_character'] == offer['options'][0]['id'], 'the choice did not change the duelist')
         check(len(r['pool']) > before, 'the choice gave no cards')

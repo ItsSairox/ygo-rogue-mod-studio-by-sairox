@@ -154,6 +154,9 @@ def patch_campaign_bundle(raw):
  # action still opens; ADMIN_PACKS lists them.
  src=replace_once(src,"PACK_BY_ID.update({old:PACK_BY_ID[new] for old,new in PACK_ALIASES.items()})\n","PACK_BY_ID.update({old:PACK_BY_ID[new] for old,new in PACK_ALIASES.items()})\nADMIN_PACKS=[p for p in PACKS if p.get('admin_only')]\nPACKS[:]=[p for p in PACKS if not p.get('admin_only')]\n")
  files['content.py']=src
+ # Studio 0.7.1 (Andi, 2026-12-16): Era Mode's Era Journey is built from the installed era mods whenever the game reads
+ # the mods' timelines (studio_rules.era_journey), so a 5D's mod or a modder's own era extends it without a rebuild.
+ files['run_timeline.py']=replace_once(files['run_timeline.py'],"                _problem(f'{mod}: timeline.json \"default\" names \"{raw[\"default\"]}\", which is not one of its timelines')\n    return _data\n","                _problem(f'{mod}: timeline.json \"default\" names \"{raw[\"default\"]}\", which is not one of its timelines')\n    return __import__('studio_rules').era_journey(_data)\n")
  src=files['campaign_expansion.py']
  src=replace_once(src,'  # Reserve the premium slot first; exclude already-pulled identities everywhere.', '''  if 'rarity_draw_weights' in p:
    from studio_rules import weighted_pack

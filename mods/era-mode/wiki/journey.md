@@ -22,5 +22,6 @@ Your deck, relics and gold always come along.
 - The journey opens the eras by itself: opponents, packs and cards of the current era and every earlier one. It never offers [era relics](wiki:eras).
 - Relics are sold only after boss duels.
 - The run ends after the last installed era. With Duel Monsters and GX that is **18 duels**.
+- Era Mode grows with your mods: every era a mod adds opponents for (without a gap) adds 9 more duels. A mod can name its own era (the Mod Maker's "Name of the era" on a duelist).
 
 ![The GX route](media/08-era-gx-route.webp)

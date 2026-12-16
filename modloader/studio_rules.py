@@ -336,3 +336,78 @@ def one_print_each(cards,count):
         seen.add(key);out.append(c)
         if len(out)>=count:break
     return out
+
+# ---- Era Journey from the installed mods (Andi, 2026-12-16: "so können modder eigene eras einfügen") ----------------
+# Era Mode's timeline is rebuilt whenever the game reads the mods' timelines: 9 duels for every era from Duel Monsters
+# (0) up to the last era an installed mod has duelists of, without a gap. A mod names a new era with "era_name" on any
+# of its duelists of that era; the four eras of the anime have their names already.
+ERA_NAMES=['Duel Monsters','GX',"5D's",'ZEXAL','ARC-V','VRAINS','SEVENS','GO RUSH!!']
+ERA_TIERS={0:[0,1,1,2,2,2,3,3,3],1:[1,1,2,2,2,3,3,3,3],2:[2,2,2,3,3,3,3,3,3]}
+ERA_MODE_ID='era_mode_by_sairox'
+
+def mod_characters():
+    """Every duelist the installed mods add, as written in their characters.json (mods/characters.json)."""
+    out=[]
+    try:
+        import json,mod_hooks
+        if mod_hooks.enabled():
+            path=mod_hooks.ROOT/'mods/characters.json'
+            if path.exists():
+                for entry in json.loads(path.read_text(encoding='utf8')):
+                    out+=[c for c in (entry.get('data') or {}).get('add',[]) if isinstance(c,dict)]
+    except Exception:pass
+    return out
+
+def _era_of(c):
+    try:return max(0,int(c.get('era') or 0))
+    except (TypeError,ValueError):return 0
+
+def journey_last_era(chars=None):
+    """The last era of the Era Journey: eras 1, 2, ... as long as a mod has opponents of each."""
+    have={_era_of(c) for c in (mod_characters() if chars is None else chars) if c.get('opponent')}
+    last=0
+    while last+1 in have:last+=1
+    return last
+
+def era_name(era,chars=None):
+    for c in (mod_characters() if chars is None else chars):
+        if _era_of(c)==era and isinstance(c.get('era_name'),str) and c['era_name'].strip():return c['era_name'].strip()[:40]
+    return ERA_NAMES[era] if 0<=era<len(ERA_NAMES) else f'Era {era+1}'
+
+def era_journey_raw(chars=None):
+    """The Era Journey's timeline.json entry for the installed mods."""
+    chars=mod_characters() if chars is None else chars
+    last=journey_last_era(chars)
+    names=[era_name(e,chars) for e in range(last+1)]
+    keys={}
+    for c in chars:
+        if c.get('opponent') and c.get('key'):keys.setdefault(_era_of(c),[]).append(str(c['key']))
+    stops=[{'type':'packs','code':'era-start'}]
+    for era in range(last+1):
+        if era:stops.append({'type':'event','code':'era-change','do':[{'text':f'A new era begins: {names[era]}','seconds':3}]})
+        later=[k for e,ks in keys.items() if e>era for k in ks]
+        for n,tier in enumerate(ERA_TIERS.get(era,[3]*9)):
+            duel={'type':'duel','tier':tier,'name':f'{names[era]} {n+1}/9'}
+            if n%3==2:duel['boss']=True
+            if later:duel['remove']=later
+            stops.append(duel)
+    return {'id':'era-journey','name':'Era Journey','description':f'{9*(last+1)} duels through {", ".join(names)}.',
+            'endless':False,'stops':stops}
+
+def era_journey(data):
+    """run_timeline.data(): Era Mode's timeline follows the installed era mods."""
+    try:
+        import run_timeline
+        for src,t in list(data['timelines'].items()):
+            if t.get('mod_id')!=ERA_MODE_ID or t.get('id')!='era-journey':continue
+            new=run_timeline.check(era_journey_raw(),t.get('mod') or ERA_MODE_ID)
+            new.update(src=src,mod_id=t.get('mod_id'))
+            for k in ('unlocks',):
+                if k in t:new[k]=t[k]
+            data['timelines'][src]=new
+    except Exception as error:
+        try:
+            import run_timeline
+            run_timeline._problem(f'Era Mode: the Era Journey could not follow the installed eras ({error}); it plays as built.')
+        except Exception:pass
+    return data
