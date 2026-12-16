@@ -83,7 +83,7 @@ def make_everything(m):
              studio_effects=[{'kind': 'archetype_atk', 'amount': 200, 'filter': '0xf'}])
     made['relics'] = m.save('relics', r)
     f = m.blank('relics')
-    f.update(name='Test Fusion', fused_from=[made['relics'], 'mage'])
+    f.update(name='Test Fusion', fused_from=[made['relics'], 'mage'], description='Both relics at once.')
     made['fusion'] = m.save('relics', f)
     # A deck and a duelist that is playable and an opponent, with a loadout and unlocks.
     main = [c['id'] for c in cards[:14] for _ in range(3)][:40]
@@ -163,6 +163,7 @@ def custom_cards(m, made):
     sp.update(name='Test Ritual Spell', type='Spell Card', race='Ritual', ritual_for=int(made['ritual_card']))
     made['ritual_spell'] = m.save('cards', sp)
     check('Test Ritual' in m.card_preview(sp)['text'], 'a Ritual Spell names its Ritual Monster')
+    synchro_xyz(m, made)
     bad = m.get('cards', made['card'])
     bad['effects'] = [{'kind': 'activated', 'acts': [{'k': 'no_such_block'}]}]
     expect_problem(lambda: m.save('cards', bad), 'unknown', 'an effect with a block the game does not know is refused')
@@ -170,10 +171,48 @@ def custom_cards(m, made):
     bad['materials'] = bad['materials'][:1]
     expect_problem(lambda: m.save('cards', bad), '2 fusion materials', 'a Fusion Monster with one material is refused')
     bad = m.blank('cards')
-    bad.update(name='Test Bad Level', level=20)
+    bad.update(name='Test Bad Level', type='Normal Monster', level=20)
     expect_problem(lambda: m.save('cards', bad), 'level', 'a Level above 12 is refused')
     problems = [p['text'] for p in m.validate() if 'Test' in p['text']]
     check(not problems, 'the new cards pass the checks' + (': ' + '; '.join(problems) if problems else ''))
+
+
+def synchro_xyz(m, made):
+    """Studio Synchro and Xyz Monsters (modloader/studio_cards.py): materials, their own timing blocks, detach as a cost.
+    tests/check_mod_campaign.py --card-duels summons them in the duel engine from the exported mod."""
+    t = m.blank('cards')
+    t.update(name='Test Tuner', type='Normal Monster', race='Machine', attribute='EARTH', level=3, atk=1000, defense=500, tuner=True)
+    made['tuner'] = m.save('cards', t)
+    rec = next(r for r in m.ws.records('Cards') if str(r['id']) == made['tuner'])
+    check(rec['data']['type'] == 0x1011, 'a Tuner gets the Tuner type bit')
+    s = m.blank('cards')
+    s.update(name='Test Synchro', type='Synchro Monster', race='Dragon', attribute='WIND', level=7, atk=2500, defense=2000,
+             synchro={'tuner': {'k': 'any'}, 'nontuner': {'k': 'any'}, 'min': 1, 'max': 99},
+             effects=[{'kind': 'activated', 'conds': [{'k': 'synchro_summoned'}], 'costs': [], 'acts': [{'k': 'draw', 'n': 1}], 'limits': [], 'others': []}])
+    pv = m.card_preview(s)
+    check(pv['text'] == '1 Tuner + 1+ non-Tuner monsters\nIf this card is Synchro Summoned: You can draw 1 card.', 'a Synchro Monster gets its materials and timing: ' + (pv['text'] or str(pv['problem'])))
+    made['synchro'] = m.save('cards', s)
+    rec = next(r for r in m.ws.records('Cards') if str(r['id']) == made['synchro'])
+    check(rec['data']['type'] == 0x2021, 'a Synchro Monster is saved as an Extra Deck monster')
+    x = m.blank('cards')
+    x.update(name='Test Xyz', type='XYZ Monster', race='Warrior', attribute='LIGHT', level=4, atk=2400, defense=1800, xyz={'count': 2, 'filter': {'k': 'any'}},
+             effects=[{'kind': 'activated', 'conds': [], 'costs': [{'k': 'detach', 'n': 1}], 'limits': [{'k': 'opt'}], 'others': [],
+                       'acts': [{'k': 'move_target', 'side': 'opp', 'zone': 'mzone', 'kind': 'monster', 'n': 1, 'to': 'destroy', 'filter': 'monster your opponent controls'}]}])
+    pv = m.card_preview(x)
+    check(pv['text'].startswith('2 Level 4 monsters\n') and 'detach 1 material from this card' in pv['text'], 'an Xyz Monster gets its materials and the detach cost: ' + (pv['text'] or str(pv['problem'])))
+    made['xyz'] = m.save('cards', x)
+    bad = m.get('cards', made['synchro'])
+    bad['effects'][0]['conds'] = [{'k': 'special_summoned'}]
+    expect_problem(lambda: m.save('cards', bad), 'synchro summoned', 'a Synchro Monster cannot use the Fusion/Ritual timing')
+    bad = m.get('cards', made['fusion_card'])
+    bad['effects'] = [{'kind': 'activated', 'costs': [{'k': 'detach', 'n': 1}], 'acts': [{'k': 'draw', 'n': 1}]}]
+    expect_problem(lambda: m.save('cards', bad), 'only for xyz', 'detach is refused on a Fusion Monster')
+    bad = m.blank('cards')
+    bad.update(name='Test No Effect', type='Effect Monster', race='Machine', attribute='EARTH', level=3)
+    expect_problem(lambda: m.save('cards', bad), 'no effect yet', 'an Effect Monster without an effect is refused')
+    bad = m.blank('cards')
+    bad.update(name='Test No Materials', type='Synchro Monster', race='Dragon', attribute='DARK', level=8)
+    expect_problem(lambda: m.save('cards', bad), 'synchro materials', 'a Synchro Monster without materials is refused')
 
 
 def wrong_entries(m, made, ids):
@@ -254,6 +293,7 @@ def main():
     ap.add_argument('--game', required=True)
     ap.add_argument('--mod', required=True)
     ap.add_argument('--keep', action='store_true', help='keep the test project')
+    ap.add_argument('--export', type=Path, help='also copy the exported test mod here (tests/check_mod_campaign.py --card-duels plays it)')
     a = ap.parse_args()
     m = Maker(a.game)
     mid = json.loads(n.zip_entries(Path(a.mod))['mod.json'])['id']
@@ -267,7 +307,9 @@ def main():
         made, ids = make_everything(m)
         custom_cards(m, made)
         wrong_entries(m, made, ids)
-        export_check(m, a.game)
+        out = export_check(m, a.game)
+        if a.export:
+            shutil.copyfile(out, a.export)
         server_check(a.game)
     finally:
         if not a.keep:

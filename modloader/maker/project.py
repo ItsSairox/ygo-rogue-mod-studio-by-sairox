@@ -36,7 +36,8 @@ CUSTOM_LO, CUSTOM_HI = 201_000_000, 299_999_999
 # Engine type bits as the game's mod-merge.js typeBits gives them.
 MONSTER_TYPES = {'Token': 0x4011, 'Normal Monster': 0x11, 'Effect Monster': 0x21, 'Flip Effect Monster': 0x200021,
                  'Fusion Monster': 0x41, 'Ritual Monster': 0x81, 'Ritual Effect Monster': 0xA1, 'Spirit Monster': 0x221,
-                 'Toon Monster': 0x400021, 'Union Effect Monster': 0x421, 'Gemini Monster': 0x821}
+                 'Toon Monster': 0x400021, 'Union Effect Monster': 0x421, 'Gemini Monster': 0x821,
+                 'Synchro Monster': 0x2001, 'XYZ Monster': 0x800001}
 SPELL_KINDS = {'Normal': 0, 'Quick-Play': 0x10000, 'Continuous': 0x20000, 'Equip': 0x40000, 'Field': 0x80000, 'Ritual': 0x80}
 TRAP_KINDS = {'Normal': 0, 'Continuous': 0x20000, 'Counter': 0x100000}
 RACE_BITS = {'Warrior': 0x1, 'Spellcaster': 0x2, 'Fairy': 0x4, 'Fiend': 0x8, 'Zombie': 0x10, 'Machine': 0x20, 'Aqua': 0x40,
@@ -60,7 +61,11 @@ def type_bits(card):
     if kind == 'Trap Card':
         return 0x4 | TRAP_KINDS.get(card.get('race'), 0)
     base = MONSTER_TYPES.get(kind, 0x21)
-    return base | 0x20 if kind == 'Fusion Monster' and card.get('effects') else base
+    if kind in ('Fusion Monster', 'Synchro Monster', 'XYZ Monster') and card.get('effects'):
+        base |= 0x20
+    if card.get('tuner') and kind not in ('XYZ Monster', 'Token'):
+        base |= 0x1000
+    return base
 
 
 def custom_card(rec):
@@ -77,6 +82,12 @@ def custom_card(rec):
         rec.pop('ritual_for', None)
         if kind != 'Fusion Monster':
             rec.pop('materials', None)
+    if kind != 'Synchro Monster':
+        rec.pop('synchro', None)
+    if kind != 'XYZ Monster':
+        rec.pop('xyz', None)
+    if not monster or kind in ('XYZ Monster', 'Token') or not rec.get('tuner'):
+        rec.pop('tuner', None)
     if kind == 'Normal Monster':
         rec['effects'] = []
     for k in ('effects', 'archetypes', 'materials', 'chain_ask'):
@@ -577,6 +588,9 @@ class Maker:
                 out += self.check_unlock(name + ' / ' + str(lo.get('name')), lo.get('unlock'))
         elif kind == 'relics':
             fused = r.get('fused_from') or []
+            # The game writes a relic's text from its blocks or its game effect; without either it refuses the relic.
+            if not str(r.get('description') or '').strip() and not r.get('blocks') and not r.get('effect'):
+                out.append(f'{name}: write a description (what the relic does), the game shows it on the relic.')
             if fused:
                 if len(fused) < 2:
                     out.append(f'{name}: a fusion needs at least two relics.')
@@ -818,9 +832,20 @@ class Maker:
             out.append(f'{name}: pick what kind of {"Spell" if kind == "Spell Card" else "Trap"} it is.')
         if kind == 'Fusion Monster' and len(r.get('materials') or []) < 2:
             out.append(f'{name}: a Fusion Monster needs at least 2 Fusion Materials.')
+        blocks = any(isinstance(b, dict) and b.get('k') for e in r.get('effects') or [] if isinstance(e, dict)
+                     for lane in e.values() if isinstance(lane, list) for b in lane)
+        own_lua = self.ws.project and r.get('id') and (self.ws.project / 'cards/scripts' / f"c{r['id']}.lua").is_file()
+        # Without blocks or its own Lua the card has no script, and the duel engine stops on it.
+        if kind in ('Effect Monster', 'Spell Card', 'Trap Card') and not blocks and not own_lua and not r.get('ritual_for'):
+            out.append(f'{name}: it has no effect yet. Add one under Effects'
+                       + (', or make it a Normal Monster.' if kind == 'Effect Monster' else '.'))
+        import studio_cards
+        extra = studio_cards.problem(r)
+        if extra:
+            out.append(f'{name}: {extra}.')
         if out:
             return out
-        if r.get('effects') or r.get('materials') or r.get('ritual_for'):
+        if r.get('effects') or r.get('materials') or r.get('ritual_for') or r.get('synchro') or r.get('xyz'):
             res = self.card_preview(r)
             if res.get('problem'):
                 out.append(f'{name}: {res["problem"]}.')

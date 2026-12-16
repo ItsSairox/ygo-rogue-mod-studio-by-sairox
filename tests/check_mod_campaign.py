@@ -284,11 +284,32 @@ print(json.dumps(out))
 """
 
 
+# The block cards' Lua and text as the game builds them at start-up (mod_hooks.build_block_cards, Studio patches applied).
+CARD_INNER = r"""
+import json, sys
+sys.path.insert(0, '.')
+import campaign, mod_hooks
+print(json.dumps(mod_hooks.block_results))
+"""
+
+
+def engine_folder(js, game, web):
+    """The game's web modules plus the Studio's own ones and the engine (vendor/), for node duel scripts."""
+    for src in (game / 'modloader').glob('*.js'):   # the Studio's own modules the patched game imports
+        if not (js / src.name).exists():
+            (js / src.name).write_text(src.read_text(encoding='utf8'), encoding='utf8')
+    for sub in web.iterdir():
+        if sub.is_dir() and not (js / sub.name).exists():
+            (js / sub.name).symlink_to(sub, target_is_directory=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', type=Path, required=True)
     ap.add_argument('--mod', type=Path, action='append', required=True)
     ap.add_argument('--relic-duels', action='store_true', help='also play the GX relics in the duel engine')
+    ap.add_argument('--card-duels', action='store_true',
+                    help="also summon the Mod Maker test mod's Synchro and Xyz Monsters in the duel engine (a mod from test_maker.py --export)")
     ap.add_argument('--era', action='store_true', help='also play an Era Journey (needs the Era Mode mod)')
     ap.add_argument('--json', type=Path, help='write the result here (the browser test reads first_playable)')
     a = ap.parse_args(argv)
@@ -348,12 +369,7 @@ def main(argv=None):
                 print(r.stdout[-3000:], r.stderr[-5000:])
                 return 1
             (t / 'relic-lua.json').write_text(r.stdout.strip().splitlines()[-1], encoding='utf8')
-            for src in (game / 'modloader').glob('*.js'):   # the Studio's own modules the patched game imports
-                if not (js / src.name).exists():
-                    (js / src.name).write_text(src.read_text(encoding='utf8'), encoding='utf8')
-            for sub in web.iterdir():
-                if sub.is_dir() and not (js / sub.name).exists():
-                    (js / sub.name).symlink_to(sub, target_is_directory=True)
+            engine_folder(js, game, web)
             (js / 'relic_duels.mjs').write_text((Path(__file__).parent / 'relic_duels.mjs').read_text(encoding='utf8'), encoding='utf8')
             r = subprocess.run(['node', '--max-old-space-size=6000', 'relic_duels.mjs', f'{merged}.content.json', f'{merged}.engine.json',
                                 f'{merged}.scripts.json', str(t / 'relic-lua.json')], cwd=js, capture_output=True, text=True, encoding='utf8')
@@ -362,6 +378,26 @@ def main(argv=None):
                 duels = json.loads(r.stdout.strip().splitlines()[-1])
             except (ValueError, IndexError):
                 duels = {'failures': ['the relic duels did not finish']}
+            for f in duels['failures']:
+                print('  FAIL:', f)
+                ok = False
+        if a.card_duels:
+            (camp / 'cards.py').write_text(CARD_INNER, encoding='utf8')
+            r = subprocess.run([sys.executable, '-I', 'cards.py'], cwd=camp, capture_output=True, text=True,
+                               encoding='utf8', env=env)
+            if r.returncode:
+                print(r.stdout[-3000:], r.stderr[-5000:])
+                return 1
+            (t / 'block-cards.json').write_text(r.stdout.strip().splitlines()[-1], encoding='utf8')
+            engine_folder(js, game, web)
+            (js / 'card_duels.mjs').write_text((Path(__file__).parent / 'card_duels.mjs').read_text(encoding='utf8'), encoding='utf8')
+            r = subprocess.run(['node', '--max-old-space-size=6000', 'card_duels.mjs', f'{merged}.content.json', f'{merged}.engine.json',
+                                f'{merged}.scripts.json', str(t / 'block-cards.json')], cwd=js, capture_output=True, text=True, encoding='utf8')
+            print(r.stdout[-4000:], r.stderr[-3000:] if r.returncode else '')
+            try:
+                duels = json.loads(r.stdout.strip().splitlines()[-1])
+            except (ValueError, IndexError):
+                duels = {'failures': ['the card duels did not finish']}
             for f in duels['failures']:
                 print('  FAIL:', f)
                 ok = False

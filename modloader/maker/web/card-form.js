@@ -6,7 +6,7 @@ import { state } from './state.js';
 import { pickCards, card } from './pickers.js';
 import { W, WIDE } from './form.js';
 
-for (const t of ['card_basics', 'card_effects', 'materials', 'checks', 'archetypes', 'card_art']) WIDE.add(t);
+for (const t of ['card_basics', 'card_effects', 'materials', 'checks', 'archetypes', 'card_art', 'synchro', 'xyz']) WIDE.add(t);
 
 let blocksPromise = null;
 export const cardBlocks = () => blocksPromise || (blocksPromise = get('card-blocks').then(b => {
@@ -19,7 +19,7 @@ const isMonster = rec => !isSpell(rec) && !isTrap(rec);
 export function slotOf(rec, B) {
   if (isSpell(rec)) return B.spell_slots[rec.race] || 's_normal';
   if (isTrap(rec)) return B.trap_slots[rec.race] || 't_normal';
-  return /Fusion/.test(rec.type) ? 'm_fusion' : /Ritual/.test(rec.type) ? 'm_ritual' : 'm_main';
+  return /Fusion|Synchro|XYZ/.test(rec.type) ? 'm_fusion' : /Ritual/.test(rec.type) ? 'm_ritual' : 'm_main';
 }
 const selectOf = (options, value, onchange, empty) => {
   const s = h('select', { onchange: e => onchange(e.target.value) }, empty ? h('option', { value: '' }, empty) : null, options.map(o => Array.isArray(o) ? h('option', { value: o[0] }, o[1]) : h('option', { value: o }, o)));
@@ -38,11 +38,17 @@ W.card_basics = (f, rec, ctx) => {
     if (!racesFor.includes(rec.race)) rec.race = racesFor[0];
     const num = (k, label, min, max) => labelled(label, h('input', { type: 'number', class: 'small', min, max, value: rec[k] ?? 0, oninput: e => changed(k, parseInt(e.target.value || '0', 10)) }));
     wrap.replaceChildren(
-      labelled('Card kind', selectOf(S.card_types, rec.type, v => changed('type', v, true))),
+      labelled('Card kind', selectOf(S.card_types, rec.type, v => {
+        // Synchro and Xyz Monsters start with the plainest materials (tab Summoning), so their text shows at once.
+        if (v === 'Synchro Monster' && !rec.synchro) rec.synchro = { tuner: { k: 'any' }, nontuner: { k: 'any' }, min: 1, max: 99 };
+        if (v === 'XYZ Monster' && !rec.xyz) rec.xyz = { count: 2, filter: { k: 'any' } };
+        changed('type', v, true);
+      })),
       labelled(isMonster(rec) ? 'Type' : isSpell(rec) ? 'Spell kind' : 'Trap kind', selectOf(racesFor, rec.race, v => changed('race', v))),
       isMonster(rec) ? [
         labelled('Attribute', selectOf(S.attributes, rec.attribute || 'DARK', v => changed('attribute', v))),
-        num('level', 'Level', 1, 12), num('atk', 'ATK', 0, 99999), num('defense', 'DEF', 0, 99999)] : null);
+        num('level', rec.type === 'XYZ Monster' ? 'Rank' : 'Level', 1, 12), num('atk', 'ATK', 0, 99999), num('defense', 'DEF', 0, 99999),
+        !['XYZ Monster', 'Token'].includes(rec.type) ? h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!rec.tuner, onchange: e => changed('tuner', e.target.checked || undefined) }), 'Tuner') : null] : null);
     if (isMonster(rec) && !rec.attribute) rec.attribute = 'DARK';
   };
   draw();
@@ -92,6 +98,36 @@ W.materials = (f, rec, ctx) => {
   };
   draw();
   return wrap;
+};
+
+// ---- Synchro and Xyz Materials (the Studio builds their Summon, studio_cards.py) ------------------------------------
+const RULES = [['any', 'any monster'], ['race', 'of a Type'], ['attr', 'of an Attribute']];
+function materialRule(rule, onchange) {
+  const wrap = h('span', { class: 'row' });
+  const draw = () => wrap.replaceChildren(selectOf(RULES, rule.k || 'any', v => { rule.k = v; rule.v = v === 'race' ? 'Dragon' : v === 'attr' ? 'DARK' : undefined; if (v === 'any') delete rule.v; onchange(); draw(); }),
+    rule.k === 'race' ? selectOf(state.schema.monster_races, rule.v, v => { rule.v = v; onchange(); }) : rule.k === 'attr' ? selectOf(state.schema.attributes, rule.v, v => { rule.v = v; onchange(); }) : null);
+  draw();
+  return wrap;
+}
+W.synchro = (f, rec, ctx) => {
+  if (rec.type !== 'Synchro Monster') return h('p', { class: 'muted' }, 'Only Synchro Monsters have Synchro Materials. Pick "Synchro Monster" as the card kind.');
+  const s = rec[f.key] = rec[f.key] || { tuner: { k: 'any' }, nontuner: { k: 'any' }, min: 1, max: 99 };
+  s.tuner = s.tuner || { k: 'any' }; s.nontuner = s.nontuner || { k: 'any' };
+  const changed = () => ctx.changed();
+  const count = h('select', { onchange: e => { const [lo, hi] = e.target.value.split('-').map(Number); s.min = lo; s.max = hi; changed(); } },
+    [['1-99', '1 or more'], ['1-1', 'exactly 1'], ['2-2', 'exactly 2'], ['2-99', '2 or more'], ['3-3', 'exactly 3']].map(([v, l]) => h('option', { value: v }, l)));
+  count.value = `${s.min || 1}-${s.max || 99}`;
+  return h('div', { class: 'col' },
+    h('div', { class: 'row' }, h('b', {}, '1 Tuner:'), materialRule(s.tuner, changed)),
+    h('div', { class: 'row' }, h('b', {}, 'Non-Tuner monsters:'), count, materialRule(s.nontuner, changed)));
+};
+W.xyz = (f, rec, ctx) => {
+  if (rec.type !== 'XYZ Monster') return h('p', { class: 'muted' }, 'Only Xyz Monsters have Xyz Materials. Pick "Xyz Monster" as the card kind.');
+  const x = rec[f.key] = rec[f.key] || { count: 2, filter: { k: 'any' } };
+  x.filter = x.filter || { k: 'any' };
+  const n = selectOf([2, 3, 4, 5].map(v => [v, String(v)]), x.count || 2, v => { x.count = Number(v); ctx.changed(); });
+  return h('div', { class: 'row' }, n, h('span', {}, `Level ${rec.level || 4} monsters,`), materialRule(x.filter, () => ctx.changed()),
+    help('The Level of the materials is this card\'s Rank (tab Card).'));
 };
 
 W.card_ritual = (f, rec, ctx) => {
@@ -207,7 +243,7 @@ function paramField(key, p, B, onchange) {
   return labelled(spec.label, el);
 }
 
-function blockEditor(p, B, slot, onchange, onremove) {
+function blockEditor(p, B, slot, onchange, onremove, type) {
   const def = B.byKey.get(p._cat + ':' + p.k);
   const title = h('div', { class: 'cblock-text' });
   const params = h('div', { class: 'cblock-params' });
@@ -228,13 +264,16 @@ function blockEditor(p, B, slot, onchange, onremove) {
   };
   sync();
   drawParams();
-  const fits = !def || def.fits.includes(slot);
+  const fits = !def || forCard(def, slot, type);
   return h('div', { class: 'cblock' + (fits ? '' : ' warn') }, h('div', { class: 'cblock-head' }, title,
     !fits ? h('span', { class: 'pill warn' }, 'not for this card kind') : null,
     h('button', { type: 'button', class: 'icon', title: 'Remove', onclick: onremove }, '×')), params);
 }
 
-function pickBlock(B, cat, slot) {
+// A block fits the card's slot, and the Studio's own blocks (Synchro/Xyz timing, detach) only the card type they are for.
+const forCard = (b, slot, type) => b.fits.includes(slot) && (!b.only || b.only === type) && !(b.skip || []).includes(type);
+
+function pickBlock(B, cat, slot, type) {
   return new Promise(resolve => {
     const q = h('input', { type: 'search', placeholder: 'Search, e.g. draw, destroy, Special Summon…', oninput: debounce(() => draw(), 120) });
     const all = h('label', { class: 'check' }, h('input', { type: 'checkbox', onchange: () => draw() }), 'Also show blocks made for other card kinds');
@@ -242,7 +281,7 @@ function pickBlock(B, cat, slot) {
     const rows = B.blocks.filter(b => b.cat === cat);
     const draw = () => {
       const s = fold(q.value);
-      const hits = rows.filter(b => (all.firstChild.checked || b.fits.includes(slot)) && (!s || fold(b.text + ' ' + b.label + ' ' + b.k).includes(s)));
+      const hits = rows.filter(b => (all.firstChild.checked || forCard(b, slot, type)) && (!s || fold(b.text + ' ' + b.label + ' ' + b.k).includes(s)));
       const group = b => cat === 'conds' ? (b.event ? 'When (timing)' : 'If (condition)') : '';
       let last = null;
       list.replaceChildren(hits.slice(0, 400).flatMap(b => {
@@ -283,9 +322,9 @@ W.card_effects = (f, rec, ctx) => {
         h('div', { class: 'effect-head' }, h('b', {}, `Effect ${i + 1}`), selectOf(KINDS, e.kind || 'activated', v => { e.kind = v; changed(); }),
           h('button', { type: 'button', class: 'icon', title: 'Remove effect', onclick: () => { list.splice(i, 1); changed(true); } }, '×')),
         LANES.map(([cat, label, one]) => h('div', { class: 'lane lane-' + cat }, h('span', { class: 'lane-label' }, label), h('div', { class: 'col' },
-          (e[cat] = e[cat] || []).map((p, j) => blockEditor(p, B, slot, () => changed(), () => { e[cat].splice(j, 1); changed(true); })),
+          (e[cat] = e[cat] || []).map((p, j) => blockEditor(p, B, slot, () => changed(), () => { e[cat].splice(j, 1); changed(true); }, rec.type)),
           h('button', { type: 'button', class: 'ghost small', onclick: async () => {
-            const def = await pickBlock(B, cat, slot); if (!def) return;
+            const def = await pickBlock(B, cat, slot, rec.type); if (!def) return;
             const p = defaultsFor(def, slot); Object.defineProperty(p, '_cat', { value: cat, enumerable: false, configurable: true });
             e[cat].push(p); changed(true);
           } }, '+ ' + one)))))),

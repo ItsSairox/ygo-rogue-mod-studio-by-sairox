@@ -109,11 +109,13 @@ jobs:
           $c = python -c "import json;print(json.load(open('campaign.json'))['first_playable'])"
           python tests/e2e_browser.py --game "$env:GAME_DIR" --mod-id gx_expansion_by_sairox_ed954222255b --character $c --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'browser test failed' }
-      - name: Mod Maker (every entry type, checks, export, the page in a browser) with the exe as Python
+      - name: Mod Maker (every entry type, custom cards with Synchro/Xyz duels, checks, export, the page in a browser) with the exe as Python
         shell: pwsh
         run: |
-          python modloader/maker/test_maker.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod
+          python modloader/maker/test_maker.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --export maker-test.ygomod
           if ($LASTEXITCODE -ne 0) { throw 'Mod Maker check failed' }
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod maker-test.ygomod --card-duels
+          if ($LASTEXITCODE -ne 0) { throw 'the Mod Maker test mod failed in the game (campaign or Synchro/Xyz duels)' }
           python tests/e2e_maker.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'Mod Maker browser test failed' }
       - name: Era Mode (Era Journey, era choice, shop relics, reload)

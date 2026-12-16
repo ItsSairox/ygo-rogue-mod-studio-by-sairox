@@ -25,10 +25,14 @@ def load(game):
     with redirect_stdout(io.StringIO()):
         import randomizer
         import mod_hooks
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the Studio's modloader/
+    import studio_cards
+    studio_cards.install(randomizer, mod_hooks)
     return randomizer, mod_hooks
 
 
 def catalog(r, h):
+    import studio_cards
     races = sorted(r.RACES)
     params = {
         'n': dict(label='Amount', type='int'), 'd': dict(label='Second amount', type='int'), 'l': dict(label='Level', type='int'),
@@ -79,7 +83,8 @@ def catalog(r, h):
             blocks.append(dict(k=key, cat=cat, text=text, label=m.get('label', ''), fits=sorted(m.get('fits') or []),
                                event=m.get('kind') == 'event' or None, n=[n[0], n[-1], (n[1] - n[0]) if len(n) > 1 else 1] if n else None,
                                uses=uses, examples=examples, target=bool(m.get('target')) or None, ctx=m.get('ctx'),
-                               wrap=bool(m.get('wrap')) or None, aura=key in r.AURAS or None))
+                               wrap=bool(m.get('wrap')) or None, aura=key in r.AURAS or None,
+                               only=studio_cards.ONLY_FOR.get(key), skip=list(studio_cards.NOT_FOR.get(key, ())) or None))
     # Values seen on real cards for parameters the Maker has no list for: a choice of those.
     for pk, vals in seen.items():
         if pk not in params:
@@ -106,15 +111,17 @@ def preview(r, h, card, cards):
     for key in ('monster_kind', 'union'):
         if card.get(key):
             spec[key] = card[key]
-    if not spec['effects'] and not card.get('materials') and not card.get('ritual_for'):
+    import studio_cards
+    if not spec['effects'] and not card.get('materials') and not card.get('ritual_for') and not card.get('synchro') and not card.get('xyz'):
         return dict(text=card.get('desc') or '', problem=None)
-    problem = h.block_problem(spec, r) or h.resolve_boards(spec, game) or h.summon_spec(card, spec, game, r)
+    problem = studio_cards.problem(card) or h.block_problem(spec, r) or h.resolve_boards(spec, game) or h.summon_spec(card, spec, game, r)
     if problem:
         return dict(text='', problem=problem)
     try:
         with redirect_stdout(io.StringIO()):
-            r._deal_script({k: v for k, v in spec.items() if k != 'ritual_monster'})
-            text = h.block_card_text(card, spec, r)
+            script = r._deal_script({k: v for k, v in spec.items() if k != 'ritual_monster'})
+            text = card.get('desc') or h.block_card_text(card, spec, r)
+            script, text = studio_cards.summon_procedure(card, script, text, r)
     except Exception as e:
         return dict(text='', problem=f'the game cannot build these blocks ({e.__class__.__name__}: {e})')
     return dict(text=text, problem=None)

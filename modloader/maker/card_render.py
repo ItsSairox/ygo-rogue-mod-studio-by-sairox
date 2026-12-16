@@ -104,6 +104,8 @@ def render(card, artwork, text):
                 'Ritual Monster': 'Ritual', 'Ritual Effect Monster': 'Ritual / Effect', 'Spirit Monster': 'Spirit / Effect',
                 'Toon Monster': 'Toon / Effect', 'Union Effect Monster': 'Union / Effect', 'Gemini Monster': 'Gemini / Effect',
                 'Synchro Monster': 'Synchro', 'XYZ Monster': 'Xyz', 'Token': 'Token'}.get(kind, '')
+        if card.get('tuner'):
+            tags.append('Tuner')
         if word:
             tags.append(word)
         d.text((tb[0] + 8, y), '[' + ' / '.join(tags) + ']', font=font(14, True), fill=(20, 20, 20))

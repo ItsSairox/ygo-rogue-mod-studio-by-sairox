@@ -94,6 +94,11 @@ def patch_campaign_bundle(raw):
  # Studio 0.7: relics.json "studio_effects" (studio_rules.relic_effects_lua), also beside blocks.
  src=replace_once(src,"                blocks = raw.get('blocks')\n                effect = 'mod_lua' if key in lua or blocks else str(raw.get('effect', ''))","                blocks = raw.get('blocks')\n                from studio_rules import relic_effects_lua\n                studio_lua = relic_effects_lua(raw.get('studio_effects'))\n                effect = 'mod_lua' if key in lua or blocks or studio_lua else str(raw.get('effect', ''))")
  src=replace_once(src,"                elif effect == 'mod_lua':\n                    RELIC_LUA[key] = lua[key]\n","                elif key in lua:\n                    RELIC_LUA[key] = lua[key]\n                if studio_lua:\n                    RELIC_LUA[key] = (RELIC_LUA.get(key, '') + '\\n' + studio_lua).strip()\n")
+ # Studio 0.7: a mod's own Synchro and Xyz Monsters and the "detach" cost, built from blocks without Lua (studio_cards.py).
+ files['studio_cards.py']=Path(__file__).with_name('studio_cards.py').read_text(encoding='utf8')
+ src=replace_once(src,"    import randomizer\n    for cid in ids:","    import randomizer\n    import studio_cards\n    studio_cards.install(randomizer, sys.modules[__name__])\n    for cid in ids:")
+ src=replace_once(src,"        problem = block_problem(spec, randomizer) or resolve_boards(spec, game) or summon_spec(card, spec, game, randomizer)","        problem = studio_cards.problem(card) or block_problem(spec, randomizer) or resolve_boards(spec, game) or summon_spec(card, spec, game, randomizer)")
+ src=replace_once(src,"            text = card['desc'] or block_card_text(card, spec, randomizer)\n","            text = card['desc'] or block_card_text(card, spec, randomizer)\n            script, text = studio_cards.summon_procedure(card, script, text, randomizer)\n")
  files['mod_hooks.py']=src
  # Studio 0.7: eras in standard runs (studio_rules.era_*): opponents, shop, guaranteed packs; era relics.
  files['mod_shop_items.py']=replace_once(files['mod_shop_items.py'],"    import mod_hooks\n    if not mod_hooks.enabled():\n        return\n    shop = _load()","    import mod_hooks\n    from studio_rules import era_shop\n    era_shop(run, items, rng)\n    if not mod_hooks.enabled():\n        return\n    shop = _load()")
@@ -232,6 +237,8 @@ def original_transform(name,source):
   # Old editor archives used a separate Character booster flag. Honor it as native draft_only.
   source=replace_once(source," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};"," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};\n if(out.character_booster===true)out.draft_only=true;delete out.character_booster;")
   source=replace_once(source,"'Fusion Monster':0x41,","'Fusion Monster':0x41,'Synchro Monster':0x2001,'XYZ Monster':0x800001,")
+  # Studio 0.7: a mod's own Synchro and Xyz Monsters are built from blocks too (studio_cards.py), effect or not.
+  source=replace_once(source,"/Fusion/.test(card.type||'')&&card.materials?.length>0||","/Fusion/.test(card.type||'')&&card.materials?.length>0||!!(card.synchro||card.xyz)||")
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
  if name=='mobile.js':
   return source.replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")

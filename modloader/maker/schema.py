@@ -168,6 +168,7 @@ KINDS = {
 CARD_TYPES = [['Normal Monster', 'Normal Monster (no effect)'], ['Effect Monster', 'Effect Monster'],
               ['Flip Effect Monster', 'Flip Effect Monster'], ['Fusion Monster', 'Fusion Monster'],
               ['Ritual Monster', 'Ritual Monster'], ['Ritual Effect Monster', 'Ritual Effect Monster'],
+              ['Synchro Monster', 'Synchro Monster'], ['XYZ Monster', 'Xyz Monster'],
               ['Spirit Monster', 'Spirit Monster'], ['Toon Monster', 'Toon Monster'], ['Union Effect Monster', 'Union Monster'],
               ['Gemini Monster', 'Gemini Monster'], ['Token', 'Token (only made by effects)'], ['Spell Card', 'Spell Card'],
               ['Trap Card', 'Trap Card']]
@@ -193,6 +194,8 @@ KINDS['cards']['custom_sections'] = [
     dict(title='Effects', fields=[F('effects', 'Effects', 'card_effects')]),
     dict(title='Summoning', fields=[
         F('materials', 'Fusion Materials', 'materials', help='At least 2. Polymerization and other Fusion Spells then Fusion Summon it.'),
+        F('synchro', 'Synchro Materials', 'synchro', help='1 Tuner and the non-Tuner monsters whose Levels add up to this card\'s Level.'),
+        F('xyz', 'Xyz Materials', 'xyz', help='Monsters with the same Level as this card\'s Rank. They stay under it as materials its effects can detach (cost block "Detach").'),
         F('ritual_for', 'Ritual Monster it summons', 'card_ritual', help='Only for a Ritual Spell: the player Tributes monsters whose Levels add up to that monster\'s Level.'),
         F('chain_ask', 'When "Chain sometimes" asks about this card', 'checks', options=CHAIN_ASK,
           help='Without a choice the game asks when a monster is Summoned, an attack is declared or an effect is activated.'),
