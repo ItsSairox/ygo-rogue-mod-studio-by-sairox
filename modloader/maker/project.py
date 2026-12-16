@@ -139,7 +139,11 @@ class Maker:
             return self.summary()
 
     def import_mod(self, filename, data):
+        """data: the file's bytes, or the path of a temporary file the server streamed it to."""
         with self.lock:
+            if isinstance(data, Path):
+                self.ws.import_mod(data)
+                return self.summary()
             tmp = self.ws.root / ('.import-' + uuid.uuid4().hex + '.ygomod')
             tmp.write_bytes(data)
             try:
@@ -225,7 +229,10 @@ class Maker:
         """Put a .ygomod file into <game>/mods, so a project can need it (an older file of the same mod is replaced)."""
         with self.lock:
             tmp = self.ws.game / 'mods' / ('.install-' + uuid.uuid4().hex + '.part')  # not *.ygomod: the game would try to load it
-            tmp.write_bytes(data)
+            if isinstance(data, Path):
+                data.replace(tmp)
+            else:
+                tmp.write_bytes(data)
             try:
                 try:
                     rows = n.zip_entries(tmp)

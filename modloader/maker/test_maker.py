@@ -9,7 +9,7 @@
 5. The server only answers its own page with the right token.
 The project the test makes is deleted at the end; a project of the same mod already in the game folder stops the test.
 """
-import argparse, copy, io, json, re, shutil, subprocess, sys, tempfile, threading, urllib.request, urllib.error, zipfile
+import argparse, copy, io, json, re, shutil, subprocess, sys, tempfile, threading, urllib.request, urllib.error, uuid, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -326,6 +326,21 @@ def server_check(game):
     check(req('/api/schema', {'X-Maker-Token': token, 'Host': 'evil.example:80'})[0] == 403, 'the API refuses another host name')
     check(req('/../../VERSION')[0] == 404 and req('/%2e%2e/maker/project.py')[0] == 404, 'files outside the page are not served')
     check(req('/api/projects', {'X-Maker-Token': token})[0] == 200, 'the project list loads')
+    # A mod file above the 64 MB of ordinary requests (old mods carried every card picture): streamed, imported.
+    import os
+    big = Path(tempfile.mkdtemp()) / 'big.ygomod'
+    mid = 'big_test_' + uuid.uuid4().hex[:8]
+    with zipfile.ZipFile(big, 'w', zipfile.ZIP_STORED) as z:
+        z.writestr('mod.json', json.dumps(dict(format=1, id=mid, name='Big Test', version='1.0.0')))
+        z.writestr('assets/big.bin', os.urandom(70 * 1024 * 1024))
+    status, body = req('/api/import-mod?name=big.ygomod', {'X-Maker-Token': token, 'Content-Type': 'application/octet-stream'}, 'POST', big.read_bytes())
+    check(status == 200, f'a 70 MB mod file is imported ({status} {body[:200]!r})')
+    srv.maker.ws.project = None
+    for p, man in srv.maker.ws.projects():
+        if man['id'] == mid:
+            shutil.rmtree(p, ignore_errors=True)
+    big.unlink()
+    check(not list(Path(game, 'mod-projects').glob('.upload-*')), 'no temporary upload is left behind')
     srv.shutdown()
 
 

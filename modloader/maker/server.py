@@ -12,6 +12,7 @@ from maker import schema  # noqa: E402
 
 WEB = HERE / 'web'
 MAX_BODY = 64 * 1024 * 1024
+from archive_limits import MAX_BYTES  # noqa: E402  (a mod file may be as large as the Studio allows)
 log = logging.getLogger('maker')
 
 
@@ -57,9 +58,30 @@ class Handler(BaseHTTPRequestHandler):
     def body(self):
         size = int(self.headers.get('Content-Length') or 0)
         if size > MAX_BODY:
-            raise Problem('Too large.')
+            raise Problem(f'This file is too large ({size / 1048576:,.0f} MB, at most {MAX_BODY // 1048576} MB here).')
         raw = self.rfile.read(size) if size else b''
         return raw
+
+    def body_file(self, folder):
+        """A mod file from the page, streamed to a temporary file in `folder` (old mods with every picture can be
+        hundreds of MB; the archive limit of the Studio applies, not the 64 MB of ordinary requests)."""
+        size = int(self.headers.get('Content-Length') or 0)
+        if size > MAX_BYTES:
+            raise Problem(f'This mod file is too large ({size / 1048576:,.0f} MB, at most {MAX_BYTES // 1048576:,} MB).')
+        folder.mkdir(parents=True, exist_ok=True)
+        tmp = folder / ('.upload-' + secrets.token_hex(8) + '.part')
+        left = size
+        with open(tmp, 'wb') as f:
+            while left > 0:
+                chunk = self.rfile.read(min(left, 1 << 20))
+                if not chunk:
+                    break
+                f.write(chunk)
+                left -= len(chunk)
+        if left:
+            tmp.unlink(missing_ok=True)
+            raise Problem('The upload stopped before the whole file arrived. Try again.')
+        return tmp
 
     def do_GET(self):
         self.route('GET')
@@ -96,9 +118,17 @@ class Handler(BaseHTTPRequestHandler):
             raw = self.body() if method == 'POST' and parts[0] not in ('import-mod', 'import-deck', 'upload', 'install-mod') else b''
             args = json.loads(raw or b'{}') if raw else {}
             if method == 'POST' and parts[0] == 'import-mod':
-                return self.send(200, m.import_mod((query.get('name') or ['mod.ygomod'])[0], self.body()))
+                tmp = self.body_file(m.ws.root)
+                try:
+                    return self.send(200, m.import_mod((query.get('name') or ['mod.ygomod'])[0], tmp))
+                finally:
+                    tmp.unlink(missing_ok=True)
             if method == 'POST' and parts[0] == 'install-mod':
-                return self.send(200, m.install_mod((query.get('name') or ['mod.ygomod'])[0], self.body()))
+                tmp = self.body_file(m.ws.game / 'mods')
+                try:
+                    return self.send(200, m.install_mod((query.get('name') or ['mod.ygomod'])[0], tmp))
+                finally:
+                    tmp.unlink(missing_ok=True)
             if method == 'POST' and parts[0] == 'import-deck':
                 return self.send(200, m.import_deck((query.get('name') or ['deck.ydk'])[0], self.body()))
             if method == 'POST' and parts[0] == 'upload':
