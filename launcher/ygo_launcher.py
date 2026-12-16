@@ -748,9 +748,17 @@ class LauncherApp:
             gu.prepare_build(root, out=self.log)  # a ZIP download of the game lacks the EDOPro submodules
             self.set_progress(0.55, 'Card pictures')
             card_images.fetch(root, out=self.log, progress=lambda d, t: self.set_progress(0.55 + 0.3 * d / t, f'Card pictures {d}/{t}'))
-            self.set_progress(0.85, 'Building and starting the game')
+            if gu.build_missing(root):
+                # Only after a fresh install: the game's files are built once, which takes a few minutes (Andi
+                # 2026-12-16: "steht bei 85% ... gefühlt 3 Minuten").
+                self.set_progress(0.85, 'First start: building the game once (a few minutes)')
+                self.log('First start of this game version: building the game files once. This takes a few minutes; '
+                         'later starts skip it.')
+                self.events.put(('status', 'Building the game once (a few minutes) ...'))
+            else:
+                self.set_progress(0.85, 'Starting the game')
+                self.events.put(('status', 'Starting the game ...'))
             self.log(f'Starting the modded game{" " + chosen if env else ""} ...')
-            self.events.put(('status', 'Starting the game ...'))
             self.game_proc = self.spawn('launcher.py', '--build', root=root, env=env)
             if self.game_proc:
                 self.events.put(('playing', True))
