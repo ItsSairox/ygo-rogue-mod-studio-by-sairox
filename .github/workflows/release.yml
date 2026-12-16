@@ -26,7 +26,7 @@ jobs:
         run: |
           id=$(gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?head_sha=${{ github.sha }}&status=success&per_page=20" \
             --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.event == "workflow_dispatch" or .event == "push")][0].id // empty')
-          if [ -n "$id" ] && gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name == "news" and (.expired | not)) | .id' | grep -q .; then
+          if [ -n "$id" ] && gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" --jq '.artifacts[] | select((.name == "news" or .name == "e2e-windows") and (.expired | not)) | .id' | grep -q .; then
             echo "Commit ${{ github.sha }} was tested green in run $id; not testing again."
             echo "run_id=$id" >> "$GITHUB_OUTPUT"
           else
@@ -181,10 +181,18 @@ jobs:
         run: |
           python tools/news_media.py --game "$env:GAME_DIR"
           if ($LASTEXITCODE -ne 0) { throw 'patch notes media failed' }
+      # A release without patch notes media still leaves a (possibly empty) news artifact: the tested check and
+      # publish look for it.
+      - name: Patch notes media folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/news | Out-Null
+          if (-not (Get-ChildItem dist/news -File)) { Set-Content dist/news/.none 'no media' }
       - uses: actions/upload-artifact@v4
         with:
           name: news
-          path: dist/news/*
+          path: dist/news
+          include-hidden-files: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -207,11 +215,13 @@ jobs:
           path: dist
       - uses: actions/download-artifact@v4
         if: needs.tested.outputs.run_id == ''
+        continue-on-error: true
         with:
           name: news
           path: dist/news
       - uses: actions/download-artifact@v4
         if: needs.tested.outputs.run_id != ''
+        continue-on-error: true
         with:
           name: news
           path: dist/news
@@ -224,4 +234,7 @@ jobs:
             dist/YGO-Rogue-Launcher.exe
             dist/YGO-Rogue-Mod-Studio-*.zip
             dist/mods/*.ygomod
-            dist/news/*
+            dist/news/*.png
+            dist/news/*.gif
+            dist/news/*.webp
+            dist/news/*.jpg
