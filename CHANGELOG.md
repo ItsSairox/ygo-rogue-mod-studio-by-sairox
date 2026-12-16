@@ -1,5 +1,11 @@
 # Changelog
 
+## Mod Studio 0.7.0 (YGO-Rogue 0.2.63)
+
+- New: Era Mode (`tools/build_era_mode.py` builds `era_mode.ygomod` from the era mods). Pick a Duel Monsters duelist and "Era Journey": the Vagabund takes over their packs and cards and picks 1 of 3 relics. After every 9 duels, follow one of 3 duelists of the next era (their starting cards and a character pack; their pack becomes the shop's character pack) or stay (a free character pack). Opponents come from the current era, relics are sold only after boss duels, and the run ends after the last era installed (Duel Monsters and GX: 18 duels).
+- Mods: a duelist can unlock with a run won by a mod duelist named by key (`"won_as:<key>"`); the game read only numbers there. The GX mod 1.1.0 uses it for its two unlock lines.
+- Tested on Windows before release: the Era Journey against the real campaign (every duel's opponents from the right era, the era choice, shop relics only after bosses) and in the browser (start, era choice, reload).
+
 ## Mod Studio 0.6.1 (YGO-Rogue 0.2.63) and Launcher 1.2.0
 
 - Launcher: the exe alone is enough. On a first start without a game it downloads the newest game and installs it (next to the exe in `YGO-Rogue-Duelist/`, or a folder you choose), then the Mod Studio.

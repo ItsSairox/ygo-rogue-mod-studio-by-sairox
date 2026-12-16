@@ -34,7 +34,7 @@ Options: `--check` only reports, `--force` reinstalls, `--source <folder>` insta
 |---|---|
 | 0.2.55 | 0.4.22 |
 | 0.2.62 | 0.5.0 |
-| 0.2.63 | 0.6.1 |
+| 0.2.63 | 0.7.0 |
 
 ## Size limits
 Since 0.2.62 the game itself accepts mods up to 2 GB, but only 64 MB through the mod folder. The Studio launcher raises the mod-folder limit to 2 GB as well.

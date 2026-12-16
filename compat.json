@@ -12,9 +12,9 @@
       "sha256": "49933d51a173e3d5b93fc97d661bceecb51ff51b17b9587858601b8f5ed31d0e"
     },
     "0.2.63": {
-      "studio": "0.6.1",
-      "asset": "YGO-Rogue-Mod-Studio-0.6.1.zip",
-      "sha256": "b6c120c349ad493ac1186b1ade07bf4d6ffeca73b71c8c2bab807c16f2c35f85"
+      "studio": "0.7.0",
+      "asset": "YGO-Rogue-Mod-Studio-0.7.0.zip",
+      "sha256": "3f1a822a029e526e605afc3fa90e34ec4776f6eb0d9227f00e5c389aae0cb7d3"
     }
   }
 }

@@ -1,0 +1,7 @@
+{
+ "add": [
+  {"key": "era_vagabund", "name": "Vagabund", "sprite": "characters/vagabund.png", "pack": "EN-LOB",
+   "starting_packs": ["EN-LOB", "EN-LOB", "EN-MRD", "EN-MRL"], "starting_relic": "none", "playable": false,
+   "theme": "Wanderer of the eras", "loadout_name": "Wanderer"}
+ ]
+}

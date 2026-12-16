@@ -95,10 +95,74 @@ print(json.dumps({'mod_characters': len(mod_ids), 'decks_read': read, 'runs_star
 """
 
 
+ERA_INNER = r"""
+import json, random, sys, types
+sys.path.insert(0, '.')
+import storage
+_profile = storage.profile
+def profile():
+    p = _profile()
+    p['unlocked'] = list(range(5000))
+    return p
+storage.profile = profile
+import campaign, content, mod_hooks, run_timeline, mod_shop_items
+failures = []
+def check(ok, text):
+    if not ok:
+        failures.append(text)
+era_of = lambda i: int(content.CHARACTERS[i].get('era') or 0)
+vag = mod_hooks.CHARACTER_KEYS.get('era_vagabund')
+check(vag is not None, 'the Vagabund is missing')
+rng = random.Random(7)
+r = campaign.new_run(0, rng, mode='era-journey')
+j = run_timeline.journey(r)
+duels = len(j['duels'])
+check(r['character'] == vag, f"the run plays {r['character']}, not the Vagabund")
+check(r.get('shop_pack_character') == 0, 'the shop does not offer Yami Yugi\'s pack')
+check(r.get('era_mode', {}).get('era') == 0, 'no era state')
+check(len((r.get('relic_offer') or {}).get('options') or []) == 3, f"no 3-relic choice at the start: {r.get('relic_offer')}")
+check('mage' not in r['artifacts'], 'Yami Yugi\'s starting relic stayed')
+check([n for n, d in enumerate(j['duels']) if d['boss']] == [n for n in range(duels) if n % 3 == 2], 'bosses are not every 3rd duel')
+backend = types.ModuleType('mobile_backend'); backend.run = r; sys.modules['mobile_backend'] = backend
+def command(name, value=None):
+    out = mod_hooks.command('era_mode_by_sairox:' + name, value)
+    if isinstance(out.get('result'), dict) and out['result'].get('error'):
+        raise ValueError(out['result']['error'])
+    return out['result']
+seen = {}
+for rd in range(duels):
+    era = rd // 9
+    r['round'] = rd; r['stage'] = 'shop'
+    if rd and rd % 9 == 0:
+        offer = command('offer')
+        check(len(offer['options']) == 3 and all(era_of(d['id']) == era for d in offer['options']), f'era {era} offer: {offer}')
+        before = len(r['pool'])
+        got = command('choose', {'pick': offer['options'][0]['id']})
+        check(r['era_mode']['era'] == era and r['shop_pack_character'] == offer['options'][0]['id'], 'the choice did not change the duelist')
+        check(len(r['pool']) > before, 'the choice gave no cards')
+    items = [dict(kind='artifact', price=1), dict(kind='pack', price=1)]
+    mod_shop_items.stock(r, items, rng)
+    after_boss = rd > 0 and j['duels'][rd - 1]['boss']
+    check(any(i['kind'] == 'artifact' for i in items) == after_boss, f'shop after duel {rd}: relics {"missing" if after_boss else "sold"}')
+    r['defeated_opponents'] = [0, r['era_mode']['host']]
+    for _ in range(3):
+        campaign.routes(r, rng)
+        for i in r['routes']:
+            seen.setdefault(era, set()).add(i)
+            check(era_of(i) == era, f'duel {rd + 1} (era {era}) offers {content.CHARACTERS[i]["name"]} of era {era_of(i)}')
+# A duelist of a later era cannot start the journey.
+jaden = next(i for i in content.PLAYABLE_IDS if era_of(i) == 1)
+bad = campaign.new_run(jaden, rng, mode='era-journey')
+check(bad.get('era_mode', {}).get('invalid'), 'a GX duelist started an Era Journey')
+print(json.dumps({'duels': duels, 'opponents_seen': {str(k): len(v) for k, v in seen.items()}, 'failures': failures}))
+"""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', type=Path, required=True)
     ap.add_argument('--mod', type=Path, action='append', required=True)
+    ap.add_argument('--era', action='store_true', help='also play an Era Journey (needs the Era Mode mod)')
     ap.add_argument('--json', type=Path, help='write the result here (the browser test reads first_playable)')
     a = ap.parse_args(argv)
     game = a.game.resolve()
@@ -146,6 +210,18 @@ def main(argv=None):
         for f in res['failures']:
             print('  FAIL:', f)
             ok = False
+        if a.era:
+            (camp / 'era.py').write_text(ERA_INNER, encoding='utf8')
+            r = subprocess.run([sys.executable, '-I', 'era.py'], cwd=camp, capture_output=True, text=True,
+                               encoding='utf8', env=env)
+            if r.returncode:
+                print(r.stdout[-3000:], r.stderr[-5000:])
+                return 1
+            era = json.loads(r.stdout.strip().splitlines()[-1])
+            print(f"Era Journey: {era['duels']} duels, opponents seen per era {era['opponents_seen']}")
+            for f in era['failures']:
+                print('  FAIL:', f)
+                ok = False
         if a.json:
             a.json.write_text(json.dumps(res), encoding='utf8')
         if res['decks_read'] == 0:

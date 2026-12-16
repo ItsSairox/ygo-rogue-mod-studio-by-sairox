@@ -109,6 +109,15 @@ jobs:
           $c = python -c "import json;print(json.load(open('campaign.json'))['first_playable'])"
           python tests/e2e_browser.py --game "$env:GAME_DIR" --mod-id gx_expansion_by_sairox_ed954222255b --character $c --python "$env:LAUNCHER" --shots e2e-shots
           if ($LASTEXITCODE -ne 0) { throw 'browser test failed' }
+      - name: Era Mode (Era Journey, era choice, shop relics, reload)
+        shell: pwsh
+        run: |
+          python tools/build_era_mode.py --era-mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --out (Join-Path $env:GAME_DIR 'mods/era_mode.ygomod')
+          if ($LASTEXITCODE -ne 0) { throw 'Era Mode build failed' }
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod tests/fixtures/gx_expansion_by_sairox_ed954222255b.ygomod --mod (Join-Path $env:GAME_DIR 'mods/era_mode.ygomod') --era
+          if ($LASTEXITCODE -ne 0) { throw 'Era Journey campaign check failed' }
+          python tests/e2e_era.py --game "$env:GAME_DIR" --python "$env:LAUNCHER" --shots e2e-shots
+          if ($LASTEXITCODE -ne 0) { throw 'Era Mode browser test failed' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
