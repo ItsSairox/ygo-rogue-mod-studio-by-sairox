@@ -128,6 +128,10 @@ if len(eras_installed) > 1:
                         seen['draft' if content.PACK_BY_ID[it['id']].get('draft_only') else 'packs'].add(studio_rules.pack_era(it['id']))
                     if it['kind'] == 'single':
                         seen['singles'] |= studio_rules.card_eras(it['id'])
+                        # A single only from packs of eras this run has not opened (Andi 2026-12-16: GX Rock cards
+                        # in a Yami Yugi shop).
+                        if not any(studio_rules.era_open(r, e, 'era_gate') for e in studio_rules.card_eras(it['id'])):
+                            seen.setdefault('locked_singles', set()).add(content.CARD_BY_ID.get(it['id'], {}).get('name', it['id']) if hasattr(content, 'CARD_BY_ID') else it['id'])
         return r, seen
     era1 = next(i for i in content.PLAYABLE_IDS if studio_rules.character_era(i) == 1)
     def report(name, seen):
@@ -140,6 +144,7 @@ if len(eras_installed) > 1:
         if seen['opponents'] != past: failures.append(f'standard run with {name}: opponents of eras {sorted(seen["opponents"])}, expected {sorted(past)}')
         if seen['packs'] - past or 0 not in seen['packs']: failures.append(f'standard run with {name}: shop packs of eras {sorted(seen["packs"])}')
         if not seen['singles'] & past: failures.append(f'standard run with {name}: no shop singles of eras {sorted(past)}')
+        if seen.get('locked_singles'): failures.append(f'standard run with {name}: shop singles of locked eras: {sorted(map(str, seen["locked_singles"]))[:10]}')
     if 'era_gate_gx' in content.ARTIFACTS:   # the Era Relics mod
         # The gates: offered only for a later era; Era Gate GX opens the GX opponents and its packs at once.
         yugi = campaign.new_run(0, rng); jaden = campaign.new_run(era1, rng)
