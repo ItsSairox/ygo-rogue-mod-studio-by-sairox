@@ -138,6 +138,16 @@ Deine Mod kann Karten, Duellanten, Decks, Booster und Relikte anderer Mods benut
 Wenn deine Mod gespielt wird, lädt das Spiel die benötigten Mods zuerst und sagt dem Spieler, wenn eine fehlt. Auch
 **Check** sagt dir, wenn ein Eintrag, den du benutzt, in einer installierten Mod steckt, die du noch nicht angehakt hast.
 
+## Wiki-Seiten
+
+Das Spiel hat ein Wiki (Hauptmenü › Wiki). Es macht Seiten für deine Mod von selbst: Duellanten mit ihrer Freischaltung, Booster mit Karten und Chancen, Relikte mit ihren Fusionen und den Booster-Finder. Unter **Wiki pages** fügst du eigene Seiten hinzu: eine Übersicht, eine Anleitung zu deinen Duellanten, alles, was Spieler wissen sollten.
+
+- Geschrieben wird in Markdown: `## Überschrift`, `**fett**`, `*kursiv*`, Listen, `> Hinweis` und Tabellen.
+- **Picture or video…** lädt PNG, JPEG, WebP, GIF, WebM oder MP4 in die Mod (bis 40 MB je Datei), damit das Wiki offline funktioniert. Videos laufen stumm in Schleife, wie GIFs. WebM hält sie klein.
+- **Cards**, **Booster**, **Duelist** und **Relic** setzen anklickbare Kacheln in die Seite.
+- Wähle eine Sprache, um dieselbe Seite auf Deutsch, Französisch und mehr zu schreiben. Spieler sehen ihre Sprache, sonst Englisch.
+- **Use as cover** setzt ein Bild auf die Kachel deiner Mod im Wiki. Die **Summary** ist die Zeile darunter.
+
 ## Prüfen und exportieren
 
 - **Check** (oben rechts) oder die Seite **Check & export** listet jedes Problem mit einem Satz, wie man es behebt.

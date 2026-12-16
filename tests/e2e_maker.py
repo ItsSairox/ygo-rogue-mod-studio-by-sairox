@@ -4,7 +4,7 @@ page, edits and saves entries with the forms, duplicates and deletes a duelist, 
 python tests/e2e_maker.py --game <game folder> --mod tests/fixtures/<mod>.ygomod [--python <exe>] [--shots <folder>]
 The game folder needs the Studio files (modloader/). The test project is deleted at the end."""
 from pathlib import Path
-import argparse, json, os, re, shutil, subprocess, sys, threading, time, urllib.request, zipfile
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FAILED = []
@@ -108,7 +108,7 @@ def main():
             shot('2-mod')
 
             for kind in ('mod', 'packs', 'characters', 'relics', 'decks', 'cards', 'shop_categories', 'relic_weights', 'shop_items',
-                         'starter_decks', 'achievements', 'curses', 'sleeves', 'lines', 'check', 'advanced'):
+                         'starter_decks', 'achievements', 'curses', 'sleeves', 'lines', 'wiki', 'check', 'advanced'):
                 page.evaluate('k => location.hash = "#/" + k', kind)
                 main_ok(kind)
                 shot('page-' + kind)
@@ -120,6 +120,34 @@ def main():
                 page.wait_for_function('t => document.querySelector(".guide h1")?.textContent === t', arg=title, timeout=30000)
                 check(page.locator('.guide h2').count() >= 10, f'the guide ({lang}) shows its chapters')
             shot('guide')
+
+            # Wiki pages: the mod's own pages, a new page with a picture, saved into the mod (Studio 0.8).
+            page.evaluate('location.hash = "#/wiki"')
+            main_ok('wiki')
+            listed = api('wiki')
+            check(isinstance(listed.get('pages'), list), f'the wiki page lists the mod\'s pages ({len(listed.get("pages", []))})')
+            req = urllib.request.Request(url.split('#')[0] + 'api/wiki-page/e2e-test/en', data=json.dumps({'text': '# E2E test page\n\nHello **wiki**.\n\n{{card:89631139}}\n'}).encode(),
+                                         method='POST', headers={'X-Maker-Token': token, 'Content-Type': 'application/json'})
+            urllib.request.urlopen(req, timeout=60).read()
+            page.evaluate('location.hash = "#/wiki/e2e-test"')
+            page.wait_for_selector('.wiki-preview b', timeout=30000)
+            check(page.inner_text('.wiki-preview') .find('Hello') >= 0, 'a wiki page opens in the editor with its preview')
+            import base64
+            png = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==')
+            pic = Path(tempfile.gettempdir()) / 'e2e-wiki.png'
+            pic.write_bytes(png)
+            with page.expect_response(lambda r: 'wiki-media' in r.url and r.request.method == 'POST', timeout=60000) as resp:
+                page.set_input_files('.wiki-maker ~ .panel input[type=file]', str(pic))
+            check(resp.value.ok, 'uploading a picture for the wiki works')
+            page.wait_for_selector('.wiki-media-item:has-text("e2e-wiki") button:text-is("Insert")', timeout=60000)
+            page.click('.wiki-media-item:has-text("e2e-wiki") button:text-is("Insert")')
+            clear_toast()
+            page.click('.wiki-edit button:text-is("Save")')
+            text = toast_text()
+            check('Saved' in text, 'saving a wiki page works: ' + text)
+            saved = api('wiki-page/e2e-test/en')['text']
+            check('![Picture](media/e2e-wiki' in saved, 'the inserted picture is in the saved page')
+            shot('wiki')
 
             # Rename the first booster with the form and save it.
             page.evaluate('location.hash = "#/packs"')
@@ -287,6 +315,9 @@ def main():
                 text = toast_text()
                 check('Exported' in text, 'export from the page works: ' + text)
                 check(exported.is_file() and zipfile.is_zipfile(exported), 'the exported .ygomod is in mods/')
+                with zipfile.ZipFile(exported) as z:
+                    names = set(z.namelist())
+                check('wiki/e2e-test.md' in names and any(n.startswith('wiki/media/e2e-wiki') for n in names), 'the export holds the wiki page and its picture')
             check(not errors, 'no script errors in the page' + (': ' + ' | '.join(errors[:5]) if errors else ''))
             browser.close()
     finally:

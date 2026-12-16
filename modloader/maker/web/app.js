@@ -6,6 +6,7 @@ import { renderFields, advanced, unlockText, blockText } from './form.js';
 import { pickRef, refName, eraName, deckBuilder, cardTile, card } from './pickers.js';
 import './card-form.js';
 import { guidePage } from './guide.js';
+import { wikiPage, wikiDirty } from './wiki.js';
 
 const main = document.getElementById('main'), nav = document.getElementById('nav');
 let dirty = false;
@@ -13,9 +14,10 @@ const NAV = [['mod', 'Mod'], ['packs', 'Boosters'], ['characters', 'Duelists'], 
   ['#', 'Shop & rewards'], ['shop_categories', 'Shop categories'], ['relic_weights', 'Relic weights'], ['shop_items', 'Shop specials'], ['starter_decks', 'Starter decks'],
   ['#', 'Progress & duels'], ['achievements', 'Achievements'], ['curses', 'Curses'],
   ['#', 'Looks & sound'], ['sleeves', 'Card sleeves'], ['lines', 'Opponent lines'],
+  ['#', 'Wiki'], ['wiki', 'Wiki pages'],
   ['#', ''], ['check', 'Check & export'], ['advanced', 'Advanced']];
 
-window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (dirty || wikiDirty()) { e.preventDefault(); e.returnValue = ''; } });
 window.addEventListener('hashchange', () => route());
 document.getElementById('btn-check').onclick = () => go('check');
 document.getElementById('btn-export').onclick = () => exportMod();
@@ -43,6 +45,7 @@ async function route() {
     if (page === 'guide') return await guidePage(main);
     if (page === 'mod') return await modPage();
     if (page === 'check') return await checkPage();
+    if (page === 'wiki') return await wikiPage(main, key, extra || 'en', p => { if (location.hash === '#/' + p) route(); else go(p); });
     if (page === 'advanced') return await advancedPage(key ? [key, extra].filter(Boolean).join('/') : null);
     if (state.schema.documents[page]) return await documentPage(page);
     if (page === 'cards' && !key) return await cardsPage();

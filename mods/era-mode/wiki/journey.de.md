@@ -1,0 +1,26 @@
+# Die Ära-Reise
+
+![Der Vagabund](media/vagabund.webp)
+
+Starte einen neuen Run, wähle einen Duellanten aus **Duel Monsters** und dann **Era Journey**. Der Vagabund übernimmt seine Packs und Karten und wählt 1 von 3 Relikten.
+
+![Era Mode](media/06-era-mode-intro.webp)
+
+## Alle 9 Duelle eine neue Ära
+
+Nach jeweils 9 Duellen öffnet sich die nächste Ära. Du entscheidest:
+
+- **Folgen**: einer von 3 Duellanten der nächsten Ära. Seine Startkarten und ein Charakter-Pack kommen in deinen Pool, und sein Pack wird zum Charakter-Pack im Shop.
+- **Bleiben**: bei deinem Duellanten, dafür gibt es ein Charakter-Pack gratis.
+
+Dein Deck, deine Relikte und dein Gold kommen immer mit.
+
+![Der Ärenwechsel](media/07-era-change.webm)
+
+## Regeln der Reise
+
+- Die Reise öffnet die Ären selbst: Gegner, Packs und Karten der aktuellen und aller früheren Ären. [Ära-Relikte](wiki:eras) gibt es dabei nie.
+- Relikte werden nur nach Boss-Duellen verkauft.
+- Der Run endet nach der letzten installierten Ära. Mit Duel Monsters und GX sind das **18 Duelle**.
+
+![Die GX-Route](media/08-era-gx-route.webp)

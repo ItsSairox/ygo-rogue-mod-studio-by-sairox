@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'max-age=3600' if cache else 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'")
+        self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'")
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(body)
@@ -115,7 +115,7 @@ class Handler(BaseHTTPRequestHandler):
                 rel = (query.get('p') or [''])[0]
                 data, ctype = m.thumbnail(m.asset_path(rel), int((query.get('s') or ['400'])[0]))
                 return self.send(200, data, ctype)
-            raw = self.body() if method == 'POST' and parts[0] not in ('import-mod', 'import-deck', 'upload', 'install-mod') else b''
+            raw = self.body() if method == 'POST' and parts[0] not in ('import-mod', 'import-deck', 'upload', 'install-mod', 'wiki-media') else b''
             args = json.loads(raw or b'{}') if raw else {}
             if method == 'POST' and parts[0] == 'import-mod':
                 tmp = self.body_file(m.ws.root)
@@ -129,6 +129,15 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(200, m.install_mod((query.get('name') or ['mod.ygomod'])[0], tmp))
                 finally:
                     tmp.unlink(missing_ok=True)
+            if method == 'POST' and parts[0] == 'wiki-media':
+                tmp = self.body_file(m.ws.root)
+                try:
+                    return self.send(200, m.wiki_add_media((query.get('name') or ['media'])[0], tmp))
+                finally:
+                    tmp.unlink(missing_ok=True)
+            if method == 'GET' and parts[0] == 'wiki-media':
+                data, ctype = m.wiki_media((query.get('p') or [''])[0])
+                return self.send(200, data, ctype)
             if method == 'POST' and parts[0] == 'import-deck':
                 return self.send(200, m.import_deck((query.get('name') or ['deck.ydk'])[0], self.body()))
             if method == 'POST' and parts[0] == 'upload':
@@ -173,6 +182,10 @@ class Handler(BaseHTTPRequestHandler):
                 return m.jobs.get(parts[1]) or {'state': 'failed', 'text': 'Unknown job'}
             if p0 == 'files':
                 return m.raw_files()
+            if p0 == 'wiki':
+                return m.wiki_list()
+            if p0 == 'wiki-page' and len(parts) == 3:
+                return m.wiki_read(parts[1], parts[2])
             if p0 == 'file':
                 return {'text': m.read_raw('/'.join(parts[1:]))}
         if method == 'POST':
@@ -198,6 +211,14 @@ class Handler(BaseHTTPRequestHandler):
             if p0 == 'file':
                 m.write_raw('/'.join(parts[1:]), a.get('text', ''))
                 return {'ok': True}
+            if p0 == 'wiki-page' and len(parts) == 3:
+                return m.wiki_save(parts[1], parts[2], a.get('text', ''))
+            if p0 == 'wiki-meta':
+                return m.wiki_meta(a.get('value'))
+        if method == 'DELETE' and p0 == 'wiki-page' and len(parts) == 2:
+            return m.wiki_delete(parts[1])
+        if method == 'DELETE' and p0 == 'wiki-media':
+            return m.wiki_delete_media((query.get('p') or [''])[0])
         if method == 'DELETE' and p0 == 'record':
             m.delete(parts[1], parts[2])
             return {'ok': True}
