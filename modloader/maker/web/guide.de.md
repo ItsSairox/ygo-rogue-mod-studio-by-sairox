@@ -70,6 +70,10 @@ Ohne Launcher geht es auch per Doppelklick auf `Start-Mod-Maker.bat` im Studio-O
 - **Import .ydk...** liest Deck-Dateien aus EDOPro, YGOPro oder Dueling Nexus. Karten, die das Spiel nicht kennt,
   werden genannt und weggelassen; Extra-Deck-Monster im Main Deck werden verschoben.
 - **AI** wählt, wie der Computer das Deck spielt.
+- **Decks per era** gibt einem Duellanten einer früheren Ära neue Decks ab deiner Ära, zum Beispiel Zane mit Cyber
+  Dragon Infinity in ZEXAL. Wähle den Duellanten (aus dem Spiel, einer anderen Mod oder deiner eigenen), die Ära und
+  drei Stufen Decks. Sobald diese Ära in einem Run offen ist (in der Era Journey: sobald die Reise sie erreicht),
+  spielt der Duellant diese Decks.
 
 ## Relikte
 
@@ -110,6 +114,24 @@ Gut zu wissen:
 - Deine Karten bekommen eigene IDs (ab 201.000.000), sie kommen echten Karten also nie in die Quere.
 - Jedes Synchro- und Xyz-Monster aus dem Maker wird in unseren automatischen Tests in der echten Duell-Engine
   beschworen.
+
+### Eigenes Lua-Skript für eine Karte
+
+Für Effekte, die kein Baustein kann, stellst du **Effects** von *Blocks (no code)* auf **Own Lua script** um. Der ganze
+Effekt der Karte ist dann ein EDOPro-Kartenskript, das mit der Karte als `cards/scripts/c<id>.lua` gespeichert wird.
+
+- Hat die Karte schon Bausteine, werden sie zu dem Lua-Skript, das das Spiel daraus macht (es tut genau dasselbe). Das
+  kannst du dann ändern oder erweitern. Die Karte behält den Text, den die Bausteine geschrieben haben.
+- **Start from a real card's script…** kopiert das EDOPro-Skript einer Karte mit ähnlichem Effekt aus dem Spielordner:
+  der einfachste Anfang. **Example script** setzt ein kleines Beispiel ein, **Open a .lua file…** lädt eine Datei.
+- **Effect names** sind die Namen auf den Aktivieren-Knöpfen: `aux.Stringid(id,0)` im Skript ist der erste.
+- Das Spiel schreibt Kartentext nur für Bausteine: Den Text einer Lua-Karte schreibst du selbst (Reiter **Card**).
+- **Check the script** lädt das Skript in der Duell-Engine des Spiels (direkt in der Seite) und listet Fehler mit
+  Zeilennummer (ein Klick springt hin) und was die Karte aus Hand, Feld und Friedhof tun kann.
+- **Test duel…** spielt ein kurzes Duell mit der Karte da, wo du sie hinlegst (Hand, Feld, Friedhof, verbannt, Deck),
+  wahlweise mit weiteren Karten auf der Hand und Monstern oder gesetzten Karten beim Gegner. Du wählst deine Züge, den
+  Gegner spielt die CPU oder du. Skriptfehler erscheinen sofort. Karten aus Bausteinen haben dieselben zwei Tests.
+- Spieler müssen einer Mod mit Skripten vertrauen, bevor sie laufen (siehe unten bei Advanced).
 
 ## Shop, Belohnungen, Fortschritt und Aussehen
 
@@ -164,7 +186,7 @@ Das Spiel hat ein Wiki (Hauptmenü › Wiki). Es macht Seiten für deine Mod von
 Nur für Dinge, die kein Formular kann. **Advanced** zeigt die Dateien der Mod als Text:
 
 - JSON-Dateien der Mod (die Formulare schreiben sie; Fehler darin werden abgelehnt).
-- `cards/scripts/c<id>.lua`: ein selbst geschriebenes EDOPro-Skript für eine deiner Karten (lass ihre Effects leer).
+- `cards/scripts/c<id>.lua`: ein selbst geschriebenes EDOPro-Skript für eine deiner Karten (einfacher: **Own Lua script** an der Karte).
 - `code/lua/*.lua`: Duellregeln für jedes Duell. `code/python/*.py`: Eingriffe in Runs.
 
 Einer Mod mit Code müssen Spieler erst vertrauen (**Trust...** in der Mod-Liste des Spiels), bevor ihr Code läuft.
