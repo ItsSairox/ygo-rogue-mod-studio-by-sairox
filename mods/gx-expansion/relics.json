@@ -5,7 +5,7 @@
    "name": "Gemstone Gleam",
    "price": 90,
    "tag": "offense",
-   "art": "Crystal Beast Ruby Carbuncle",
+   "art": "gx_gemstone_gleam.png",
    "description": "\"Crystal Beast\" monsters you control gain 200 ATK for each \"Crystal Beast\" monster card face-up in your Spell & Trap Zone.",
    "studio_effects": [
     {
