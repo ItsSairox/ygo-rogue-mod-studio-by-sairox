@@ -30,7 +30,8 @@ const STYLE=`
 .studio-online-button{position:fixed;left:6px;bottom:6px;z-index:99990;font:12px system-ui,sans-serif;padding:3px 8px;border-radius:8px;border:1px solid #556;background:rgba(20,26,40,.8);color:#dde;cursor:pointer;opacity:.75}
 .studio-announce{position:fixed;top:12%;left:50%;transform:translateX(-50%);z-index:99995;max-width:min(560px,92vw);background:rgba(12,16,30,.92);color:#fff;border:2px solid #d9b44a;border-radius:12px;padding:12px 16px;text-align:center;font:17px/1.4 system-ui,sans-serif;box-shadow:0 6px 30px #000;transition:opacity .4s}
 .studio-announce img{display:block;max-width:100%;max-height:40vh;margin:0 auto 8px;border-radius:6px}
-.studio-announce.leaving{opacity:0}`;
+.studio-announce.leaving{opacity:0}
+.studio-maintenance{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:99991;max-width:min(620px,92vw);background:rgba(120,70,0,.92);color:#fff;border:1px solid #f0b44a;border-radius:10px;padding:5px 14px;font:14px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}`;
 function ensureStyle(){if(document.getElementById('studio-online-style'))return;document.head.append(el('style',{id:'studio-online-style',textContent:STYLE}))}
 function modal(build){ensureStyle();const box=el('div',{className:'studio-online-box',role:'dialog'}),layer=el('div',{className:'studio-online-layer'},box);document.body.append(layer);const close=()=>layer.remove();build(box,close);return close}
 
@@ -123,6 +124,19 @@ globalThis.studioHubMessage=data=>{
  try{const m=JSON.parse(data),a=m?.action;if((m?.hub==='admin'||m?.t==='admin')&&a?.kind==='announce')showAnnouncement(a)}catch{}
 };
 
+// ---------- maintenance (rooms server /studio/status; the admin panel switches it) ----------
+// While it is on, no new rooms open (the server refuses them with the same message) and a bar at the bottom says why.
+let maintenanceBar=null;
+export async function checkMaintenance(){
+ try{
+  const r=await nativeFetch(ROOMS+'/studio/status',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return null;
+  const m=(await r.json())?.maintenance||{};
+  if(m.on){ensureStyle();maintenanceBar??=document.body.appendChild(el('div',{className:'studio-maintenance',role:'status'}));maintenanceBar.textContent='🔧 '+String(m.message||'Server maintenance.').slice(0,200)}
+  else{maintenanceBar?.remove();maintenanceBar=null}
+  return !!m.on;
+ }catch{return null}
+}
+
 // ---------- duel log (replays server /v1/duel-logs) ----------
 export const consent=()=>store.get(KEYS.consent,null);  // 'yes', 'no' or null (not asked yet)
 export function askConsent(){
@@ -188,10 +202,11 @@ function otherDialogOpen(){
 function start(){
  if(!ROOMS||!globalThis.document?.body)return;
  ensureStyle();
+ checkMaintenance();setInterval(checkMaintenance,120000);
  document.body.append(el('button',{className:'studio-online-button',textContent:'Online',title:'Online settings (Mod Studio)',onclick:openSettings}));
  // The duel-log question waits until no other dialog of the game is open (e.g. "Start with mods?"), so two
  // dialogs never cover each other.
  if(consent()===null){let quiet=0;const wait=setInterval(()=>{if(consent()!==null){clearInterval(wait);return}quiet=otherDialogOpen()?0:quiet+1;if(quiet>=3){clearInterval(wait);askConsent()}},1000)}
 }
-globalThis.studioOnline={user,askName,showAnnouncement,consent,askConsent,sendDuelLog,openSettings,config:CONFIG};
+globalThis.studioOnline={checkMaintenance,user,askName,showAnnouncement,consent,askConsent,sendDuelLog,openSettings,config:CONFIG};
 if(globalThis.document){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}
