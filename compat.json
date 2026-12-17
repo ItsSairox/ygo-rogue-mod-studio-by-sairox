@@ -53,7 +53,7 @@
     "0.2.64": {
       "studio": "0.7.3",
       "asset": "YGO-Rogue-Mod-Studio-0.7.3.zip",
-      "sha256": "021bdc56faf0e40cb4684fc69bd330f17e28e4f7ded3e9cc405aaafce6b32af6",
+      "sha256": "5bc9b22a12eeb247d72b7c8987ab79cc99d14319ac84f4f5839399832ed490a6",
       "mods": [
         {
           "id": "core_by_sairox",
@@ -68,16 +68,16 @@
           "name": "GX Expansion",
           "version": "1.2.0",
           "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-          "sha256": "52c3041498d8d13fe053b69eac25b2f490865a65109cc1442a27d7c7266310c5",
-          "size": 51191291
+          "sha256": "029568dd7f8d866d27c122011b9bdb37d88cde7a1ad4aecea412773c08aa22f6",
+          "size": 51309788
         },
         {
           "id": "era_relics_by_sairox",
           "name": "Era Relics",
           "version": "1.1.0",
           "asset": "era_relics_by_sairox.ygomod",
-          "sha256": "92263408c2ba672a9a22b5e9dae281a5fef03563dccdd1a988a7b28acef59ae0",
-          "size": 81679
+          "sha256": "8ed35c22de5d455702514d38d2cb4a5e50ed8a531c87310e7006366a87043628",
+          "size": 206772
         },
         {
           "id": "era_mode_by_sairox",
