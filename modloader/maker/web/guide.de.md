@@ -162,7 +162,7 @@ Wenn deine Mod gespielt wird, lädt das Spiel die benötigten Mods zuerst und sa
 
 ## Wiki-Seiten
 
-Das Spiel hat ein Wiki (Hauptmenü › Wiki). Es macht Seiten für deine Mod von selbst: Duellanten mit ihrer Freischaltung, Booster mit Karten und Chancen, Relikte mit ihren Fusionen und den Booster-Finder. Unter **Wiki pages** fügst du eigene Seiten hinzu: eine Übersicht, eine Anleitung zu deinen Duellanten, alles, was Spieler wissen sollten.
+Das Spiel hat ein Wiki (F1, oder der Buch-Knopf auf dem Titelbild und auf jeder Seite). Es macht Seiten für deine Mod von selbst: Duellanten mit ihrer Freischaltung, Booster mit Karten und Chancen, Relikte mit ihren Fusionen und den Booster-Finder. Unter **Wiki pages** fügst du eigene Seiten hinzu: eine Übersicht, eine Anleitung zu deinen Duellanten, alles, was Spieler wissen sollten.
 
 - Geschrieben wird in Markdown: `## Überschrift`, `**fett**`, `*kursiv*`, Listen, `> Hinweis` und Tabellen.
 - **Picture or video…** lädt PNG, JPEG, WebP, GIF, WebM oder MP4 in die Mod (bis 40 MB je Datei), damit das Wiki offline funktioniert. Videos laufen stumm in Schleife, wie GIFs. WebM hält sie klein.

@@ -131,6 +131,12 @@ def main(argv=None):
             page.wait_for_selector('.studio-wiki-overlay .wiki-layout', timeout=120000)
             page.wait_for_selector('.studio-wiki-overlay .wiki-nav [data-wiki-go="mod"]', timeout=60000)
             page.screenshot(path=str(a.shots / '0-wiki.png'))
+            # A game window over the wiki (the "What's new" of a fresh profile) takes the first Esc, as it should.
+            for _ in range(5):
+                if not page.evaluate("!!document.querySelector('dialog[open]')"):
+                    break
+                page.keyboard.press('Escape')
+                page.wait_for_timeout(300)
             page.keyboard.press('Escape')
             page.wait_for_selector('.studio-wiki-overlay', state='detached', timeout=10000)
             assert page.evaluate("window.shadowTest.screen()") == 'title', 'Esc did not close the wiki back to the title screen'

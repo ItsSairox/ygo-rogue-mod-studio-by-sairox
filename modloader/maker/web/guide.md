@@ -151,7 +151,7 @@ tells you when an entry you use is in an installed mod you did not tick yet.
 
 ## Wiki pages
 
-The game has a wiki (main menu › Wiki). It makes pages for your mod by itself: duelists with their unlock, boosters with their cards and odds, relics with their fusions, and the booster finder. Under **Wiki pages** you add your own pages on top: an overview, a guide to your duelists, anything players should know.
+The game has a wiki (F1, or the book button on the title screen and on every page). It makes pages for your mod by itself: duelists with their unlock, boosters with their cards and odds, relics with their fusions, and the booster finder. Under **Wiki pages** you add your own pages on top: an overview, a guide to your duelists, anything players should know.
 
 - Write in Markdown: `## Heading`, `**bold**`, `*italic*`, lists, `> note` and tables.
 - **Picture or video…** uploads PNG, JPEG, WebP, GIF, WebM or MP4 files into the mod (up to 40 MB each), so the wiki works offline. Videos play muted in a loop, like GIFs. WebM keeps them small.
