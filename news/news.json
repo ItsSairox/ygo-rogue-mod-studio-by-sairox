@@ -33,7 +33,7 @@
      "h": "Mod Maker and fixes"
     },
     {
-     "p": "Cards can have their own Lua script, with a script check and a test duel in the game's engine. Foils depend only on the booster slot, and foil card names look right again. Synchro and Tuner cards are named so on translated pictures and in the card window, and the Extra Deck window says why a Synchro Summon is not possible yet. The standard mods the launcher installs no longer ask to be trusted."
+     "p": "Cards can have their own Lua script, with a script check and a test duel in the game's engine. Foils depend only on the booster slot, and foil card names look right again. Synchro and Tuner cards are named so on translated pictures and in the card window, and the Extra Deck window says why a Synchro Summon is not possible yet. The standard mods the launcher installs no longer ask to be trusted. The Era Gates, Time Traveler, Gemstone Gleam and Ojama Clan have their own relic pictures."
     }
    ]
   },
