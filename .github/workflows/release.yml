@@ -15,23 +15,48 @@ jobs:
   # Andi, 2026-12-16 ("spart mir auch tokens"): a release of a commit that this workflow already tested green (a manual
   # run or a tag push of the same commit) is not tested again; it is built and attached, with the tested run's patch
   # notes media. Any other commit goes through the full Windows test below.
+  # Andi, 2026-12-17 ("müssen wir ausgetauschte bilder wirklich testen?" - "ja passt"): a commit that changed only
+  # pictures since a commit tested green (tools/images_only.py) gets the quick picture check instead of the Windows test.
   tested:
     runs-on: ubuntu-latest
     outputs:
       run_id: ${{ steps.find.outputs.run_id }}
+      quick: ${{ steps.find.outputs.quick }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - id: find
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          id=$(gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?head_sha=${{ github.sha }}&status=success&per_page=20" \
-            --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.event == "workflow_dispatch" or .event == "push")][0].id // empty')
-          if [ -n "$id" ] && gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" --jq '.artifacts[] | select((.name == "news" or .name == "e2e-windows") and (.expired | not)) | .id' | grep -q .; then
+          tested_run() {   # a green dispatch or push run of commit $1 that ran the Windows test (it left its artifacts)
+            for id in $(gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?head_sha=$1&status=success&per_page=20" \
+              --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.event == "workflow_dispatch" or .event == "push") | .id'); do
+              if gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" --jq '.artifacts[] | select((.name == "news" or .name == "e2e-windows") and (.expired | not)) | .id' | grep -q .; then
+                echo "$id"; return
+              fi
+            done
+          }
+          id=$(tested_run ${{ github.sha }})
+          if [ -n "$id" ]; then
             echo "Commit ${{ github.sha }} was tested green in run $id; not testing again."
             echo "run_id=$id" >> "$GITHUB_OUTPUT"
-          else
-            echo "No green tested run of ${{ github.sha }}; the full Windows test runs."
+            exit 0
           fi
+          for sha in $(git rev-list --max-count=40 ${{ github.sha }}~1); do
+            id=$(tested_run $sha)
+            [ -z "$id" ] && continue
+            if python3 tools/images_only.py $sha ${{ github.sha }}; then
+              echo "Only pictures changed since $sha (tested in run $id): the quick picture check runs instead of the Windows test."
+              echo "run_id=$id" >> "$GITHUB_OUTPUT"
+              echo "quick=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "More than pictures changed since $sha (tested in run $id); the full Windows test runs."
+            fi
+            exit 0
+          done
+          echo "No green tested run of ${{ github.sha }}; the full Windows test runs."
   build:
     runs-on: windows-latest
     steps:
@@ -67,6 +92,27 @@ jobs:
         with:
           name: release
           path: dist/*
+      # Andi, 2026-12-17 ("kann ich die eigentlich auch irgendwie testen vor release?"): the same files as a folder the
+      # launcher can install from (YGO_STUDIO_SOURCE), so a build can be tried before it is released. Players never see it.
+      - name: Test build (install before the release)
+        shell: pwsh
+        run: |
+          $t = 'studio-test'
+          New-Item -ItemType Directory -Force $t | Out-Null
+          Copy-Item compat.json, dist/YGO-Rogue-Mod-Studio-*.zip, dist/mods/*.ygomod $t
+          @(
+            '@echo off',
+            'rem Testbuild: startet den Launcher im Spielordner mit diesem Ordner statt dem veroeffentlichten Stand.',
+            'rem Den Ordner studio-test in den Spielordner legen (neben YGO-Rogue-Launcher.exe) und diese Datei starten.',
+            'rem Zurueck zum normalen Stand: den Launcher wieder ganz normal starten.',
+            'set "YGO_STUDIO_SOURCE=%~dp0."',
+            'cd /d "%~dp0.."',
+            'start "" "%~dp0..\YGO-Rogue-Launcher.exe"'
+          ) | Set-Content -Encoding ascii (Join-Path $t 'Test-Starten.bat')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-build
+          path: studio-test
 
   # Andi, 2026-12-16: "das muss stabil laufen wenn ichs publiziere". Nothing is attached to a release unless the real
   # exe gets through a player's first start on Windows: only the exe, a folder with spaces and brackets, the game
@@ -202,11 +248,34 @@ jobs:
             setup-*.err
             campaign.json
             e2e-shots
+  quick-check:
+    needs: [build, tested]
+    if: needs.tested.outputs.quick == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: tested
+          run-id: ${{ needs.tested.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Pictures of the built mods
+        run: python tools/check_mod_images.py dist/mods/*.ygomod --known tested/mods/*.ygomod
   publish:
-    needs: [build, tested, e2e-windows]
+    needs: [build, tested, e2e-windows, quick-check]
     if: >-
       always() && startsWith(github.ref, 'refs/tags/') && needs.build.result == 'success' &&
-      (needs.e2e-windows.result == 'success' || (needs.e2e-windows.result == 'skipped' && needs.tested.outputs.run_id != ''))
+      (needs.e2e-windows.result == 'success' || (needs.e2e-windows.result == 'skipped' && needs.tested.outputs.run_id != '' &&
+       (needs.tested.outputs.quick != 'true' || needs.quick-check.result == 'success')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

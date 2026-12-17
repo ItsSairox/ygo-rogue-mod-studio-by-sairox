@@ -1,6 +1,43 @@
 {
  "releases": [
   {
+   "version": "0.7.3",
+   "date": "2026-12-17",
+   "title": "The Vagabund, era packs, decks per era and Lua in the Mod Maker",
+   "blocks": [
+    {
+     "h": "The Vagabund"
+    },
+    {
+     "p": "The Vagabund is now a duelist of their own on the duelist select. Pick the Vagabund and START RUN, then the Duel Monsters duelist the Vagabund follows: the Era Journey starts with that duelist's packs and cards and 1 of 3 relics."
+    },
+    {
+     "h": "Era change"
+    },
+    {
+     "p": "A new era now brings its Monster, Spell and Trap packs (GX: Slifer Red, Ra Yellow and Obelisk Blue). Each of the three new duelists brings one of them besides their starting cards and a character pack. Staying with your duelist gives their signature cards again, a character pack and all three era packs."
+    },
+    {
+     "h": "Decks per era"
+    },
+    {
+     "p": "Mods can give older duelists new decks for later eras, so they keep up with the new cards (for example Zane with Cyber Dragon Infinity in ZEXAL). The Mod Maker has a new page for it: Decks per era."
+    },
+    {
+     "h": "GX Expansion 1.2.0"
+    },
+    {
+     "p": "One character booster per duelist instead of duo boosters, so Zane, Syrus, Alexis, Atticus and the others are playable on their own. Jaden and Chazz are playable from the start and begin two unlock lines. Boosters got rarities by card strength, 19 more boosters and era staples. The duelist select has one heading per mod."
+    },
+    {
+     "h": "Mod Maker and fixes"
+    },
+    {
+     "p": "Cards can have their own Lua script, with a script check and a test duel in the game's engine. Foils depend only on the booster slot, and foil card names look right again. Synchro and Tuner cards are named so on translated pictures and in the card window, and the Extra Deck window says why a Synchro Summon is not possible yet. The standard mods the launcher installs no longer ask to be trusted. The Era Gates, Time Traveler, Gemstone Gleam and Ojama Clan have their own relic pictures."
+    }
+   ]
+  },
+  {
    "version": "0.7.2",
    "date": "2026-12-16",
    "title": "Ready for game version 0.2.64",
