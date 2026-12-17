@@ -3,7 +3,7 @@
   {
    "version": "0.7.3",
    "date": "2026-12-17",
-   "title": "The Vagabund, era packs, decks per era and Lua in the Mod Maker",
+   "title": "The Vagabund, a new main menu, decks per era and Lua in the Mod Maker",
    "blocks": [
     {
      "h": "The Vagabund"
@@ -21,7 +21,13 @@
      "h": "Decks per era"
     },
     {
-     "p": "Mods can give older duelists new decks for later eras, so they keep up with the new cards (for example Zane with Cyber Dragon Infinity in ZEXAL). The Mod Maker has a new page for it: Decks per era."
+     "p": "Mods can give older duelists new decks for later eras, so they keep up with the new cards (for example Zane with Cyber Dragon Nova in ZEXAL). The Mod Maker has a new page for it: Decks per era."
+    },
+    {
+     "h": "Main menu, wiki and launcher"
+    },
+    {
+     "p": "The main menu is tidier: Continue, New Run, Online and Free Duels are big cards, everything else is a row of tiles. The wiki opens everywhere with F1 or the book button, even in a duel, and Esc brings you back. The game opens in its own window instead of a browser tab. The launcher has profiles (a name and a game version, like the Minecraft launcher), all sharing one save, and a Discord button."
     },
     {
      "h": "GX Expansion 1.2.0"
