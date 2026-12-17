@@ -38,7 +38,9 @@ assert.match(html,/Sairox/);assert.match(html,/9 wins 👑/);assert.match(html,/
 assert.ok(!html.includes('<b>x</b>')&&html.includes('&lt;b&gt;x&lt;/b&gt;'),'names are shown as text');
 assert.match(S.panelMarkup(d,{tab:'tag'}),/A &amp; B/);
 assert.match(S.panelMarkup(d,{tab:'era'}),/No results yet today/);
-html=S.panelMarkup(d,{tab:'streaks'});assert.match(html,/5 days/);assert.match(html,/now 3/);assert.match(html,/Solo 3 \(best 5\)/);
+html=S.panelMarkup(d,{tab:'streaks',view:'alltime'});assert.match(html,/5 days/);assert.match(html,/now 3/);assert.match(html,/Solo 3 \(best 5\)/);
+html=S.panelMarkup({...d,ongoing:{solo:[{name:'Sairox',best:5,current:3}],tag:[]}},{tab:'streaks'});assert.match(html,/3 days/);assert.ok(!html.includes('5 days'),'ongoing shows the running streak');assert.match(html,/No streak yet/);
+assert.match(html,/won Daily/);
 assert.match(S.panelMarkup(null,{error:Error('x')}),/not reachable/);
 assert.match(S.panelMarkup({...d,status:{maintenance:{on:true,message:'Update'}}}),/maintenance – Update/);
 assert.match(S.panelMarkup(d,{now:Date.parse('2026-12-18T21:30:00Z')}),/new in 2h 30m/);

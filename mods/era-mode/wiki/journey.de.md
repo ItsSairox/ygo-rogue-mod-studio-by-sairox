@@ -42,7 +42,7 @@ Der normale Daily und der Ära-Daily haben jeweils ihren eigenen Start.
 
 **Tag-Daily**: Im Tag-Run wählen beide Plätze den Daily Run des Vagabunden. Jeder Platz bekommt seinen eigenen gewürfelten Start, und alle Teams bekommen an dem Tag dieselben zwei Starts.
 
-**Bestenlisten**: Mit den Online-Servern des Mod Studios stehen dein bester Daily, Ära-Daily und Tag-Daily des Tages (gewonnene Duelle) und deine längste Serie von Tagen am Stück im Panel rechts im Hauptmenü, mit deinem Usernamen. Den Usernamen wählst du einmal beim ersten Start; danach lässt er sich nicht mehr ändern. In den Online-Einstellungen (unten links) kannst du deinen Namen in den Listen verbergen.
+**Bestenlisten**: Mit den Online-Servern des Mod Studios stehen dein bester Daily, Ära-Daily und Tag-Daily des Tages (gewonnene Duelle) und deine Serien (Tage am Stück, an denen du einen Daily gewonnen hast; ein Tag ohne Sieg beendet sie), laufend und aller Zeiten, im Panel rechts im Hauptmenü, mit deinem Usernamen. Den Usernamen wählst du einmal beim ersten Start; danach lässt er sich nicht mehr ändern. In den Online-Einstellungen (unten links) kannst du deinen Namen in den Listen verbergen.
 
 ## Decks pro Ära
 

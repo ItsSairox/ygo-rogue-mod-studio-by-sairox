@@ -17,7 +17,7 @@ const STYLE=`
 .studio-stats-tabs{display:flex;gap:4px;padding:0 10px 6px}
 .studio-stats-tabs button{flex:1;min-height:0;padding:4px 0;font-size:12px;font-weight:600;border-radius:7px;border:1px solid #537e8b88;background:#122636;color:#d8e2e4;cursor:pointer}
 .studio-stats-tabs button.on{background:#1d3b47;border-color:#ffd66b;color:#ffd66b}
-.studio-stats-body{overflow:auto;padding:0 10px;flex:1 1 auto;min-height:60px}
+.studio-stats-view{padding:2px 0 6px}.studio-stats-body{overflow:auto;padding:0 10px;flex:1 1 auto;min-height:60px}
 .studio-stats ol{list-style:none;margin:0;padding:0}
 .studio-stats li{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;padding:4px 4px;border-bottom:1px solid #ffffff12}
 .studio-stats li b{color:#ffd66b;text-align:right}.studio-stats li.me{background:#ffd66b1f;border-radius:6px}
@@ -42,11 +42,11 @@ const STYLE=`
 @media(orientation:portrait),(max-height:520px){.studio-stats,.studio-stats-tab{display:none!important}}`;
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let data=null,error=null,tab='daily',loading=null,timer=null,observer=null,open=false;
+let data=null,error=null,tab='daily',view='ongoing',loading=null,timer=null,observer=null,open=false;
 const online=()=>globalThis.studioOnline;
 
 // Markup of the panel for a board answer (exported for the tests).
-export function panelMarkup(d,{tab='daily',error=null,now=Date.now()}={}){
+export function panelMarkup(d,{tab='daily',view='ongoing',error=null,now=Date.now()}={}){
  const me=d?.me,status=statusOf(d,error);
  const wins=r=>`${r.wins} ${r.wins===1?'win':'wins'}${r.done?' 👑':''}`;
  const row=(i,who,score,mine)=>`<li${mine?' class="me"':''}><b>${i+1}</b><span class="who" title="${esc(who)}">${esc(who)}</span><span class="score">${score}</span></li>`;
@@ -54,9 +54,13 @@ export function panelMarkup(d,{tab='daily',error=null,now=Date.now()}={}){
  let body;
  if(!d)body=`<p class="empty">${error?'The leaderboard cannot be loaded right now.':'Loading…'}</p>`;
  else if(tab==='streaks'){
-  const streak=(r,i,m)=>row(i,r.name,`${r.best} ${r.best===1?'day':'days'}${r.current&&r.current!==r.best?` <small>(now ${r.current})</small>`:''}`,m);
-  const mine=r=>me&&r.name===me.name;
-  body=`<p class="sub">Longest streak · Solo</p>${list(d.streaks?.solo,streak,mine).replace('Play the Vagabund\'s Daily Run!','')}<p class="sub">Longest streak · Tag</p>${list(d.streaks?.tag,streak,mine).replace('Play the Vagabund\'s Daily Run!','')}`;
+  // Streak = days in a row with a won Daily (Andi). Ongoing: still running, by its length now; All time: the longest ever.
+  const all=view==='alltime',src=all?d.streaks:d.ongoing||{};
+  const streak=(r,i,m)=>row(i,r.name,all?`${r.best} ${r.best===1?'day':'days'}${r.current?` <small>(now ${r.current})</small>`:''}`:`${r.current} ${r.current===1?'day':'days'}`,m);
+  const mine=r=>me&&r.name===me.name,none='<p class="empty">No streak yet.</p>';
+  const part=(title,rows)=>`<p class="sub">${title}</p>${rows?.length?`<ol>${rows.map((r,i)=>streak(r,i,mine(r))).join('')}</ol>`:none}`;
+  body=`<div class="studio-stats-tabs studio-stats-view">${[['ongoing','Ongoing'],['alltime','All time']].map(([k,l])=>`<button type="button" data-stats-view="${k}" class="${k===view?'on':''}" aria-pressed="${k===view}">${l}</button>`).join('')}</div>
+   <p class="empty" style="padding:0 4px 4px">Days in a row with a won Daily.</p>${part('Solo',src.solo)}${part('Tag',src.tag)}`;
  }else{
   const rows=d.boards?.[tab]||[];
   body=list(rows,(r,i,m)=>row(i,r.names.join(' & '),wins(r),m),r=>me&&r.names.includes(me.name));
@@ -89,12 +93,12 @@ function draw(){
  let panel=t.querySelector('.studio-stats'),button=t.querySelector('.studio-stats-tab');
  if(!panel){
   panel=Object.assign(document.createElement('aside'),{className:'studio-stats'});panel.setAttribute('aria-label','Daily leaderboard and server status');
-  panel.addEventListener('click',e=>{const b=e.target.closest('[data-stats-tab]');if(b){e.stopPropagation();tab=b.dataset.statsTab;draw()}});
+  panel.addEventListener('click',e=>{const b=e.target.closest('[data-stats-tab]'),w=e.target.closest('[data-stats-view]');if(b){e.stopPropagation();tab=b.dataset.statsTab;draw()}if(w){e.stopPropagation();view=w.dataset.statsView;draw()}});
   button=Object.assign(document.createElement('button'),{type:'button',className:'studio-stats-tab'});button.setAttribute('aria-label','Daily leaderboard and server status');
   button.addEventListener('click',e=>{e.stopPropagation();open=true;draw()});
   t.append(button,panel);
  }
- panel.innerHTML=panelMarkup(data,{tab,error});
+ panel.innerHTML=panelMarkup(data,{tab,view,error});
  const st=statusOf(data,error);button.className='studio-stats-tab '+st.kind;button.innerHTML='<i></i>Daily · Status';
 }
 export async function refresh(){
