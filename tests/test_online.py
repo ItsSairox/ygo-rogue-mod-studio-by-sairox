@@ -33,6 +33,12 @@ def check(ok, text):
 # ---------------------------------------------------------------- fake server
 class Fake(BaseHTTPRequestHandler):
     calls = []
+    maintenance = {'on': False}
+
+    def do_GET(self):
+        if self.path.split('?')[0] == '/studio/status':
+            return self.answer(200, {'maintenance': Fake.maintenance})
+        return self.answer(404, {'error': 'unknown'})
 
     def log_message(self, *a):
         pass
@@ -344,6 +350,14 @@ def browser_checks(game, python):
             check(ok, f'browser: duel log sent ({result}, {logs[-1]["meta"] if logs else None})')
             result = page.evaluate('async()=>studioOnline.sendDuelLog(' + engine.replace('[46986414]', '[180000001]') % '12' + ')')
             check(result == 'custom' and len([1 for p, _ in Fake.calls if p == '/v1/duel-logs']) == len(logs), f'browser: no duel log with custom cards ({result})')
+            # Maintenance from the admin panel: a bar at the bottom while it is on.
+            Fake.maintenance = {'on': True, 'message': 'Update läuft, gleich wieder da', 'since': 1}
+            on = page.evaluate('()=>studioOnline.checkMaintenance()')
+            bar = page.inner_text('.studio-maintenance') if on else ''
+            Fake.maintenance = {'on': False}
+            off = page.evaluate('()=>studioOnline.checkMaintenance()')
+            check(on is True and 'Update läuft, gleich wieder da' in bar and off is False and page.locator('.studio-maintenance').count() == 0,
+                  f'browser: maintenance bar shown and removed ({on}, {bar!r}, {off})')
             # No other host: the page policy blocks it.
             refused = page.evaluate('async()=>{try{await fetch("https://example.com/");return false}catch{return true}}')
             check(refused, 'browser: other hosts are blocked')
