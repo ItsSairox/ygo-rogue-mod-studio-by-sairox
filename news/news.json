@@ -1,6 +1,31 @@
 {
  "releases": [
   {
+   "version": "0.7.4",
+   "date": "2026-12-17",
+   "title": "Online is back, alpha versions in the launcher and fixes",
+   "blocks": [
+    {
+     "h": "Online"
+    },
+    {
+     "p": "Online rooms, replays and stats work again, on the Mod Studio's own servers. Nothing to set up: just start the game."
+    },
+    {
+     "h": "Launcher 1.5.0"
+    },
+    {
+     "p": "Tick \"Alpha versions\" in the launcher to try new versions before they are released for everyone. A banner above the patch notes shows news and greetings. For PCs where Windows Smart App Control blocks the launcher, there is now YGO-Rogue-Launcher.pyw, which starts the same launcher with Python."
+    },
+    {
+     "h": "Fixes"
+    },
+    {
+     "p": "The Vagabund's Daily Run and Random Run: the starting packs open face-up again. Foils sit exactly on the card again when opening packs, in the Deck and in the card window (the name lettering was shifted and Ultimate Rare art looked blurred). Pack openings show each card's foil from its slot."
+    }
+   ]
+  },
+  {
    "version": "0.7.3",
    "date": "2026-12-17",
    "title": "The Vagabund, a new main menu, decks per era and Lua in the Mod Maker",

@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## Mod Studio 0.7.4 (YGO-Rogue 0.2.64) and Launcher 1.5.0
 
+- Online is back (Andi, 2026-12-17: "jetzt wo die server stehen"): the Studio ships the addresses of its own servers for rooms, replays and stats (`modloader/online-servers.json`, ygoroguemodsbysairox.workers.dev), so online modes work without setup. An own `mods/.launcher/online.json` still wins, and `{"offline": true}` in it keeps the game offline. The release's other browser tests run offline (`YGO_STUDIO_SHIPPED_SERVERS=off`).
+- CI: the build fails when the Studio ZIP or the standard mods do not match compat.json (the check's failure was ignored before).
 - Fix: in the Vagabund's Daily Run and Random Run the starting packs stayed face-down when opened (Andi): the rolled packs had no foils, and the pack opening then called a function game 0.2.64 no longer has. Era Mode 0.4.1 gives the rolled packs their foils.
 - Fix: the pack opening shows each card with its foil per slot again (the glow and the R/SR badge followed the printed rarity since game 0.2.64), and a card without a stored foil falls back to the printed rarity instead of staying face-down.
 - Fix: foils sat a few pixels off the card in three places (Andi): in the pack opening the foil and its lettering sat left of the card (the picture is centred in a wider tile), on Deck cards the lettering sat 3px above the printed name (the foil lifted like a chosen card, the picture did not), and in the card window the foil had another shape than the picture, so the name and the Ultimate Rare's gold art copy were shifted and the art looked blurred. The foil now follows the picture's own box and shape.

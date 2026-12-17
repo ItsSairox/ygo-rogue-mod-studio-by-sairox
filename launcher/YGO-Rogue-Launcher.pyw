@@ -18,7 +18,8 @@ REPO = os.environ.get('YGO_STUDIO_REPO', 'ItsSairox/ygo-rogue-mod-studio-by-sair
 HERE = Path(__file__).resolve()
 CACHE = HERE.with_name('YGO-Rogue-Launcher-Dateien')
 FILES = ['launcher/ygo_launcher.py', 'launcher/game_update.py', 'launcher/card_images.py', 'launcher/news.py',
-         'launcher/profiles.py', 'launcher/standard_mods.py', 'launcher/versions.py', 'launcher/icon.ico',
+         'launcher/profiles.py', 'launcher/standard_mods.py', 'launcher/versions.py', 'launcher/channel.py', 'launcher/messages.py',
+         'launcher/icon.ico',
          'modloader/update_studio.py']
 UA = {'User-Agent': 'YGO-Rogue-Launcher'}
 MIN_PYTHON = (3, 11)
