@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Era Relics: the Era Gates show their own pictures (a portal with the era's logo) instead of the Dimensional Fissure card art.
 - GX Expansion 1.2.0: the relic Gemstone Gleam shows its own picture (Crystal Beast Sapphire Pegasus) instead of the Ruby Carbuncle card art.
 - Era Relics: the relic Time Traveler shows its own picture (a time machine car) instead of the Time Wizard card art.
 - Era Mode 0.3.0: the Vagabund is a duelist of their own on the duelist select (as planned on Dec 15). Pick the Vagabund and START RUN: a window lists the Duel Monsters duelists (locked ones greyed out, special ones left out), the Vagabund follows the one you pick, takes their packs and cards and picks 1 of 3 relics. The Era Journey button in the New run window is gone; other duelists start normal, Easy or other mods' runs.
