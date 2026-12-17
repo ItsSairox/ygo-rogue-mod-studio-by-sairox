@@ -8,7 +8,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 `subprocess.run([sys.executable, ...])` calls therefore keep working inside the exe.
 """
 from pathlib import Path
-import os, queue, runpy, subprocess, sys, threading, time
+import os, queue, re, runpy, subprocess, sys, threading, time
 
 LAUNCHER_VERSION = '1.5.0'
 FROZEN = getattr(sys, 'frozen', False)
@@ -267,6 +267,7 @@ def install_extras(root, up, compat, game, out=print, progress=None):
 
 
 # ---- GUI -------------------------------------------------------------------------------------------------------------
+BANNER_HEIGHT = 130
 BG, PANEL, CARD, TEXT, MUTED, GOLD, ACCENT = '#14161c', '#1b1e27', '#222634', '#e8e2d0', '#9aa0b4', '#f0c96b', '#c0392b'
 
 
@@ -376,12 +377,17 @@ class LauncherApp:
         right = tk.Frame(self.win, bg=BG)
         right.grid(row=0, column=1, sticky='nsew')
         right.columnconfigure(0, weight=1)
-        right.rowconfigure(1, weight=1)
+        right.rowconfigure(2, weight=1)
+        # The banner (messages.py): shown only while a message of today exists.
+        self.banner = tk.Canvas(right, height=BANNER_HEIGHT, bg=BG, highlightthickness=0, borderwidth=0, cursor='arrow')
+        self.banner_items, self.banner_i, self.banner_job = [], 0, None
+        self.banner.bind('<Configure>', lambda e: self.draw_banner())
+        self.banner.bind('<Button-1>', self.banner_click)
         self.right_title = tk.StringVar(value='Patch notes')
-        tk.Label(right, textvariable=self.right_title, bg=BG, fg=TEXT, font=('Segoe UI', 14, 'bold')).grid(row=0, column=0, padx=22, pady=(20, 8), sticky='w')
+        tk.Label(right, textvariable=self.right_title, bg=BG, fg=TEXT, font=('Segoe UI', 14, 'bold')).grid(row=1, column=0, padx=22, pady=(20, 8), sticky='w')
         self.notes = self._text(right, font=('Segoe UI', 10))
         self.text = self._text(right, font=('Consolas', 9))     # the log
-        self.notes.master.grid(row=1, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
+        self.notes.master.grid(row=2, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
         n = self.notes
         n.tag_configure('h1', font=('Segoe UI', 15, 'bold'), foreground=GOLD, spacing1=14, spacing3=2)
         n.tag_configure('date', font=('Segoe UI', 9), foreground=MUTED, spacing3=8)
@@ -453,6 +459,90 @@ class LauncherApp:
                 if isinstance(b, dict) and b.get('media'):
                     media[(r['version'], b['media'])] = news.media(self.root_dir, repo, source, self._get, r['version'], b['media'])
         self.events.put(('news', (releases, media)))
+        try:
+            import messages
+            items = [(m, messages.picture(self.root_dir, repo, source, self._get, m.get('image')) if m.get('image') else None)
+                     for m in messages.load(self.root_dir, repo, source, self._get, out=self.log)]
+        except Exception as e:
+            self.log(f'Messages: {e}')
+            items = []
+        self.events.put(('banner', items))
+
+    # ---- banner (Andi, 2026-12-17: news and greetings "so n banner") ----
+    def show_banner(self, items):
+        self.banner_items, self.banner_i = list(items), 0
+        if self.banner_job:
+            self.win.after_cancel(self.banner_job)
+            self.banner_job = None
+        if not items:
+            self.banner.grid_remove()
+            return
+        self.banner.grid(row=0, column=0, sticky='ew', padx=(22, 16), pady=(18, 0))
+        self.draw_banner()
+        if len(items) > 1:
+            self.banner_job = self.win.after(8000, self.next_banner)
+
+    def next_banner(self):
+        self.banner_i = (self.banner_i + 1) % len(self.banner_items)
+        self.draw_banner()
+        self.banner_job = self.win.after(8000, self.next_banner)
+
+    def banner_picture(self, message, path, width, height):
+        """The banner's background: the message's picture cut to the banner, else a gradient of its colour."""
+        from PIL import Image, ImageDraw, ImageOps
+        if path:
+            try:
+                im = ImageOps.fit(Image.open(path).convert('RGB'), (width, height), Image.Resampling.LANCZOS)
+                shade = Image.new('L', (width, 1))
+                shade.putdata([int(150 * max(0.0, 1 - x / (width * 0.75))) for x in range(width)])
+                return Image.composite(Image.new('RGB', (width, height), (10, 10, 14)), im, shade.resize((width, height)))
+            except Exception:
+                pass
+        color = str(message.get('color') or '')
+        rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)) if re.fullmatch(r'#[0-9a-fA-F]{6}', color) else (120, 30, 28)
+        dark = tuple(c // 3 for c in rgb)
+        im = Image.new('RGB', (width, height))
+        draw = ImageDraw.Draw(im)
+        for x in range(width):
+            t = x / max(1, width - 1)
+            draw.line([(x, 0), (x, height)], fill=tuple(int(a + (b - a) * t) for a, b in zip(rgb, dark)))
+        draw.line([(0, height - 3), (width, height - 3)], fill=(240, 201, 107), width=3)
+        return im
+
+    def draw_banner(self):
+        c = self.banner
+        c.delete('all')
+        if not self.banner_items:
+            return
+        width, height = max(200, c.winfo_width()), BANNER_HEIGHT
+        message, path = self.banner_items[self.banner_i % len(self.banner_items)]
+        try:
+            from PIL import ImageTk
+            photo = ImageTk.PhotoImage(self.banner_picture(message, path, width, height))
+            self.banner_photo = photo
+            c.create_image(0, 0, image=photo, anchor='nw')
+        except Exception:
+            c.create_rectangle(0, 0, width, height, fill=ACCENT, width=0)
+        x = 24
+        title, text = message.get('title') or '', message.get('text') or ''
+        for dx, fill in ((2, '#000000'), (0, GOLD)):
+            c.create_text(x + dx, 22 + dx, text=title, anchor='nw', fill=fill, font=('Segoe UI', 18, 'bold'))
+        for dx, fill in ((1, '#000000'), (0, '#ffffff')):
+            c.create_text(x + dx, 62 + dx, text=text, anchor='nw', fill=fill, font=('Segoe UI', 10), width=width - 2 * x)
+        if len(self.banner_items) > 1:   # dots: which message of how many
+            for i in range(len(self.banner_items)):
+                cx = width - 20 - 14 * (len(self.banner_items) - 1 - i)
+                c.create_oval(cx - 4, height - 16, cx + 4, height - 8, width=0,
+                              fill=GOLD if i == self.banner_i % len(self.banner_items) else '#5b6070')
+        c.configure(cursor='hand2' if message.get('link') else 'arrow')
+
+    def banner_click(self, _event=None):
+        if not self.banner_items:
+            return
+        link = str(self.banner_items[self.banner_i % len(self.banner_items)][0].get('link') or '')
+        if link.startswith('https://'):
+            import webbrowser
+            webbrowser.open(link)
 
     def _note(self, text, tag):
         self.notes['state'] = 'normal'
@@ -528,7 +618,7 @@ class LauncherApp:
             self.buttons['log']['text'] = 'Show log'
         else:
             self.notes.master.grid_remove()
-            self.text.master.grid(row=1, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
+            self.text.master.grid(row=2, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
             self.right_title.set('Log')
             self.buttons['log']['text'] = 'Patch notes'
 
@@ -599,6 +689,8 @@ class LauncherApp:
                 self.step.set(f'{round(fraction * 100)}%' + (f'  {text}' if text else ''))
             elif kind == 'news':
                 self.show_news(*value)
+            elif kind == 'banner':
+                self.show_banner(value)
             elif kind == 'versions':
                 self.compat, self.newest, self.games = value
                 self.show_profiles()

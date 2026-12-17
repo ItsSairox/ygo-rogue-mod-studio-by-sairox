@@ -281,5 +281,31 @@ class AlphaChannel(unittest.TestCase):
         self.assertIn('Mod Studio is up to date.', lines)
 
 
+class Banner(unittest.TestCase):
+    """Andi, 2026-12-17: news and greetings as a banner, news/messages.json, no release needed."""
+    def test_active_by_date(self):
+        import datetime, messages
+        data = {'messages': [{'id': 'a', 'title': 'Always'},
+                             {'id': 'x', 'title': 'Xmas', 'from': '2026-12-20', 'until': '2026-12-27'},
+                             {'id': 'bad', 'title': 'Bad date', 'until': 'soon'},
+                             {'id': 'empty'}, 'junk']}
+        ids = lambda d: [m['id'] for m in messages.active(data, datetime.date(*d))]
+        self.assertEqual(ids((2026, 12, 19)), ['a'])
+        self.assertEqual(ids((2026, 12, 20)), ['a', 'x'])
+        self.assertEqual(ids((2026, 12, 27)), ['a', 'x'])
+        self.assertEqual(ids((2026, 12, 28)), ['a'])
+
+    def test_repo_file_and_cache(self):
+        import datetime, messages
+        repo_file = json.loads((Path(__file__).resolve().parents[1] / 'news/messages.json').read_text(encoding='utf8'))
+        self.assertIsInstance(repo_file['messages'], list)
+        tmp = Path(tempfile.mkdtemp())
+        got = messages.load(tmp, 'o/r', None, lambda u, l: json.dumps(repo_file).encode(), today=datetime.date(2026, 12, 24))
+        def offline(u, l):
+            raise OSError('offline')
+        self.assertEqual(messages.load(tmp, 'o/r', None, offline, today=datetime.date(2026, 12, 24)), got)
+        self.assertIsNone(messages.picture(tmp, 'o/r', None, offline, '../evil.png'))
+
+
 if __name__ == '__main__':
     unittest.main()
