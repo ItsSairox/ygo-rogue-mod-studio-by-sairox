@@ -87,7 +87,9 @@ jobs:
         shell: pwsh
         run: |
           python -c "import hashlib,json,glob; z=glob.glob('dist/YGO-Rogue-Mod-Studio-*.zip')[0]; h=hashlib.sha256(open(z,'rb').read()).hexdigest(); s=json.load(open('compat.json'))['games']['0.2.64']['sha256']; assert h==s, (h,s); print('compat.json matches', h)"
+          if ($LASTEXITCODE) { exit 1 }
           python -c "import json; built=json.load(open('dist/mods/mods.json')); listed=json.load(open('compat.json'))['games']['0.2.64']['mods']; assert built==listed, (built,listed); print('standard mods match compat.json:', [m['asset'] for m in built])"
+          if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v4
         with:
           name: release
