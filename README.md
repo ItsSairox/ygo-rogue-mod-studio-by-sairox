@@ -44,6 +44,8 @@ Since 0.2.62 the game itself accepts mods up to 2 GB, but only 64 MB through the
 2. `python tools/build_release.py --game <game version>` builds `dist/YGO-Rogue-Mod-Studio-<version>.zip` and updates `compat.json`.
 3. Create the GitHub release `v<version>`, upload the ZIP, commit and push `compat.json`.
 
+**Alpha releases.** Tick "Set as a pre-release" when you publish a release on GitHub. The release workflow attaches its own `compat.json` (with the launcher exe of that release) and `news.json`, so only players who switched on **Alpha versions** in the launcher get it; everyone else stays on the newest full release. Once the alpha is tested, edit the release and untick "Pre-release": from the next start every launcher installs it. Launchers before 1.5.0 and `Update-Mod-Studio.bat` without a release `compat.json` still read `compat.json` on `main`, so the release that brings Launcher 1.5.0 must be a full one.
+
 Tests: `python -B modloader/tests.py` and the other `modloader/test_*.py` from the game root.
 
 ## Legal

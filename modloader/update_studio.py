@@ -161,16 +161,32 @@ def install(root, z, files, old_files):
     return removed
 
 
-def run(root=ROOT, repo=DEFAULT_REPO, source=None, check=False, force=False, out=print):
+def fetch_compat(repo=DEFAULT_REPO, source=None):
+    """compat.json: from a local source, else the newest full (not pre-release) GitHub release's own compat.json, else
+    the one on the main branch (releases before Launcher 1.5.0 carry none). Alpha releases reach only the launcher's
+    "Alpha versions" switch (launcher/channel.py)."""
+    compat_url, _ = source_urls(repo, source)
+    urls = [compat_url] if source else [f'https://github.com/{repo}/releases/latest/download/compat.json', compat_url]
+    for i, url in enumerate(urls):
+        try:
+            return json.loads(_get(url, 1024 * 1024))
+        except ValueError:
+            if i == len(urls) - 1:
+                raise UpdateError('compat.json is not valid JSON.') from None
+        except UpdateError:
+            if i == len(urls) - 1:
+                raise
+
+
+def run(root=ROOT, repo=DEFAULT_REPO, source=None, check=False, force=False, out=print, compat=None):
+    """compat: the compat.json the launcher already read for the player's release channel; None reads it here."""
     game = game_version(root)
     have = installed_studio(root)
-    compat_url, asset_url = source_urls(repo, source)
+    _, asset_url = source_urls(repo, source)
     out(f'Game version:        {game}')
     out(f'Installed Studio:    {have or "not installed"}')
-    try:
-        compat = json.loads(_get(compat_url, 1024 * 1024))
-    except ValueError:
-        raise UpdateError('compat.json is not valid JSON.') from None
+    if compat is None:
+        compat = fetch_compat(repo, source)
     entry = pick_release(compat, game)
     out(f'Matching Studio:     {entry["studio"]}')
     if have == entry['studio'] and not force:

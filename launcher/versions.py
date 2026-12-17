@@ -63,7 +63,9 @@ def ensure(main_root, version, compat, gu, up, extras, out=print, progress=None)
     step(0.7, 'Mod Studio')
     ready = gu.studio_supports(target, version)
     try:
-        up.run(target, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), out=out)
+        import inspect   # the launcher's compat.json (its release channel), when the updater takes it
+        kw = {'compat': compat} if compat and 'compat' in inspect.signature(up.run).parameters else {}
+        up.run(target, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), out=out, **kw)
     except Exception as e:
         if not ready:
             raise

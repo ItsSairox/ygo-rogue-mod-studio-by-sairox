@@ -90,6 +90,11 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           python -c "import json; built=json.load(open('dist/mods/mods.json')); listed=json.load(open('compat.json'))['games']['0.2.64']['mods']; assert built==listed, (built,listed); print('standard mods match compat.json:', [m['asset'] for m in built])"
           if ($LASTEXITCODE) { exit 1 }
+      # Andi, 2026-12-17: alpha releases. Every release carries its own compat.json (with this exe as the launcher
+      # update) and news.json; the launcher reads the newest full release's, or with "Alpha versions" on the newest
+      # release's, pre-releases included (launcher/channel.py). Untick "Pre-release" on GitHub to make an alpha full.
+      - name: Release channel files
+        run: python tools/release_channel.py --tag "${{ github.event.release.tag_name || github.ref_name }}" --exe dist/YGO-Rogue-Launcher.exe --out dist/channel
       - uses: actions/upload-artifact@v4
         with:
           name: release
@@ -304,6 +309,8 @@ jobs:
           files: |
             dist/YGO-Rogue-Launcher.exe
             dist/YGO-Rogue-Mod-Studio-*.zip
+            dist/channel/compat.json
+            dist/channel/news.json
             dist/mods/*.ygomod
             dist/news/*.png
             dist/news/*.gif
