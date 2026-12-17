@@ -53,7 +53,7 @@
     "0.2.64": {
       "studio": "0.7.3",
       "asset": "YGO-Rogue-Mod-Studio-0.7.3.zip",
-      "sha256": "a503205022130d77c4a5f7057982f5b39bd08f504c60f6f1fc05f6b7c42ca8bc",
+      "sha256": "ce86cb80146b7ff5dd3009712483d91be1f6bdcba347d9b03953f968329c9f95",
       "mods": [
         {
           "id": "core_by_sairox",
@@ -76,8 +76,8 @@
           "name": "Era Relics",
           "version": "1.1.0",
           "asset": "era_relics_by_sairox.ygomod",
-          "sha256": "8ed35c22de5d455702514d38d2cb4a5e50ed8a531c87310e7006366a87043628",
-          "size": 206772
+          "sha256": "d18d7a58dd5584ea845a2762acd3e49929aff16a03f4ece74513f184758ff2b5",
+          "size": 917933
         },
         {
           "id": "era_mode_by_sairox",
