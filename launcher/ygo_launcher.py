@@ -60,6 +60,7 @@ def interpreter_mode(argv):
 
 
 CONFIG = APP.with_name('YGO-Rogue-Launcher.json')
+DISCORD_URL = 'https://discord.gg/QD36Q3VG7F'   # the game's own Discord button (android/web/mobile.js renderTitle)
 DEFAULT_INSTALL = APP.parent / 'YGO-Rogue-Duelist'
 
 
@@ -330,7 +331,8 @@ class LauncherApp:
         small = tk.Frame(left, bg=PANEL)
         small.grid(row=8, column=0, padx=16, pady=12, sticky='ew')
         for i, (key, text, cmd) in enumerate([('maker', 'Mod Maker', self.maker), ('studio', 'Old editor', self.studio), ('mods', 'Mods folder', self.open_mods),
-                                              ('update', 'Check updates', self.check_updates), ('log', 'Show log', self.toggle_log)]):
+                                              ('update', 'Check updates', self.check_updates), ('log', 'Show log', self.toggle_log),
+                                              ('discord', 'Discord', self.discord)]):
             small.columnconfigure(i % 2, weight=1, uniform='s')
             b = ttk.Button(small, text=text, command=cmd)
             b.grid(row=i // 2, column=i % 2, sticky='ew', padx=4, pady=4)
@@ -956,6 +958,11 @@ class LauncherApp:
             self.maker_url, self.maker_root = None, root
             self.maker_proc = self.spawn('maker/server.py', root=root)
         self.background(work)
+
+    def discord(self):
+        """The game's Discord, the same invite as the game's own Discord button on the title screen (Andi, 2026-12-17)."""
+        import webbrowser
+        webbrowser.open(DISCORD_URL)
 
     def open_mods(self):
         root, _ = self.profile_root(install=False)
