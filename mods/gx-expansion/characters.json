@@ -72,43 +72,6 @@
    ]
   },
   {
-   "name": "Alexis Rhodes",
-   "key": "gx_expansion_by_sairox_ed95_opp_ff33621d",
-   "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ff33621d.png",
-   "playable": false,
-   "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_8494db1446e1",
-   "opponent": {
-    "decks": [
-     "gx_expansion_by_sairox_ed95_2c8b2f06245e",
-     "gx_expansion_by_sairox_ed95_0d3f355bbd35",
-     "gx_expansion_by_sairox_ed95_996989adb6e0"
-    ],
-    "deck_alternatives": [
-     [
-      "gx_expansion_by_sairox_ed95_2c8b2f06245e"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_0d3f355bbd35",
-      "gx_expansion_by_sairox_ed95_51d224d09399",
-      "gx_expansion_by_sairox_ed95_fbed04d08110",
-      "gx_expansion_by_sairox_ed95_ff6d1fbf0aa2",
-      "gx_expansion_by_sairox_ed95_45c4b2f9dce9"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_996989adb6e0"
-     ]
-    ]
-   },
-   "loadouts": [],
-   "studio_tiers": [
-    1,
-    2,
-    3
-   ]
-  },
-  {
    "name": "Alvaro",
    "key": "gx_expansion_by_sairox_ed95_opp_132a22f5",
    "era": 1,
@@ -213,53 +176,13 @@
    ]
   },
   {
-   "name": "Aster Phoenix",
-   "key": "gx_expansion_by_sairox_ed95_opp_28e36e69",
-   "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_28e36e69.png",
-   "playable": false,
-   "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_163856455348",
-   "opponent": {
-    "decks": [
-     "gx_expansion_by_sairox_ed95_6123f3a28ef6",
-     "gx_expansion_by_sairox_ed95_6123f3a28ef6",
-     "gx_expansion_by_sairox_ed95_6123f3a28ef6"
-    ],
-    "deck_alternatives": [
-     [
-      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
-      "gx_expansion_by_sairox_ed95_a283c73b327d",
-      "gx_expansion_by_sairox_ed95_eabba976fd95",
-      "gx_expansion_by_sairox_ed95_4290b4841795"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
-      "gx_expansion_by_sairox_ed95_a283c73b327d",
-      "gx_expansion_by_sairox_ed95_eabba976fd95",
-      "gx_expansion_by_sairox_ed95_4290b4841795"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
-      "gx_expansion_by_sairox_ed95_a283c73b327d",
-      "gx_expansion_by_sairox_ed95_eabba976fd95",
-      "gx_expansion_by_sairox_ed95_4290b4841795"
-     ]
-    ]
-   },
-   "loadouts": [],
-   "studio_tiers": [
-    1
-   ]
-  },
-  {
    "name": "Atticus Rhodes",
    "key": "gx_expansion_by_sairox_ed95_opp_d85fc651",
    "era": 1,
    "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d85fc651.png",
-   "playable": false,
+   "playable": true,
    "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
+   "pack": "gx_expansion_by_sairox_ed95_bf3c4f54e4a8",
    "opponent": {
     "decks": [
      "gx_expansion_by_sairox_ed95_e67e25c01528",
@@ -286,7 +209,26 @@
    "studio_tiers": [
     1,
     2
-   ]
+   ],
+   "cards": [
+    "Red-Eyes Black Dragon",
+    "Red-Eyes Darkness Dragon",
+    "Red-Eyes Black Metal Dragon",
+    "Inferno Fire Blast"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_bf3c4f54e4a8",
+    "gx_expansion_by_sairox_ed95_bf3c4f54e4a8",
+    "gx_expansion_by_sairox_ed95_893243ddd380",
+    "gx_expansion_by_sairox_ed95_ffdc70416dcc"
+   ],
+   "starting_relic": "dragon_blood_fusion",
+   "loadout_name": "Red-Eyes",
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_5c15506a08f9",
+    "target": 1,
+    "description": "Win a run with Chazz Princeton"
+   }
   },
   {
    "name": "Bawnji",
@@ -463,40 +405,6 @@
    },
    "loadouts": [],
    "studio_tiers": [
-    2,
-    3
-   ]
-  },
-  {
-   "name": "Camula",
-   "key": "gx_expansion_by_sairox_ed95_opp_8f9fbd24",
-   "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_8f9fbd24.png",
-   "playable": false,
-   "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_88e96c49d18f",
-   "opponent": {
-    "decks": [
-     "gx_expansion_by_sairox_ed95_ce3907deb44b",
-     "gx_expansion_by_sairox_ed95_1c27cd9dc6b4",
-     "gx_expansion_by_sairox_ed95_e4ebc905630d"
-    ],
-    "deck_alternatives": [
-     [
-      "gx_expansion_by_sairox_ed95_ce3907deb44b"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_1c27cd9dc6b4",
-      "gx_expansion_by_sairox_ed95_22b58f32343d"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_e4ebc905630d"
-     ]
-    ]
-   },
-   "loadouts": [],
-   "studio_tiers": [
-    1,
     2,
     3
    ]
@@ -1635,42 +1543,6 @@
    },
    "loadouts": [],
    "studio_tiers": [
-    3
-   ]
-  },
-  {
-   "name": "Jim Crocodile Cook",
-   "key": "gx_expansion_by_sairox_ed95_opp_d1812e29",
-   "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d1812e29.png",
-   "playable": false,
-   "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_66ac12a58bb2",
-   "opponent": {
-    "decks": [
-     "gx_expansion_by_sairox_ed95_8c2a5eb90223",
-     "gx_expansion_by_sairox_ed95_8c2a5eb90223",
-     "gx_expansion_by_sairox_ed95_3ed0bf83fb1a"
-    ],
-    "deck_alternatives": [
-     [
-      "gx_expansion_by_sairox_ed95_8c2a5eb90223",
-      "gx_expansion_by_sairox_ed95_a75dc2eb0a84"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_8c2a5eb90223",
-      "gx_expansion_by_sairox_ed95_a75dc2eb0a84"
-     ],
-     [
-      "gx_expansion_by_sairox_ed95_3ed0bf83fb1a",
-      "gx_expansion_by_sairox_ed95_b2de9b32ab96",
-      "gx_expansion_by_sairox_ed95_40e8f07f49df"
-     ]
-    ]
-   },
-   "loadouts": [],
-   "studio_tiers": [
-    2,
     3
    ]
   },
@@ -2960,9 +2832,9 @@
    "key": "gx_expansion_by_sairox_ed95_opp_28e4ccef",
    "era": 1,
    "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_28e4ccef.png",
-   "playable": false,
+   "playable": true,
    "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_163856455348",
+   "pack": "gx_expansion_by_sairox_ed95_21cc916ac8bf",
    "opponent": {
     "decks": [
      "gx_expansion_by_sairox_ed95_b3fffd046711",
@@ -2988,7 +2860,26 @@
    "studio_tiers": [
     1,
     2
-   ]
+   ],
+   "cards": [
+    "Arcana Force 0 - The Fool",
+    "Arcana Force I - The Magician",
+    "Arcana Force XXI - The World",
+    "Light Barrier"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_21cc916ac8bf",
+    "gx_expansion_by_sairox_ed95_21cc916ac8bf",
+    "gx_expansion_by_sairox_ed95_2fc8248279fd",
+    "gx_expansion_by_sairox_ed95_2a84c43885c0"
+   ],
+   "starting_relic": "weighted_coins",
+   "loadout_name": "Arcana Force",
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_e7039089",
+    "target": 1,
+    "description": "Win a run with Aster Phoenix"
+   }
   },
   {
    "name": "Senjome",
@@ -3278,9 +3169,9 @@
    "key": "gx_expansion_by_sairox_ed95_opp_f6fcf424",
    "era": 1,
    "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_f6fcf424.png",
-   "playable": false,
+   "playable": true,
    "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_3afed816b067",
+   "pack": "gx_expansion_by_sairox_ed95_c36f8e109d0a",
    "opponent": {
     "decks": [
      "gx_expansion_by_sairox_ed95_24e2c063f3fa",
@@ -3318,7 +3209,26 @@
    "studio_tiers": [
     1,
     2
-   ]
+   ],
+   "cards": [
+    "Steamroid",
+    "Drillroid",
+    "Gyroid",
+    "Power Bond"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_c36f8e109d0a",
+    "gx_expansion_by_sairox_ed95_c36f8e109d0a",
+    "gx_expansion_by_sairox_ed95_91ae3c575203",
+    "gx_expansion_by_sairox_ed95_9c5dcadda062"
+   ],
+   "starting_relic": "machine_duplication",
+   "loadout_name": "Vehicroid",
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_6173dad0f3b3",
+    "target": 1,
+    "description": "Win a run with Jaden Yuki"
+   }
   },
   {
    "name": "Syun",
@@ -3497,9 +3407,9 @@
    "key": "gx_expansion_by_sairox_ed95_opp_0ce8e5da",
    "era": 1,
    "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_0ce8e5da.png",
-   "playable": false,
+   "playable": true,
    "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_88e96c49d18f",
+   "pack": "gx_expansion_by_sairox_ed95_4762a0a07ed5",
    "opponent": {
     "decks": [
      "gx_expansion_by_sairox_ed95_0ddc64d19f9a",
@@ -3527,7 +3437,26 @@
    "studio_tiers": [
     2,
     3
-   ]
+   ],
+   "cards": [
+    "Infernalqueen Archfiend",
+    "Desrook Archfiend",
+    "Pandemonium",
+    "Terrorking Archfiend"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_4762a0a07ed5",
+    "gx_expansion_by_sairox_ed95_4762a0a07ed5",
+    "gx_expansion_by_sairox_ed95_ffdc70416dcc",
+    "gx_expansion_by_sairox_ed95_aaef7fcd3c26"
+   ],
+   "starting_relic": "demonic_pact",
+   "loadout_name": "Archfiend Dice",
+   "unlock": {
+    "metric": "tribute_roster",
+    "target": 1,
+    "description": "Win a duel with 6 or 7 Level 5+ monsters in your Main Deck"
+   }
   },
   {
    "name": "Trueman",
@@ -3644,9 +3573,9 @@
    "key": "gx_expansion_by_sairox_ed95_opp_18ae710d",
    "era": 1,
    "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_18ae710d.png",
-   "playable": false,
+   "playable": true,
    "boss_allowed": true,
-   "pack": "gx_expansion_by_sairox_ed95_eb736bb4d850",
+   "pack": "gx_expansion_by_sairox_ed95_ab904d2e4114",
    "opponent": {
     "decks": [
      "gx_expansion_by_sairox_ed95_8ad43168cec4",
@@ -3671,7 +3600,26 @@
    "studio_tiers": [
     1,
     2
-   ]
+   ],
+   "cards": [
+    "Dark Driceratops",
+    "Ultimate Tyranno",
+    "Big Evolution Pill",
+    "Miracle Jurassic Egg"
+   ],
+   "starting_packs": [
+    "gx_expansion_by_sairox_ed95_ab904d2e4114",
+    "gx_expansion_by_sairox_ed95_ab904d2e4114",
+    "gx_expansion_by_sairox_ed95_eb736bb4d850",
+    "gx_expansion_by_sairox_ed95_91345c1bd7d4"
+   ],
+   "starting_relic": "stampede",
+   "loadout_name": "Dino Stampede",
+   "unlock": {
+    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_b0c23eab",
+    "target": 1,
+    "description": "Win a run with Alexis Rhodes"
+   }
   },
   {
    "name": "Vice Chancellor Bonaparte",
@@ -4237,17 +4185,17 @@
   },
   {
    "key": "gx_expansion_by_sairox_ed95_ca9314f658f5",
-   "name": "Zane & Syrus",
+   "name": "Zane Truesdale",
    "era": 1,
    "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_ca9314f658f5.png",
    "playable": true,
    "boss_allowed": true,
    "pack": "gx_expansion_by_sairox_ed95_3afed816b067",
    "cards": [
-    "Steamroid",
-    "Drillroid",
-    "Gyroid",
-    "Power Bond"
+    "Cyber Dragon",
+    "Cyber End Dragon",
+    "Power Bond",
+    "Cyber Twin Dragon"
    ],
    "starting_packs": [
     "gx_expansion_by_sairox_ed95_3afed816b067",
@@ -4255,8 +4203,8 @@
     "gx_expansion_by_sairox_ed95_91ae3c575203",
     "gx_expansion_by_sairox_ed95_9c5dcadda062"
    ],
-   "starting_relic": "machine_duplication",
-   "loadout_name": "Vehicroid",
+   "starting_relic": "overkill_bounty",
+   "loadout_name": "Cyber Dragon",
    "loadouts": [
     {
      "name": "Cyberdark",
@@ -4274,29 +4222,12 @@
       "gx_expansion_by_sairox_ed95_ffdc70416dcc"
      ],
      "unlock_level": 2
-    },
-    {
-     "name": "Cyber Dragon",
-     "cards": [
-      "Cyber Dragon",
-      "Cyber End Dragon",
-      "Power Bond",
-      "Cyber Twin Dragon"
-     ],
-     "starting_relic": "overkill_bounty",
-     "starting_packs": [
-      "gx_expansion_by_sairox_ed95_3afed816b067",
-      "gx_expansion_by_sairox_ed95_3afed816b067",
-      "gx_expansion_by_sairox_ed95_91ae3c575203",
-      "gx_expansion_by_sairox_ed95_9c5dcadda062"
-     ],
-     "unlock_level": 4
     }
    ],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_5c15506a08f9",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_d85fc651",
     "target": 1,
-    "description": "Win a run with Chazz Princeton"
+    "description": "Win a run with Atticus Rhodes"
    },
    "opponent": {
     "decks": [
@@ -4330,11 +4261,11 @@
   },
   {
    "key": "gx_expansion_by_sairox_ed95_pc_b0c23eab",
-   "name": "Alexis & Atticus",
+   "name": "Alexis Rhodes",
    "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_b0c23eab.png",
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_ff33621d.png",
    "playable": true,
-   "boss_allowed": false,
+   "boss_allowed": true,
    "pack": "gx_expansion_by_sairox_ed95_8494db1446e1",
    "cards": [
     "Cyber Tutu",
@@ -4367,85 +4298,107 @@
       "gx_expansion_by_sairox_ed95_2fc8248279fd"
      ],
      "unlock_level": 2
-    },
-    {
-     "name": "Red-Eyes",
-     "cards": [
-      "Red-Eyes Black Dragon",
-      "Red-Eyes Darkness Dragon",
-      "Red-Eyes Black Metal Dragon",
-      "Inferno Fire Blast"
-     ],
-     "starting_relic": "dragon_blood_fusion",
-     "starting_packs": [
-      "gx_expansion_by_sairox_ed95_8494db1446e1",
-      "gx_expansion_by_sairox_ed95_8494db1446e1",
-      "gx_expansion_by_sairox_ed95_893243ddd380",
-      "gx_expansion_by_sairox_ed95_ffdc70416dcc"
-     ],
-     "unlock_level": 4
     }
    ],
    "unlock": {
     "metric": "won_as:gx_expansion_by_sairox_ed95_opp_82319a21",
     "target": 1,
     "description": "Win a run with Bastion Misawa"
-   }
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_2c8b2f06245e",
+     "gx_expansion_by_sairox_ed95_0d3f355bbd35",
+     "gx_expansion_by_sairox_ed95_996989adb6e0"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_2c8b2f06245e"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_0d3f355bbd35",
+      "gx_expansion_by_sairox_ed95_51d224d09399",
+      "gx_expansion_by_sairox_ed95_fbed04d08110",
+      "gx_expansion_by_sairox_ed95_ff6d1fbf0aa2",
+      "gx_expansion_by_sairox_ed95_45c4b2f9dce9"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_996989adb6e0"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_pc_e7039089",
-   "name": "Aster & Sartorius",
+   "name": "Aster Phoenix",
    "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_e7039089.png",
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_28e36e69.png",
    "playable": true,
-   "boss_allowed": false,
+   "boss_allowed": true,
    "pack": "gx_expansion_by_sairox_ed95_163856455348",
    "cards": [
-    "Arcana Force 0 - The Fool",
-    "Arcana Force I - The Magician",
-    "Arcana Force XXI - The World",
-    "Light Barrier"
+    "Destiny HERO - Diamond Dude",
+    "Destiny HERO - Doom Lord",
+    "Destiny Draw",
+    "Destiny HERO - Plasma"
    ],
    "starting_packs": [
     "gx_expansion_by_sairox_ed95_163856455348",
     "gx_expansion_by_sairox_ed95_163856455348",
-    "gx_expansion_by_sairox_ed95_2fc8248279fd",
-    "gx_expansion_by_sairox_ed95_2a84c43885c0"
+    "gx_expansion_by_sairox_ed95_39c080a5c7df",
+    "gx_expansion_by_sairox_ed95_542df7bc2b4b"
    ],
-   "starting_relic": "weighted_coins",
-   "loadout_name": "Arcana Force",
-   "loadouts": [
-    {
-     "name": "Destiny HERO",
-     "cards": [
-      "Destiny HERO - Diamond Dude",
-      "Destiny HERO - Doom Lord",
-      "Destiny Draw",
-      "Destiny HERO - Plasma"
-     ],
-     "starting_relic": "second_wind",
-     "starting_packs": [
-      "gx_expansion_by_sairox_ed95_163856455348",
-      "gx_expansion_by_sairox_ed95_163856455348",
-      "gx_expansion_by_sairox_ed95_39c080a5c7df",
-      "gx_expansion_by_sairox_ed95_542df7bc2b4b"
-     ],
-     "unlock_level": 2
-    }
-   ],
+   "starting_relic": "second_wind",
+   "loadout_name": "Destiny HERO",
+   "loadouts": [],
    "unlock": {
     "metric": "won_as:gx_expansion_by_sairox_ed95_ca9314f658f5",
     "target": 1,
-    "description": "Win a run with Zane & Syrus"
-   }
+    "description": "Win a run with Zane Truesdale"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+     "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+     "gx_expansion_by_sairox_ed95_6123f3a28ef6"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+      "gx_expansion_by_sairox_ed95_a283c73b327d",
+      "gx_expansion_by_sairox_ed95_eabba976fd95",
+      "gx_expansion_by_sairox_ed95_4290b4841795"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+      "gx_expansion_by_sairox_ed95_a283c73b327d",
+      "gx_expansion_by_sairox_ed95_eabba976fd95",
+      "gx_expansion_by_sairox_ed95_4290b4841795"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_6123f3a28ef6",
+      "gx_expansion_by_sairox_ed95_a283c73b327d",
+      "gx_expansion_by_sairox_ed95_eabba976fd95",
+      "gx_expansion_by_sairox_ed95_4290b4841795"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_pc_fc96aa30",
-   "name": "Jim & Hassleberry",
+   "name": "Jim Crocodile Cook",
    "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_fc96aa30.png",
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_d1812e29.png",
    "playable": true,
-   "boss_allowed": false,
+   "boss_allowed": true,
    "pack": "gx_expansion_by_sairox_ed95_66ac12a58bb2",
    "cards": [
     "Fossil Fusion",
@@ -4461,77 +4414,91 @@
    ],
    "starting_relic": "stone",
    "loadout_name": "Fossil Fusion",
-   "loadouts": [
-    {
-     "name": "Dino Stampede",
-     "cards": [
-      "Dark Driceratops",
-      "Ultimate Tyranno",
-      "Big Evolution Pill",
-      "Miracle Jurassic Egg"
-     ],
-     "starting_relic": "stampede",
-     "starting_packs": [
-      "gx_expansion_by_sairox_ed95_66ac12a58bb2",
-      "gx_expansion_by_sairox_ed95_66ac12a58bb2",
-      "gx_expansion_by_sairox_ed95_eb736bb4d850",
-      "gx_expansion_by_sairox_ed95_91345c1bd7d4"
-     ],
-     "unlock_level": 2
-    }
-   ],
+   "loadouts": [],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_b0c23eab",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_18ae710d",
     "target": 1,
-    "description": "Win a run with Alexis & Atticus"
-   }
+    "description": "Win a run with Tyranno Hassleberry"
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+     "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+     "gx_expansion_by_sairox_ed95_3ed0bf83fb1a"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+      "gx_expansion_by_sairox_ed95_a75dc2eb0a84"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_8c2a5eb90223",
+      "gx_expansion_by_sairox_ed95_a75dc2eb0a84"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_3ed0bf83fb1a",
+      "gx_expansion_by_sairox_ed95_b2de9b32ab96",
+      "gx_expansion_by_sairox_ed95_40e8f07f49df"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    2,
+    3
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_pc_ed9d3d83",
-   "name": "Camula & Titan",
+   "name": "Camula",
    "era": 1,
-   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_pc_ed9d3d83.png",
+   "sprite": "mods/gx_expansion_by_sairox_ed954222255b/characters/gx_expansion_by_sairox_ed95_opp_8f9fbd24.png",
    "playable": true,
-   "boss_allowed": false,
+   "boss_allowed": true,
    "pack": "gx_expansion_by_sairox_ed95_88e96c49d18f",
    "cards": [
-    "Infernalqueen Archfiend",
-    "Desrook Archfiend",
-    "Pandemonium",
-    "Terrorking Archfiend"
+    "Vampire Lord",
+    "Vampire Genesis",
+    "Vampire Lady",
+    "Zombie World"
    ],
    "starting_packs": [
     "gx_expansion_by_sairox_ed95_88e96c49d18f",
     "gx_expansion_by_sairox_ed95_88e96c49d18f",
     "gx_expansion_by_sairox_ed95_ffdc70416dcc",
-    "gx_expansion_by_sairox_ed95_aaef7fcd3c26"
+    "gx_expansion_by_sairox_ed95_6d412ed3152d"
    ],
-   "starting_relic": "demonic_pact",
-   "loadout_name": "Archfiend Dice",
-   "loadouts": [
-    {
-     "name": "Vampire Night",
-     "cards": [
-      "Vampire Lord",
-      "Vampire Genesis",
-      "Vampire Lady",
-      "Zombie World"
-     ],
-     "starting_relic": "ghost_destruction",
-     "starting_packs": [
-      "gx_expansion_by_sairox_ed95_88e96c49d18f",
-      "gx_expansion_by_sairox_ed95_88e96c49d18f",
-      "gx_expansion_by_sairox_ed95_ffdc70416dcc",
-      "gx_expansion_by_sairox_ed95_6d412ed3152d"
-     ],
-     "unlock_level": 2
-    }
-   ],
+   "starting_relic": "ghost_destruction",
+   "loadout_name": "Vampire Night",
+   "loadouts": [],
    "unlock": {
     "metric": "clutch_boss",
     "target": 1,
     "description": "Beat a boss with 500 LP or less remaining before healing"
-   }
+   },
+   "opponent": {
+    "decks": [
+     "gx_expansion_by_sairox_ed95_ce3907deb44b",
+     "gx_expansion_by_sairox_ed95_1c27cd9dc6b4",
+     "gx_expansion_by_sairox_ed95_e4ebc905630d"
+    ],
+    "deck_alternatives": [
+     [
+      "gx_expansion_by_sairox_ed95_ce3907deb44b"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_1c27cd9dc6b4",
+      "gx_expansion_by_sairox_ed95_22b58f32343d"
+     ],
+     [
+      "gx_expansion_by_sairox_ed95_e4ebc905630d"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_opp_14dcc44c",
@@ -4707,7 +4674,7 @@
    "unlock": {
     "metric": "won_as:gx_expansion_by_sairox_ed95_pc_fc96aa30",
     "target": 1,
-    "description": "Win a run with Jim & Hassleberry"
+    "description": "Win a run with Jim Crocodile Cook"
    },
    "opponent": {
     "decks": [
@@ -4758,9 +4725,9 @@
    "loadout_name": "Volcanic",
    "loadouts": [],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_e7039089",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_28e4ccef",
     "target": 1,
-    "description": "Win a run with Aster & Sartorius"
+    "description": "Win a run with Sartorius"
    },
    "opponent": {
     "decks": [
@@ -4811,9 +4778,9 @@
    "loadout_name": "Six Elements",
    "loadouts": [],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_6173dad0f3b3",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_f6fcf424",
     "target": 1,
-    "description": "Win a run with Jaden Yuki"
+    "description": "Win a run with Syrus Truesdale"
    },
    "opponent": {
     "decks": [
