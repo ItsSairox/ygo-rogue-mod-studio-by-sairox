@@ -26,6 +26,9 @@ def main():
   ci=l.transform('card-inspection.js',(game/'android/web/card-inspection.js').read_text(encoding='utf8'))
   assert "t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':" in ci
   print('PASS: Tuner, Synchro and Xyz in the type lines')
+  mj=l.transform('mobile.js',(game/'android/web/mobile.js').read_text(encoding='utf8'))
+  assert '${studioExtraHint(player,kind)}' in mj and 'function studioExtraHint(' in mj
+  print('PASS: the Extra Deck window says why a Synchro Monster cannot be Summoned')
   for name in ('mod-loader.js','mod-folder.js','mod-format.js','mod-merge.js','mobile.js','engine.js','localized-cards.js','card-inspection.js'):
    patched=l.transform(name,(game/'android/web'/name).read_text(encoding='utf8'))
    (t/name.replace('.js','.mjs')).write_text(patched,encoding='utf8')

@@ -299,6 +299,30 @@ def studio_card_art():
  try:return sorted(int(p.stem) for p in (WEB/'assets/cards').glob('*.jpg') if p.stem.isdigit() and int(p.stem)<=99999999)
  except OSError:return []
 
+# Studio 0.7.3: the Extra Deck window says why its Synchro Monsters cannot be Summoned right now (Andi 2026-12-16: the
+# Extra Deck showed the cards but no "Special Summon", with a Tuner and monsters on the field). Outside your Main Phase it
+# says so; in it, a Synchro Monster with no Summon gets the rule and the Levels of your Tuners and other monsters.
+EXTRA_HINT_JS=r"""
+const STUDIO_EXTRA_WORDS={en:{phase:'Extra Deck monsters can only be Summoned in your Main Phase.',synchro:'Synchro Summon: 1 Tuner + non-Tuner monsters whose Levels add up to the Synchro Monster\u2019s Level.',field:'Your field',tuners:'Tuners',others:'non-Tuners',none:'none'},
+ de:{phase:'Extra-Deck-Monster kannst du nur in deiner Main Phase beschwören.',synchro:'Synchrobeschwörung: 1 Empfänger + Nicht-Empfänger-Monster, deren Stufen zusammen die Stufe des Synchromonsters ergeben.',field:'Dein Feld',tuners:'Empfänger',others:'Nicht-Empfänger',none:'keine'}};
+function studioExtraHint(player,kind){
+ if(kind!=='extra'||player!==0||tagUI?.watching||!engine)return '';
+ const w=STUDIO_EXTRA_WORDS[currentLanguage()]||STUDIO_EXTRA_WORDS.en,m=engine.pending,type=c=>Number(engine.data?.[c.code]?.type)||0;
+ const extra=(engine.query(0,L.EXTRA)||[]).filter(Boolean),synchros=extra.filter(c=>type(c)&0x2000);
+ if(!synchros.length)return '';
+ if(!(m?.player===0&&m.type===M.SELECT_IDLECMD))return `<p class="studio-extra-hint">${esc(w.phase)}</p>`;
+ const offered=new Set((m.special_summons||[]).filter(c=>c.location===L.EXTRA).map(c=>c.code));
+ if(synchros.every(c=>offered.has(c.code)))return '';
+ const field=(engine.query(0,L.MZONE)||[]).filter(c=>c&&c.position&5),lv=c=>Number(c.level)||0;
+ const list=a=>a.length?a.map(c=>`${engine.name(c.code)} (${lv(c)})`).join(', '):w.none;
+ const tuners=field.filter(c=>type(c)&0x1000),others=field.filter(c=>!(type(c)&0x1000));
+ return `<p class="studio-extra-hint">${esc(w.synchro)}<br>${esc(w.field)}: ${esc(w.tuners)}: ${esc(list(tuners))} \u00b7 ${esc(w.others)}: ${esc(list(others))}</p>`;
+}
+"""
+def extra_deck_hint(source):
+ source=replace_once(source,"${cards.length?'':'<p>This pile is empty.</p>'}${riteSpellsMarkup(player,kind)}","${cards.length?'':'<p>This pile is empty.</p>'}${studioExtraHint(player,kind)}${riteSpellsMarkup(player,kind)}")
+ return source+EXTRA_HINT_JS
+
 def original_transform(name,source):
  if name=='duel.js':
   # The native AI checks legality/eligibility first; change only the ranking of its activation candidates.
@@ -320,7 +344,7 @@ def original_transform(name,source):
   source=replace_once(source,"/Fusion/.test(card.type||'')&&card.materials?.length>0||","/Fusion/.test(card.type||'')&&card.materials?.length>0||!!(card.synchro||card.xyz)||")
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
  if name=='mobile.js':
-  return source.replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")
+  return extra_deck_hint(source).replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")
  if name=='engine.js':
   # MR2 only when an Xyz monster actually participates in the duel (unless explicit rules were supplied).
   marker='flags:rules===2?D.MODE_MR2:(D.MODE_MR1??D.MODE_GOAT)'
