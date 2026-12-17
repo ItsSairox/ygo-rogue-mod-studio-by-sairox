@@ -82,7 +82,19 @@ function paintLettering(img,[r,g,b]){
 }
 // The game reuses card elements (a hand slot gets the next card's picture), so a layer is inked again whenever its
 // card's picture changes; otherwise it kept the old card's lettering over the new card.
+// The surface follows the card picture's own shape: translated and high-resolution pictures are not always 0.685 wide,
+// and a picture shown whole (object-fit: contain) then sat inside a surface of another shape, so the lettering and the
+// Ultimate Rare's gold art copy sat a few pixels off the printed card (Andi, 2026-12-17: card window, "unscharf").
+function fitRatio(layer){
+ const host=layer.parentElement;if(!host||host.matches('.reward-reel-strip'))return;
+ const img=host.querySelector(':scope > img');if(!img)return;
+ const set=()=>{const W=img.naturalWidth,H=img.naturalHeight;if(!W||!H)return;const r=(W/H).toFixed(4);
+  if(layer.style.getPropertyValue('--studio-card-ratio')!==r)layer.style.setProperty('--studio-card-ratio',r);
+  if(host.matches('.studio-foil-picture-wrap')&&host.style.aspectRatio!==`${W} / ${H}`)host.style.aspectRatio=`${W} / ${H}`};
+ if(img.complete)set();else img.addEventListener('load',set,{once:true});
+}
 function inkAll(root=document){
+ for(const layer of root.querySelectorAll?.('.studio-foil-layer')||[])fitRatio(layer);
  for(const layer of root.querySelectorAll?.('.studio-ink')||[]){
   const src=artFor(layer);if(!src||layer.dataset.inked===src)continue;
   layer.dataset.inked=src;delete layer.dataset.inkMask;layer.style.removeProperty('--studio-ink-img');
