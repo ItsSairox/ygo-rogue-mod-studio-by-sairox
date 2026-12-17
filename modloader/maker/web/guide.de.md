@@ -47,8 +47,8 @@ Ohne Launcher geht es auch per Doppelklick auf `Start-Mod-Maker.bat` im Studio-O
 
 - **Cards and rarities:** Karten fügst du mit der Kartenauswahl hinzu. Die Seltenheit (Common, Rare, Super Rare, Ultra
   Rare, ...) bestimmt, wie oft eine Karte gezogen wird. Ein Booster braucht mindestens neun verschiedene Karten.
-- **Odds:** *Rarity per slot* legt fest, was jeder der 9 Plätze ziehen kann. *Foil per card rarity* bestimmt die
-  Foil-Chancen.
+- **Odds:** *Rarity per slot* legt fest, was jeder der 9 Plätze ziehen kann. *Foil per slot* bestimmt die
+  Foil-Chancen jedes Platzes, egal welche Karte dort liegt.
 - **Character pack:** ein Booster, der nur über seinen Duellanten kommt, nie in den zufälligen Shop-Plätzen.
 - **Booster picture:** beliebiges Bild; PNG mit Transparenz bleibt erhalten. Der Export macht es klein genug fürs Spiel.
 - **Unlock:** gesperrt lassen, bis ein Erfolg oder ein Duellant geschafft ist.

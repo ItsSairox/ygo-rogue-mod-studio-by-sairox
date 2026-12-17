@@ -20,7 +20,16 @@ def main():
   restored=t/'restored';assert n.unpack(arc,restored)['id']==n.manifest(p)['id']
   print('PASS: card pool, duplicates, unresolved/unsupported, native archive round trip')
   if not shutil.which('node'):print('SKIP: Node.js not installed');return
-  for name in ('mod-loader.js','mod-folder.js','mod-format.js','mod-merge.js','mobile.js','engine.js'):
+  # Translated card pictures and the card window name Synchro, Xyz and Tuner (Andi 2026-12-16).
+  lc=l.transform('localized-cards.js',(game/'android/web/localized-cards.js').read_text(encoding='utf8'))
+  assert "[0x2000,'Synchro'],[0x800000,'Xyz']" in lc and "[0x1000,'Tuner']" in lc and 'const RENDER=104;' in lc
+  ci=l.transform('card-inspection.js',(game/'android/web/card-inspection.js').read_text(encoding='utf8'))
+  assert "t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':" in ci
+  print('PASS: Tuner, Synchro and Xyz in the type lines')
+  mj=l.transform('mobile.js',(game/'android/web/mobile.js').read_text(encoding='utf8'))
+  assert '${studioExtraHint(player,kind)}' in mj and 'function studioExtraHint(' in mj
+  print('PASS: the Extra Deck window says why a Synchro Monster cannot be Summoned')
+  for name in ('mod-loader.js','mod-folder.js','mod-format.js','mod-merge.js','mobile.js','engine.js','localized-cards.js','card-inspection.js'):
    patched=l.transform(name,(game/'android/web'/name).read_text(encoding='utf8'))
    (t/name.replace('.js','.mjs')).write_text(patched,encoding='utf8')
    subprocess.run(['node','--check',str(t/name.replace('.js','.mjs'))],check=True)

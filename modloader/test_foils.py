@@ -9,7 +9,9 @@ def check_model():
     p={'common':[7],'rare':[8,9,10],'rarities':{'7':['Common'],'8':['Rare'],'9':['Super Rare'],'10':['Ultra Rare']},'rarity_draw_weights':{'Common':70,'Rare':20,'Super Rare':8,'Ultra Rare':2}}
     legacy_pack={k:v for k,v in p.items() if k!='rarity_draw_weights'};assert [pack_finish(legacy_pack,i) for i in [7,8,9,10]]==['common','rare','super','ultra']
     old={'pool':[7,8]};assert normalize(old)=={} and finish_at(old,1)=='common'
-    r={'pool':[7,8,7,9,10,8]};start_packs(r,[7],['a','b'],[[8,7],[9,10,8]],{'a':p,'b':p})
+    # The foil comes from the slot (Studio 0.7.3): two packs with fixed foils per slot; the last card is slot 9.
+    pa=dict(p,slot_foils=[{'rare':1}]+[{'common':1}]*8);pb=dict(p,slot_foils=[{'super':1},{'ultra':1}]+[{'common':1}]*6+[{'rare':1}])
+    r={'pool':[7,8,7,9,10,8]};start_packs(r,[7],['a','b'],[[8,7],[9,10,8]],{'a':pa,'b':pb})
     assert [finish_at(r,i) for i in range(6)]==['common','rare','common','super','ultra','rare']
     assert normalize(json.loads(json.dumps(r)))=={'1':'rare','3':'super','4':'ultra','5':'rare'}
     assert duel_rows(r,[(4,10),(0,7),(1,8)],[(3,9)])=={'main':[[10,'ultra'],[7,'common'],[8,'rare']],'extra':[[9,'super']]}
@@ -28,7 +30,9 @@ def check_campaign():
         (root/'verify_foils.py').write_text('''import json,random
 import campaign as g, content, storage, unlocks, studio_foils as f, card_rarity, mobile_backend as mb
 r=g.new_run(0,random.Random(501));expected=[]
-for pid,ids in zip(r['pack_ids'],r['packs']):expected += [f.pack_finish(content.PACK_BY_ID.get(pid),cid,card_rarity.ULTRA) for cid in ids]
+o=len(r['guaranteed'])
+for pid,ids in zip(r['pack_ids'],r['packs']):
+    expected += [f.pack_finish(content.PACK_BY_ID.get(pid),cid,card_rarity.ULTRA,r,o+n,f.foil_slot(n,len(ids))) for n,cid in enumerate(ids)];o+=len(ids)
 assert [f.finish_at(r,i) for i in range(len(r['guaranteed']),len(r['guaranteed'])+len(expected))]==expected
 assert any(x!='common' for x in expected)
 # Real weighted native booster, with the same card available at a different rarity in two packs.
@@ -38,7 +42,7 @@ p=dict(id='FOILTEST',name='Foil test',region='EN',common=starters,rare=others,ra
 content.PACK_BY_ID[p['id']]=p;content.PACKS.append(p)
 r.update(stage='shop',gold=1000,shop=[dict(kind='pack',id=p['id'],price=35,sold=False)])
 offset=len(r['pool']);result=g.buy_many(r,[0],random.Random(31))[0];pulls=result['cards'];assert len(pulls)==9
-assert [f.finish_at(r,i) for i in range(offset,offset+len(pulls))]==[f.pack_finish(p,cid,card_rarity.ULTRA) for cid in pulls]
+assert [f.finish_at(r,i) for i in range(offset,offset+len(pulls))]==[f.pack_finish(p,cid,card_rarity.ULTRA,r,offset+n,n) for n,cid in enumerate(pulls)]
 assert all(result['finishes'][str(cid)]==f.finish_at(r,offset+n) for n,cid in enumerate(pulls))
 g.save(r);again=g.load_run();assert again['pool']==r['pool'] and again['pool_foils']==r['pool_foils']
 mb.run=again;public=mb.state();assert public['studioFoilProtocol']==2 and public['run']['pool_foils']==r['pool_foils']

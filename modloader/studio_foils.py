@@ -1,6 +1,6 @@
 """Per-copy cosmetic finishes. Numeric card IDs and all rule checks remain unchanged."""
 import json,hashlib,secrets
-from studio_rules import card_rarity as custom_rarity, roll_finish, FINISHES
+from studio_rules import card_rarity as custom_rarity, roll_finish, foil_slot, FINISHES
 
 LABELS=dict(zip(('Common','Rare','Super Rare','Ultra Rare'),FINISHES))
 
@@ -25,7 +25,9 @@ def _unit(run,index,cid):
 
 def pack_finish(pack,cid,ultra=(),run=None,index=None,slot=None):
     if not pack:return 'common'
-    if 'slot_weights' in pack and run is not None and slot is not None:return roll_finish(pack,cid,slot,_unit(run,index,cid))
+    # Every booster, the game's own packs included, rolls the foil from the slot (Studio 0.7.3).
+    if run is not None and slot is not None:return roll_finish(pack,cid,slot,_unit(run,index,cid))
+    # Without a run (old callers) the printed rarity is shown, as before.
     if 'rarity_draw_weights' in pack:return LABELS[custom_rarity(pack,cid)]
     # Older authored packs did not write native display arrays. Their explicit
     # rarity map is still authoritative, even before opting into weighted draws.
@@ -38,7 +40,7 @@ def pack_finish(pack,cid,ultra=(),run=None,index=None,slot=None):
     return 'common'
 
 def record_pack(run,start,pack,cards,ultra=()):
-    for slot,cid in enumerate(cards):set_finish(run,start+slot,pack_finish(pack,cid,ultra,run,start+slot,slot))
+    for slot,cid in enumerate(cards):set_finish(run,start+slot,pack_finish(pack,cid,ultra,run,start+slot,foil_slot(slot,len(cards))))
 
 def start_packs(run,signatures,pack_ids,packs,lookup,ultra=()):
     run['pool_foils']={}
