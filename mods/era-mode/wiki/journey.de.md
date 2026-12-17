@@ -2,7 +2,7 @@
 
 ![Der Vagabund](media/vagabund.webp)
 
-Wähle in der Duellanten-Auswahl den **Vagabunden** und drück START RUN. Dann wählst du den Duellanten aus **Duel Monsters**, dem der Vagabund folgt (jeden freigeschalteten, außer den Spezial-Duellanten). Der Vagabund übernimmt seine Packs und Karten und wählt 1 von 3 Relikten.
+Wähle in der Duellanten-Auswahl den **Vagabunden**, das Loadout **Era Journey**, und drück START RUN. Dann wählst du den Duellanten aus **Duel Monsters**, dem der Vagabund folgt (jeden freigeschalteten, außer den Spezial-Duellanten). Der Vagabund übernimmt seine Packs und Karten und wählt 1 von 3 Relikten.
 
 ![Era Mode](media/06-era-mode-intro.webp)
 
@@ -25,3 +25,17 @@ Dein Deck, deine Relikte und dein Gold kommen immer mit.
 - Der Era Mode wächst mit deinen Mods: Jede Ära, für die eine Mod Gegner mitbringt (ohne Lücke), bringt 9 Duelle mehr. Eine Mod kann ihrer Ära einen eigenen Namen geben (im Mod Maker "Name of the era" bei einem Duellanten).
 
 ![Die GX-Route](media/08-era-gx-route.webp)
+
+## Daily Run und Random Run
+
+Die anderen zwei Loadouts des Vagabunden würfeln den Start aus: **1 zufälliges Relikt** (nie ein fusioniertes), **3 zufällige Signature-Karten** aus dem ganzen Kartenpool und **4 Startbooster**, jeder einzeln ausgewürfelt. Es gibt kein Charakter-Pack: sein Platz im Shop wird zufällig belegt wie die anderen.
+
+- **Daily Run**: aus dem Datum (UTC) gewürfelt. Alle bekommen am selben Tag denselben Start.
+- **Random Run**: jedes Mal neu gewürfelt.
+
+Bei START RUN wählst du die Art des Runs:
+
+- **Normaler Run**: aus dem ganzen Spiel gewürfelt, alle Ären.
+- **Ära-Reise**: nur aus der Duel-Monsters-Ära gewürfelt, ohne Ära-Relikte. Alle 9 Duelle öffnet sich die nächste Ära von selbst, ohne Bonus und ohne anderen Duellanten: Du bist der Vagabund. Ein harter Modus.
+
+Der normale Daily und der Ära-Daily haben jeweils ihren eigenen Start.

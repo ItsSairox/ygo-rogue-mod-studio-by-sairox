@@ -11,9 +11,33 @@
     "EN-MRD",
     "EN-MRL"
    ],
-   "starting_relic": "none",
-   "theme": "Wanderer of the eras: starts the Era Journey",
-   "loadout_name": "Wanderer"
+   "starting_relic": "random",
+   "theme": "Wanderer of the eras: a Daily Run, the Era Journey or a Random Run",
+   "loadout_name": "Daily Run",
+   "loadouts": [
+    {
+     "name": "Era Journey",
+     "unlock_level": 0,
+     "starting_relic": "none",
+     "starting_packs": [
+      "EN-LOB",
+      "EN-LOB",
+      "EN-MRD",
+      "EN-MRL"
+     ]
+    },
+    {
+     "name": "Random Run",
+     "unlock_level": 0,
+     "starting_relic": "random",
+     "starting_packs": [
+      "EN-LOB",
+      "EN-LOB",
+      "EN-MRD",
+      "EN-MRL"
+     ]
+    }
+   ]
   }
  ]
 }

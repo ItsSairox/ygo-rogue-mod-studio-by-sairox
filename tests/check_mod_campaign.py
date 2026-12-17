@@ -430,6 +430,68 @@ check(not items, 'Era Gate is sold in an Era Journey')
 jaden = next(i for i in content.PLAYABLE_IDS if era_of(i) == 1)
 bad = campaign.new_run(jaden, rng, mode='era-journey')
 check(bad.get('era_mode', {}).get('invalid'), 'a GX duelist started an Era Journey')
+# The Vagabund's loadouts (Andi, 2026-12-17): 1 Daily Run, 2 Era Journey, 3 Random Run, all open from the start.
+import character_variants, relic_fusions, copy
+vc = content.CHARACTERS[vag]
+names = [character_variants.loadout_name(vc, v) for v in (0, 2, 3)]
+check(names == ['Daily Run', 'Era Journey', 'Random Run'], f'the Vagabund\'s loadouts are {names}')
+check(all(character_variants.extra_unlocked({}, vag, row) for row in vc.get('extra_loadouts') or []), 'a Vagabund loadout is locked')
+check(r.get('variant') == 2 and r.get('variant_name') == 'Era Journey', f"the Era Journey with a duelist plays loadout {r.get('variant')} {r.get('variant_name')}")
+fused = set(relic_fusions.RECIPES)
+def rolled(run, name, era=None):
+    st = run.get('vagabund') or {}
+    sigs = run['guaranteed']
+    check(len(sigs) == 3 and run['pool'][:3] == sigs and set(range(3)) <= set(run['selected']), f'{name}: signature cards {sigs}')
+    check(len(run['pack_ids']) == 4 and len(run['packs']) == 4, f"{name}: starting packs {run['pack_ids']}")
+    check(run['starting_relic'] not in fused and run['starting_relic'] in run['artifacts'], f"{name}: starting relic {run['starting_relic']} (fused or missing)")
+    check(run['character'] == vag, f'{name}: plays {run["character"]}')
+    main = [c for c in run['pool'] if not campaign.is_extra(c)]
+    check(len(main) >= 20, f'{name}: only {len(main)} Main Deck cards')
+    if era is not None:
+        check(all(int(content.PACK_BY_ID[p].get('era') or 0) == era for p in run['pack_ids']), f"{name}: packs of later eras {run['pack_ids']}")
+        check(all(era in studio_rules.card_eras(c) for c in sigs), f'{name}: signature cards of other eras {sigs}')
+        check(run['starting_relic'] not in ('era_gate', 'era_gate_gx', 'time_traveler'), f"{name}: era relic {run['starting_relic']}")
+    return st
+def no_character_pack(run, name, rounds=8):
+    for n in range(rounds):
+        run['round'] = n; run['stage'] = 'shop'
+        campaign.restock(run, rng)
+        packs = [i for i in run['shop'] if i['kind'] == 'pack']
+        if len(packs) > 2:
+            check(packs[2]['id'] != vc['pack'], f'{name}: the shop sells the Vagabund\'s character pack in its slot')
+backend.run = None
+for v, kind in ((0, 'daily'), (3, 'random')):
+    for mode in (None, 'era-journey'):
+        name = f'{kind} run' + (' (Era Journey)' if mode else '')
+        run = campaign.new_run(vag, rng, variant=v, mode=mode)
+        st = rolled(run, name, 0 if mode else None)
+        check(st.get('kind') == kind and st.get('journey') == bool(mode), f'{name}: state {st}')
+        if mode:
+            check((run.get('era_mode') or {}).get('rolled') == kind and not run['era_mode'].get('invalid'), f"{name}: era state {run.get('era_mode')}")
+            check('relic_picker' not in run['artifacts'] or run['starting_relic'] == 'relic_picker', f'{name}: got the Relic Picker of the Era Journey with a duelist')
+        if kind == 'daily':
+            again = campaign.new_run(vag, random.Random(99), variant=v, mode=mode)
+            check((again['guaranteed'], again['pack_ids'], again['packs'], again['starting_relic']) == (run['guaranteed'], run['pack_ids'], run['packs'], run['starting_relic']), f'{name}: two Daily Runs of the same day differ')
+        no_character_pack(run, name)
+        if mode:
+            # The next era opens by itself: no bonus, no duelist choice (Andi: "keine Boni ... kein Charakterwechsel").
+            size = len(run['pool'])
+            run['round'] = 9; run['stage'] = 'shop'
+            campaign.restock(run, rng)
+            check(run['era_mode']['era'] == 1 and len(run['pool']) == size and run['character'] == vag, f"{name}: era change {run['era_mode']} gave {len(run['pool']) - size} cards")
+            backend.run = run
+            try:
+                command('offer'); check(False, f'{name}: a duelist choice is offered')
+            except ValueError:
+                pass
+            backend.run = None
+d1 = campaign.new_run(vag, rng, variant=0); d2 = campaign.new_run(vag, rng, variant=0, mode='era-journey')
+check(d1['guaranteed'] != d2['guaranteed'] or d1['pack_ids'] != d2['pack_ids'], 'the normal and the Era Daily Run are the same')
+r1 = campaign.new_run(vag, rng, variant=3); r2 = campaign.new_run(vag, rng, variant=3)
+check((r1['guaranteed'], r1['pack_ids']) != (r2['guaranteed'], r2['pack_ids']), 'two Random Runs rolled the same')
+direct = campaign.new_run(vag, rng, variant=2, mode='era-journey')
+check((direct.get('era_mode') or {}).get('invalid'), 'the Era Journey loadout started without a duelist to follow')
+backend.run = r
 print(json.dumps({'duels': duels, 'opponents_seen': {str(k): len(v) for k, v in seen.items()}, 'failures': failures}))
 """
 

@@ -1,0 +1,6 @@
+{
+ "_guide": "The Vagabund's Daily Run (loadout 1) and Random Run (loadout 3) roll their start: code/python/vagabund.py.",
+ "rules": [
+  {"when": "run_start", "if": {"character": "era_vagabund", "loadout": [0, 3]}, "do": {"python": "rules/vagabund_start.py"}}
+ ]
+}

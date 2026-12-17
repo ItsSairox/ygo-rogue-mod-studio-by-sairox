@@ -5,6 +5,8 @@
   3. The run is moved to the shop after duel 9 (the end of the Duel Monsters era): the era choice opens by itself,
      a GX duelist is picked, their cards join the pool and their pack becomes the run's character pack.
   4. After a reload the choice is kept and not asked again; the next opponents are GX duelists.
+  5. The Vagabund's Daily Run and Random Run offer the switch between a normal run and an Era Journey; an Era Daily
+     rolls its start, and its next era opens without a choice or bonus and with no character pack in the shop.
 
   python tests/e2e_era.py --game <game root> [--python <exe or python>]
 """
@@ -98,12 +100,44 @@ def main(argv=None):
             page.screenshot(path=str(a.shots / 'era-4-reload.png'))
             assert again['era'] == 1 and again['host'] == after['host'] and not again['asked'], again
             assert again['routes'] and all(o['era'] <= 1 for o in again['routes']), again
+            # 5. The Vagabund's Daily Run and Random Run (Andi, 2026-12-17): the New run window offers the switch between a
+            #    normal run and an Era Journey; the Era Journey Daily rolls its start from Duel Monsters, and its next era
+            #    opens with no choice and no bonus.
+            vag = page.evaluate('(async()=>{const e=await window.shadowTest.command("mod:era_mode_by_sairox:hosts");return (e.result||e).vagabund})()')
+            for variant in (0, 3):
+                page.evaluate('(()=>{const m=document.querySelector("#modal");if(m?.open)m.close()})()')
+                page.evaluate(f'''(async()=>{{window.__eraStart=null;const run={{character:window.shadowTest.content?.()?.characters?.[{vag}]||{{mod_key:'era_vagabund'}},index:{vag},variant:{variant},select:()=>{{}},start:m=>{{window.__eraStart=m}},hide:new Set()}};
+                    for(const h of globalThis.studioNewRunHooks||[])if(await h(run))return true;return false}})()''')
+                page.wait_for_selector('#modal [data-era-kind="era"]', timeout=15000)
+                page.wait_for_timeout(500)
+                page.screenshot(path=str(a.shots / f'era-5-switch-{variant}.png'))
+                page.click('#modal [data-era-kind="era"]')
+                assert page.evaluate('window.__eraStart') == 'era-journey', page.evaluate('window.__eraStart')
+            page.evaluate('(()=>{const m=document.querySelector("#modal");if(m?.open)m.close()})()')
+            daily = page.evaluate(f'''(async()=>{{const t=window.shadowTest;
+                await t.command("new",{{character:{vag},level:0,variant:0,slot:2,replace:true,mode:"era-journey"}});
+                const r=t.state().run;return {{character:r.character,variant_name:r.variant_name,vagabund:r.vagabund,era:r.era_mode,pool:r.pool.length,relic:r.starting_relic}}}})()''')
+            print('[daily]', json.dumps(daily)[:600], flush=True)
+            assert daily['character'] == vag and daily['era'].get('rolled') == 'daily' and len(daily['vagabund']['signatures']) == 3, daily
+            assert len(daily['vagabund']['packs']) == 4 and daily['variant_name'].startswith('Daily Run'), daily
+            page.evaluate('(()=>{const m=document.querySelector("#modal");if(m?.open)m.close();window.shadowTest.go("draft")})()')
+            page.wait_for_timeout(2000)
+            page.screenshot(path=str(a.shots / 'era-6-daily.png'))
+            python_run(page, JUMP)
+            page.evaluate('(async()=>{const t=window.shadowTest;await t.command("free-packs-seen");t.go("shop")})()')
+            page.wait_for_timeout(4000)
+            rolled = page.evaluate('''(()=>{const r=window.shadowTest.state().run;const packs=r.shop.filter(i=>i.kind==="pack").map(i=>i.id);
+                return {era:r.era_mode.era,pool:r.pool.length,asked:!!document.querySelector('#modal[open] [data-era-pick]'),packs}})()''')
+            print('[daily era change]', json.dumps(rolled), flush=True)
+            page.screenshot(path=str(a.shots / 'era-7-daily-shop.png'))
+            assert rolled['era'] == 1 and rolled['pool'] == daily['pool'] and not rolled['asked'], rolled
+            assert len(rolled['packs']) < 3 or rolled['packs'][2] != 'EN-LOB', rolled
         finally:
             stop_server(proc)
         ctx.close()
     print('page errors:', errors[:10])
     assert not errors, f'page errors: {errors[:5]}'
-    print('PASS: Era Journey start, era choice, reload')
+    print('PASS: Era Journey start, era choice, reload, the Vagabund\'s Daily and Random Run')
     return 0
 
 

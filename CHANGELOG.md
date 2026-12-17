@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Era Mode 0.4.0: the Vagabund has three loadouts (Andi, 2026-12-17): **Daily Run**, **Era Journey** (the run with a Duel Monsters duelist to follow, as before) and **Random Run**. Daily and Random roll the start: 1 random relic (never a fused one), 3 random signature cards from the whole card pool and 4 starting boosters, each rolled on its own; they have no character pack, so that shop slot holds a random pack like the others. The Daily Run rolls from the date (UTC), so everyone gets the same start that day (locked packs, cards and relics count too). START RUN asks for Daily and Random whether it is a normal run (rolled from every era) or an Era Journey (rolled from the Duel Monsters era only, no era relics; every 9 duels the next era opens by itself, with no bonus and no other duelist). The normal and the Era Daily each have their own start.
+- Studio: a mod's own start for a duelist (studioNewRunHooks) also gets the picked loadout (studioRun.variant).
 - GX Expansion 1.2.0: the relic Gemstone Gleam shows its own picture (Crystal Beast Sapphire Pegasus) instead of the Ruby Carbuncle card art.
 - Era Relics: the relic Time Traveler shows its own picture (a time machine car) instead of the Time Wizard card art.
 - Era Mode 0.3.0: the Vagabund is a duelist of their own on the duelist select (as planned on Dec 15). Pick the Vagabund and START RUN: a window lists the Duel Monsters duelists (locked ones greyed out, special ones left out), the Vagabund follows the one you pick, takes their packs and cards and picks 1 of 3 relics. The Era Journey button in the New run window is gone; other duelists start normal, Easy or other mods' runs.
