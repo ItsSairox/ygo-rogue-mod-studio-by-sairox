@@ -50,3 +50,6 @@ Tests: `python -B modloader/tests.py` and the other `modloader/test_*.py` from t
 
 ## Legal
 Unofficial fan project. Yu-Gi-Oh! names, cards and artwork belong to Konami and their respective owners. The game itself is CC0; see its LICENSE.
+
+## License
+The Mod Studio and launcher code is under the [MIT License](LICENSE). Yu-Gi-Oh! names, card texts and pictures belong to their owners and are not covered by it.

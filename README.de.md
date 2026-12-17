@@ -32,3 +32,6 @@ Seit 0.2.62 nimmt das Spiel selbst Mods bis 2 GB an, über den Mod-Ordner aber n
 
 ## Rechtliches
 Inoffizielles Fanprojekt. Namen, Karten und Artworks von Yu-Gi-Oh! gehören Konami und den jeweiligen Rechteinhabern. Das Spiel selbst steht unter CC0, siehe dessen LICENSE.
+
+## Lizenz
+Der Code von Mod Studio und Launcher steht unter der [MIT-Lizenz](LICENSE). Yu-Gi-Oh!-Namen, Kartentexte und Bilder gehören ihren Eigentümern und fallen nicht darunter.
