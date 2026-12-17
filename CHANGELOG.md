@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Release: the launcher exe can be signed with Andi's Certum open source certificate (SimplySign), so Smart App Control lets it run. Python's and Pillow's DLLs inside the exe are signed too, and the build checks that nothing in the exe is unsigned. It switches on as soon as the repository secrets CERTUM_USERNAME and CERTUM_TOTP_SECRET exist; until then the exe stays unsigned as before.
 - Launcher: `YGO-Rogue-Launcher.pyw` for PCs where Windows Smart App Control blocks the unsigned exe (Andi, 2026-12-17: "smart app control hats blockiert"). With Python 3.12+ from python.org it downloads the launcher source of the newest release, installs Pillow and starts the same launcher, with the same config and game folder as the exe next to it. .pyw files are not on Smart App Control's list of blocked file types (.bat, .cmd and .ps1 are). Attached to every release.
 
 ## Mod Studio 0.7.3 (YGO-Rogue 0.2.64) and Launcher 1.4.0
