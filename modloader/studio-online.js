@@ -1,12 +1,16 @@
 // Mod Studio 0.7: the game's online side on the Studio's own servers (never Thronior's). The launcher serves this file
 // only when <game folder>/mods/.launcher/online.json names the three servers; without it the game stays offline.
-//  - usernames: asked once before the first room call, sent with every room call (studioUser), changeable in "Online"
+//  - usernames: chosen once when the save is made (first start; Studio 0.7.4, Andi: "der name beim spielstand anlegen
+//    gegeben werden muss und nicht mehr geändert werden darf"), sent with every room call (studioUser). Only an admin
+//    can rename (admin panel); the device picks up the new name from the server.
+//  - the Daily leaderboards: the best result of the Vagabund's Daily, Era Daily and Tag Daily (studioRunUpdate), shown
+//    with the longest streaks and the server status in the main menu's info panel (studio-stats.js)
 //  - the names of the players in one's room, shown at the top in the lobby and the duel
 //  - announcements from the admin panel (text, Core Mod picture/GIF, Core Mod sound) with a volume and a mute switch
 //  - the duel log: asked once, never pre-ticked; only with consent, never with custom cards (ids from 100,000,000)
 const CONFIG=/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''};
 const ROOMS=CONFIG.servers.rooms.replace(/\/$/,''),REPLAYS=CONFIG.servers.replays.replace(/\/$/,'');
-const KEYS={user:'studio-online-user',consent:'studio-duel-log-consent',volume:'studio-announce-volume',mute:'studio-announce-mute',sent:'studio-duel-log-sent'};
+const KEYS={daily:'studio-daily-sent',user:'studio-online-user',consent:'studio-duel-log-consent',volume:'studio-announce-volume',mute:'studio-announce-mute',sent:'studio-duel-log-sent'};
 const store={
  get(key,fallback=null){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}},
  set(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}},
@@ -38,25 +42,31 @@ function modal(build){ensureStyle();const box=el('div',{className:'studio-online
 // ---------- usernames ----------
 export const user=()=>{const u=store.get(KEYS.user);return u&&/^[a-f0-9]{32}$/.test(u.id||'')&&/^[a-f0-9]{64}$/.test(u.token||'')?u:null};
 let asking=null;
-export function askName({rename=false}={}){
+// The name is fixed once chosen; required: no Cancel (only "Later" while the server cannot be reached).
+export function askName({required=false}={}){
  if(asking)return asking;
+ if(user())return Promise.resolve(user());
  asking=new Promise((resolve,reject)=>{
-  const me=user();
   modal((box,close)=>{
-   const input=el('input',{type:'text',maxLength:20,value:rename&&me?me.name:'',placeholder:'Username',autocomplete:'off'}),hint=el('p',{className:'hint'});
+   const input=el('input',{type:'text',maxLength:20,value:'',placeholder:'Username',autocomplete:'off'}),hint=el('p',{className:'hint'});
+   const later=el('button',{textContent:'Later',hidden:true,onclick:()=>done(reject,Error('No username yet.'))});
    const done=(fn,v)=>{close();asking=null;fn(v)};
    let timer;input.addEventListener('input',()=>{clearTimeout(timer);hint.className='hint';hint.textContent='';timer=setTimeout(async()=>{const name=input.value.trim();if(name.length<3)return;try{const {data}=await post('/studio/name/check',{name});if(input.value.trim()!==name)return;hint.textContent=data.free?'✓ This name is free.':(data.error||'This name is taken.');hint.className=data.free?'hint':'hint error'}catch{}},350)});
+   let sure='';
    const save=async()=>{
     const name=input.value.trim();hint.className='hint';hint.textContent='…';
-    try{const {status,data}=await post('/studio/name/claim',rename&&me?{name,id:me.id,token:me.token}:{name});
-     if(status!==200){hint.className='hint error';hint.textContent=data.error||'That did not work. Please try another name.';return}
-     store.set(KEYS.user,{id:data.id,token:data.token||me?.token,name:data.name});done(resolve,user());
-    }catch{hint.className='hint error';hint.textContent='The online server is not reachable right now.'}
+    if(!sure){sure=name;hint.className='hint';hint.textContent=`"${name}" cannot be changed later. Press Save again to keep it.`;return}
+    if(sure!==name){sure='';return save()}
+    try{const {status,data}=await post('/studio/name/claim',{name});
+     if(status!==200){sure='';hint.className='hint error';hint.textContent=data.error||'That did not work. Please try another name.';return}
+     store.set(KEYS.user,{id:data.id,token:data.token,name:data.name});done(resolve,user());
+    }catch{sure='';hint.className='hint error';hint.textContent='The online server is not reachable right now. You can choose your name at the next start.';later.hidden=false}
    };
    input.addEventListener('keydown',e=>{if(e.key==='Enter')save()});
-   box.append(el('h2',{textContent:rename?'Change your username':'Choose your username'}),
-    el('p',{textContent:'Other players see it in the lobby and in duels. It must be unique: 3-20 letters, digits, spaces, _ . -'}),
-    input,hint,el('div',{className:'row'},el('button',{textContent:'Cancel',onclick:()=>done(rename?resolve:reject,rename?me:Error('Online play needs a username.'))}),el('button',{className:'primary',textContent:'Save',onclick:save})));
+   box.append(el('h2',{textContent:'Choose your username'}),
+    el('p',{textContent:'Other players see it in the lobby, in duels and on the Daily leaderboards (your best Daily result and your streak). It must be unique: 3-20 letters, digits, spaces, _ . -'}),
+    el('p',{className:'hint',textContent:'You choose it once: it cannot be changed later.'}),
+    input,hint,el('div',{className:'row'},required?later:el('button',{textContent:'Cancel',onclick:()=>done(reject,Error('Online play needs a username.'))}),el('button',{className:'primary',textContent:'Save',onclick:save})));
    setTimeout(()=>input.focus(),50);
   });
  });
@@ -98,6 +108,53 @@ function showRoom(next){
  };
  update();namesTimer=setInterval(update,15000);
 }
+
+// An admin may rename a username: the device takes the name the server knows (the board answer carries it too).
+export function keepName(name){const me=user();if(me&&typeof name==='string'&&name&&name!==me.name)store.set(KEYS.user,{...me,name})}
+export async function refreshName(){
+ const me=user();if(!me||!ROOMS)return me;
+ try{const {status,data}=await post('/studio/name/me',{id:me.id,token:me.token});if(status===200)keepName(data?.name)}catch{}
+ return user();
+}
+
+// ---------- Daily leaderboards (rooms server /studio/daily/submit, /studio/board) ----------
+// The Vagabund's Daily (Era Mode) marks its run: run.vagabund {kind:'daily', date, journey, tag, seat, team}.
+// Board: 'daily' (normal Daily), 'era' (Era Journey Daily), 'tag' (both Tag seats play the Daily; the host sends it).
+export function dailyBoard(run){
+ const v=run?.vagabund;
+ if(!v||v.kind!=='daily'||!/^\d{4}-\d{2}-\d{2}$/.test(v.date||''))return null;
+ if(v.tag)return v.team&&v.seat===0?'tag':null;
+ return v.journey?'era':'daily';
+}
+// Duels won in the run (every loop counts); done: the run was completed (or went on to Endless).
+export function dailyResult(run,length){
+ const per=Math.max(1,Number(length?.(run))||9),loop=Math.max(0,Number(run?.loop)||0),round=Math.max(0,Number(run?.round)||0);
+ return {wins:Math.min(999,loop*per+round),done:run?.stage==='complete'||loop>0};
+}
+let dailyQueue=Promise.resolve();
+export function submitDaily(run,length,{send=post,me=user(),code=room?.mode==='tag'?room.code:null}={}){
+ const board=dailyBoard(run);if(!board||!me||!ROOMS&&send===post)return null;
+ if(board==='tag'&&!code)return null;
+ const {wins,done}=dailyResult(run,length),date=run.vagabund.date,key=`${board}:${date}`,last=store.get(KEYS.daily,{})[key];
+ if(last&&(last.wins>wins||last.wins===wins&&(last.done||!done)))return null;
+ const job=dailyQueue.then(async()=>{
+  const {status}=await send('/studio/daily/submit',{user:{id:me.id,token:me.token},board,date,wins,done,...(board==='tag'?{code}:{})});
+  // Sent (or refused for good, e.g. a day that is over): not again. Entries of other months are dropped.
+  if(status===200||status===400){const all=store.get(KEYS.daily,{});all[key]={wins,done};for(const k of Object.keys(all))if(k.split(':')[1].slice(0,7)!==date.slice(0,7)&&k!==key)delete all[k];store.set(KEYS.daily,all)}
+  globalThis.studioStats?.refresh?.();
+  return status;
+ }).catch(()=>null);
+ dailyQueue=job;return job;
+}
+globalThis.studioRunUpdate=(action,run,length)=>{if(run?.vagabund?.kind==='daily')submitDaily(run,length)};
+export async function board(){
+ const me=user();
+ const {status,data}=await post('/studio/board',me?{user:{id:me.id,token:me.token}}:{});
+ if(status!==200)throw Error(data?.error||'HTTP '+status);
+ if(data?.me?.name)keepName(data.me.name);
+ return data;
+}
+export async function setVisible(visible){const me=user();if(!me)return null;const {status,data}=await post('/studio/daily/visible',{user:{id:me.id,token:me.token},visible});return status===200?data.visible:null}
 
 // ---------- announcements (rooms server: {hub:'admin',action} or {t:'admin',action} with kind 'announce') ----------
 export const announceVolume=()=>{const v=Number(store.get(KEYS.volume,0.8));return Number.isFinite(v)?Math.max(0,Math.min(1,v)):0.8};
@@ -186,8 +243,11 @@ function openSettings(){
   const mute=el('input',{type:'checkbox',checked:announceMuted(),onchange:e=>store.set(KEYS.mute,e.target.checked)});
   const volume=el('input',{type:'range',min:0,max:100,value:Math.round(announceVolume()*100),oninput:e=>store.set(KEYS.volume,Number(e.target.value)/100)});
   const nameLine=el('p',{textContent:'Username: '+(me?.name||'(none yet)')});
+  const visible=el('input',{type:'checkbox',checked:true,disabled:!me,onchange:async e=>{const v=await setVisible(e.target.checked).catch(()=>null);if(v===null)e.target.checked=!e.target.checked;globalThis.studioStats?.refresh?.()}});
+  if(me)board().then(b=>{visible.checked=b?.me?.visible!==false}).catch(()=>{});
   box.append(el('h2',{textContent:'Online'}),nameLine,
-   el('div',{className:'row',style:'justify-content:flex-start'},el('button',{textContent:me?'Change username':'Choose username',onclick:async()=>{close();await askName({rename:!!me}).catch(()=>{});openSettings()}})),
+   me?el('p',{className:'hint',textContent:'Your username is fixed. Only an admin can change it.'}):el('div',{className:'row',style:'justify-content:flex-start'},el('button',{textContent:'Choose username',onclick:async()=>{close();await askName().catch(()=>{});openSettings()}})),
+   el('label',{},visible,el('span',{textContent:'Show my name on the Daily leaderboards'})),
    el('label',{},consentBox,el('span',{textContent:'Send my finished duels as anonymous duel logs (no custom cards)'})),
    el('label',{},el('span',{textContent:'Announcement volume'}),volume),
    el('label',{},mute,el('span',{textContent:'Mute announcement sounds'})),
@@ -199,14 +259,18 @@ function otherDialogOpen(){
  if([...document.querySelectorAll('dialog')].some(d=>d.open))return true;
  return [...document.querySelectorAll('[role=dialog],[aria-modal=true]')].some(e=>!e.closest('.studio-online-layer')&&e.getClientRects().length>0);
 }
+function whenQuiet(fn){let quiet=0;const wait=setInterval(()=>{quiet=otherDialogOpen()?0:quiet+1;if(quiet>=3){clearInterval(wait);fn()}},1000)}
 function start(){
  if(!ROOMS||!globalThis.document?.body)return;
  ensureStyle();
- checkMaintenance();setInterval(checkMaintenance,120000);
+ checkMaintenance();setInterval(checkMaintenance,120000);refreshName();
+ import('./studio-stats.js').then(m=>m.mount()).catch(e=>console.warn('Stats panel:',e?.message||e));
  document.body.append(el('button',{className:'studio-online-button',textContent:'Online',title:'Online settings (Mod Studio)',onclick:openSettings}));
  // The duel-log question waits until no other dialog of the game is open (e.g. "Start with mods?"), so two
  // dialogs never cover each other.
- if(consent()===null){let quiet=0;const wait=setInterval(()=>{if(consent()!==null){clearInterval(wait);return}quiet=otherDialogOpen()?0:quiet+1;if(quiet>=3){clearInterval(wait);askConsent()}},1000)}
+ // The username comes first (made with the save, at the first start), then the duel-log question.
+ const ask=async()=>{if(!user()&&await checkMaintenance()!==null)await askName({required:true}).catch(()=>{});globalThis.studioStats?.refresh?.();if(consent()===null)whenQuiet(askConsent)};
+ if(!user()||consent()===null)whenQuiet(ask);
 }
-globalThis.studioOnline={checkMaintenance,user,askName,showAnnouncement,consent,askConsent,sendDuelLog,openSettings,config:CONFIG};
+globalThis.studioOnline={checkMaintenance,refreshName,board,setVisible,submitDaily,user,askName,showAnnouncement,consent,askConsent,sendDuelLog,openSettings,config:CONFIG};
 if(globalThis.document){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}
