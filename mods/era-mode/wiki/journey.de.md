@@ -42,4 +42,4 @@ Der normale Daily und der Ära-Daily haben jeweils ihren eigenen Start.
 
 ## Decks pro Ära
 
-Duellanten aus älteren Ären können in späteren Ären wiederkommen. Ein Mod kann ihnen für jede Ära ein neues Deck mit den Karten dieser Zeit geben, zum Beispiel Zane mit einem Cyber-Drache-Infinity-Deck in der Zexal-Ära. So bleiben alte Gegner eine Herausforderung. Mod-Macher stellen das im Mod Maker auf der Seite **Decks per era** ein.
+Duellanten aus älteren Ären können in späteren Ären wiederkommen. Ein Mod kann ihnen für jede Ära ein neues Deck mit den Karten dieser Zeit geben, zum Beispiel Zane mit einem Cyber-Drache-Nova-Deck in der Zexal-Ära. So bleiben alte Gegner eine Herausforderung. Mod-Macher stellen das im Mod Maker auf der Seite **Decks per era** ein.

@@ -53,7 +53,7 @@
     "0.2.64": {
       "studio": "0.7.3",
       "asset": "YGO-Rogue-Mod-Studio-0.7.3.zip",
-      "sha256": "62d98af02a827edaaf314422e98efcfeb71b2360f77be353e7da309bbd222dbf",
+      "sha256": "636e8e2b71dadff932783dafc412227a1ecb4c6d4b07c8b6ac01852a8f9afa39",
       "mods": [
         {
           "id": "core_by_sairox",
@@ -84,8 +84,8 @@
           "name": "Era Mode",
           "version": "0.4.0",
           "asset": "era_mode_by_sairox.ygomod",
-          "sha256": "05272ed6b5365c02e68c3c9abebd97a4af1328ef1e83d05977215f169c418ea2",
-          "size": 642209
+          "sha256": "80b793b971f16dedf4e67eafae0e4670e63df3fb4afa6eef5f7040a0098a2ff3",
+          "size": 642201
         }
       ]
     }

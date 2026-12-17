@@ -64,7 +64,7 @@ Without the launcher you can also double-click `Start-Mod-Maker.bat` in the Stud
   left out; Extra Deck monsters in the Main Deck are moved.
 - **AI** picks how the computer plays the deck.
 - **Decks per era** gives a duelist of an earlier era new decks from your era on, e.g. Zane with Cyber Dragon
-  Infinity in ZEXAL. Pick the duelist (the game's, another mod's or your own), the era and three tiers of decks. Once
+  Nova in ZEXAL. Pick the duelist (the game's, another mod's or your own), the era and three tiers of decks. Once
   that era is open in a run (in the Era Journey: once the journey reaches it), the duelist plays these decks.
 
 ## Relics
