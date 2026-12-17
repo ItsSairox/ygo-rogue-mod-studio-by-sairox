@@ -30,7 +30,18 @@ class UpdateError(Exception):
 
 
 def version_key(text):
-    return tuple(int(p) for p in re.findall(r'\d+', text))
+    """Sort key for versions like "0.8.0" and alphas like "0.8.0-alpha.1" (Andi, 2026-12-17): an alpha sorts after
+    the version before it and before its own full release (0.7.3 < 0.8.0-alpha.1 < 0.8.0-alpha.2 < 0.8.0)."""
+    m = re.match(r'\s*v?(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?', str(text or ''))
+    if not m:
+        return ((), 1, ())
+    nums = [int(p) for p in m.group(1).split('.')]
+    while len(nums) > 1 and nums[-1] == 0:
+        nums.pop()
+    if not m.group(2):
+        return (tuple(nums), 1, ())
+    pre = tuple((0, int(p), '') if p.isdigit() else (1, 0, p.lower()) for p in m.group(2).split('.'))
+    return (tuple(nums), 0, pre)
 
 
 def game_version(root=ROOT):

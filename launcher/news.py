@@ -45,7 +45,8 @@ def load(root, repo, source, get, out=print, tries=None):
             out(f'No patch notes: {e}')
             return []
     releases = [r for r in data.get('releases', []) if isinstance(r, dict) and r.get('version')]
-    return sorted(releases, key=lambda r: tuple(int(p) for p in re.findall(r'\d+', r['version'])), reverse=True)
+    from channel import version_key   # "0.8.0-alpha.2" after "0.8.0-alpha.1", before "0.8.0"
+    return sorted(releases, key=lambda r: version_key(r['version']), reverse=True)
 
 
 def media(root, repo, source, get, version, name):

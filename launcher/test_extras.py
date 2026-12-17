@@ -207,6 +207,18 @@ class AlphaChannel(unittest.TestCase):
         self.assertEqual(self.channel.pick(self.releases, alpha=False)['tag_name'], 'v0.7.5')
         self.assertIsNone(self.channel.pick([self.rel('v0.7.3', compat=False)], alpha=True))
 
+    def test_alpha_version_scheme(self):
+        """Andi's scheme: 0.8.0-alpha.1, -alpha.2, ... then the same version as the full 0.8.0."""
+        order = ['0.7.3', '0.8.0-alpha.1', '0.8.0-alpha.2', '0.8.0-alpha.10', '0.8.0', '0.8.1-alpha.1', '0.10.0']
+        self.assertEqual(sorted(reversed(order), key=self.channel.version_key), order)
+        self.assertEqual(self.channel.version_key('v0.8'), self.channel.version_key('0.8.0'))
+        rel = [self.rel('v0.8.0-alpha.2', pre=True), self.rel('v0.8.0-alpha.1', pre=True), self.rel('v0.7.3')]
+        self.assertEqual(self.channel.pick(rel, alpha=True)['tag_name'], 'v0.8.0-alpha.2')
+        self.assertEqual(self.channel.pick(rel, alpha=False)['tag_name'], 'v0.7.3')
+        rel.append(self.rel('v0.8.0'))   # the tested alpha comes out as the full 0.8.0: alpha players move on to it
+        self.assertEqual(self.channel.pick(rel, alpha=True)['tag_name'], 'v0.8.0')
+        self.assertEqual(standard_mods.version_key('1.2.0-alpha.1') < standard_mods.version_key('1.2.0'), True)
+
     def test_fetch_and_fallbacks(self):
         files = {'https://github.com/o/r/releases/download/v0.7.5/compat.json': {'games': {'0.2.64': {'studio': '0.7.5'}}},
                  'https://github.com/o/r/releases/download/v0.7.4/compat.json': {'games': {'0.2.64': {'studio': '0.7.4'}}},
