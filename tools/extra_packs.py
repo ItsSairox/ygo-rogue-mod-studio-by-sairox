@@ -24,6 +24,10 @@ import booster_rarity as br
 COLOURS = {
     1: (('Slifer Red Duel Academy Booster', 'm', (178, 34, 34)), ('Ra Yellow Duel Academy Booster', 's', (214, 170, 20)),
         ('Obelisk Blue Duel Academy Booster', 't', (36, 84, 178))),
+    2: (('Red Neo Domino Booster', 'm', (190, 60, 30)), ('Green Neo Domino Booster', 's', (30, 140, 90)),
+        ('Purple Neo Domino Booster', 't', (140, 50, 150))),
+    3: (('Red Heartland Booster', 'm', (200, 50, 60)), ('Green Heartland Booster', 's', (40, 150, 100)),
+        ('Purple Heartland Booster', 't', (120, 60, 170))),
 }
 
 

@@ -4,7 +4,7 @@ good everywhere").
 Staple = a card that at least booster_rarity.STAPLE_SR NPC duelists play (all eras) and that the era's own NPCs play.
 - Theme and mix boosters get up to PER_PACK staples of the era: those that NPC decks play most often together with the
   booster's cards. A staple goes into at most a fair share of boosters, so they spread over the era.
-- Character boosters keep at most CHAR_CAP staples (the ones the era's NPCs play most). The others make room for cards
+- Character boosters keep at most CHAR_CAP staples from older eras (those played most with the booster's cards). The others make room for cards
   of the booster's archetypes that it does not hold yet, so a character booster is about its duelist again.
 Rarities come from booster_rarity (staples are Super or Ultra Rare). Rerunning changes nothing more.
 
@@ -31,6 +31,7 @@ def spread(packs_path, decks, era_cards):
     use = lambda c: len(users.get(c, ()))
     staples = sorted((int(c) for c in data if npc(c) >= br.STAPLE_SR and use(int(c)) >= ERA_MIN), key=lambda c: (-use(c), c))
     is_staple = set(staples).__contains__
+    era_set = set(era_cards)
     packs = [p for p in doc['add'] if not p.get('admin_only')]
     normal = [p for p in packs if not p.get('draft_only') and not p.get('shop_only')]
     chars = [p for p in packs if p.get('draft_only')]
@@ -49,10 +50,13 @@ def spread(packs_path, decks, era_cards):
     # Character boosters: keep the staples the duelist's cards are played with (Polymerization next to the HEROes).
     for p in chars:
         ids = list(dict.fromkeys(p['common'] + p['rare']))
-        mine = [c for c in ids if is_staple(c)]
+        # the era's own cards stay (Stardust Dragon in Yusei's booster): only older staples count against the cap
+        mine = [c for c in ids if is_staple(c) and c not in era_set]
         if len(mine) <= CHAR_CAP: continue
-        t = together(ids, set(mine))
-        mine.sort(key=lambda c: (-t[c], -use(c), c))
+        # most specific first: the share of a staple's decks that also hold this booster's cards (Stardust Dragon next to
+        # Yusei's cards: high; Mystical Space Typhoon, played everywhere: low)
+        t = together(ids, set(mine)); total = collections.Counter(c for cards in deckset for c in cards & set(mine))
+        mine.sort(key=lambda c: (-t[c] / max(1, total[c]), -t[c], c))
         drop = set(mine[CHAR_CAP:])
         keep = [c for c in ids if c not in drop]
         arch = {a for a, n in collections.Counter(a for c in keep if not is_staple(c) for a in data.get(str(c), {}).get('arch', [])).items() if n >= 2}
