@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fix: foil card names (Rare, Ultra, Secret, Ultimate, Ghost and Divine lettering) looked wrong on many cards. The lettering was cut out of the name band with fixed brightness thresholds, so the box border and the edge of the attribute were gilded too, a light name box got tinted, and on dark or white frames (Xyz, Dark Synchro, Synchro) the whole band turned into a metal bar. The Studio now reads each card picture once, finds the letters against the band's own background colour (dark or light letters) and leaves out the attribute and border lines; the band also reaches up to the attribute, so long names (German Kapitälchen names included) are inked to their last letter. Pictures that cannot be read fall back to the old way.
+- Fix: a selected foil card in the shop (single cards) or in a card grid showed its name shifted. The game lifts the selected picture by 3px, the foil layers stayed put, so the lettering sat below the printed name. The foil layers now move with the picture.
 
 ## Mod Studio 0.7.2 (YGO-Rogue 0.2.64)
 

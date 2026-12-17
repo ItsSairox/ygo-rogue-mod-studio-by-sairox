@@ -140,6 +140,12 @@
 .reward-card[data-studio-finish]::after{display:none!important}
 .reward-reel-strip>.studio-foil-layer{top:0;bottom:0;pointer-events:none;z-index:2}
 
+/* The game lifts a selected card's picture by 3px (.cardbtn.selected>img, .shop-product.chosen .product-art>img).
+   The foil layers are siblings of the picture, so they have to move with it; otherwise the name lettering, which
+   redraws the printed name, sat 3px below it and the name looked shifted or doubled. */
+.cardbtn>.studio-foil-layer,.shop-product .product-art>.studio-foil-layer{transition:translate .16s}
+.cardbtn.selected>.studio-foil-layer,.shop-product.chosen .product-art>.studio-foil-layer{translate:0 -3px}
+@media(prefers-reduced-motion:reduce){.cardbtn>.studio-foil-layer,.shop-product .product-art>.studio-foil-layer{transition:none}}
 .shop .product-art>.price-badge,.shop .product-art>.owned-badge,.shop .product-art>.purchase-check{z-index:3}
 
 
