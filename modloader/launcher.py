@@ -440,11 +440,11 @@ def online_transform(name,source):
   # Tag shop (studio_admin.py), so the shop and the pack opening find its name and picture in content.adminPacks.
   source=replace_once(source,"const packInfo=id=>content.packs.find(p=>p.id===id)||","const packInfo=id=>content.packs.find(p=>p.id===id)||(content.adminPacks||[]).find(p=>p.id===id)||")
   # Studio 0.7.4: every answer of the campaign reaches studio-online.js (the Daily leaderboard: the Vagabund's Daily, Era
- # Daily and Tag Daily send their best result; Tag: the host's own view of the run).
- source=replace_once(source,"if(!lesson&&!sandbox)noteModCommand(statsRequest.action,statsRequest.value,modRunBefore,state);","if(!lesson&&!sandbox)noteModCommand(statsRequest.action,statsRequest.value,modRunBefore,state);if(!lesson&&!sandbox)try{globalThis.studioRunUpdate?.(statsRequest.action,String(statsRequest.action).startsWith('tag-')?result?.result?.run:state?.run,runLength)}catch(error){console.warn('Run update',error)}")
- # The title screen says which menu page it shows (studio-stats.js puts the info panel on the main page only).
- source=replace_once(source,'<div class="title"><a class="discord-link"','<div class="title" data-menu-page="${menuPage}"><a class="discord-link"')
- source=replace_once(source,"packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,RANDOM_PACK]}:content","packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,...(content.adminPacks||[]),RANDOM_PACK]}:content.adminPacks?.length?{...content,packs:[...content.packs,...content.adminPacks]}:content")
+  # Daily and Tag Daily send their best result; Tag: the host's own view of the run).
+  source=replace_once(source,"if(!lesson&&!sandbox)noteModCommand(statsRequest.action,statsRequest.value,modRunBefore,state);","if(!lesson&&!sandbox)noteModCommand(statsRequest.action,statsRequest.value,modRunBefore,state);if(!lesson&&!sandbox)try{globalThis.studioRunUpdate?.(statsRequest.action,String(statsRequest.action).startsWith('tag-')?result?.result?.run:state?.run,runLength)}catch(error){console.warn('Run update',error)}")
+  # The title screen says which menu page it shows (studio-stats.js puts the info panel on the main page only).
+  source=replace_once(source,'<div class="title"><a class="discord-link"','<div class="title" data-menu-page="${menuPage}"><a class="discord-link"')
+  source=replace_once(source,"packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,RANDOM_PACK]}:content","packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,...(content.adminPacks||[]),RANDOM_PACK]}:content.adminPacks?.length?{...content,packs:[...content.packs,...content.adminPacks]}:content")
  return source
 
 def transform(name,source):

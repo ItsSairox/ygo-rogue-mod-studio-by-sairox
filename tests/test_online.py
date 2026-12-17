@@ -343,6 +343,15 @@ def browser_checks(game, python):
             check(page.locator('.studio-online-box button', has_text='Change username').count() == 0, 'browser: no "Change username" in the settings')
             page.click('.studio-online-box button.primary')
             # The info panel on the main menu: today's Daily board, the player's own line and the server status.
+            # The username comes before the game has loaded: finish loading like a player, up to the title screen.
+            for _ in range(180):
+                if page.evaluate('()=>!!document.querySelector(".title")'):
+                    break
+                for label in ('Start modded', 'Start sooner'):
+                    button = page.get_by_text(label, exact=True)
+                    if button.count() and button.first.is_visible():
+                        button.first.click()
+                page.wait_for_timeout(1000)
             page.evaluate('()=>{const m=document.querySelector("#modal");if(m?.open)m.close();window.shadowTest?.go?.("title")}')
             page.wait_for_selector('.title[data-menu-page="main"] .studio-stats li', timeout=30000)
             panel = page.evaluate('()=>document.querySelector(".studio-stats").textContent')
