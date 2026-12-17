@@ -13,12 +13,85 @@ function artFor(layer){
  const img=winner!=null&&host.matches('.reward-reel-strip')?host.querySelectorAll(':scope > img')[Number(winner)]:imgs[0];
  return img?.src||img?.currentSrc||'';
 }
+// Name lettering as a picture of its own. The filter fallback below turned every dark pixel of the name band into metal,
+// so a long name ran past the band's fixed right edge (its last letters stayed black), the attribute ring and the
+// box border were gilded too, and on dark frames (Xyz, Dark Synchro) or light frames (Synchro) the whole band turned
+// to metal. Here the band is read once per picture: its background colour is measured, the letters are the pixels
+// that clearly contrast with it (dark or light, whichever the band has), and blobs that are as tall as the band
+// (attribute, border lines) are left out. Only when the picture cannot be read (another origin) the filter is used.
+const INK_COLOURS={rare:[219,232,255],ghost:[219,232,255],ultra:[255,204,71],ultimate:[255,204,71],divine:[255,204,71],secret:[255,90,217]};
+// Name band in card fractions; must match .studio-ink[data-ink-mask] .studio-foil-surface::after in studio-foils.css.
+export const INK_BAND={left:.05,right:.89,top:.033,bottom:.108};
+const letterCache=new Map();
+function letteringFor(src,colour){
+ const key=colour.join()+'|'+src;
+ if(!letterCache.has(key)){
+  if(letterCache.size>400)letterCache.delete(letterCache.keys().next().value);
+  letterCache.set(key,new Promise(done=>{
+   const img=new Image();img.decoding='async';
+   img.onload=()=>{try{done(paintLettering(img,colour))}catch{done('')}};img.onerror=()=>done('');img.src=src;
+  }));
+ }
+ return letterCache.get(key);
+}
+export function letteringMask(data,w,h){
+ // data: RGBA of the band. Returns alpha 0..255 per pixel for the letters only.
+ const n=w*h,lum=new Float32Array(n);
+ for(let i=0;i<n;i++)lum[i]=(.2126*data[i*4]+.7152*data[i*4+1]+.0722*data[i*4+2])/255;
+ // Background = median brightness of two rows just above and below the letters, in the left three quarters
+ // (the attribute sits at the right end). Letters are whichever side (darker or lighter) contrasts more.
+ const lw=Math.max(1,Math.round(w*.75)),edge=[],left=[];
+ for(const y of [Math.round(h*.12),Math.round(h*.88)-1])for(let x=0;x<lw;x++)edge.push(lum[y*w+x]);
+ for(let y=0;y<h;y++)for(let x=0;x<lw;x++)left.push(lum[y*w+x]);
+ edge.sort((a,b)=>a-b);const bg=edge[edge.length>>1];
+ let dark=0,light=0;for(const v of left){if(v<bg-.2)dark++;else if(v>bg+.2)light++}
+ const sign=light>dark?1:-1;
+ const alpha=new Float32Array(n);
+ for(let i=0;i<n;i++){const d=(lum[i]-bg)*sign;alpha[i]=Math.min(1,Math.max(0,(d-.1)/.18))}
+ // Connected blobs of letter pixels; drop blobs that touch the band's top or bottom, fill most of its height or are the
+ // attribute disc. Everything from the attribute on is cut off.
+ const label=new Int32Array(n).fill(-1),keep=[],stack=[];let cut=w;
+ for(let i=0;i<n;i++){
+  if(label[i]>=0||alpha[i]<=.05)continue;
+  const id=keep.length;let x0=w,x1=0,y0=h,y1=0,area=0;stack.push(i);label[i]=id;
+  while(stack.length){
+   const j=stack.pop(),x=j%w,y=(j-x)/w;area++;
+   if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+   for(const k of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1])if(k>=0&&label[k]<0&&alpha[k]>.05){label[k]=id;stack.push(k)}
+  }
+  const bh=y1-y0+1,bw=x1-x0+1;
+  // The attribute's dark disc is a solid blob at the right end; letters are never that full.
+  const disc=x0>w*.7&&bh>h*.6&&bw>h*.3&&area>bw*bh*.55;
+  const tall=bh>h*.85||y0===0||y1===h-1||disc;
+  keep.push(!tall&&area>=2);
+  if(tall&&x0>w*.7&&x0<cut)cut=x0;
+ }
+ const out=new Uint8ClampedArray(n);
+ for(let i=0;i<n;i++)if(label[i]>=0&&keep[label[i]]&&i%w<cut)out[i]=Math.round(alpha[i]*255);
+ return out;
+}
+function paintLettering(img,[r,g,b]){
+ const W=img.naturalWidth,H=img.naturalHeight;if(!W||!H)return '';
+ const sx=Math.round(W*INK_BAND.left),sy=Math.round(H*INK_BAND.top);
+ const w=Math.max(1,Math.round(W*INK_BAND.right)-sx),h=Math.max(1,Math.round(H*INK_BAND.bottom)-sy);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(img,sx,sy,w,h,0,0,w,h);
+ const px=ctx.getImageData(0,0,w,h),a=letteringMask(px.data,w,h);
+ for(let i=0;i<a.length;i++){px.data[i*4]=r;px.data[i*4+1]=g;px.data[i*4+2]=b;px.data[i*4+3]=a[i]}
+ ctx.putImageData(px,0,0);return c.toDataURL('image/png');
+}
 // The game reuses card elements (a hand slot gets the next card's picture), so a layer is inked again whenever its
 // card's picture changes; otherwise it kept the old card's lettering over the new card.
 function inkAll(root=document){
  for(const layer of root.querySelectorAll?.('.studio-ink')||[]){
   const src=artFor(layer);if(!src||layer.dataset.inked===src)continue;
-  layer.dataset.inked=src;layer.style.setProperty('--studio-art',`url("${src.replace(/["\\]/g,'\\$&')}")`);
+  layer.dataset.inked=src;delete layer.dataset.inkMask;layer.style.removeProperty('--studio-ink-img');
+  layer.style.setProperty('--studio-art',`url("${src.replace(/["\\]/g,'\\$&')}")`);
+  const colour=INK_COLOURS[[...layer.classList].find(c=>c.startsWith('studio-ink-'))?.slice(11)];
+  if(colour)letteringFor(src,colour).then(url=>{
+   if(!url||layer.dataset.inked!==src)return;
+   layer.style.setProperty('--studio-ink-img',`url("${url}")`);layer.dataset.inkMask='1';
+  });
  }
 }
 if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'){

@@ -66,7 +66,12 @@ def main():
             for j in range(len(FINISHES)): mask.paste(0, (18 + j * 220, 18, 222 + j * 220, 314))
             outside = sum(1 for p, m in zip(out.getdata(), mask.getdata()) if m and max(p) > 8)
             report[f] = dict(cycle=cycle, visible=round(visible, 3), moving=round(moving, 3), loop_jump=round(jump, 4), outside=outside)
-            assert visible > .05, (f, 'not visible', report[f])
+            # The name ink colours only the letters (here: the dark bar at x 18..138, y 14..28), never the light
+            # name box around them, so Rare (ink + one faint glint) changes less of the card than the holo finishes.
+            name_box = (20 + i * 220 + 20, 20 + 16, 20 + i * 220 + 136, 20 + 26)
+            report[f]['name'] = round(max(frac(base, s, name_box) for s in shots), 3)
+            assert visible > (.025 if f == 'rare' else .05), (f, 'not visible', report[f])
+            if f != 'super': assert report[f]['name'] > .8, (f, 'name not inked', report[f])
             assert moving > .003, (f, 'does not move', report[f])
             assert jump < .01, (f, 'loop is not seamless', report[f])
             assert outside < 15, (f, 'paints outside the card', report[f])
