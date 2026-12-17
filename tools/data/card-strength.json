@@ -211,6 +211,7 @@
 "kind": "m",
 "md": "n",
 "name": "R-Genex Oracle",
+"synchro": 1,
 "vanilla": 1
 },
 "10236520": {
@@ -403,6 +404,7 @@
 "md": "r",
 "name": "Morphtronic Scopen",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "10613952": {
@@ -461,7 +463,8 @@
 "kind": "m",
 "md": "n",
 "name": "Lady of the Lake",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "1073952": {
 "dl": "sr",
@@ -488,7 +491,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Daigusto Eguls",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "10759529": {
 "dl": "n",
@@ -609,6 +613,7 @@
 "kind": "m",
 "md": "r",
 "name": "Galaxy Serpent",
+"synchro": 1,
 "vanilla": 1
 },
 "11091375": {
@@ -749,6 +754,7 @@
 "kind": "m",
 "md": "n",
 "name": "Quick-Span Knight",
+"synchro": 1,
 "vanilla": 1
 },
 "11366199": {
@@ -959,7 +965,8 @@
 "kind": "m",
 "md": "r",
 "name": "Spore",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "11760174": {
 "dl": "r",
@@ -1450,6 +1457,7 @@
 "md": "n",
 "name": "Vylon Tetra",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "12817939": {
@@ -1540,7 +1548,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Laval the Greater",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "13002461": {
 "arch": [
@@ -1628,7 +1637,8 @@
 "kind": "m",
 "md": "sr",
 "name": "T.G. Striker",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "13166204": {
 "arch": [
@@ -1739,7 +1749,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dragunity Darkspear",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "13386503": {
 "dl": "r",
@@ -1842,7 +1853,8 @@
 "kind": "m",
 "md": "r",
 "name": "Key Mouse",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "1357146": {
 "dl": "r",
@@ -1856,7 +1868,8 @@
 "kind": "m",
 "md": "r",
 "name": "Turbo Cannon",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "13582837": {
 "arch": [
@@ -1906,7 +1919,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "n",
-"name": "Flare Resonator"
+"name": "Flare Resonator",
+"synchro": 1
 },
 "1371589": {
 "arch": [
@@ -1932,13 +1946,15 @@
 "kind": "m",
 "md": "n",
 "name": "Flamvell Baby",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "13821299": {
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Trap Eater"
+"name": "Trap Eater",
+"synchro": 1
 },
 "13839120": {
 "arch": [
@@ -1992,7 +2008,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Voltic Bicorn",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "13997673": {
 "dl": "n",
@@ -2125,7 +2142,8 @@
 "dl": "r",
 "kind": "m",
 "md": "r",
-"name": "Rider of the Storm Winds"
+"name": "Rider of the Storm Winds",
+"synchro": 1
 },
 "14255590": {
 "dl": "n",
@@ -2462,7 +2480,8 @@
 "kind": "m",
 "md": "n",
 "name": "Debris Dragon",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "14977074": {
 "dl": "r",
@@ -2480,6 +2499,7 @@
 "md": "n",
 "name": "Kagemusha of the Six Samurai",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "14983497": {
@@ -2489,7 +2509,8 @@
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Mist Valley Baby Roc"
+"name": "Mist Valley Baby Roc",
+"synchro": 1
 },
 "14989021": {
 "arch": [
@@ -2506,7 +2527,8 @@
 "kind": "m",
 "md": "sr",
 "name": "HTS Psyhemuth",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "15103313": {
 "dl": "n",
@@ -2540,6 +2562,7 @@
 "md": "sr",
 "name": "Laval Forest Sprite",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "15175429": {
@@ -2565,7 +2588,8 @@
 "dl": "r",
 "kind": "m",
 "md": "sr",
-"name": "Mist Bird Clausolas"
+"name": "Mist Bird Clausolas",
+"synchro": 1
 },
 "15259703": {
 "arch": [
@@ -2609,7 +2633,8 @@
 "kind": "m",
 "md": "n",
 "name": "Unknown Synchron",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "15313433": {
 "arch": [
@@ -2755,6 +2780,7 @@
 "md": "r",
 "name": "Rose, Warrior of Revenge",
 "npc": 3,
+"synchro": 1,
 "vanilla": 1
 },
 "15574615": {
@@ -3176,7 +3202,8 @@
 "kind": "m",
 "md": "r",
 "name": "Naturia Leodrake",
-"npc": 5
+"npc": 5,
+"synchro": 1
 },
 "16550875": {
 "arch": [
@@ -3208,14 +3235,16 @@
 "dl": "ur",
 "kind": "m",
 "md": "sr",
-"name": "Brotherhood of the Fire Fist - Spirit"
+"name": "Brotherhood of the Fire Fist - Spirit",
+"synchro": 1
 },
 "16638212": {
 "dl": "ur",
 "kind": "m",
 "md": "r",
 "name": "D.D. Sprite",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "16674846": {
 "dl": "r",
@@ -3291,6 +3320,7 @@
 "kind": "m",
 "md": "r",
 "name": "Eccentric Boy",
+"synchro": 1,
 "vanilla": 1
 },
 "16828633": {
@@ -3300,7 +3330,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Genex Spare"
+"name": "Genex Spare",
+"synchro": 1
 },
 "16886617": {
 "arch": [
@@ -3370,7 +3401,8 @@
 "kind": "m",
 "md": "n",
 "name": "Naturia Vein",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "16943770": {
 "arch": [
@@ -3540,7 +3572,8 @@
 "kind": "m",
 "md": "r",
 "name": "Herald of Orange Light",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "17285476": {
 "arch": [
@@ -3589,7 +3622,8 @@
 "dl": "n",
 "kind": "m",
 "md": "sr",
-"name": "Blackwing - Gram the Shining Star"
+"name": "Blackwing - Gram the Shining Star",
+"synchro": 1
 },
 "17393207": {
 "arch": [
@@ -3683,7 +3717,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Jurrac Meteor",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "17559367": {
 "dl": "r",
@@ -3775,7 +3810,8 @@
 "kind": "m",
 "md": "n",
 "name": "Witch of the Black Rose",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "17732278": {
 "arch": [
@@ -3795,7 +3831,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Genex Ally Triarm",
-"npc": 5
+"npc": 5,
+"synchro": 1
 },
 "17810268": {
 "arch": [
@@ -3850,6 +3887,7 @@
 "md": "n",
 "name": "Jurrac Dino",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "17955766": {
@@ -3878,7 +3916,8 @@
 "kind": "m",
 "md": "r",
 "name": "Nitro Warrior",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "1802450": {
 "dl": "n",
@@ -4067,6 +4106,7 @@
 "md": "n",
 "name": "Wattbetta",
 "npc": 3,
+"synchro": 1,
 "vanilla": 1
 },
 "18426196": {
@@ -4394,6 +4434,7 @@
 "md": "r",
 "name": "Scrap Beast",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "19153634": {
@@ -4436,7 +4477,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Ally of Justice Light Gazer",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "19310321": {
 "arch": [
@@ -4545,6 +4587,7 @@
 "md": "n",
 "name": "Nettles",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "1953925": {
@@ -4610,7 +4653,8 @@
 "kind": "m",
 "md": "r",
 "name": "Fleur Synchron",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "19642889": {
 "arch": [
@@ -4760,7 +4804,8 @@
 "kind": "m",
 "md": "r",
 "name": "Iron Chain Dragon",
-"npc": 12
+"npc": 12,
+"synchro": 1
 },
 "19980975": {
 "dl": "n",
@@ -4815,7 +4860,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Blackwing - Gale the Whirlwind",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "20127343": {
 "arch": [
@@ -4926,7 +4972,8 @@
 "kind": "m",
 "md": "r",
 "name": "Laval Stennon",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "20438745": {
 "dl": "n",
@@ -4941,7 +4988,8 @@
 "kind": "m",
 "md": "r",
 "name": "Hanewata",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "20457551": {
 "dl": "n",
@@ -5176,7 +5224,8 @@
 "kind": "m",
 "md": "n",
 "name": "Quickdraw Synchron",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "20951752": {
 "dl": "ur",
@@ -5278,7 +5327,8 @@
 "kind": "m",
 "md": "n",
 "name": "Majestic Dragon",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "21179143": {
 "arch": [
@@ -5345,7 +5395,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Dragunity Knight - Vajrayana",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "21296383": {
 "dl": "n",
@@ -5421,6 +5472,7 @@
 "md": "r",
 "name": "Psychic Commander",
 "npc": 7,
+"synchro": 1,
 "vanilla": 1
 },
 "21481146": {
@@ -5530,13 +5582,15 @@
 "md": "r",
 "name": "Flamvell Guard",
 "npc": 5,
+"synchro": 1,
 "vanilla": 1
 },
 "21620076": {
 "dl": "r",
 "kind": "m",
 "md": "n",
-"name": "Pain Painter"
+"name": "Pain Painter",
+"synchro": 1
 },
 "21636650": {
 "dl": "sr",
@@ -5745,7 +5799,8 @@
 "kind": "m",
 "md": "sr",
 "name": "XX-Saber Hyunlei",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "2204140": {
 "dl": "sr",
@@ -5880,6 +5935,7 @@
 "md": "n",
 "name": "Uni-Horned Familiar",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "22339232": {
@@ -6097,7 +6153,8 @@
 "kind": "m",
 "md": "r",
 "name": "Blackwing - Blizzard the Far North",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "22837504": {
 "arch": [
@@ -6107,7 +6164,8 @@
 "kind": "m",
 "md": "r",
 "name": "Mist Valley Soldier",
-"npc": 12
+"npc": 12,
+"synchro": 1
 },
 "22842214": {
 "dl": "n",
@@ -6120,7 +6178,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Zeman the Ape King",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "22869904": {
 "dl": "sr",
@@ -6212,6 +6271,7 @@
 "md": "r",
 "name": "X-Saber Pashuul",
 "npc": 4,
+"synchro": 1,
 "vanilla": 1
 },
 "23115241": {
@@ -6297,7 +6357,8 @@
 "kind": "m",
 "md": "r",
 "name": "Road Warrior",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "23232295": {
 "arch": [
@@ -6589,7 +6650,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Colossal Fighter",
-"npc": 42
+"npc": 42,
+"synchro": 1
 },
 "2371506": {
 "arch": [
@@ -6626,7 +6688,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Neo Flamvell Hedgehog",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "23771716": {
 "dl": "r",
@@ -6702,7 +6765,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Karakuri Shogun mdl 00 \"Burei\"",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "23893227": {
 "arch": [
@@ -6748,7 +6812,8 @@
 "kind": "m",
 "md": "r",
 "name": "Cryomancer of the Ice Barrier",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "23965037": {
 "dl": "n",
@@ -6809,7 +6874,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Power Tool Dragon",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "24040093": {
 "arch": [
@@ -6843,7 +6909,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Laval Volcano Handmaiden",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "2407234": {
 "arch": [
@@ -6959,7 +7026,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Overmind Archfiend",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "24268052": {
 "dl": "sr",
@@ -7104,6 +7172,7 @@
 "md": "sr",
 "name": "Karakuri Komachi mdl 224 \"Ninishi\"",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "24643836": {
@@ -7165,7 +7234,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Shooting Star Dragon",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "24701235": {
 "dl": "r",
@@ -7235,7 +7305,8 @@
 "kind": "m",
 "md": "r",
 "name": "T.G. Power Gladiator",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "24996659": {
 "arch": [
@@ -7246,6 +7317,7 @@
 "md": "n",
 "name": "Wattkiwi",
 "npc": 3,
+"synchro": 1,
 "vanilla": 1
 },
 "25034083": {
@@ -7310,7 +7382,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Light End Dragon",
-"npc": 5
+"npc": 5,
+"synchro": 1
 },
 "25163248": {
 "arch": [
@@ -7330,7 +7403,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Life Stream Dragon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "25171661": {
 "arch": [
@@ -7448,7 +7522,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Vortex the Whirlwind",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "25377819": {
 "arch": [
@@ -7593,6 +7668,7 @@
 "kind": "m",
 "md": "n",
 "name": "Changer Synchron",
+"synchro": 1,
 "vanilla": 1
 },
 "25654671": {
@@ -7613,7 +7689,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dragunity Knight - Barcha",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "25700114": {
 "arch": [
@@ -7727,7 +7804,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Ancient Fairy Dragon",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "25866285": {
 "arch": [
@@ -7736,7 +7814,8 @@
 "kind": "m",
 "md": "n",
 "name": "Naturia Stinkbug",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "25920413": {
 "arch": [
@@ -7774,7 +7853,8 @@
 "kind": "m",
 "md": "r",
 "name": "Ancient Sacred Wyvern",
-"npc": 7
+"npc": 7,
+"synchro": 1
 },
 "25988873": {
 "arch": [
@@ -7784,7 +7864,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dragunity Partisan",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "26016357": {
 "arch": [
@@ -7930,7 +8011,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Ancient Flamvell Deity",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "26329679": {
 "arch": [
@@ -7957,6 +8039,7 @@
 "kind": "m",
 "md": "n",
 "name": "Soaring Eagle Above the Searing Land",
+"synchro": 1,
 "vanilla": 1
 },
 "26400609": {
@@ -8052,7 +8135,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Ally of Justice Catastor",
-"npc": 61
+"npc": 61,
+"synchro": 1
 },
 "26640671": {
 "kind": "s",
@@ -8336,7 +8420,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Mist Wurm",
-"npc": 42
+"npc": 42,
+"synchro": 1
 },
 "2732323": {
 "dl": "sr",
@@ -8407,6 +8492,7 @@
 "27416701": {
 "kind": "m",
 "name": "Shiba-Warrior Taro",
+"synchro": 1,
 "vanilla": 1
 },
 "27450400": {
@@ -8503,7 +8589,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Wattchimera",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "27744077": {
 "dl": "n",
@@ -9077,7 +9164,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Armory Arm",
-"npc": 8
+"npc": 8,
+"synchro": 1
 },
 "29088922": {
 "arch": [
@@ -9305,7 +9393,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Daigusto Sphreez",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "2956282": {
 "arch": [
@@ -9315,7 +9404,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Naturia Barkion",
-"npc": 15
+"npc": 15,
+"synchro": 1
 },
 "29587993": {
 "arch": [
@@ -9389,7 +9479,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Watthydra",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "2978414": {
 "arch": [
@@ -9447,7 +9538,8 @@
 "kind": "m",
 "md": "n",
 "name": "Twilight Rose Knight",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "29876529": {
 "dl": "r",
@@ -9473,7 +9565,8 @@
 "kind": "m",
 "md": "n",
 "name": "The Fabled Chawa",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "29934351": {
 "dl": "sr",
@@ -9500,7 +9593,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Legendary Six Samurai - Shi En",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "29999161": {
 "dl": "n",
@@ -9611,6 +9705,7 @@
 "md": "n",
 "name": "Reese the Ice Mistress",
 "npc": 5,
+"synchro": 1,
 "vanilla": 1
 },
 "30299166": {
@@ -9789,7 +9884,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Thor, Lord of the Aesir",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "30606547": {
 "kind": "s",
@@ -9843,6 +9939,7 @@
 "md": "n",
 "name": "Blackwing - Hillen the Tengu-wind",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "30741334": {
@@ -9981,6 +10078,7 @@
 "kind": "m",
 "md": "n",
 "name": "Attack Gainer",
+"synchro": 1,
 "vanilla": 1
 },
 "31245780": {
@@ -10074,7 +10172,8 @@
 "kind": "m",
 "md": "n",
 "name": "Chaos Goddess",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "31386180": {
 "dl": "sr",
@@ -10134,7 +10233,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Mecha Phantom Beast Warbluran"
+"name": "Mecha Phantom Beast Warbluran",
+"synchro": 1
 },
 "31516413": {
 "arch": [
@@ -10233,7 +10333,8 @@
 "kind": "m",
 "md": "r",
 "name": "Laval Dual Slasher",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "3167573": {
 "arch": [
@@ -10328,6 +10429,7 @@
 "kind": "m",
 "md": "n",
 "name": "Symphonic Warrior Piaano",
+"synchro": 1,
 "vanilla": 1
 },
 "31828916": {
@@ -10379,14 +10481,16 @@
 "kind": "m",
 "md": "sr",
 "name": "Dark Diviner",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "31924889": {
 "dl": "ur",
 "kind": "m",
 "md": "sr",
 "name": "Arcanite Magician",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "31930787": {
 "arch": [
@@ -10717,7 +10821,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Dark Strike Fighter",
-"npc": 9
+"npc": 9,
+"synchro": 1
 },
 "32663969": {
 "dl": "n",
@@ -10763,6 +10868,7 @@
 "kind": "m",
 "md": "n",
 "name": "R-Genex Overseer",
+"synchro": 1,
 "vanilla": 1
 },
 "32750341": {
@@ -10801,6 +10907,7 @@
 "kind": "m",
 "md": "r",
 "name": "Scrap Worm",
+"synchro": 1,
 "vanilla": 1
 },
 "32807846": {
@@ -10878,7 +10985,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "r",
-"name": "Celestial Wolf Lord, Blue Sirius"
+"name": "Celestial Wolf Lord, Blue Sirius",
+"synchro": 1
 },
 "32999573": {
 "arch": [
@@ -10967,7 +11075,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Naturia Beast",
-"npc": 15
+"npc": 15,
+"synchro": 1
 },
 "33225925": {
 "arch": [
@@ -10986,7 +11095,8 @@
 "kind": "m",
 "md": "r",
 "name": "Blackwing - Silverwind the Ascendant",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "33248692": {
 "dl": "n",
@@ -11038,14 +11148,16 @@
 "kind": "m",
 "md": "r",
 "name": "Explosive Magician",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "33420078": {
 "dl": "ur",
 "kind": "m",
 "md": "n",
 "name": "Plaguespreader Zombie",
-"npc": 19
+"npc": 19,
+"synchro": 1
 },
 "33455338": {
 "dl": "r",
@@ -11126,6 +11238,7 @@
 "kind": "m",
 "md": "r",
 "name": "Gusto Squirro",
+"synchro": 1,
 "vanilla": 1
 },
 "33655493": {
@@ -11164,7 +11277,8 @@
 ],
 "kind": "m",
 "md": "ur",
-"name": "Black Rose Moonlight Dragon"
+"name": "Black Rose Moonlight Dragon",
+"synchro": 1
 },
 "3370104": {
 "arch": [
@@ -11286,6 +11400,7 @@
 "md": "n",
 "name": "Shien's Squire",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "33900648": {
@@ -11324,7 +11439,8 @@
 "kind": "m",
 "md": "r",
 "name": "Geo Genex",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "33981008": {
 "arch": [
@@ -11399,7 +11515,8 @@
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Daigusto Falcos"
+"name": "Daigusto Falcos",
+"synchro": 1
 },
 "34116027": {
 "arch": [
@@ -11409,7 +11526,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Dragunity Knight - Gae Dearg",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "34124316": {
 "arch": [
@@ -11490,7 +11608,8 @@
 "kind": "m",
 "md": "r",
 "name": "Drill Warrior",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "34294855": {
 "arch": [
@@ -11544,7 +11663,8 @@
 ],
 "kind": "m",
 "md": "sr",
-"name": "Beelze of the Diabolic Dragons"
+"name": "Beelze of the Diabolic Dragons",
+"synchro": 1
 },
 "34442949": {
 "dl": "n",
@@ -11900,6 +12020,7 @@
 "kind": "m",
 "md": "r",
 "name": "Snyffus",
+"synchro": 1,
 "vanilla": 1
 },
 "35464895": {
@@ -12109,7 +12230,8 @@
 "35952884": {
 "kind": "m",
 "md": "ur",
-"name": "Shooting Quasar Dragon"
+"name": "Shooting Quasar Dragon",
+"synchro": 1
 },
 "35956022": {
 "dl": "n",
@@ -12251,7 +12373,8 @@
 "kind": "m",
 "md": "r",
 "name": "Night's End Sorcerer",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "36227804": {
 "arch": [
@@ -12388,7 +12511,8 @@
 "kind": "m",
 "md": "r",
 "name": "Chaos King Archfiend",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "3642509": {
 "arch": [
@@ -12467,6 +12591,7 @@
 "md": "n",
 "name": "Mental Seeker",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "36569343": {
@@ -12574,6 +12699,7 @@
 "md": "n",
 "name": "Jurrac Monoloph",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "36733451": {
@@ -12597,7 +12723,8 @@
 "kind": "m",
 "md": "n",
 "name": "Magna Drago",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "36757171": {
 "arch": [
@@ -12637,6 +12764,7 @@
 "md": "r",
 "name": "Dragunity Aklys",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "36916401": {
@@ -12694,7 +12822,8 @@
 "dl": "r",
 "kind": "m",
 "md": "r",
-"name": "Puralis, the Purple Pyrotile"
+"name": "Puralis, the Purple Pyrotile",
+"synchro": 1
 },
 "37043180": {
 "dl": "r",
@@ -12861,7 +12990,8 @@
 "kind": "m",
 "md": "n",
 "name": "T.G. Jet Falcon",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "37318031": {
 "dl": "sr",
@@ -12937,7 +13067,8 @@
 "kind": "m",
 "md": "r",
 "name": "Catapult Warrior",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "37511832": {
 "kind": "s",
@@ -13126,7 +13257,8 @@
 "dl": "r",
 "kind": "m",
 "md": "sr",
-"name": "Ascension Sky Dragon"
+"name": "Ascension Sky Dragon",
+"synchro": 1
 },
 "37926346": {
 "arch": [
@@ -13145,6 +13277,7 @@
 "md": "r",
 "name": "Royal Swamp Eel",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "37955049": {
@@ -13195,7 +13328,8 @@
 "kind": "m",
 "md": "n",
 "name": "Junk Gardna",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "38007744": {
 "arch": [
@@ -13236,6 +13370,7 @@
 "md": "n",
 "name": "Genex Ally Chemistrer",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "38049934": {
@@ -13366,7 +13501,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Locomotion R-Genex",
-"npc": 7
+"npc": 7,
+"synchro": 1
 },
 "38430673": {
 "kind": "s",
@@ -13464,6 +13600,7 @@
 "md": "n",
 "name": "Blackwing - Jin the Rain Shadow",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "38568567": {
@@ -13505,6 +13642,7 @@
 "md": "n",
 "name": "Vylon Stella",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "38680149": {
@@ -13788,7 +13926,8 @@
 "kind": "m",
 "md": "r",
 "name": "Trident Dragion",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "39432962": {
 "arch": [
@@ -13823,7 +13962,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Fabled Leviathan",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "39512984": {
 "arch": [
@@ -13967,7 +14107,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "sr",
-"name": "Hot Red Dragon Archfiend"
+"name": "Hot Red Dragon Archfiend",
+"synchro": 1
 },
 "39806198": {
 "arch": [
@@ -13985,7 +14126,8 @@
 "kind": "m",
 "md": "r",
 "name": "Sun Dragon Inti",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "39829561": {
 "arch": [
@@ -14114,6 +14256,7 @@
 "kind": "m",
 "md": "n",
 "name": "Arcane Apprentice",
+"synchro": 1,
 "vanilla": 1
 },
 "40101111": {
@@ -14137,6 +14280,7 @@
 "kind": "m",
 "md": "n",
 "name": "Ally Mind",
+"synchro": 1,
 "vanilla": 1
 },
 "40160226": {
@@ -14260,7 +14404,8 @@
 "kind": "m",
 "md": "n",
 "name": "Hyper Synchron",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "40371092": {
 "dl": "r",
@@ -14353,7 +14498,8 @@
 "kind": "m",
 "md": "r",
 "name": "Exploder Dragonwing",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "40555959": {
 "dl": "r",
@@ -14388,7 +14534,8 @@
 "dl": "r",
 "kind": "m",
 "md": "n",
-"name": "Force Resonator"
+"name": "Force Resonator",
+"synchro": 1
 },
 "40591390": {
 "arch": [
@@ -14548,7 +14695,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Valkyrie of the Nordic Ascendant",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "40854197": {
 "arch": [
@@ -14571,7 +14719,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "sr",
-"name": "Azure-Eyes Silver Dragon"
+"name": "Azure-Eyes Silver Dragon",
+"synchro": 1
 },
 "40916023": {
 "dl": "r",
@@ -14846,6 +14995,7 @@
 "md": "r",
 "name": "Vylon Cube",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "41436536": {
@@ -14900,7 +15050,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "sr",
-"name": "Star Eater"
+"name": "Star Eater",
+"synchro": 1
 },
 "41517968": {
 "arch": [
@@ -15046,7 +15197,8 @@
 "kind": "m",
 "md": "r",
 "name": "Guldfaxe of the Nordic Beasts",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "4179255": {
 "arch": [
@@ -15055,7 +15207,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "ur",
-"name": "Ancient Pixie Dragon"
+"name": "Ancient Pixie Dragon",
+"synchro": 1
 },
 "41858121": {
 "arch": [
@@ -15081,7 +15234,8 @@
 "kind": "m",
 "md": "n",
 "name": "Blackwing - Kochi the Daybreak",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "4192696": {
 "arch": [
@@ -15175,7 +15329,8 @@
 "kind": "m",
 "md": "r",
 "name": "Naturia Butterfly",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "42129512": {
 "arch": [
@@ -15213,7 +15368,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "sr",
-"name": "Angel of Zera"
+"name": "Angel of Zera",
+"synchro": 1
 },
 "42239546": {
 "arch": [
@@ -15247,6 +15403,7 @@
 "md": "r",
 "name": "Reptilianne Viper",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "4230620": {
@@ -15285,7 +15442,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "r",
-"name": "Cockadoodledoo"
+"name": "Cockadoodledoo",
+"synchro": 1
 },
 "423585": {
 "kind": "m",
@@ -15441,6 +15599,7 @@
 "kind": "m",
 "md": "r",
 "name": "Emissary from Pandemonium",
+"synchro": 1,
 "vanilla": 1
 },
 "42703248": {
@@ -15495,7 +15654,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Junk Archer",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "42829885": {
 "kind": "s",
@@ -15528,7 +15688,8 @@
 "kind": "m",
 "md": "r",
 "name": "Splendid Rose",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "42940404": {
 "arch": [
@@ -15703,6 +15864,7 @@
 "md": "n",
 "name": "Jurrac Gallim",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "43340443": {
@@ -15742,7 +15904,8 @@
 "kind": "m",
 "md": "r",
 "name": "Seven Swords Warrior",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "43378048": {
 "arch": [
@@ -15769,7 +15932,8 @@
 "kind": "m",
 "md": "r",
 "name": "Magical Android",
-"npc": 17
+"npc": 17,
+"synchro": 1
 },
 "43405287": {
 "dl": "r",
@@ -15995,7 +16159,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Windmill Genex",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "43932460": {
 "arch": [
@@ -16005,7 +16170,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Naturia Landoise",
-"npc": 16
+"npc": 16,
+"synchro": 1
 },
 "43973174": {
 "dl": "r",
@@ -16028,7 +16194,8 @@
 "dl": "r",
 "kind": "m",
 "md": "n",
-"name": "Gravity Warrior"
+"name": "Gravity Warrior",
+"synchro": 1
 },
 "4404099": {
 "dl": "r",
@@ -16073,7 +16240,8 @@
 "kind": "m",
 "md": "ur",
 "name": "The Fabled Unicore",
-"npc": 7
+"npc": 7,
+"synchro": 1
 },
 "4417407": {
 "arch": [
@@ -16241,7 +16409,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Stardust Dragon",
-"npc": 30
+"npc": 30,
+"synchro": 1
 },
 "44509898": {
 "kind": "t",
@@ -16509,7 +16678,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Chevalier de Fleur",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "45041488": {
 "arch": [
@@ -16599,7 +16769,8 @@
 "kind": "m",
 "md": "r",
 "name": "Vylon Delta",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "45222299": {
 "arch": [
@@ -16630,7 +16801,8 @@
 "kind": "m",
 "md": "n",
 "name": "Scarred Warrior",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "45305419": {
 "kind": "s",
@@ -16649,7 +16821,8 @@
 "kind": "m",
 "md": "r",
 "name": "Psychic Lifetrancer",
-"npc": 10
+"npc": 10,
+"synchro": 1
 },
 "4542651": {
 "arch": [
@@ -16668,6 +16841,7 @@
 "kind": "m",
 "md": "n",
 "name": "Laval Coatl",
+"synchro": 1,
 "vanilla": 1
 },
 "45450218": {
@@ -16747,7 +16921,8 @@
 "kind": "m",
 "md": "r",
 "name": "Queen of Thorns",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "45547649": {
 "dl": "sr",
@@ -16765,6 +16940,7 @@
 "md": "sr",
 "name": "Ally of Justice Cyclone Creator",
 "npc": 8,
+"synchro": 1,
 "vanilla": 1
 },
 "45593005": {
@@ -16876,7 +17052,8 @@
 "kind": "m",
 "md": "n",
 "name": "Scrap Archfiend",
-"npc": 34
+"npc": 34,
+"synchro": 1
 },
 "45869829": {
 "dl": "sr",
@@ -16999,6 +17176,7 @@
 "kind": "m",
 "md": "n",
 "name": "Gusto Falco",
+"synchro": 1,
 "vanilla": 1
 },
 "46052429": {
@@ -17040,7 +17218,8 @@
 "kind": "m",
 "md": "r",
 "name": "Powered Inzektron",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "46145256": {
 "kind": "m",
@@ -17081,7 +17260,8 @@
 "kind": "m",
 "md": "r",
 "name": "Turbo Warrior",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "46237548": {
 "dl": "ur",
@@ -17246,7 +17426,8 @@
 "kind": "m",
 "md": "n",
 "name": "Chaos-End Master",
-"npc": 5
+"npc": 5,
+"synchro": 1
 },
 "46652477": {
 "dl": "sr",
@@ -17292,7 +17473,8 @@
 "kind": "m",
 "md": "n",
 "name": "Blackwing - Mistral the Silver Shield",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "46759931": {
 "arch": [
@@ -17379,6 +17561,7 @@
 "md": "n",
 "name": "Wattfox",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "46910446": {
@@ -17560,7 +17743,8 @@
 "kind": "m",
 "md": "r",
 "name": "Fabled Raven",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "4722253": {
 "dl": "r",
@@ -17665,7 +17849,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Fabled Ragin",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "47408488": {
 "arch": [
@@ -17685,7 +17870,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Hydro Genex",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "47432275": {
 "dl": "sr",
@@ -18098,7 +18284,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Vylon Sigma",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "48381268": {
 "arch": [
@@ -18291,6 +18478,7 @@
 "md": "n",
 "name": "Water Spirit",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "48742406": {
@@ -18439,6 +18627,7 @@
 "md": "r",
 "name": "Infernity Beetle",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "49127943": {
@@ -18574,7 +18763,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Lightning Tricorn",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "49398568": {
 "kind": "s",
@@ -18612,7 +18802,8 @@
 "kind": "m",
 "md": "n",
 "name": "Blackwing - Kogarashi the Wanderer",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "49469105": {
 "arch": [
@@ -18685,7 +18876,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Fabled Oltro"
+"name": "Fabled Oltro",
+"synchro": 1
 },
 "49645921": {
 "arch": [
@@ -18879,7 +19071,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Formula Synchron",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "501000000": {},
 "501000001": {},
@@ -18959,7 +19152,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Scrap Twin Dragon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "50282757": {
 "arch": [
@@ -19014,7 +19208,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Brionac, Dragon of the Ice Barrier",
-"npc": 68
+"npc": 68,
+"synchro": 1
 },
 "50323155": {
 "kind": "t",
@@ -19168,6 +19363,7 @@
 "kind": "m",
 "md": "n",
 "name": "Synchro Magnet",
+"synchro": 1,
 "vanilla": 1
 },
 "50712728": {
@@ -19185,7 +19381,8 @@
 "kind": "m",
 "md": "n",
 "name": "Stygian Security",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "50755": {
 "dl": "sr",
@@ -19525,7 +19722,8 @@
 "kind": "m",
 "md": "sr",
 "name": "T.G. Blade Blaster",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "51449743": {
 "dl": "n",
@@ -19683,7 +19881,8 @@
 "kind": "m",
 "md": "n",
 "name": "Genex Recycled",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "51828629": {
 "arch": [
@@ -19752,6 +19951,7 @@
 "kind": "m",
 "md": "n",
 "name": "Mystic Macrocarpa Seed",
+"synchro": 1,
 "vanilla": 1
 },
 "51925772": {
@@ -19760,6 +19960,7 @@
 "md": "r",
 "name": "Dread Dragon",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "51934376": {
@@ -19990,7 +20191,8 @@
 "kind": "m",
 "md": "ur",
 "name": "XX-Saber Gottoms",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "52370835": {
 "arch": [
@@ -20027,7 +20229,8 @@
 "kind": "m",
 "md": "n",
 "name": "Psychic Jumper",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "5244497": {
 "dl": "sr",
@@ -20062,6 +20265,7 @@
 "md": "r",
 "name": "Cherry Inmato",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "52512994": {
@@ -20127,7 +20331,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "r",
-"name": "Underworld Fighter Balmung"
+"name": "Underworld Fighter Balmung",
+"synchro": 1
 },
 "52684508": {
 "arch": [
@@ -20146,7 +20351,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Trishula, Dragon of the Ice Barrier",
-"npc": 54
+"npc": 54,
+"synchro": 1
 },
 "52702748": {
 "dl": "n",
@@ -20162,7 +20368,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Genex Ally Triforce",
-"npc": 7
+"npc": 7,
+"synchro": 1
 },
 "52786469": {
 "arch": [
@@ -20196,7 +20403,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Bri Synchron"
+"name": "Bri Synchron",
+"synchro": 1
 },
 "5284653": {
 "arch": [
@@ -20292,7 +20500,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dragunity Pilum",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "53027855": {
 "arch": [
@@ -20338,7 +20547,8 @@
 "kind": "m",
 "md": "n",
 "name": "Revived King Ha Des",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "53100061": {
 "arch": [
@@ -20401,7 +20611,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Iron Chain Coil"
+"name": "Iron Chain Coil",
+"synchro": 1
 },
 "5318639": {
 "dl": "ur",
@@ -20529,7 +20740,8 @@
 "dl": "r",
 "kind": "m",
 "md": "n",
-"name": "Mecha Phantom Beast Concoruda"
+"name": "Mecha Phantom Beast Concoruda",
+"synchro": 1
 },
 "53461122": {
 "dl": "sr",
@@ -20592,7 +20804,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "sr",
-"name": "Masked Chameleon"
+"name": "Masked Chameleon",
+"synchro": 1
 },
 "53581214": {
 "dl": "n",
@@ -20642,6 +20855,7 @@
 "kind": "m",
 "md": "n",
 "name": "Top Runner",
+"synchro": 1,
 "vanilla": 1
 },
 "53656677": {
@@ -20689,7 +20903,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Flamvell Uruquizas",
-"npc": 16
+"npc": 16,
+"synchro": 1
 },
 "5373478": {
 "arch": [
@@ -20791,7 +21006,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "r",
-"name": "Mighty Warrior"
+"name": "Mighty Warrior",
+"synchro": 1
 },
 "53982768": {
 "dl": "sr",
@@ -20824,7 +21040,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Fabled Valkyrus",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "5405694": {
 "arch": [
@@ -20933,6 +21150,7 @@
 "md": "n",
 "name": "Flamvell Archer",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "54338958": {
@@ -21025,7 +21243,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dragunity Brandistock",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "54490275": {
 "arch": [
@@ -21230,6 +21449,7 @@
 "kind": "m",
 "md": "r",
 "name": "Influence Dragon",
+"synchro": 1,
 "vanilla": 1
 },
 "54959865": {
@@ -21382,6 +21602,7 @@
 "kind": "m",
 "md": "n",
 "name": "Counselor Lily",
+"synchro": 1,
 "vanilla": 1
 },
 "55204071": {
@@ -21515,6 +21736,7 @@
 "md": "n",
 "name": "Wattberyx",
 "npc": 3,
+"synchro": 1,
 "vanilla": 1
 },
 "5556499": {
@@ -21897,7 +22119,8 @@
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Drill Synchron"
+"name": "Drill Synchron",
+"synchro": 1
 },
 "56321639": {
 "arch": [
@@ -21938,7 +22161,8 @@
 "kind": "m",
 "md": "r",
 "name": "The Fabled Catsith",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "56410040": {
 "arch": [
@@ -22076,7 +22300,8 @@
 "kind": "m",
 "md": "n",
 "name": "Geomancer of the Ice Barrier",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "56746202": {
 "arch": [
@@ -22103,7 +22328,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Vylon Alpha",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "56784842": {
 "dl": "r",
@@ -22163,7 +22389,8 @@
 "dl": "r",
 "kind": "m",
 "md": "r",
-"name": "Mono Synchron"
+"name": "Mono Synchron",
+"synchro": 1
 },
 "56910167": {
 "dl": "ur",
@@ -22270,7 +22497,8 @@
 "kind": "m",
 "md": "r",
 "name": "Morphtronic Remoten",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "57115864": {
 "dl": "r",
@@ -22313,6 +22541,7 @@
 "md": "r",
 "name": "Genex Ally Remote",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "57270476": {
@@ -22424,6 +22653,7 @@
 "md": "r",
 "name": "Delta Flyer",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "57579381": {
@@ -22547,7 +22777,8 @@
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Creation Resonator"
+"name": "Creation Resonator",
+"synchro": 1
 },
 "57827484": {
 "dl": "n",
@@ -23346,7 +23577,8 @@
 "kind": "m",
 "md": "r",
 "name": "Krebons",
-"npc": 13
+"npc": 13,
+"synchro": 1
 },
 "59593925": {
 "dl": "r",
@@ -23452,7 +23684,8 @@
 "kind": "m",
 "md": "r",
 "name": "Dragunity Phalanx",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "59771339": {
 "arch": [
@@ -23462,7 +23695,8 @@
 "kind": "m",
 "md": "r",
 "name": "Junk Berserker",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "59793705": {
 "arch": [
@@ -23567,7 +23801,8 @@
 "kind": "m",
 "md": "r",
 "name": "Archfiend Zombie-Skull",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "5998840": {
 "arch": [
@@ -23638,7 +23873,8 @@
 "kind": "m",
 "md": "n",
 "name": "Doomkaiser Dragon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "60222582": {
 "arch": [
@@ -23734,6 +23970,7 @@
 "md": "n",
 "name": "Jutte Fighter",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "60417395": {
@@ -23826,7 +24063,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Reptilianne Hydra",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "60645181": {
 "arch": [
@@ -23847,7 +24085,8 @@
 "kind": "m",
 "md": "r",
 "name": "Naturia Cherries",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "60682203": {
 "kind": "s",
@@ -23898,7 +24137,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Junk Warrior",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "60876124": {
 "dl": "ur",
@@ -23955,7 +24195,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "sr",
-"name": "Blackfeather Darkrage Dragon"
+"name": "Blackfeather Darkrage Dragon",
+"synchro": 1
 },
 "60992364": {
 "arch": [
@@ -24019,7 +24260,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Naturia Rosewhip",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "61068510": {
 "dl": "n",
@@ -24193,6 +24435,7 @@
 "md": "n",
 "name": "Turbo Rocket",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "61441708": {
@@ -24290,6 +24533,7 @@
 "kind": "m",
 "md": "n",
 "name": "Sinister Sprocket",
+"synchro": 1,
 "vanilla": 1
 },
 "61650133": {
@@ -24353,7 +24597,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Vanadis of the Nordic Ascendant",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "6178850": {
 "dl": "sr",
@@ -24441,7 +24686,8 @@
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Fishborg Archer"
+"name": "Fishborg Archer",
+"synchro": 1
 },
 "62054060": {
 "dl": "n",
@@ -24501,6 +24747,7 @@
 "md": "n",
 "name": "Frequency Magician",
 "npc": 3,
+"synchro": 1,
 "vanilla": 1
 },
 "62188962": {
@@ -24627,6 +24874,7 @@
 "md": "r",
 "name": "Labradorite Dragon",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "62560742": {
@@ -24637,7 +24885,8 @@
 "kind": "m",
 "md": "n",
 "name": "T.G. Recipro Dragonfly",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "6256844": {
 "arch": [
@@ -24835,7 +25084,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Tempest Magician",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "63142001": {
 "arch": [
@@ -25011,14 +25261,16 @@
 "kind": "m",
 "md": "r",
 "name": "Giganticastle",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "63465535": {
 "dl": "r",
 "kind": "m",
 "md": "sr",
 "name": "Underground Arachnid",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "63468625": {
 "arch": [
@@ -25127,7 +25379,8 @@
 "kind": "m",
 "md": "r",
 "name": "X-Saber Souza",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "63630268": {
 "kind": "t",
@@ -25292,7 +25545,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Junk Synchron",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "63995093": {
 "dl": "sr",
@@ -25315,7 +25569,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Genex Ally Birdman",
-"npc": 14
+"npc": 14,
+"synchro": 1
 },
 "64038662": {
 "dl": "n",
@@ -25522,7 +25777,8 @@
 "kind": "m",
 "md": "r",
 "name": "Scrap Orthros",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "64554883": {
 "arch": [
@@ -25666,7 +25922,8 @@
 "kind": "m",
 "md": "r",
 "name": "T.G. Cyber Magician",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "64926005": {
 "arch": [
@@ -25769,7 +26026,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Alien Ammonite",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "65240384": {
 "dl": "ur",
@@ -25787,6 +26045,7 @@
 "md": "n",
 "name": "Gusto Gulldo",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "65282484": {
@@ -25895,6 +26154,7 @@
 "kind": "m",
 "md": "n",
 "name": "Scrap Soldier",
+"synchro": 1,
 "vanilla": 1
 },
 "65504487": {
@@ -26005,7 +26265,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Gungnir, Dragon of the Ice Barrier",
-"npc": 8
+"npc": 8,
+"synchro": 1
 },
 "65758454": {
 "dl": "n",
@@ -26055,7 +26316,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Thermal Genex",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "6595475": {
 "arch": [
@@ -26085,7 +26347,8 @@
 "kind": "m",
 "md": "r",
 "name": "Jurrac Velphito",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "65984457": {
 "arch": [
@@ -26160,7 +26423,8 @@
 "kind": "m",
 "md": "r",
 "name": "Genex Ally Axel",
-"npc": 5
+"npc": 5,
+"synchro": 1
 },
 "66200210": {
 "arch": [
@@ -26253,7 +26517,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Neo Flamvell Origin",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "66395299": {
 "dl": "n",
@@ -26296,7 +26561,8 @@
 "dl": "r",
 "kind": "m",
 "md": "n",
-"name": "Copy Plant"
+"name": "Copy Plant",
+"synchro": 1
 },
 "66499018": {
 "dl": "sr",
@@ -26363,6 +26629,7 @@
 "md": "n",
 "name": "Karakuri Strategist mdl 248 \"Nishipachi\"",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "66661678": {
@@ -26412,7 +26679,8 @@
 "dl": "r",
 "kind": "m",
 "md": "n",
-"name": "Brotherhood of the Fire Fist - Boar"
+"name": "Brotherhood of the Fire Fist - Boar",
+"synchro": 1
 },
 "66788016": {
 "dl": "sr",
@@ -26446,7 +26714,8 @@
 "kind": "m",
 "md": "r",
 "name": "Moon Dragon Quilla",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "66835946": {
 "dl": "r",
@@ -26461,7 +26730,8 @@
 "dl": "r",
 "kind": "m",
 "md": "r",
-"name": "Fishborg Launcher"
+"name": "Fishborg Launcher",
+"synchro": 1
 },
 "66865880": {
 "kind": "s",
@@ -26521,7 +26791,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Karakuri Steel Shogun mdl 00X \"Bureido\"",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "67030233": {
 "arch": [
@@ -26531,7 +26802,8 @@
 "kind": "m",
 "md": "r",
 "name": "Majestic Red Dragon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "67038874": {
 "arch": [
@@ -26540,6 +26812,7 @@
 "kind": "m",
 "md": "n",
 "name": "Scrap Mind Reader",
+"synchro": 1,
 "vanilla": 1
 },
 "67045174": {
@@ -26573,7 +26846,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Loki, Lord of the Aesir",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "67111213": {
 "arch": [
@@ -26676,7 +26950,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Turbo Synchron"
+"name": "Turbo Synchron",
+"synchro": 1
 },
 "67300516": {
 "arch": [
@@ -26713,7 +26988,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Glow-Up Bulb",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "67445676": {
 "dl": "n",
@@ -26753,7 +27029,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "n",
-"name": "Mecha Phantom Beast Blue Impala"
+"name": "Mecha Phantom Beast Blue Impala",
+"synchro": 1
 },
 "67511500": {
 "dl": "sr",
@@ -26765,7 +27042,8 @@
 "dl": "r",
 "kind": "m",
 "md": "sr",
-"name": "Phonon Pulse Dragon"
+"name": "Phonon Pulse Dragon",
+"synchro": 1
 },
 "67559101": {
 "arch": [
@@ -26856,7 +27134,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Dark Flattop",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "67922702": {
 "arch": [
@@ -26983,7 +27262,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "ur",
-"name": "Power Tool Mecha Dragon"
+"name": "Power Tool Mecha Dragon",
+"synchro": 1
 },
 "68087897": {
 "dl": "r",
@@ -27003,7 +27283,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "sr",
-"name": "Orient Dragon"
+"name": "Orient Dragon",
+"synchro": 1
 },
 "68140974": {
 "arch": [
@@ -27080,7 +27361,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Cosmic Fortress Gol'gar",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "6836211": {
 "arch": [
@@ -27202,6 +27484,7 @@
 "md": "r",
 "name": "Genex Controller",
 "npc": 12,
+"synchro": 1,
 "vanilla": 1
 },
 "68543408": {
@@ -27373,6 +27656,7 @@
 "kind": "m",
 "md": "n",
 "name": "Symphonic Warrior Basses",
+"synchro": 1,
 "vanilla": 1
 },
 "68937720": {
@@ -27398,7 +27682,8 @@
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Phantom King Hydride"
+"name": "Phantom King Hydride",
+"synchro": 1
 },
 "69015963": {
 "dl": "r",
@@ -27435,7 +27720,8 @@
 "kind": "m",
 "md": "r",
 "name": "Blackwing Armor Master",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "6903857": {
 "dl": "sr",
@@ -27680,7 +27966,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Ally of Justice Field Marshal",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "69488544": {
 "dl": "ur",
@@ -27697,7 +27984,8 @@
 "kind": "m",
 "md": "r",
 "name": "Avenging Knight Parshath",
-"npc": 7
+"npc": 7,
+"synchro": 1
 },
 "69529567": {
 "dl": "r",
@@ -28022,7 +28310,8 @@
 "kind": "m",
 "md": "n",
 "name": "Naturia Tulip",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "70271583": {
 "arch": [
@@ -28033,6 +28322,7 @@
 "md": "n",
 "name": "Karakuri Watchdog mdl 313 \"Saizan\"",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "70278545": {
@@ -28128,7 +28418,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Dewloren, Tiger King of the Ice Barrier",
-"npc": 8
+"npc": 8,
+"synchro": 1
 },
 "70595331": {
 "dl": "sr",
@@ -28215,7 +28506,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Thought Ruler Archfiend",
-"npc": 20
+"npc": 20,
+"synchro": 1
 },
 "70781052": {
 "arch": [
@@ -28286,7 +28578,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Red Dragon Archfiend",
-"npc": 10
+"npc": 10,
+"synchro": 1
 },
 "70903634": {
 "arch": [
@@ -28784,7 +29077,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Road Synchron"
+"name": "Road Synchron",
+"synchro": 1
 },
 "71983925": {
 "dl": "n",
@@ -28914,7 +29208,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "sr",
-"name": "Mecha Phantom Beast O-Lion"
+"name": "Mecha Phantom Beast O-Lion",
+"synchro": 1
 },
 "72302403": {
 "dl": "ur",
@@ -29109,7 +29404,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Blackwing - Vayu the Emblem of Honor",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "72767833": {
 "dl": "n",
@@ -29167,7 +29463,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Infernity Doom Dragon",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "72903645": {
 "dl": "r",
@@ -29328,7 +29625,8 @@
 "dl": "r",
 "kind": "m",
 "md": "n",
-"name": "Felis, Lightsworn Archer"
+"name": "Felis, Lightsworn Archer",
+"synchro": 1
 },
 "73178098": {
 "dl": "n",
@@ -29432,7 +29730,8 @@
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Mara of the Nordic Alfar"
+"name": "Mara of the Nordic Alfar",
+"synchro": 1
 },
 "73428497": {
 "arch": [
@@ -29468,7 +29767,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Vindikite R-Genex",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "73507661": {
 "kind": "t",
@@ -29507,7 +29807,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Black Rose Dragon",
-"npc": 35
+"npc": 35,
+"synchro": 1
 },
 "7359741": {
 "dl": "r",
@@ -29622,6 +29923,7 @@
 "md": "n",
 "name": "Sunny Pixie",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "73853830": {
@@ -29696,7 +29998,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Goyo Guardian",
-"npc": 20
+"npc": 20,
+"synchro": 1
 },
 "73915051": {
 "kind": "s",
@@ -29759,6 +30062,7 @@
 "md": "r",
 "name": "Vylon Prism",
 "npc": 3,
+"synchro": 1,
 "vanilla": 1
 },
 "74093656": {
@@ -29770,6 +30074,7 @@
 "md": "n",
 "name": "Tune Warrior",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "74094021": {
@@ -29835,7 +30140,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "sr",
-"name": "Brotherhood of the Fire Fist - Horse Prince"
+"name": "Brotherhood of the Fire Fist - Horse Prince",
+"synchro": 1
 },
 "74191942": {
 "kind": "s",
@@ -29971,6 +30277,7 @@
 "md": "n",
 "name": "Malefic Parallel Gear",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "74519184": {
@@ -30195,7 +30502,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Junk Destroyer",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "74952447": {
 "kind": "m",
@@ -30363,7 +30671,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Dark Highlander",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "75363626": {
 "arch": [
@@ -30574,7 +30883,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Vylon Epsilon",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "75797046": {
 "arch": [
@@ -30591,7 +30901,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Psychic Nightmare",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "75830094": {
 "arch": [
@@ -30634,6 +30945,7 @@
 "md": "r",
 "name": "Vylon Sphere",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "75889523": {
@@ -30694,7 +31006,8 @@
 "kind": "m",
 "md": "r",
 "name": "Lavalval Dragon",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "7602840": {
 "arch": [
@@ -30992,6 +31305,7 @@
 "kind": "m",
 "md": "n",
 "name": "Dark Tinker",
+"synchro": 1,
 "vanilla": 1
 },
 "76614340": {
@@ -31067,7 +31381,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Scrap Dragon",
-"npc": 55
+"npc": 55,
+"synchro": 1
 },
 "76792184": {
 "arch": [
@@ -31095,6 +31410,7 @@
 "md": "n",
 "name": "Morphtronic Lantron",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "76891401": {
@@ -31102,7 +31418,8 @@
 "kind": "m",
 "md": "r",
 "name": "Sea Dragon Lord Gishilnodon",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "76895648": {
 "dl": "r",
@@ -31147,7 +31464,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Blackwing Armed Wing",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "76925842": {
 "arch": [
@@ -31218,7 +31536,8 @@
 "kind": "m",
 "md": "n",
 "name": "Svartalf of the Nordic Alfar",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "77087109": {
 "arch": [
@@ -31228,7 +31547,8 @@
 "kind": "m",
 "md": "n",
 "name": "Clock Resonator",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "77098449": {
 "arch": [
@@ -31373,7 +31693,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Thunder Unicorn",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "77527210": {
 "dl": "sr",
@@ -31652,7 +31973,8 @@
 "kind": "m",
 "md": "n",
 "name": "Fire Ant Ascator",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "78349103": {
 "arch": [
@@ -31705,7 +32027,8 @@
 "kind": "m",
 "md": "r",
 "name": "Majestic Star Dragon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "78422252": {
 "arch": [
@@ -31716,7 +32039,8 @@
 "kind": "m",
 "md": "r",
 "name": "XX-Saber Fulhelmknight",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "7845138": {
 "dl": "r",
@@ -31769,7 +32093,8 @@
 "kind": "m",
 "md": "n",
 "name": "Supay",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "78564023": {
 "arch": [
@@ -31867,7 +32192,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Deep Sea Diva",
-"npc": 6
+"npc": 6,
+"synchro": 1
 },
 "78868776": {
 "arch": [
@@ -32219,7 +32545,8 @@
 "kind": "m",
 "md": "r",
 "name": "The White Stone of Legend",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "79816536": {
 "dl": "ur",
@@ -32319,7 +32646,8 @@
 "kind": "m",
 "md": "r",
 "name": "Jurrac Giganoto",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "80033124": {
 "arch": [
@@ -32381,7 +32709,8 @@
 "kind": "m",
 "md": "n",
 "name": "X-Saber Urbellum",
-"npc": 12
+"npc": 12,
+"synchro": 1
 },
 "80117527": {
 "arch": [
@@ -32401,7 +32730,8 @@
 "kind": "m",
 "md": "r",
 "name": "Dragunity Knight - Trident",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "80186010": {
 "dl": "sr",
@@ -32478,7 +32808,8 @@
 "80321197": {
 "kind": "m",
 "md": "sr",
-"name": "Crimson Blader"
+"name": "Crimson Blader",
+"synchro": 1
 },
 "80344569": {
 "arch": [
@@ -32532,6 +32863,7 @@
 "kind": "m",
 "md": "sr",
 "name": "Laval Lakeside Lady",
+"synchro": 1,
 "vanilla": 1
 },
 "80457744": {
@@ -32586,7 +32918,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Dragunity Javelin"
+"name": "Dragunity Javelin",
+"synchro": 1
 },
 "80551130": {
 "dl": "sr",
@@ -32670,7 +33003,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Jurrac Aeolo",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "80744121": {
 "arch": [
@@ -32864,7 +33198,8 @@
 "dl": "sr",
 "kind": "m",
 "md": "ur",
-"name": "Void Ogre Dragon"
+"name": "Void Ogre Dragon",
+"synchro": 1
 },
 "81066751": {
 "dl": "sr",
@@ -33025,6 +33360,7 @@
 "kind": "m",
 "md": "n",
 "name": "Sword Master",
+"synchro": 1,
 "vanilla": 1
 },
 "81383947": {
@@ -33482,7 +33818,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Ally of Justice Cycle Reader",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "82340056": {
 "dl": "ur",
@@ -33562,7 +33899,8 @@
 "kind": "m",
 "md": "n",
 "name": "Defender of the Ice Barrier",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "8251996": {
 "arch": [
@@ -33686,7 +34024,8 @@
 "kind": "m",
 "md": "sr",
 "name": "The Fabled Cerburrel",
-"npc": 7
+"npc": 7,
+"synchro": 1
 },
 "82944432": {
 "arch": [
@@ -33772,7 +34111,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Malefic Paradox Dragon",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "83104731": {
 "arch": [
@@ -33815,7 +34155,8 @@
 "kind": "m",
 "md": "r",
 "name": "Scrap Goblin",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "8316565": {
 "arch": [
@@ -33834,7 +34175,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Fabled Miztoji"
+"name": "Fabled Miztoji",
+"synchro": 1
 },
 "83235263": {
 "dl": "r",
@@ -33891,7 +34233,8 @@
 ],
 "kind": "m",
 "md": "sr",
-"name": "Steam Synchron"
+"name": "Steam Synchron",
+"synchro": 1
 },
 "83370323": {
 "dl": "r",
@@ -33899,6 +34242,7 @@
 "md": "r",
 "name": "Torapart",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "83392426": {
@@ -33960,7 +34304,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Ignoble Knight of High Laundsallyn",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "83544697": {
 "arch": [
@@ -33998,6 +34343,7 @@
 "md": "r",
 "name": "Comrade Swordsman of Landstar",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "83604828": {
@@ -34082,7 +34428,8 @@
 "kind": "m",
 "md": "sr",
 "name": "X-Saber Wayne",
-"npc": 5
+"npc": 5,
+"synchro": 1
 },
 "83812099": {
 "dl": "n",
@@ -34164,6 +34511,7 @@
 "kind": "m",
 "md": "n",
 "name": "Buten",
+"synchro": 1,
 "vanilla": 1
 },
 "83994433": {
@@ -34174,7 +34522,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "sr",
-"name": "Stardust Spark Dragon"
+"name": "Stardust Spark Dragon",
+"synchro": 1
 },
 "8400623": {
 "dl": "ur",
@@ -34518,7 +34867,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Daigusto Gulldos",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "847915": {
 "arch": [
@@ -34806,6 +35156,7 @@
 "md": "r",
 "name": "Infernity Avenger",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "85505315": {
@@ -34870,7 +35221,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Leo, the Keeper of the Sacred Tree",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "85646474": {
 "arch": [
@@ -35036,6 +35388,7 @@
 "md": "n",
 "name": "Jurrac Brachis",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "86016245": {
@@ -35074,13 +35427,15 @@
 "dl": "r",
 "kind": "m",
 "md": "ur",
-"name": "Lavalval Dragun"
+"name": "Lavalval Dragun",
+"synchro": 1
 },
 "86137485": {
 "kind": "m",
 "md": "sr",
 "name": "Stygian Sergeants",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "86170989": {
 "dl": "n",
@@ -35561,7 +35916,8 @@
 "kind": "m",
 "md": "r",
 "name": "Lightning Warrior",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "87292536": {
 "arch": [
@@ -35608,6 +35964,7 @@
 "kind": "m",
 "md": "r",
 "name": "Trust Guardian",
+"synchro": 1,
 "vanilla": 1
 },
 "87347365": {
@@ -35842,7 +36199,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "sr",
-"name": "Armades, Keeper of Boundaries"
+"name": "Armades, Keeper of Boundaries",
+"synchro": 1
 },
 "8806072": {
 "dl": "n",
@@ -35959,7 +36317,8 @@
 "dl": "ur",
 "kind": "m",
 "md": "r",
-"name": "Maiden with Eyes of Blue"
+"name": "Maiden with Eyes of Blue",
+"synchro": 1
 },
 "88264978": {
 "arch": [
@@ -36113,7 +36472,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Dark End Dragon",
-"npc": 10
+"npc": 10,
+"synchro": 1
 },
 "88650530": {
 "arch": [
@@ -36130,7 +36490,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Black Salvo",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "88686573": {
 "arch": [
@@ -36209,6 +36570,7 @@
 "md": "r",
 "name": "Elephun",
 "npc": 8,
+"synchro": 1,
 "vanilla": 1
 },
 "88928798": {
@@ -36310,7 +36672,8 @@
 ],
 "kind": "m",
 "md": "n",
-"name": "Barrier Resonator"
+"name": "Barrier Resonator",
+"synchro": 1
 },
 "89181369": {
 "dl": "r",
@@ -36335,7 +36698,8 @@
 "kind": "m",
 "md": "n",
 "name": "The Fabled Kudabbi",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "89211486": {
 "arch": [
@@ -36382,7 +36746,8 @@
 "kind": "m",
 "md": "n",
 "name": "Blackwing - Breeze the Zephyr",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "89310929": {
 "arch": [
@@ -36392,7 +36757,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Mist Valley Thunder Lord",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "89312388": {
 "arch": [
@@ -36676,7 +37042,8 @@
 "dl": "r",
 "kind": "m",
 "md": "r",
-"name": "Brotherhood of the Fire Fist - Kirin"
+"name": "Brotherhood of the Fire Fist - Kirin",
+"synchro": 1
 },
 "89882100": {
 "dl": "ur",
@@ -36768,7 +37135,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dragunity Knight - Gae Bulg",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "9012916": {
 "arch": [
@@ -36778,7 +37146,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Black-Winged Dragon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "90135989": {
 "arch": [
@@ -36877,7 +37246,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dewdark of the Ice Barrier",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "90337190": {
 "dl": "r",
@@ -36974,7 +37344,8 @@
 "kind": "m",
 "md": "r",
 "name": "X-Saber Airbellum",
-"npc": 20
+"npc": 20,
+"synchro": 1
 },
 "9053187": {
 "dl": "sr",
@@ -37047,7 +37418,8 @@
 "kind": "m",
 "md": "n",
 "name": "The Fabled Peggulsus",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "90640901": {
 "dl": "sr",
@@ -37198,7 +37570,8 @@
 "kind": "m",
 "md": "ur",
 "name": "T.G. Hyper Librarian",
-"npc": 12
+"npc": 12,
+"synchro": 1
 },
 "90957527": {
 "arch": [
@@ -37283,7 +37656,8 @@
 "kind": "m",
 "md": "sr",
 "name": "The Agent of Mystery - Earth",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "91250514": {
 "dl": "n",
@@ -37481,6 +37855,7 @@
 "md": "n",
 "name": "Gusto Egul",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "91663373": {
@@ -37720,6 +38095,7 @@
 "kind": "m",
 "md": "n",
 "name": "Karakuri Barrel mdl 96 \"Shinkuro\"",
+"synchro": 1,
 "vanilla": 1
 },
 "92346415": {
@@ -37746,7 +38122,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Atomic Scrap Dragon",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "92365601": {
 "arch": [
@@ -38000,6 +38377,7 @@
 "md": "r",
 "name": "Mist Valley Windmaster",
 "npc": 3,
+"synchro": 1,
 "vanilla": 1
 },
 "93023479": {
@@ -38055,7 +38433,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Vylon Omega",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "93187568": {
 "dl": "ur",
@@ -38130,7 +38509,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Driven Daredevil",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "93369354": {
 "arch": [
@@ -38139,7 +38519,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Fishborg Blaster",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "93379652": {
 "arch": [
@@ -38201,13 +38582,15 @@
 "kind": "m",
 "md": "ur",
 "name": "Odin, Father of the Aesir",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "9348522": {
 "dl": "n",
 "kind": "m",
 "md": "r",
-"name": "Cloudcastle"
+"name": "Cloudcastle",
+"synchro": 1
 },
 "93504463": {
 "dl": "r",
@@ -38579,6 +38962,7 @@
 "kind": "m",
 "md": "n",
 "name": "Symphonic Warrior Drumss",
+"synchro": 1,
 "vanilla": 1
 },
 "9433350": {
@@ -38643,7 +39027,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Frozen Fitzgerald",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "94538053": {
 "arch": [
@@ -38795,6 +39180,7 @@
 "md": "r",
 "name": "The Fabled Rubyruda",
 "npc": 1,
+"synchro": 1,
 "vanilla": 1
 },
 "94853057": {
@@ -39072,7 +39458,8 @@
 "kind": "m",
 "md": "r",
 "name": "Mist Valley Shaman",
-"npc": 3
+"npc": 3,
+"synchro": 1
 },
 "95448692": {
 "dl": "r",
@@ -39085,7 +39472,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Hundred Eyes Dragon",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "95466842": {
 "arch": [
@@ -39143,7 +39531,8 @@
 "kind": "m",
 "md": "r",
 "name": "Hyper Psychic Blaster",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "95561280": {
 "dl": "n",
@@ -39180,7 +39569,8 @@
 "kind": "m",
 "md": "r",
 "name": "Flamvell Magician",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "95637655": {
 "arch": [
@@ -39340,7 +39730,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Black Brutdrago",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "9603356": {
 "arch": [
@@ -39372,6 +39763,7 @@
 "md": "n",
 "name": "X-Saber Palomuro",
 "npc": 4,
+"synchro": 1,
 "vanilla": 1
 },
 "96146814": {
@@ -39400,7 +39792,8 @@
 "dl": "n",
 "kind": "m",
 "md": "n",
-"name": "Nitro Synchron"
+"name": "Nitro Synchron",
+"synchro": 1
 },
 "96216229": {
 "arch": [
@@ -39664,6 +40057,7 @@
 "md": "sr",
 "name": "Mind Master",
 "npc": 4,
+"synchro": 1,
 "vanilla": 1
 },
 "96864811": {
@@ -39716,6 +40110,7 @@
 "md": "r",
 "name": "Egotistical Ape",
 "npc": 2,
+"synchro": 1,
 "vanilla": 1
 },
 "96930127": {
@@ -39770,7 +40165,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dark Resonator",
-"npc": 5
+"npc": 5,
+"synchro": 1
 },
 "97023549": {
 "dl": "n",
@@ -39851,7 +40247,8 @@
 "kind": "m",
 "md": "n",
 "name": "Gaia Knight, the Force of Earth",
-"npc": 28
+"npc": 28,
+"synchro": 1
 },
 "9720537": {
 "dl": "n",
@@ -39881,7 +40278,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Effect Veiler",
-"npc": 12
+"npc": 12,
+"synchro": 1
 },
 "97317530": {
 "arch": [
@@ -39949,7 +40347,8 @@
 "kind": "m",
 "md": "r",
 "name": "Fabled Kushano",
-"npc": 4
+"npc": 4,
+"synchro": 1
 },
 "9744376": {
 "arch": [
@@ -39986,7 +40385,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Red Nova Dragon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "97520701": {
 "kind": "s",
@@ -40117,7 +40517,8 @@
 "kind": "m",
 "md": "sr",
 "name": "T.G. Halberd Cannon",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "97885363": {
 "arch": [
@@ -40190,7 +40591,8 @@
 "kind": "m",
 "md": "sr",
 "name": "Vulcan the Divine",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "98024118": {
 "arch": [
@@ -40380,7 +40782,8 @@
 "kind": "m",
 "md": "r",
 "name": "Naturia Cosmobeet",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "98444741": {
 "dl": "n",
@@ -40454,7 +40857,8 @@
 "kind": "m",
 "md": "sr",
 "name": "T.G. Wonder Magician",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "98585345": {
 "arch": [
@@ -40580,7 +40984,8 @@
 "kind": "m",
 "md": "ur",
 "name": "Ally of Justice Decisive Armor",
-"npc": 19
+"npc": 19,
+"synchro": 1
 },
 "98884569": {
 "arch": [
@@ -40683,7 +41088,8 @@
 "kind": "m",
 "md": "r",
 "name": "Esper Girl",
-"npc": 2
+"npc": 2,
+"synchro": 1
 },
 "99075257": {
 "dl": "sr",
@@ -40885,7 +41291,8 @@
 "kind": "m",
 "md": "n",
 "name": "Dragunity Corsesca",
-"npc": 1
+"npc": 1,
+"synchro": 1
 },
 "99641328": {
 "arch": [

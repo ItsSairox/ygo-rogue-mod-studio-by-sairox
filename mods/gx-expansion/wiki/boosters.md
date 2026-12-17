@@ -1,6 +1,6 @@
 # GX boosters
 
-17 themed boosters cover the archetypes of the GX era, and 14 character boosters hold the cards of each duelist. 17 mix boosters each hold half of two themes, so every GX card is in two boosters, like the reprints of the real sets. The three Duel Academy boosters in the shop hold every GX Monster (Slifer Red), Spell (Ra Yellow) or Trap (Obelisk Blue).
+16 themed boosters cover the archetypes of the GX era, and 14 character boosters hold the cards of each duelist. 16 mix boosters each hold half of two themes, so every GX card is in two boosters, like the reprints of the real sets. The three Duel Academy boosters in the shop hold every GX Monster (Slifer Red), Spell (Ra Yellow) or Trap (Obelisk Blue).
 
 {{pack:gx_expansion_by_sairox_ed95_color_m}} {{pack:gx_expansion_by_sairox_ed95_color_s}} {{pack:gx_expansion_by_sairox_ed95_color_t}}
 

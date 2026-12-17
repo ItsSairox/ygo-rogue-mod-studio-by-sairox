@@ -159,13 +159,15 @@ def build(packs_path, era, prefix, era_cards, decks=None, images=None, label='GX
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('packs'); ap.add_argument('--era', type=int, required=True); ap.add_argument('--prefix', required=True)
-    ap.add_argument('--era-cards', required=True, help="the era's cards.json (mod cards or the era list)")
+    ap.add_argument('--era-cards', required=True, nargs='+', help="the era's cards.json files (mod cards or era lists)")
     ap.add_argument('--decks', help='JSON: [[character, ydk path], ...] for pairing themes')
     ap.add_argument('--images', help='folder for placeholder pictures')
     ap.add_argument('--label', default='GX')
     a = ap.parse_args(argv)
     decks = [br.ydk_ids(f) for _, f in json.loads(Path(a.decks).read_text(encoding='utf-8'))] if a.decks else None
-    build(a.packs, a.era, a.prefix, era_ids(a.era_cards), decks, a.images, a.label, artworks(a.era_cards))
+    eras, variants = {}, set()
+    for f in a.era_cards: eras |= era_ids(f); variants |= artworks(f)
+    build(a.packs, a.era, a.prefix, eras, decks, a.images, a.label, variants)
 
 
 if __name__ == '__main__':

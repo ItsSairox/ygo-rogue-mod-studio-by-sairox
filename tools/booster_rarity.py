@@ -153,7 +153,8 @@ def build_data(ygojson, deck_sources, packs):
         if c.get('cardType') == 'monster' and 'effect' not in c.get('classifications', []) and not c.get('monsterCardTypes'):
             e['vanilla'] = 1
         if any(x in arch for x in c.get('series', [])): e['arch'] = sorted(arch[x] for x in c['series'] if x in arch)
-        if len(c.get('passwords', [])) > 1: e['alt'] = 1   # printed with other artworks under other passwords
+        if len(c.get('passwords', [])) > 1: e['alt'] = 1
+        if 'synchro' in (c.get('monsterCardTypes') or []) or 'tuner' in (c.get('classifications') or []): e['synchro'] = 1   # printed with other artworks under other passwords
         for pw in c.get('passwords', []):
             m = re.match(r'\d+', pw)
             if m: cards.setdefault(int(m.group()), e)

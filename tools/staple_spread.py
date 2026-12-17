@@ -20,8 +20,8 @@ from extra_packs import era_ids
 PER_PACK, CHAR_CAP, ERA_MIN = 5, 10, 3
 
 
-def spread(packs_path, decks, era_cards):
-    """decks: [(character, set of card ids)] of the era's NPCs."""
+def spread(packs_path, decks, era_cards, no_synchro=False):
+    """decks: [(character, set of card ids)] of the era's NPCs. no_synchro: add no Synchro or Tuner (GX)."""
     doc = json.loads(Path(packs_path).read_text(encoding='utf-8'))
     data = json.loads(br.DATA.read_text(encoding='utf-8'))
     npc = lambda c: data.get(str(c), {}).get('npc', 0)
@@ -30,7 +30,10 @@ def spread(packs_path, decks, era_cards):
         for c in cards: users[c].add(who)
     use = lambda c: len(users.get(c, ()))
     staples = sorted((int(c) for c in data if npc(c) >= br.STAPLE_SR and use(int(c)) >= ERA_MIN), key=lambda c: (-use(c), c))
+    staples = [c for c in staples if not (no_synchro and data.get(str(c), {}).get('synchro'))]
     is_staple = set(staples).__contains__
+    banned = (lambda c: data.get(str(c), {}).get('synchro')) if no_synchro else (lambda c: False)
+    era_cards = [c for c in era_cards if not banned(c)]
     era_set = set(era_cards)
     packs = [p for p in doc['add'] if not p.get('admin_only')]
     normal = [p for p in packs if not p.get('draft_only') and not p.get('shop_only')]
@@ -107,10 +110,11 @@ def spread(packs_path, decks, era_cards):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('packs'); ap.add_argument('--decks', required=True, help="JSON: [[character, ydk path], ...] of the era's NPCs")
-    ap.add_argument('--era-cards', required=True); ap.add_argument('--report')
+    ap.add_argument('--era-cards', required=True, nargs='+'); ap.add_argument('--report')
+    ap.add_argument('--no-synchro', action='store_true', help='add no Synchro or Tuner (GX: Synchros start in 5D\'s)')
     a = ap.parse_args(argv)
     decks = [(who, br.ydk_ids(f)) for who, f in json.loads(Path(a.decks).read_text(encoding='utf-8'))]
-    log = spread(a.packs, decks, list(era_ids(a.era_cards)))
+    log = spread(a.packs, decks, list({c for f in a.era_cards for c in era_ids(f)}), a.no_synchro)
     if a.report: Path(a.report).write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding='utf-8')
 
 
