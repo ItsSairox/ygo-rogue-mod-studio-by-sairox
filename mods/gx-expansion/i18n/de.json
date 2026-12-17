@@ -28,10 +28,6 @@
       "Zauberantrieb",
       "Lege 3 „Antiker Antrieb“-Karten, die du kontrollierst, auf den Friedhof. Du kannst bis zu 1 „Antiker Antriebsgolem“ von deiner Hand und 1 von deinem Deck als Spezialbeschwörung beschwören, ungeachtet der Bedingungen für die Beschwörung der Monster. Zerstöre dann alle Monster, die du kontrollierst, außer „Antiker Antriebsgolems“. Du kannst bis zum Ende deines nächsten Spielzugs keine Monster als Normalbeschwörung beschwören oder setzen."
     ],
-    "487395": [
-      "Geist des Wassers",
-      "Dieser uralte Geist spukt in den eiszeitlichen Monolithen der Antarktis. Er hat die Kraft, in die Poren jedes Wesens zu sickern und es bis auf die Knochen durchzufrieren."
-    ],
     "674561": [
       "Finsterer Ausbruch",
       "Wähle 1 FINSTERNIS Monster mit 1500 oder weniger ATK in deinem Friedhof; füge das gewählte Ziel deiner Hand hinzu."
@@ -224,10 +220,6 @@
       "Chaosausbruch",
       "Wenn ein Monster deines Gegners einen Angriff deklariert: Biete 1 Monster als Tribut an und wähle dann das angreifende Monster; zerstöre das gewählte Ziel, dann füge deinem Gegner 1000 Schaden zu."
     ],
-    "5052212": [
-      "Angriffsbefehle empfangen",
-      "Entferne 1 Empfänger-Monster in deinem Friedhof aus dem Spiel. Ein offenes Monster deiner Wahl, das du kontrollierst, erhält ATK in Höhe der ATK des entfernten Monsters."
-    ],
     "5126490": [
       "Neos Weiser",
       "Kann nicht als Normalbeschwörung beschworen oder gesetzt werden. Muss als Spezialbeschwörung (von deiner Hand) beschworen werden, indem du 1 offenen „Elementar-HELD Neos“ und 1 offenen „Yubel“, die du kontrollierst, auf den Friedhof legst, und kann nicht auf andere Art als Spezialbeschwörung beschworen werden. Diese Karte kann nicht durch Karteneffekte zerstört werden. Am Ende des Damage Steps, falls diese Karte gegen ein Monster deines Gegners gekämpft hat: Füge deinem Gegner Schaden in Höhe der ATK des Monsters zu, gegen das es gekämpft hat, und du erhältst Life Points in Höhe der DEF des Monsters."
@@ -247,10 +239,6 @@
     "5285665": [
       "Elementar-HELD Neo-Bubbleman",
       "Diese Karte kann nicht als Normalbeschwörung beschworen oder gesetzt werden. Diese Karte kann nicht als Spezialbeschwörung beschworen werden, außer indem du „Elementarheld Bubbleman“ von deiner Spielfeldseite und „Metamorphose“ von deiner Hand auf den Friedhof legst. Der Name dieser Karte wird als „Elementarheld Bubbleman“ behandelt, solange sie sich offen auf dem Spielfeld befindet. Zerstöre ein Monster deines Gegners, welches mit dieser Karte kämpft, am Ende des Damage Steps."
-    ],
-    "5309481": [
-      "Auferstandener König Ha Des",
-      "„Seuchenverbreitender Zombie“ + 1 oder mehr Nicht-Empfänger-Monster vom Typ Zombie\nAnnulliere die Effekte von Effektmonstern, die durch Kampf mit Monstern vom Typ Zombie zerstört werden, die du kontrollierst."
     ],
     "5368615": [
       "Steam Gyroid",
@@ -295,10 +283,6 @@
     "6007213": [
       "Uria, Herr der reißenden Flammen",
       "Kann nicht als Normalbeschwörung beschworen/gesetzt werden. Muss als Spezialbeschwörung (von deiner Hand) beschworen werden, indem du 3 offene Fallen, die du kontrollierst, auf den Friedhof legst. Diese Karte erhält für jede Permanente Falle in deinem Friedhof 1000 ATK. Einmal pro Spielzug: Du kannst 1 gesetzte/n Zauber/Falle wählen, den oder die dein Gegner kontrolliert; zerstöre das gewählte Ziel. Kein Spieler kann Zauber-/Fallenkarten als Reaktion auf die Aktivierung dieses Effekts aktivieren."
-    ],
-    "6021033": [
-      "Verdammniskaiser-Drache",
-      "„Seuchenverbreitender Zombie“ + 1 oder mehr Nicht-Empfänger-Monster vom Typ Zombie\nWenn diese Karte als Spezialbeschwörung beschworen wird: Du kannst 1 Monster vom Typ Zombie im Friedhof deines Gegners wählen; beschwöre das gewählte Ziel als Spezialbeschwörung in offener Angriffsposition auf deine Spielfeldseite, aber zerstöre es, wenn diese Karte das Spielfeld verlässt."
     ],
     "6137095": [
       "Fehlfunktion",
@@ -368,10 +352,6 @@
       "Metallschütze",
       "Wenn diese Karte als Normalbeschwörung beschworen wird, lege 2 Zählmarken darauf. Diese Karte erhält 800 ATK für jede dieser Spielmarken, die darauf liegen. Falls diese Karte durch einen Karteneffekt zerstört werden würde, entferne stattdessen 1 Zählmarke von dieser Karte."
     ],
-    "7391448": [
-      "Goyowächter",
-      "1 ERDE Empfänger + 1+ Nicht-Empfänger-Monster\nWenn diese Karte ein Monster eines Gegners durch Kampf zerstört und auf den Friedhof legt: Du kannst das Monster als Spezialbeschwörung auf deine Spielfeldseite in die Verteidigungsposition beschwören."
-    ],
     "7459013": [
       "Zure, Ritter der Finsteren Welt",
       "Jeder Einwohner der Finsteren Welt kennt den Namen dieses berühmten Ritters. Er behandelt das einfache Volk immer mit Respekt."
@@ -395,10 +375,6 @@
     "7736719": [
       "Wirbelkavallerist",
       "Wenn diese Karte als Normalbeschwörung beschworen wird: Du kannst 2 Karten von deiner Hand ins Deck mischen, dann ziehe 2 Karten. Falls diese Karte zerstört wird: Ziehe 1 Karte."
-    ],
-    "7817703": [
-      "Morphtronisches Triebwerk",
-      "Rüste nur ein „Morphtronisch“-Monster der Stufe 3 mit dieser Karte aus. Seine ATK werden zum Doppelten seiner Grund-ATK. Während deiner zweiten Standby Phase nach der Aktivierung dieser Karte, zerstöre diese Karte und du erhältst Schaden in Höhe der Grund-ATK des ausgerüsteten Monsters."
     ],
     "8062132": [
       "Vennominaga die Gottheit der giftigen Schlangen",
@@ -912,10 +888,6 @@
       "Neo-Weltraum Aqua Dolphin",
       "Einmal pro Spielzug: Du kannst 1 Karte abwerfen; sieh dir die Hand deines Gegners an und bestimme 1 Monster. Falls du ein Monster kontrollierst, dessen ATK größer oder gleich den ATK der bestimmten Karte sind, zerstöre die bestimmte Karte und falls du dies tust, füge deinem Gegner 500 Schaden zu. Andernfalls erhältst du 500 Schaden."
     ],
-    "18013090": [
-      "Nitrokrieger",
-      "„Nitrosynchron“ + 1 oder mehr Nicht-Empfänger-Monster\nEinmal während jedes deiner Spielzüge, falls du eine Zauberkarte aktivierst, erhält diese Karte während des nächsten Angriffs in diesem Spielzug, an dem diese Karte beteiligt ist, nur während der Schadensberechnung 1000 ATK. Falls diese angreifende Karte ein Monster deines Gegners durch Kampf zerstört, nach der Schadensberechnung: Du kannst 1 Monster in offener Verteidigungsposition wählen, das dein Gegner kontrolliert; ändere das gewählte Ziel in die Angriffsposition, dann kann diese Karte das Monster sofort noch ein zweites Mal angreifen."
-    ],
     "18158397": [
       "Naturkatastrophe",
       "Füge deinem Gegner jedes Mal 500 Schaden zu, wenn eine oder mehrere Karten, die er kontrolliert, durch den Effekt eines „Wolkian“-Monsters zerstört und auf den Friedhof gelegt werden."
@@ -984,10 +956,6 @@
       "Genex-Neutron",
       "Einmal pro Spielzug, während der End Phase, falls diese Karte in diesem Spielzug als Normalbeschwörung beschworen wurde: Du kannst deiner Hand 1 Empfänger-Monster vom Typ Maschine von deinem Deck hinzufügen."
     ],
-    "19204398": [
-      "Verbündeter der Gerechtigkeit Lichtstarrer",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nDiese Karte erhält 200 ATK für jedes LICHT Monster im Friedhof deines Gegners."
-    ],
     "19327348": [
       "Dharc, der finstere Zauberer",
       "(Diese Karte wird immer als „Verzaubererin“-Karte behandelt.) \nFLIPP: Übernimm die Kontrolle über 1 FINSTERNIS Monster, das dein Gegner kontrolliert, solange diese Karte offen auf dem Spielfeld liegt."
@@ -1004,10 +972,6 @@
       "Batteriemann Industrielle Kraft",
       "Diese Karte kann nicht als Normalbeschwörung beschworen oder gesetzt werden. Diese Karte kann nicht als Spezialbeschwörung beschworen werden, außer indem du 2 „Batteriemann“-Monster in deinem Friedhof aus dem Spiel entfernst. Einmal pro Spielzug kannst du 1 Monster vom Typ Donner in deinem Friedhof aus dem Spiel entfernen, um 1 Monster und 1 Zauber- oder Fallenkarte auf dem Spielfeld zu zerstören."
     ],
-    "19505896": [
-      "Nesseln",
-      "Falls diese offene Karte zerstört werden würde, kannst du stattdessen 1 offenes Monster vom Typ Pflanze zerstören, das du kontrollierst."
-    ],
     "19594506": [
       "Neoraum Path Finder",
       "Du kannst diese Karte auf den Friedhof abwerfen, um deiner Hand 1 „Neo-Weltraum“ von deinem Deck oder deinem Friedhof hinzuzufügen."
@@ -1023,10 +987,6 @@
     "19844995": [
       "Kraftfilter",
       "Kein Spieler kann Monster mit 1000 oder weniger ATK als Spezialbeschwörung beschwören."
-    ],
-    "19974580": [
-      "Eisenketten-Drache",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nDu kannst alle „Eisenketten“-Monster in deinem Friedhof aus dem Spiel entfernen, um diese Karte bis zur End Phase 200 ATK für jede entfernte Karte erhalten zu lassen. Wenn diese Karte deinem Gegner Kampfschaden zufügt, lege die obersten 3 Karten vom Deck deines Gegners auf den Friedhof."
     ],
     "19980975": [
       "Diamantstaub-Zyklon",
@@ -1047,10 +1007,6 @@
     "20438745": [
       "König Pyron",
       "Diese Karte wird als ein Normales Monster behandelt, solange sie offen auf dem Spielfeld oder im Friedhof ist. Solange diese Karte offen auf dem Spielfeld ist, kannst du sie als Normalbeschwörung beschwören, damit sie als Effektmonster mit diesem Effekt behandelt wird:\n●Einmal pro Spielzug kannst du deinem Gegner 1000 Schaden zufügen."
-    ],
-    "20450925": [
-      "Hanewata",
-      "(Schnelleffekt): Du kannst diese Karte abwerfen; du erhältst in diesem Spielzug keinen Effektschaden."
     ],
     "20529766": [
       "Super-Elektromagnetischer Voltech-Drache",
@@ -1100,10 +1056,6 @@
       "Dreifacher Glutbeschleuniger",
       "Aktiviere diese Karte, indem du 1 offenen „Glutbeschleuniger“, den du kontrollierst, auf den Friedhof legst. Während deiner Main Phase: Du kannst 1 Monster wählen, das dein Gegner kontrolliert; lege 1 Pyro-Monster von deiner Hand auf den Friedhof und falls du dies tust, zerstöre das gewählte Ziel und falls du dies tust, füge deinem Gegner 500 Schaden zu. Deine Monster können in dem Spielzug, in dem du diesen Effekt aktivierst, nicht angreifen."
     ],
-    "21454943": [
-      "Psi-Befehlshaber",
-      "Wenn ein Monster vom Typ Psi kämpft, das du kontrollierst, kannst du während des Damage Steps Life Points in Vielfachen von 100 (max. 500) zahlen, um das Monster, gegen das es kämpft, bis zur End Phase so viele ATK und DEF verlieren zu lassen."
-    ],
     "21481146": [
       "Strahlende Spiegelkraft",
       "Wenn ein Monster deines Gegners einen Angriff deklariert, solange er 3 oder mehr Monster in Angriffsposition kontrolliert: Zerstöre alle Monster in Angriffsposition, die dein Gegner kontrolliert."
@@ -1115,10 +1067,6 @@
     "21502796": [
       "Ryko, Lichtverpflichteter Jäger",
       "FLIPP: Führe diese Effekte (gleichzeitig) aus.\n●Du kannst 1 Karte auf dem Spielfeld zerstören.\n●Lege die obersten 3 Karten deines Decks auf den Friedhof."
-    ],
-    "21615956": [
-      "Flamvell-Wache",
-      "Ein Flamvell-Wächter, der mit der Kraft seiner Gedanken über das Feuer gebieten kann. Seine heiße Magmabarriere schützt seine Truppen vor allen Eindringlingen."
     ],
     "21672573": [
       "Imperator Sem",
@@ -1204,14 +1152,6 @@
       "B.E.S. Kristallkern",
       "Lege 3 Zählmarken auf diese Karte, wenn du sie als Normalbeschwörung beschwörst. Diese Karte wird nicht als Ergebnis eines Kampfes zerstört. Falls diese Karte mit einem Monster kämpft, entferne am Ende des Damage Steps 1 Zählmarke von dieser Karte. Falls diese Karte ohne Zählmarken kämpft, zerstöre diese Karte am Ende des Damage Steps. Einmal pro Spielzug, während deiner Main Phase, kannst du 1 offenes Monster in Angriffsposition auf der Spielfeldseite deines Gegners in die offene Verteidigungsposition ändern."
     ],
-    "22837504": [
-      "Nebeltal-Soldat",
-      "Am Ende des Damage Steps, falls diese Karte gegen ein Monster eines Gegners gekämpft hat, das nicht zerstört wurde: Gib das Monster des Gegners auf die Hand zurück. Du musst diese offene Karte kontrollieren, um diesen Effekt zu aktivieren und aufzulösen."
-    ],
-    "23093604": [
-      "X-Säbel-Pashuul",
-      "Diese Karte kann nicht durch Kampf zerstört werden. Während jeder Standby Phase deines Gegners: Du erhältst 1000 Schaden. Du musst diese Karte in offener Verteidigungsposition kontrollieren, um diesen Effekt zu aktivieren und aufzulösen."
-    ],
     "23115241": [
       "X-Säbel Anu Piranha",
       "Eine X-Säbel-Kriegerin, die für ihre anmutigen Angriffe und wohlüberlegten Entscheidungen im Kampf bekannt ist. Ihr Ehrgeiz ist unaufhaltbar und sät Furcht in die Herzen ihrer Gegner."
@@ -1260,10 +1200,6 @@
       "Rasender Wolkian",
       "Aktiviere diese Karte nur, wenn (ein) „Wolkian“-Monster, das du kontrollierst, durch seinen eigenen Effekt zerstört und auf den Friedhof gelegt wird. Beschwöre 1 dieser Monster als Spezialbeschwörung von deinem Friedhof in Angriffsposition und lege 1 Nebel-Zählmarke darauf. Es kann nicht durch einen Karteneffekt in die Verteidigungsposition geändert werden."
     ],
-    "23693634": [
-      "Kolossaler Kämpfer",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nDiese Karte erhält 100 ATK für jedes Monster vom Typ Krieger in allen Friedhöfen. Wenn diese Karte durch Kampf zerstört und auf den Friedhof gelegt wird: Du kannst 1 Monster vom Typ Krieger im Friedhof eines beliebigen Spielers wählen; beschwöre das gewählte Ziel als Spezialbeschwörung."
-    ],
     "23756165": [
       "Verlockende Königin LV5",
       "Einmal pro Spielzug, während deiner Main Phase, falls diese Karte durch den Effekt von „Verlockende Königin LV3“ als Spezialbeschwörung beschworen wurde, kannst du 1 Monster der Stufe 5 oder niedriger auf der Spielfeldseite deines Gegners wählen und diese Karte damit ausrüsten. (Nur 1 Karte kann zu jeder Zeit durch diesen Effekt ausgerüstet sein.) Falls diese Karte durch Kampf zerstört werden würde, wird stattdessen das ausrüstende Monster zerstört. Während deiner Standby Phase, indem du diese Karte auf den Friedhof legst, während sie durch ihren Effekt ausgerüstet ist, beschwöre als Spezialbeschwörung 1 „Verlockende Königin LV7“ von deiner Hand oder deinem Deck."
@@ -1271,10 +1207,6 @@
     "23782705": [
       "Maschinenwesen Scharfschütze",
       "Monster können keine „Maschinenwesen“-Monster angreifen, außer „Maschinenwesen Scharfschütze“."
-    ],
-    "23842445": [
-      "Nitroeinheit",
-      "Du kannst nur ein Monster auf der Spielfeldseite deines Gegners mit dieser Karte ausrüsten. Wenn ein Monster das ausgerüstete Monster als Ergebnis eines Kampfes zerstört und es auf den Friedhof legt, füge den Life Points deines Gegners Schaden in Höhe der ATK des ausgerüsteten Monsters zu."
     ],
     "23846921": [
       "Arkane Macht XXI - Die Welt",
@@ -1316,10 +1248,6 @@
       "D.D. Krähe",
       "(Schnelleffekt): Du kannst diese Karte auf den Friedhof abwerfen und dann 1 Karte im Friedhof deines Gegners wählen; verbanne das gewählte Ziel."
     ],
-    "24545464": [
-      "Synchro-Ablenker",
-      "Aktiviere diese Karte nur, wenn ein offenes Synchromonster, das du kontrollierst, als Ziel eines Angriffs gewählt wird. Annulliere den Angriff und zerstöre 1 Monster, das dein Gegner kontrolliert."
-    ],
     "24643836": [
       "Ojamagie",
       "Falls diese Karte von der Hand oder vom Spielfeld auf den Friedhof gelegt wird: Füge deiner Hand je 1 „Grüner Ojama“, „Gelber Ojama“ und „Schwarzer Ojama“ von deinem Deck hinzu."
@@ -1343,10 +1271,6 @@
     "25090294": [
       "Rosenknospe",
       "Biete 1 „Elementar-HELD Knospe“ als Tribut an; beschwöre 1 „Elementar-HELD Poison Rose“ als Spezialbeschwörung von deiner Hand oder deinem Deck."
-    ],
-    "25132288": [
-      "Licht End-Drache",
-      "1 Empfänger- + 1 oder mehr LICHT Nicht-Empfänger-Monster\nBei der Angriffsdeklarierung, falls diese Karte gegen ein anderes Monster kämpft: Du kannst diese Karte (dauerhaft) 500 ATK und DEF verlieren lassen und das Monster, gegen das diese Karte kämpft, verliert bis zur End Phase 1500 ATK und DEF."
     ],
     "25173686": [
       "Straight Flush",
@@ -1392,10 +1316,6 @@
       "Super-Doppelbeschwörung",
       "Wähle 1 Zwillings-Monster, das du kontrollierst, und beschwöre es als Normalbeschwörung. Während der End Phase dieses Spielzugs, gib es auf deine Hand zurück."
     ],
-    "26157485": [
-      "Eisenketten-Sprenger",
-      "Einmal pro Spielzug kannst du 1 „Eisenketten“-Monster, das du kontrollierst, auf den Friedhof legen, um deinem Gegner 800 Schaden zuzufügen."
-    ],
     "26254876": [
       "Zwillingslanzenträger",
       "Diese Karte wird als Normales Monster behandelt, solange sie offen auf dem Spielfeld oder im Friedhof liegt. Solange diese Karte offen auf dem Spielfeld liegt, kannst du sie als Normalbeschwörung beschwören, damit sie als Effektmonster mit diesem Effekt behandelt wird:\n●Während eines Kampfes zwischen dieser angreifenden Karte und einem Monster in Verteidigungsposition, dessen DEF niedriger sind als die ATK dieser Karte, füge die Differenz deinem Gegner als Kampfschaden zu."
@@ -1411,10 +1331,6 @@
     "26533075": [
       "Sicherheitskugel",
       "Wenn ein Monster deines Gegners einen Angriff deklariert: Wähle das angreifende Monster; ändere die Kampfposition des gewählten Ziels. Falls diese gesetzte Karte durch einen Zauber-/Falleneffekt deines Gegners zerstört und auf den Friedhof gelegt wird: Zerstöre 1 Monster auf dem Spielfeld."
-    ],
-    "26593852": [
-      "Verbündeter der Gerechtigkeit Catastor",
-      "1 Empfänger + 1+ Nicht-Empfänger-Monster\nAm Beginn des Damage Steps, falls diese Karte gegen ein offenes Nicht-FINSTERNIS Monster kämpft: Zerstöre das Monster."
     ],
     "26647858": [
       "Heldenring",
@@ -1451,10 +1367,6 @@
     "27191436": [
       "Burst Rückkehr",
       "Falls du einen offenen „Elementar-HELD Burstinatrix“ kontrollierst: Gib alle offenen „Elementar-HELD“-Monster auf dem Spielfeld auf die Hand zurück, außer „Elementar-HELD Burstinatrix“."
-    ],
-    "27315304": [
-      "Nebelraupe",
-      "1 Empfänger + 2+ Nicht-Empfänger-Monster\nFalls diese Karte als Synchrobeschwörung beschworen wird: Wähle bis zu 3 Karten, die dein Gegner kontrolliert; gib die gewählten Ziele auf die Hand zurück."
     ],
     "27346636": [
       "Gladiatorungeheuer Heraklinos",
@@ -1495,14 +1407,6 @@
     "28062325": [
       "Bambusabfall",
       "Biete 1 Monster vom Typ Pflanze als Tribut an. Beschwöre 2 „Pflanze-Spielmarken“ (Typ Pflanze/ERDE/Stufe 1/ATK 800/DEF 500) als Spezialbeschwörung in Verteidigungsposition auf die Spielfeldseite deines Gegners."
-    ],
-    "28124263": [
-      "Morphtronische Kamera",
-      "●Solange in Angriffsposition: Wenn diese Karte durch Kampf zerstört wird, kannst du 1 „Morphtronisch“-Monster der Stufe 4 oder niedriger als Spezialbeschwörung von deiner Hand oder deinem Friedhof beschwören, außer „Morphtronische Kamera“.\n●Solange in Verteidigungsposition: „Morphtronisch“-Monster auf dem Spielfeld können nicht als Ziel für Effekte gewählt werden."
-    ],
-    "28284902": [
-      "Morphtronischer Überwacher",
-      "Wenn ein „Morphtronisch“-Monster beschworen wird, kannst du es in die offene Verteidigungsposition ändern."
     ],
     "28297833": [
       "Gesicht des Todes",
@@ -1584,10 +1488,6 @@
       "Die Kräfte der Finsternis",
       "Wähle 2 „Finsteren Welt“-Monster in deinem Friedhof; füge die gewählten Ziele deiner Hand hinzu."
     ],
-    "29947751": [
-      "Morphtronischer Magnet",
-      "●Solange in Angriffsposition: Falls dein Gegner ein offenes Monster kontrolliert, kann diese Karte nur sein Monster mit den höchsten ATK angreifen.\n●Solange in Verteidigungsposition: Dein Gegner kann kein anderes Monster angreifen."
-    ],
     "30042158": [
       "Cyberouroboros",
       "Wenn diese Karte aus dem Spiel entfernt wird, kannst du 1 Karte von deiner Hand auf den Friedhof legen, um 1 Karte zu ziehen."
@@ -1595,10 +1495,6 @@
     "30069398": [
       "Efeumauer",
       "FLIPP: Beschwöre 1 „Efeu-Spielmarke“ (Typ Pflanze/ERDE/Stufe 1/ATK 0/DEF 0) als Spezialbeschwörung in Verteidigungsposition auf die Spielfeldseite deines Gegners. Wenn diese Spielmarke zerstört wird, erhält ihr Beherrscher 300 Schaden."
-    ],
-    "30123142": [
-      "Synchroschlag",
-      "Ein als Synchrobeschwörung beschworenes Monster deiner Wahl erhält bis zur End Phase 500 ATK für jedes Synchromaterialmonster, das benutzt wurde, um es zu beschwören."
     ],
     "30155789": [
       "Brutaler Trank",
@@ -1724,10 +1620,6 @@
       "Großzügige Artemis",
       "Jedes Mal, wenn eine Konterfallenkarte aktiviert wird, sofort nachdem sie aufgelöst wird, ziehe 1 Karte."
     ],
-    "32441317": [
-      "Desynchro",
-      "Wähle 1 Synchromonster auf dem Spielfeld; lege das gewählte Ziel ins Extra Deck zurück, dann, falls alle Monster, die für die Synchrobeschwörung des Monsters verwendet wurden, in deinem Friedhof liegen, kannst du sie alle als Spezialbeschwörung beschwören."
-    ],
     "32491822": [
       "Hamon, Herr des tosenden Donners",
       "Kann nicht als Normalbeschwörung beschworen/gesetzt werden. Muss als Spezialbeschwörung (von deiner Hand) beschworen werden, indem du 3 offene Permanente Zauber, die du kontrollierst, auf den Friedhof legst. Falls diese Karte ein Monster eines Gegners durch Kampf zerstört und auf den Friedhof legt: Füge deinem Gegner 1000 Schaden zu. Solange sich diese Karte in offener Verteidigungsposition befindet, können Monster, die dein Gegner kontrolliert, keine Monster als Ziel für Angriffe wählen, außer diesem."
@@ -1795,10 +1687,6 @@
     "33365932": [
       "Vulkanische Hülle",
       "Einmal pro Spielzug: Du kannst 500 LP zahlen; füge deiner Hand 1 „Vulkanische Hülle“ von deinem Deck hinzu. Diese Karte muss sich im Friedhof befinden, um diesen Effekt zu aktivieren und aufzulösen."
-    ],
-    "33420078": [
-      "Seuchenverbreitender Zombie",
-      "Falls sich diese Karte in deinem Friedhof befindet: Du kannst 1 Karte von deiner Hand auf das Deck legen; beschwöre diese Karte als Spezialbeschwörung, aber verbanne sie, wenn sie das Spielfeld verlässt."
     ],
     "33655493": [
       "Belial - Marquis der Finsternis",
@@ -1900,10 +1788,6 @@
       "Kristallsegen",
       "Wähle bis zu 2 „Kristallungeheuer“-Monster in deinem Friedhof; lege jene gewählten Ziele offen als Permanente Zauber in deine Zauber- & Fallenzone."
     ],
-    "35537860": [
-      "Synchro-Druckwelle",
-      "Falls du ein Synchromonster kontrollierst: Wähle 1 Monster, das dein Gegner kontrolliert; zerstöre das gewählte Ziel."
-    ],
     "35539880": [
       "Geburtsrecht",
       "Wähle 1 Normales Monster von deinem Friedhof und beschwöre es als Spezialbeschwörung in die offene Angriffsposition. Wenn diese Karte vom Spielfeld entfernt wird, zerstöre das Monster. Wenn das Monster vom Spielfeld entfernt wird, zerstöre diese Karte."
@@ -1979,10 +1863,6 @@
     "36733451": [
       "Dimensionsalchemist",
       "Einmal pro Spielzug: Du kannst diesen Effekt aktivieren; verbanne die oberste Karte deines Decks und falls du dies tust, erhält diese Karte bis zum Ende dieses Spielzugs 500 ATK. Wenn diese Karte, die du kontrollierst, zerstört und auf deinen Friedhof gelegt wird: Du kannst 1 deiner verbannten Monster wählen; füge es deiner Hand hinzu."
-    ],
-    "36750412": [
-      "Magnadrache",
-      "Falls diese Karte deinem Gegner Kampfschaden zufügt: Sie erhält 200 ATK."
     ],
     "36935434": [
       "Nebenstraßenopferung",
@@ -2284,10 +2164,6 @@
       "Armityle das Chaosphantasma",
       "„Uria, Herr der reißenden Flammen“ + „Hamon, Herr des tosenden Donners“ + „Raviel, Herr der Phantome“\nMuss erst als Spezialbeschwörung (von deinem Extra Deck) beschworen werden, indem du die oben aufgeführten Karten verbannst, die du kontrollierst. („Polymerisation“ wird nicht verwendet.) Kann nicht durch Kampf zerstört werden. Erhält nur während deines Spielzugs 10.000 ATK."
     ],
-    "43385557": [
-      "Magischer Android",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nWährend jeder deiner End Phasen: Du erhältst 600 LP für jedes Monster vom Typ Psi, das du derzeit kontrollierst."
-    ],
     "43405287": [
       "Schicksalskette",
       "Wähle 1 „Schicksals-HELD“-Monster, das du kontrollierst; rüste das gewählte Ziel mit dieser Karte aus. Es erhält 500 ATK. Falls es ein Monster eines Gegners durch Kampf zerstört und auf den Friedhof legt: Füge deinem Gegner 500 Schaden zu."
@@ -2336,17 +2212,9 @@
       "Jaderitter",
       "Solange sich diese Karte in Angriffsposition befindet, können Maschine-Monster mit 1200 oder weniger ATK, die du kontrollierst, nicht durch Falleneffekte zerstört werden. Wenn diese Karte durch Kampf zerstört und auf den Friedhof gelegt wird: Du kannst deiner Hand 1 LICHT Maschine-Monster der Stufe 4 von deinem Deck hinzufügen."
     ],
-    "44424095": [
-      "Morphtronischer Beschleuniger",
-      "Lege 1 „Morphtronisch“-Monster von deiner Hand in dein Deck zurück. Zerstöre 1 Karte auf dem Spielfeld und ziehe 1 Karte."
-    ],
     "44430454": [
       "Kammerherr der Sechs Samurai",
       "Die Sechs Samurai werden aus den Schatten heraus von diesem stillen und geheimnisvollen Krieger unterstützt. Seine Vergangenheit ist ihnen unbekannt, aber seine zahllosen Narben sind Beweis seiner Erfahrung."
-    ],
-    "44508094": [
-      "Sternenstaubdrache",
-      "1 Empfänger + 1+ Nicht-Empfänger-Monster\nWenn eine Karte oder ein Effekt aktiviert wird, die oder der eine oder mehr Karten auf dem Spielfeld zerstören würde (Schnelleffekt): Du kannst diese Karte als Tribut anbieten; annulliere die Aktivierung und falls du dies tust, zerstöre sie. Während der End Phase, falls dieser Effekt in diesem Spielzug aktiviert (und nicht annulliert) wurde: Du kannst diese Karte als Spezialbeschwörung von deinem Friedhof beschwören."
     ],
     "44584775": [
       "Schaden = Reptil",
@@ -2400,10 +2268,6 @@
       "Erbschaftssymbol",
       "Du kannst diese Karte nur aktivieren, solange sich 3 Monsterkarten mit dem gleichen Namen in deinem Friedhof befinden. Wähle 1 dieser Monster, beschwöre es als Spezialbeschwörung auf deine Spielfeldseite und rüste es mit dieser Karte aus. Wenn diese Karte zerstört wird, zerstöre das ausgerüstete Monster."
     ],
-    "45379225": [
-      "Psi-Lebenstrancer",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nEinmal pro Spielzug kannst du 1 Monster vom Typ Psi in deinem Friedhof aus dem Spiel entfernen, um 1200 Life Points zu erhalten."
-    ],
     "45452224": [
       "Kinka-byo",
       "Kann nicht als Spezialbeschwörung beschworen werden. Wenn diese Karte als Normalbeschwörung beschworen oder aufgedeckt wird: Du kannst 1 Monster der Stufe 1 in deinem Friedhof wählen; beschwöre das gewählte Ziel als Spezialbeschwörung, aber verbanne es, wenn diese Karte das Spielfeld verlässt. Einmal pro Spielzug, während der End Phase, falls diese Karte in diesem Spielzug als Normalbeschwörung beschworen oder aufgedeckt wurde: Gib sie auf die Hand zurück."
@@ -2411,14 +2275,6 @@
     "45462639": [
       "Finsterer roter Zauberer",
       "Falls diese Karte als Normalbeschwörung beschworen wird: Lege 2 Zauberzählmarken darauf. Jedes Mal, wenn eine Zauberkarte aktiviert wird, lege 1 Zauberzählmarke auf diese Karte, wenn der Zauber aufgelöst wird. Erhält 300 ATK für jede Zauberzählmarke auf dieser Karte. Einmal pro Spielzug: Du kannst 2 Zauberzählmarken von dieser Karte entfernen; wirf 1 zufällige Karte von der Hand deines Gegners ab."
-    ],
-    "45500495": [
-      "Königin der Dornen",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster vom Typ Pflanze\nJeder Spieler muss für jedes Monster, das er als Normal- oder Spezialbeschwörung von seiner Hand beschwört, 1000 LP zahlen, außer für Monster vom Typ Pflanze."
-    ],
-    "45586855": [
-      "Verbündeter der Gerechtigkeit Zyklonerzeuger",
-      "Einmal pro Spielzug kannst du 1 Karte von deiner Hand abwerfen, um eine Anzahl Zauber-/Fallenkarten gleich der Anzahl der offenen Empfänger-Monster auf dem Spielfeld vom Spielfeld auf die Hand zurückzugeben."
     ],
     "45620686": [
       "Lauter Moskito",
@@ -2472,10 +2328,6 @@
       "Feuer des jüngsten Gerichts",
       "Beschwöre 2 „Jüngstes-Gericht-Spielmarken“ (Unterweltler/FINSTERNIS/Stufe 1/ATK 0/DEF 0) als Spezialbeschwörung in die Verteidigungsposition. Sie können nicht als Tribut für eine Tributbeschwörung angeboten werden, außer für ein FINSTERNIS Monster. Du kannst in dem Spielzug, in dem du diese Karte aktivierst, keine anderen Monster beschwören (aber du kannst Monster Normal setzen)."
     ],
-    "46195773": [
-      "Turbokrieger",
-      "„Turbosynchron“ + 1 oder mehr Nicht-Empfänger-Monster\nWenn diese Karte einen Angriff gegen ein Synchromonster der Stufe 6 oder höher deklariert: Halbiere bis zum Ende des Damage Steps die ATK des Angriffsziels. Diese Karte kann nicht als Ziel für die Effekte von Monstern der Stufe 6 oder niedriger gewählt werden."
-    ],
     "46427957": [
       "Ruin, Königin des Vergessens",
       "Du kannst diese Karte mit „Ende der Welt“ als Ritualbeschwörung beschwören. Wenn diese angreifende Karte ein Monster eines Gegners durch Kampf zerstört: Du kannst diesen Effekt aktivieren; diese Karte kann sofort einen zweiten Angriff durchführen."
@@ -2483,10 +2335,6 @@
     "46508640": [
       "Bewohner der Tiefe",
       "Erhält für jeden Permanenten Zauber in deiner Zauber- & Fallenzone 300 ATK."
-    ],
-    "46609443": [
-      "Chaos End-Meister",
-      "Wenn diese Karte ein Monster deines Gegners durch Kampf zerstört und auf den Friedhof legt, kannst du 1 Monster der Stufe 5 oder höher mit 1600 oder weniger ATK als Spezialbeschwörung von deinem Deck beschwören."
     ],
     "46652477": [
       "Die Auswanderungsprophezeiung",
@@ -2520,10 +2368,6 @@
       "Kristallpaar",
       "Wenn ein „Kristallungeheuer“-Monster, das du kontrollierst, durch Kampf zerstört und auf den Friedhof gelegt wird: Lege 1 „Kristallungeheuer“-Monster von deinem Deck offen als Permanenten Zauber in deine Zauber- & Fallenzone und falls du dies tust, erhältst du für den Rest dieses Spielzugs keinen Kampfschaden."
     ],
-    "47217354": [
-      "Sagenhafter Rabe",
-      "Einmal pro Spielzug: Du kannst eine beliebige Anzahl Karten abwerfen und falls du dies tust, erhält diese Karte bis zum Ende dieses Spielzugs 1 Stufe und 400 ATK für jede abgeworfene Karte."
-    ],
     "47274077": [
       "Neos Macht",
       "Rüste nur „Elementar-HELD Neos“ mit dieser Karte aus. Er erhält 800 ATK. Wenn er ein Monster durch Kampf zerstört und auf den Friedhof legt: Füge deinem Gegner Schaden in Höhe der Grund-ATK des zerstörten Monsters im Friedhof zu. Während der End Phase: Mische diese Karte ins Deck."
@@ -2535,10 +2379,6 @@
     "47408488": [
       "Kristallbaum",
       "Jedes Mal, wenn ein oder mehr „Kristallungeheuer“-Monster in die Zauber- & Fallenzone eines beliebigen Spielers gelegt werden, lege 1 Kristallzählmarke auf diese Karte. Du kannst diese Karte auf den Friedhof legen; nimm eine Anzahl „Kristallungeheuer“-Monster in Höhe der Anzahl Kristallzählmarken, die auf dieser Karte lagen, von deinem Deck und lege sie offen als Permanente Zauber in deine Zauber- & Fallenzone."
-    ],
-    "47421985": [
-      "Hydro-Genex",
-      "„Genex-Überwacher“ + 1 oder mehr WASSER Nicht-Empfänger-Monster\nWenn diese Karte ein Monster deines Gegners durch Kampf zerstört und auf den Friedhof legt, erhältst du Life Points in Höhe der ATK des zerstörten Monsters."
     ],
     "47529357": [
       "Nebelkörper",
@@ -2696,10 +2536,6 @@
       "Böser HELD Infernal Prodigy",
       "Falls du keine Monster kontrollierst, kannst du diese Karte als Spezialbeschwörung (von deiner Hand) in die Angriffsposition beschwören. Einmal pro Spielzug, während der End Phase, falls diese Karte in diesem Spielzug als Tribut angeboten wurde, um ein „HELD“-Monster als Tributbeschwörung zu beschwören: Ziehe 1 Karte."
     ],
-    "50321796": [
-      "Brionac, Drache der Eisbarriere",
-      "1 Empfänger + 1+ Nicht-Empfänger-Monster\nDu kannst eine beliebige Anzahl Karten auf den Friedhof abwerfen und dann dieselbe Anzahl Karten wählen, die dein Gegner kontrolliert; gib die Karten auf die Hand zurück. Du kannst diesen Effekt von „Brionac, Drache der Eisbarriere“ nur einmal pro Spielzug verwenden."
-    ],
     "50323155": [
       "Schwarzes Horn des Himmels",
       "Wenn dein Gegner genau 1 Monster als Spezialbeschwörung beschwören würde: Annulliere die Spezialbeschwörung und falls du dies tust, zerstöre es."
@@ -2796,10 +2632,6 @@
       "Schwarzer Veloci",
       "Falls diese Karte ein Monster deines Gegners angreift, erhält diese Karte nur während des Damage Steps 400 ATK. Falls diese Karte von einem Monster deines Gegners angegriffen wird, verliert diese Karte nur während des Damage Steps 400 ATK."
     ],
-    "52430902": [
-      "Psispringer",
-      "Einmal pro Spielzug: Du kannst 1000 LP zahlen und dann 1 offenes Monster, das dein Gegner kontrolliert, und 1 Monster vom Typ Psi, das du kontrollierst, außer „Psispringer“, wählen; vertausche die Kontrolle über die beiden gewählten Ziele und falls du dies tust, können ihre Kampfpositionen in diesem Spielzug nicht geändert werden."
-    ],
     "52496105": [
       "Kampfarmschutz der Gladiatorungeheuer",
       "Du kannst nur ein „Gladiatorungeheuer“-Monster mit dieser Karte ausrüsten. Es kann nicht durch Kampf zerstört werden (führe die Schadensberechnung normal durch). Wenn das ausgerüstete Monster von deiner Spielfeldseite ins Deck zurückgelegt und diese Karte auf den Friedhof gelegt wird, bringe diese Karte auf deine Hand zurück."
@@ -2819,14 +2651,6 @@
     "53100061": [
       "X-Säbel Axel",
       "Solange du diese offene Karte kontrollierst, wenn ein „Säbel“-Monster durch Kampf zerstört und auf den Friedhof gelegt wird, ziehe 1 Karte."
-    ],
-    "53152590": [
-      "Eisenketten-Spule",
-      "Einmal pro Spielzug kannst du 1 „Eisenketten“-Monster wählen, das du kontrollierst, um es 300 ATK und DEF erhalten zu lassen, solange diese Karte offen auf dem Spielfeld liegt."
-    ],
-    "53274132": [
-      "Eisenketten-Mechaniker",
-      "Wenn diese Karte ein Monster durch Kampf zerstört und auf den Friedhof legt, füge deinem Gegner 300 Schaden zu. Einmal pro Spielzug kannst du 1 „Eisenketten“-Monster der Stufe 4 oder niedriger als Spezialbeschwörung von deinem Friedhof beschwören, außer „Eisenketten-Mechaniker“. Diese Karte kann in dem Spielzug, in dem du diesen Effekt aktivierst, nicht angreifen."
     ],
     "53334471": [
       "Gozen-Match",
@@ -2852,10 +2676,6 @@
       "Bubble Strahler",
       "Du kannst nur „Elementarheld Bubbleman“ mit dieser Karte ausrüsten. Erhöhe die ATK des ausgerüsteten Monsters um 800 Punkte. Falls das ausgerüstete Monster als Ergebnis eines Kampfes zerstört werden würde, zerstöre stattdessen diese Karte und mache den Kampfschaden auf den Beherrscher des ausgerüsteten Monsters zu 0."
     ],
-    "53714009": [
-      "Flamvell-Uruquizas",
-      "1 Empfänger + 1+ Nicht-Empfänger-Monster\nFalls diese Karte ein Monster in Verteidigungsposition angreift, füge durchschlagenden Kampfschaden zu. Falls diese Karte deinem Gegner Kampfschaden zufügt: Sie erhält 300 ATK."
-    ],
     "53828396": [
       "Haftender Sprengstoff",
       "Vor der Schadensberechnung, falls diese Karte von einem Monster deines Gegners angegriffen wurde und am Beginn des Damage Steps in verdeckter Verteidigungsposition lag: Rüste das angreifende Monster mit dieser Karte aus. Dann, während der nächsten Standby Phase deines Gegners, zerstöre das Monster, das diese Karte ausrüstet."
@@ -2875,10 +2695,6 @@
     "54306223": [
       "Giftsumpf",
       "Während der End Phase jedes Spielers: Lege 1 Gift-Zählmarke auf jedes offene Monster, außer „Gift“-Monstern. Monster verlieren 500 ATK für jede Gift-Zählmarke auf ihnen. Zerstöre ein Monster, falls seine ATK durch diesen Effekt zu 0 werden."
-    ],
-    "54326448": [
-      "Flamvell-Bogenschütze",
-      "Einmal pro Spielzug kannst du 1 offenes Monster vom Typ Pyro, das du kontrollierst, als Tribut anbieten, um alle „Flamvell“-Monster auf dem Spielfeld bis zur End Phase 800 ATK erhalten zu lassen."
     ],
     "54493213": [
       "Helios - Die ursprüngliche Sonne",
@@ -2919,10 +2735,6 @@
     "55008284": [
       "Die Liga der Uniformen Nomenklatur",
       "Wähle 1 offenes Normales Monster der Stufe 2 oder niedriger auf deiner Spielfeldseite, um diese Karte zu aktivieren. Beschwöre so viele Monster mit dem gleichen Namen wie das gewählte Monster als Spezialbeschwörung aus deinem Deck wie möglich."
-    ],
-    "55119278": [
-      "Morphtronisches Radio",
-      "●Solange in Angriffsposition: „Morphtronisch“-Monster, die du kontrollierst, erhalten 800 ATK.\n●Solange in Verteidigungsposition: „Morphtronisch“-Monster, die du kontrollierst, erhalten 1000 DEF."
     ],
     "55171412": [
       "Elementar-HELD Aqua Neos",
@@ -3172,10 +2984,6 @@
       "Bewaffneter Drache LV10",
       "Kann nicht als Normalbeschwörung beschworen/gesetzt werden. Muss als Spezialbeschwörung (von deiner Hand) beschworen werden, indem du 1 „Bewaffneter Drache LV7“ als Tribut anbietest. Du kannst 1 Karte von deiner Hand auf den Friedhof legen; zerstöre alle offenen Monster, die dein Gegner kontrolliert."
     ],
-    "59575539": [
-      "Krebons",
-      "Wenn diese Karte als Ziel für einen Angriff gewählt wird: Du kannst 800 LP zahlen; annulliere den Angriff."
-    ],
     "59695933": [
       "Abfangen",
       "Aktiviere diese Karte nur, wenn ein Monster mit 1 Tribut als Tributbeschwörung beschworen wird. Übernimm die Kontrolle über das Monster."
@@ -3208,10 +3016,6 @@
       "Blizzed, Verteidiger der Eisbarriere",
       "Falls diese Karte durch Kampf zerstört und auf den Friedhof gelegt wird: Ziehe 1 Karte."
     ],
-    "60187739": [
-      "Turbobooster",
-      "Falls du in diesem Spielzug ein Monster als Normalbeschwörung beschworen hast, kannst du diese Karte als Spezialbeschwörung von deiner Hand beschwören. Du kannst diese Karte als Tribut anbieten, um 1 Monster zu zerstören, das dein Gegner kontrolliert, das in diesem Spielzug mit einem deiner Monster gekämpft hat."
-    ],
     "60246171": [
       "Soitsu",
       "Scheinbar absolut unzuverlässig, wundert er sich, ob er unglaubliches Potenzial hat."
@@ -3228,10 +3032,6 @@
       "Finsterer Samen",
       "Wenn ein Monster, das du kontrollierst, durch einen Kampf zerstört wird, in dem du Schaden erhalten hast, und es am Beginn des Damage Steps und als es zerstört wurde in offener Angriffsposition lag: Beschwöre 1 „Finsterer-Samen-Spielmarke“ (Typ Pflanze/FINSTERNIS/Stufe 1/ATK 100/DEF 100) für jede 500 Punkte Kampfschaden, die du aus dem Kampf erhalten hast, als Spezialbeschwörung."
     ],
-    "60410769": [
-      "Juttekämpfer",
-      "Einmal pro Spielzug kannst du 1 Monster in offener Angriffsposition, das dein Gegner kontrolliert, in die offene Verteidigungsposition ändern."
-    ],
     "60493189": [
       "Elementar-HELD Plasma Vice",
       "„Elementar-HELD Sparkman“ + „Elementar-HELD Bladedge“\nMuss als Fusionsbeschwörung beschworen werden. Falls diese Karte ein Monster in Verteidigungsposition angreift, füge durchschlagenden Kampfschaden zu. Du kannst 1 Karte abwerfen und dann 1 Monster in Angriffsposition wählen, das dein Gegner kontrolliert; zerstöre das gewählte Ziel."
@@ -3247,10 +3047,6 @@
     "60728397": [
       "Giftschuß",
       "Aktiviere diese Karte nur, solange du ein offenes „Gift“-Monster, „Vennominaga die Gottheit der giftigen Schlangen“ oder „Vennominon der König der giftigen Schlangen“ kontrollierst. Lege 1 Monster vom Typ Reptil von deinem Deck auf den Friedhof und lege 2 Gift-Zählmarken auf 1 offenes Monster, das dein Gegner kontrolliert."
-    ],
-    "60800381": [
-      "Gerümpelkrieger",
-      "„Gerümpelsynchronisierer“ + 1 oder mehr Nicht-Empfänger-Monster\nFalls diese Karte als Synchrobeschwörung beschworen wird: Sie erhält ATK in Höhe der Summe der ATK aller Monster der Stufe 2 oder niedriger, die du derzeit kontrollierst."
     ],
     "60876124": [
       "Seltenheitswert",
@@ -3272,10 +3068,6 @@
       "Maschinenwesen Soldat",
       "Wenn diese Karte als Normalbeschwörung beschworen wird, solange du keine anderen Monster kontrollierst: Du kannst 1 „Maschinenwesen“-Monster als Spezialbeschwörung von deiner Hand beschwören, außer „Maschinenwesen Soldat“."
     ],
-    "61032879": [
-      "Synchronisiertes Gebiet",
-      "Jedes Mal, wenn du ein Synchromonster als Synchrobeschwörung beschwörst, füge deinem Gegner 500 Schaden zu."
-    ],
     "61068510": [
       "Tornado",
       "Aktiviere diese Karte nur, wenn 3 oder mehr Karten in der Zauber- & Fallenkartenzone deines Gegners sind. Zerstöre 1 Karte in der Zauber- & Fallenkartenzone deines Gegners."
@@ -3295,10 +3087,6 @@
     "61623148": [
       "Zauberbuch der finsteren Welt",
       "Während deiner End Phase, falls du Monster auf den Friedhof abwirfst, weil du mehr Karten als dein Handgrößenlimit in deiner Hand hattest: Du kannst 1 der Monster wählen; beschwöre das gewählte Ziel als Spezialbeschwörung."
-    ],
-    "61632317": [
-      "Unheimlicher Zahnkranz",
-      "Falls diese Karte für die Synchrobeschwörung eines FINSTERNIS Synchromonsters auf den Friedhof gelegt wird, kannst du 1 offene Zauber- oder Fallenkarte zerstören."
     ],
     "61656650": [
       "Rache per Fernzünder",
@@ -3331,10 +3119,6 @@
     "62107981": [
       "Elementar-HELD Knospe",
       "Jedes Mal, wenn diese Karte deinem Gegner Kampfschaden zufügt: Sie erhält 100 ATK und verliert 100 DEF. Solange du andere offene „Elementar-HELD“-Monster kontrollierst, kann dein Gegner diese Karte nicht als Ziel für einen Angriff wählen und diese Karte kann deinen Gegner direkt angreifen."
-    ],
-    "62154416": [
-      "Frequenzmagier",
-      "Wenn diese Karte als Normalbeschwörung beschworen wird, lege 1 Zauberzählmarke darauf (max. 1). Du kannst 1 Zauberzählmarke von dieser Karte entfernen, um 1 offenes Monster, das du kontrollierst, bis zur End Phase 500 ATK erhalten zu lassen."
     ],
     "62271284": [
       "Justi-Zerbrechen",
@@ -3416,10 +3200,6 @@
       "Regenbogen-Schwerkraft",
       "Falls du 7 „Kristallungeheuer“-Karten mit unterschiedlichen Namen auf deiner Spielfeldseite und/oder in deinem Friedhof hast: Beschwöre 1 „Ultimativer Kristall“-Monster als Spezialbeschwörung von deinem Deck oder Friedhof, ungeachtet seiner Beschwörungsbedingungen."
     ],
-    "63977008": [
-      "Gerümpelsynchronisierer",
-      "Wenn diese Karte als Normalbeschwörung beschworen wird: Du kannst 1 Monster der Stufe 2 oder niedriger in deinem Friedhof wählen; beschwöre das gewählte Ziel als Spezialbeschwörung in die Verteidigungsposition, aber annulliere seine Effekte."
-    ],
     "64163367": [
       "„A“-Zellen-Inkubator",
       "Jedes Mal, wenn eine A-Zählmarke durch einen Karteneffekt aus dem Spiel entfernt wird, lege 1 A-Zählmarke auf diese Karte. Wenn diese Karte zerstört wird, verteile die A-Zählmarken auf dieser Karte auf die offenen Monster."
@@ -3496,10 +3276,6 @@
       "Finsterer Horus",
       "Einmal pro Spielzug, nachdem eine Zauberkarte aufgelöst wurde, die während der Main Phase deines Gegners aktiviert wurde: Du kannst 1 FINSTERNIS Monster der Stufe 4 in deinem Friedhof wählen; beschwöre das gewählte Ziel als Spezialbeschwörung. Diese Karte muss offen auf dem Spielfeld liegen, um diesen Effekt zu aktivieren und aufzulösen."
     ],
-    "66331855": [
-      "Morphtronischer Datatron",
-      "●Solange in Angriffsposition: Einmal pro Spielzug kannst du 1 Monster als Tribut anbieten, um deinem Gegner 600 Schaden zuzufügen.\n●Solange in Verteidigungsposition: Einmal pro Spielzug kannst du deinem Gegner 300 Schaden zufügen."
-    ],
     "66337215": [
       "Herold der Schöpfung",
       "Einmal pro Spielzug: Du kannst 1 Karte abwerfen und dann 1 Monster der Stufe 7 oder höher in deinem Friedhof wählen; füge das gewählte Ziel deiner Hand hinzu."
@@ -3511,10 +3287,6 @@
     "66436257": [
       "Vulkanischer Gegenschlag",
       "Wenn du Kampfschaden erhältst, solange sich diese Karte in deinem Friedhof befindet: Verbanne sie von deinem Friedhof und dann, falls sich ein FEUER Monster außer „Vulkanischer Gegenschlag“ in deinem Friedhof befindet, füge deinem Gegner Schaden in Höhe des Kampfschadens zu, den du erhalten hast."
-    ],
-    "66457407": [
-      "Kopierpflanze",
-      "Einmal pro Spielzug: Du kannst 1 anderes Monster vom Typ Pflanze, das eine Stufe hat, auf dem Spielfeld wählen; die Stufe dieser Karte wird bis zum Ende dieses Spielzugs die gleiche wie die derzeitige Stufe des Monsters."
     ],
     "66518841": [
       "Stolzes Gebrüll",
@@ -3559,10 +3331,6 @@
     "67223587": [
       "Doppel-Tag-Team",
       "Aktiviere diese Karte nur, wenn du ein „Gladiatorungeheuer“-Monster als Spezialbeschwörung beschwörst. Beschwöre 1 „Gladiatorungeheuer“-Monster der Stufe 4 oder niedriger als Spezialbeschwörung von deiner Hand oder deinem Deck."
-    ],
-    "67270095": [
-      "Turbosynchron",
-      "Wenn diese Karte einen Angriff deklariert: Du kannst das Angriffsziel in die Verteidigungsposition ändern. Wenn du Kampfschaden erhältst, solange diese Karte angreift: Du kannst 1 Monster, dessen ATK kleiner oder gleich dem Kampfschaden sind, den du erhalten hast, als Spezialbeschwörung von deiner Hand beschwören."
     ],
     "67316075": [
       "Finsterlord Schwester Reficule",
@@ -3611,10 +3379,6 @@
     "68462976": [
       "Geheimes Dorf der Hexer",
       "Falls nur du ein Hexer-Monster kontrollierst, kann dein Gegner keine Zauberkarten aktivieren. Falls du kein Hexer-Monster kontrollierst, kannst du keine Zauberkarten aktivieren."
-    ],
-    "68505803": [
-      "Genex-Überwacher",
-      "Der Überwacher ist als Meister aller Kräfte und Elemente eins der wenigen Genex-Monster, die mit ihren Artgenossen kommunizieren können."
     ],
     "68670547": [
       "Paladin des verfluchten Drachen",
@@ -3728,25 +3492,13 @@
       "Dimensionsgefängnis",
       "Wenn ein Monster eines Gegners einen Angriff deklariert: Wähle das angreifende Monster; verbanne das gewählte Ziel."
     ],
-    "70423794": [
-      "Morphtronisches Kabel",
-      "Rüste nur ein „Morphtronisch“-Monster mit dieser Karte aus. Jedes Mal, wenn die Kampfposition des ausgerüsteten Monsters geändert wird, zerstöre 1 Zauber- oder Fallenkarte auf dem Spielfeld."
-    ],
     "70595331": [
       "Il Blud",
       "Diese Karte wird als Normales Monster behandelt, solange sie offen auf dem Spielfeld oder im Friedhof liegt. Solange diese Karte ein Normales Monster auf dem Spielfeld ist, kannst du sie als Normalbeschwörung beschwören, damit sie ein Effektmonster mit diesem Effekt wird.\n●Einmal pro Spielzug: Du kannst 1 Zombie-Monster als Spezialbeschwörung von deiner Hand oder von einem beliebigen Friedhof beschwören, aber falls diese Karte das Spielfeld verlässt, zerstöre alle Zombie-Monster, die durch diesen Effekt als Spezialbeschwörung beschworen wurden."
     ],
-    "70780151": [
-      "Gedankenherrscher-Erzunterweltler",
-      "1 Empfänger + 1+ Nicht-Empfänger-Monster\nFalls diese Karte ein Monster durch Kampf zerstört und auf den Friedhof legt: Du erhältst LP in Höhe der Grund-ATK des Monsters im Friedhof. Wenn eine Zauber-/Fallenkarte aktiviert wird, die 1 Psi-Monster (und keine anderen Karten) als Ziel wählt (Schnelleffekt): Du kannst 1000 LP zahlen; annulliere die Aktivierung und falls du dies tust, zerstöre sie."
-    ],
     "70865988": [
       "Volle Salve",
       "Wirf nach der Aktivierung dieser Karte deine komplette Hand auf den Friedhof ab. Füge den Life Points deines Gegners 200 Punkte Schaden für jede Karte zu, die durch diesen Effekt auf den Friedhof gelegt wurde."
-    ],
-    "70902743": [
-      "Rotdrachen-Erzunterweltler",
-      "1 Empfänger + 1+ Nicht-Empfänger-Monster\nNach der Schadensberechnung, falls diese Karte ein Monster eines Gegners in Verteidigungsposition angegriffen hat: Zerstöre alle Monster in Verteidigungsposition, die dein Gegner kontrolliert. Einmal pro Spielzug, während deiner End Phase: Zerstöre alle anderen Monster, die du kontrollierst und die in diesem Spielzug keinen Angriff deklariert haben. Diese Karte muss offen auf dem Spielfeld liegen, um diesen Effekt zu aktivieren und aufzulösen."
     ],
     "70948327": [
       "Nanobrecher",
@@ -3900,10 +3652,6 @@
       "Entfessle deine Kraft!",
       "Alle Zwillingsmonster, die auf deiner Spielfeldseite lagen, als diese Karte aktiviert wurde, werden als Effektmonster behandelt und erhalten ihre Effekte. Während der End Phase dieses Spielzugs, setze alle Monster, die vom Effekt dieser Karte betroffen waren."
     ],
-    "73580471": [
-      "Schwarzer Rosendrache",
-      "1 Empfänger + 1+ Nicht-Empfänger-Monster\nWenn diese Karte als Synchrobeschwörung beschworen wird: Du kannst alle Karten auf dem Spielfeld zerstören. Einmal pro Spielzug: Du kannst 1 Pflanze-Monster von deinem Friedhof verbannen und dann 1 Monster in Verteidigungsposition wählen, das dein Gegner kontrolliert; ändere das gewählte Ziel in die offene Angriffsposition und falls du dies tust, werden seine ATK bis zum Ende dieses Spielzugs zu 0."
-    ],
     "73680966": [
       "Der Anfang vom Ende",
       "Falls du 7 oder mehr FINSTERNIS Monster in deinem Friedhof hast: Verbanne 5 FINSTERNIS Monster von deinem Friedhof; ziehe 3 Karten."
@@ -3923,10 +3671,6 @@
     "74029853": [
       "Goldenes Bambusschwert",
       "Falls du einen „Bambusschwert“-Ausrüstungszauber kontrollierst: Ziehe 2 Karten."
-    ],
-    "74093656": [
-      "Empfängerkrieger",
-      "Die Antenne des Kriegers kann auf jede Energiewelle abgestimmt werden. Er kann Übertragungen über Kilometer hinweg abhören, leidet aber immer unter schlechtem Empfang."
     ],
     "74095602": [
       "Wandel des Helden - Reflektorstrahl",
@@ -3959,10 +3703,6 @@
     "74711057": [
       "Elementar-HELD Terra Firma",
       "„Elementar-HELD Ocean“ + „Elementar-HELD Woodsman“\nMuss als Fusionsbeschwörung beschworen werden und kann nicht auf andere Art als Spezialbeschwörung beschworen werden. Du kannst 1 offenes „Elementar-HELD“-Monster als Tribut anbieten; diese Karte erhält bis zur End Phase ATK in Höhe der ATK des als Tribut angebotenen Monsters."
-    ],
-    "74741494": [
-      "Stufeneinstellung",
-      "Reduziere bis zur End Phase die Stufe aller offenen Monster, die du kontrollierst, um 1."
     ],
     "74825788": [
       "H - Heißes Herz",
@@ -4140,10 +3880,6 @@
       "Symbole der Pflicht",
       "Lege 1 Normales Monster, das du kontrollierst, auf den Friedhof und wähle dann 1 Monster im Friedhof eines beliebigen Spielers; beschwöre es als Spezialbeschwörung und falls du dies tust, rüste es mit dieser Karte aus. Wenn diese Karte das Spielfeld verlässt, zerstöre das ausgerüstete Monster."
     ],
-    "78845026": [
-      "Lichtwellenabstimmung",
-      "Wähle 1 LICHT Monster der Stufe 4, das du kontrollierst. Es wird als Empfänger-Monster behandelt, solange es offen auf dem Spielfeld liegt."
-    ],
     "78868776": [
       "Gladiatorungeheuer Laquari",
       "Falls diese Karte durch den Effekt eines „Gladiatorungeheuer“-Monsters als Spezialbeschwörung beschworen wurde, werden ihre Grund-ATK zu 2100. Am Ende der Battle Phase, falls diese Karte angegriffen hat oder angegriffen wurde: Du kannst sie ins Deck mischen; beschwöre 1 „Gladiatorungeheuer“-Monster als Spezialbeschwörung von deinem Deck, außer „Gladiatorungeheuer Laquari“."
@@ -4192,10 +3928,6 @@
       "Lähmende Kette",
       "Wenn Karten vom Deck deines Gegners durch einen Karteneffekt auf den Friedhof gelegt werden, füge deinem Gegner 300 Schaden zu."
     ],
-    "79814787": [
-      "Der weiße Stein der Legende",
-      "Falls diese Karte auf den Friedhof gelegt wird: Füge deiner Hand 1 „Blauäugiger w. Drache“ von deinem Deck hinzu."
-    ],
     "79816536": [
       "Kunst des Beschwörers",
       "Füge deiner Hand 1 Normales Monster der Stufe 5 oder höher von deinem Deck hinzu."
@@ -4219,10 +3951,6 @@
     "80075749": [
       "Bubble Illusion",
       "Du kannst diese Karte nur aktivieren, solange sich ein offener „Elementarheld Bubbleman“ auf deiner Spielfeldseite befindet. Während dieses Spielzugs kannst du eine Fallenkarte von deiner Hand aktivieren."
-    ],
-    "80108118": [
-      "X-Säbel Urbellum",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nWenn diese Karte deinem Gegner Kampfschaden zufügt, falls dein Gegner 4 oder mehr Karten in seiner Hand hat, lege 1 zufällige Karte von seiner Hand auf sein Deck."
     ],
     "80344569": [
       "Neo-Weltraum Grand Mole",
@@ -4404,10 +4132,6 @@
       "Finstere Valkyre",
       "Diese Karte wird als ein Normales Monster behandelt, solange sie offen auf dem Spielfeld oder im Friedhof liegt. Solange diese Karte ein Normales Monster auf dem Spielfeld ist, kannst du sie als Normalbeschwörung beschwören, damit sie ein Effektmonster mit diesem Effekt wird.\n●Einmal, solange diese Karte offen auf dem Spielfeld liegt: Du kannst 1 Zauberzählmarke darauf legen. Diese Karte erhält 300 ATK für jede Zauberzählmarke auf dieser Karte. Du kannst 1 Zauberzählmarke von dieser Karte entfernen und dann 1 Monster auf dem Spielfeld wählen; zerstöre das gewählte Ziel."
     ],
-    "83602069": [
-      "Kamerad Schwertkämpfer von Landstern",
-      "Alle Monster vom Typ Krieger, die du kontrollierst, erhalten 400 ATK."
-    ],
     "83604828": [
       "Wolkian - Geisternebel",
       "Diese Karte kann nicht als Spezialbeschwörung beschworen werden. Jeglicher Kampfschaden, den ein beliebiger Spieler aus einem Kampf mit diesem Monster erhält, wird zu 0. Falls diese Karte durch Kampf zerstört wird, verteile neue Nebel-Zählmarken in Höhe der Stufe des Monsters, das es zerstört hat, auf offene Monster."
@@ -4427,10 +4151,6 @@
     "83778600": [
       "Törichte Rückkehr",
       "Wähle 1 Monster im Friedhof deines Gegners und beschwöre es als Spezialbeschwörung in offener Verteidigungsposition auf die Spielfeldseite deines Gegners."
-    ],
-    "83810690": [
-      "X-Säbel Wayne",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nWenn diese Karte als Synchrobeschwörung beschworen wird, kannst du 1 Monster vom Typ Krieger der Stufe 4 oder niedriger als Spezialbeschwörung von deiner Hand beschwören."
     ],
     "83812099": [
       "Flint-Schloss",
@@ -4656,10 +4376,6 @@
       "Wurm Dimikles",
       "FLIPP: Diese Karte erhält 300 ATK und DEF."
     ],
-    "88643579": [
-      "Finsternis End-Drache",
-      "1 Empfänger- + 1 oder mehr FINSTERNIS Nicht-Empfänger-Monster\nEinmal pro Spielzug: Du kannst 1 Monster wählen, das dein Gegner kontrolliert; diese Karte verliert 500 ATK und DEF und dann legst du das gewählte Ziel auf den Friedhof."
-    ],
     "88650530": [
       "Wurm Apokalypse",
       "FLIPP: Wähle 1 Zauber-/Fallenkarte auf dem Spielfeld; zerstöre das gewählte Ziel."
@@ -4732,10 +4448,6 @@
       "Obsidiandrache",
       "Annulliere die Effekte von Zauber- und Fallenkarten, die nur 1 offenes FINSTERNIS Monster, das du kontrollierst, zum Ziel bestimmen, und zerstöre sie."
     ],
-    "90508760": [
-      "X-Säbel Airbellum",
-      "Falls diese Karte deinem Gegner Kampfschaden durch einen direkten Angriff zufügt: Wirf 1 zufällige Karte von der Hand deines Gegners ab."
-    ],
     "90557975": [
       "Aufwind",
       "Entferne alle Nebel-Zählmarken vom Spielfeld. Füge deinem Gegner 300 Schaden für jede Nebel-Zählmarke zu, die du entfernt hast."
@@ -4775,10 +4487,6 @@
     "91597389": [
       "Ausschwärmen!",
       "Wähle 1 Union-Monster in deinem Friedhof; rüste ein geeignetes Monster, das du kontrollierst, mit dem gewählten Ziel für den Effekt des Union-Monsters aus."
-    ],
-    "91607976": [
-      "Morphtronische Uhr",
-      "●Solange in Angriffsposition: Diese Karte erhält 500 ATK für jede Morph-Zählmarke darauf.\n●Solange in Verteidigungsposition: Einmal pro Spielzug kannst du 1 Morph-Zählmarke auf diese Karte legen. Du kannst diese Karte als Tribut anbieten, um deinem Gegner 1000 Schaden für jede Morph-Zählmarke darauf zuzufügen."
     ],
     "91623717": [
       "Kettenschlag",
@@ -4824,10 +4532,6 @@
       "Der finstere Schöpfer",
       "Kann nicht als Normalbeschwörung beschworen/gesetzt werden. Muss erst als Spezialbeschwörung (von deiner Hand) beschworen werden, indem du 5 oder mehr FINSTERNIS Monster in deinem Friedhof hast, solange du keine Monster kontrollierst. Einmal pro Spielzug: Du kannst 1 FINSTERNIS Monster von deinem Friedhof verbannen, um 1 FINSTERNIS Monster in deinem Friedhof zu wählen; beschwöre das gewählte Ziel als Spezialbeschwörung."
     ],
-    "92720564": [
-      "Morphtronische Boomboxen",
-      "●Solange diese Karte in Angriffsposition liegt, kann sie während jeder Battle Phase zweimal angreifen.\n●Einmal pro Spielzug, solange diese Karte in Verteidigungsposition liegt, wenn ein offenes „Morphtronisch“-Monster, das du kontrollierst, als Ziel für einen Angriff gewählt wird: Du kannst den Angriff annullieren."
-    ],
     "92773018": [
       "Kybernetisch verborgene Technologie",
       "Wenn ein Monster deines Gegners einen Angriff deklariert: Du kannst 1 „Cyber Drache“, den du kontrollierst, oder 1 Fusionsmonster, das du kontrollierst und das „Cyber Drache“ als Fusionsmaterialmonster aufführt, auf den Friedhof legen und dann das angreifende Monster wählen; zerstöre das gewählte Ziel."
@@ -4835,10 +4539,6 @@
     "92826944": [
       "Mezuki",
       "Du kannst diese Karte von deinem Friedhof verbannen und dann 1 Zombie-Monster in deinem Friedhof wählen; beschwöre das gewählte Ziel als Spezialbeschwörung."
-    ],
-    "92890308": [
-      "Morphübergang",
-      "Aktiviere diese Karte nur, wenn ein offenes „Morphtronisch“-Monster, das du kontrollierst, angegriffen wird. Annulliere den Angriff und ändere die Kampfposition des gewählten „Morphtronisch“-Monsters."
     ],
     "93130021": [
       "Siegesviper XX03",
@@ -4867,10 +4567,6 @@
     "93431862": [
       "Schicksals-HELD - Dunker",
       "Du kannst 1 „Schicksals-HELD“-Karte von deiner Hand auf den Friedhof legen; füge deinem Gegner 500 Schaden zu."
-    ],
-    "93542102": [
-      "Morphtronisches Celfon",
-      "●Solange in Angriffsposition: Einmal pro Spielzug kannst du einen sechsseitigen Würfel werfen. Zeige so viele oberste Karten von deinem Deck vor wie das Würfelergebnis, beschwöre 1 „Morphtronisch“-Monster der Stufe 4 oder niedriger von ihnen als Spezialbeschwörung und ignoriere dessen Beschwörungsbeschränkungen. Mische den Rest ins Deck.\n●Solange in Verteidigungsposition: Einmal pro Spielzug kannst du einen sechsseitigen Würfel werfen. Sieh dir so viele oberste Karten von deinem Deck an wie das Würfelergebnis und lege sie dann in derselben Reihenfolge zurück."
     ],
     "93554166": [
       "Blitzgewitter der Finsteren Welt",
@@ -4907,10 +4603,6 @@
     "94381039": [
       "Celestia, Lichtverpflichteter Engel",
       "Wenn du diese Karte als Tributbeschwörung beschwörst, indem du ein „Lichtverpflichtet“-Monster als Tribut anbietest: Du kannst die obersten 4 Karten deines Decks auf den Friedhof legen und dann bis zu 2 Karten wählen, die dein Gegner kontrolliert; zerstöre die gewählten Ziele."
-    ],
-    "94634433": [
-      "Dringender Empfang",
-      "Während der Battle Phase: Sofort nachdem dieser Effekt aufgelöst wurde, beschwöre 1 Synchromonster mit Monstern, die du kontrollierst, als Synchrobeschwörung."
     ],
     "94664694": [
       "Verrückter Erzunterweltler",
@@ -4964,10 +4656,6 @@
       "Elementar-HELD Lady Heat",
       "Während jeder deiner End Phasen: Füge deinem Gegner 200 Schaden für jedes offene „Elementar-HELD“-Monster zu, das du kontrollierst."
     ],
-    "95443805": [
-      "Nebeltal-Schamane",
-      "Einmal pro Spielzug: Du kannst 1 anderes Monster, das du kontrollierst, auf die Hand zurückgeben; diese Karte erhält bis zum Ende dieses Spielzugs 500 ATK."
-    ],
     "95503687": [
       "Lumina, Lichtverpflichtete Beschwörerin",
       "Einmal pro Spielzug: Du kannst 1 Karte abwerfen und dann 1 „Lichtverpflichtet“-Monster der Stufe 4 oder niedriger in deinem Friedhof wählen; beschwöre es als Spezialbeschwörung. Einmal pro Spielzug, während deiner End Phase: Lege die obersten 3 Karten deines Decks auf den Friedhof."
@@ -4979,10 +4667,6 @@
     "95600067": [
       "Kristallungeheuer Topastiger",
       "Falls diese Karte ein Monster eines Gegners angreift, erhält sie nur während des Damage Steps 400 ATK. Falls diese offene Karte in einer Monsterzone zerstört wird, kannst du sie offen als Permanenten Zauber in deine Zauber- & Fallenzone legen, anstatt sie auf den Friedhof zu legen."
-    ],
-    "95621257": [
-      "Flamvell-Magier",
-      "Erhält 400 ATK, solange du ein „Verbündeter der Gerechtigkeit“-Monster kontrollierst."
     ],
     "95701283": [
       "Majestätischer Mech - Goryu",
@@ -5000,17 +4684,9 @@
       "Jagddrache",
       "Dieser Drache hat zahllose Beute mit seinen scharfen Krallen gerissen. Er schlägt blitzschnell zu, denn wenn er nicht zuerst angreift, ist er verwundbar für einen Gegenangriff."
     ],
-    "96099959": [
-      "X-Säbel-Palomuro",
-      "Wenn ein anderes „Säbel“-Monster, das du kontrollierst, durch Kampf zerstört und auf den Friedhof gelegt wird, kannst du 500 Life Points zahlen, um diese Karte als Spezialbeschwörung vom Friedhof zu beschwören."
-    ],
     "96148285": [
       "Ausgelöste Beschwörung",
       "Aktiviere diese Karte nur, wenn ein Monster als Spezialbeschwörung auf die Spielfeldseite deines Gegners beschworen wird. Jeder Spieler kann 1 Monster der Stufe 4 oder niedriger als Spezialbeschwörung von seiner Hand beschwören."
-    ],
-    "96182448": [
-      "Nitrosynchron",
-      "Falls diese Karte für die Synchrobeschwörung eines „Nitro“-Synchromonsters auf den Friedhof gelegt wird: Ziehe 1 Karte."
     ],
     "96216229": [
       "Gladiatorungeheuer-Streitwagen",
@@ -5052,10 +4728,6 @@
       "Schaukelnde Erinnerungen",
       "Wähle 1 Normales Monster in deinem Friedhof; beschwöre es als Spezialbeschwörung, aber zerstöre es während der End Phase dieses Spielzugs."
     ],
-    "96782886": [
-      "Meister der Gedanken",
-      "Du kannst 800 Life Points zahlen und 1 Monster vom Typ Psi außer „Meister der Gedanken“ als Tribut anbieten, um 1 Monster der Stufe 4 oder niedriger vom Typ Psi als Spezialbeschwörung von deinem Deck in die offene Angriffsposition zu beschwören."
-    ],
     "96875080": [
       "Orbitalbeschuss",
       "Lege 1 Monster, dessen Kartenname „Außerirdische“ enthält, von deiner Spielfeldseite auf den Friedhof, um diese Karte zu aktivieren. Zerstöre 1 Zauber- oder Fallenkarte auf dem Spielfeld."
@@ -5064,10 +4736,6 @@
       "Maschinenlord Ür",
       "Diese Karte kann alle Monster, die dein Gegner kontrolliert, je einmal angreifen. Falls diese Karte angreift oder angegriffen wird, erhält dein Gegner keinen Kampfschaden."
     ],
-    "97021916": [
-      "Finsterer Resonator",
-      "Das erste Mal, dass diese Karte in jedem Spielzug durch Kampf zerstört würde, wird sie nicht zerstört."
-    ],
     "97023549": [
       "Klingenläuferin",
       "Diese Schönheit auf dem Eis durchtrennt ihre Gegner durch ihren anmutigen Spaltangriff."
@@ -5075,10 +4743,6 @@
     "97127906": [
       "Außerirdischer Schocksoldat",
       "Die Außerirdischen haben eine geheimnisvolle biologische Substanz benutzt, um eine überlegene Rasse von Soldaten zu erschaffen. Sie haben nicht die natürlichen Kräfte der anderen Außerirdischen, können aber verblüffende physische Angriffe durchführen."
-    ],
-    "97204936": [
-      "Gaia-Ritter, die Kraft der Erde",
-      "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster"
     ],
     "97234686": [
       "Gladiatorpeitsche",
@@ -5280,17 +4944,9 @@
       "Verwitterter Soldat",
       "Falls diese Karte durch Kampf zerstört oder durch einen Karteneffekt auf den Friedhof gelegt wird: Du kannst deiner Hand 1 „Fossilfusion“ oder 1 Karte, die ausdrücklich „Fossilfusion“ in ihrem Text erwähnt, außer „Verwitterter Soldat“, von deinem Deck hinzufügen. Du kannst diesen Effekt von „Verwitterter Soldat“ nur einmal pro Spielzug verwenden. Einmal pro Spielzug, während deiner End Phase: Diese Karte verliert 600 ATK."
     ],
-    "23950192": [
-      "Frostmagier der Eisbarriere",
-      "Solange du ein anderes „Eisbarriere“-Monster kontrollierst, können Monster der Stufe 4 oder höher keinen Angriff deklarieren."
-    ],
     "29054481": [
       "Nebeltal-Aufpasser",
       "Abkömmling einer Familie, die schon für Generationen als Ausspäher im Nebeltal dient. Ihm ist noch nie etwas entgangen, was im Tal passiert ist, egal wie klein oder unbedeutend es auch war."
-    ],
-    "30276969": [
-      "Reese die Eisherrin",
-      "Diese Karte kann nicht durch Kampf mit einem Monster der Stufe 4 oder höher zerstört werden."
     ],
     "34187685": [
       "Doppelangriff",
@@ -5343,10 +4999,6 @@
     "92065772": [
       "Betäubender Käfer der Eisbarriere",
       "Wenn diese Karte als Normalbeschwörung beschworen wird, wähle 1 nicht benutzte Monsterkartenzone. Solange diese Karte offen auf dem Spielfeld liegt, kann die gewählte Monsterkartenzone nicht benutzt werden."
-    ],
-    "92933195": [
-      "Nebeltal-Windmeister",
-      "Einmal pro Spielzug, falls beide Spieler 5 oder mehr Karten auf der Hand haben, kannst du diesen Effekt aktivieren, um beide Spieler Karten von ihrer Hand auf den Friedhof legen zu lassen, bis sie nur noch 4 Karten haben."
     ],
     "96218085": [
       "Durchbruch!",

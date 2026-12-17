@@ -28,10 +28,6 @@
       "Magia Ingranaggio",
       "Manda 3 carte \"Ingranaggio Antico\" che controlli al Cimitero. Puoi Evocare tramite Evocazione Speciale fino a 1 \"Golem-Ingranaggio Antico\" dalla tua mano e 1 dal tuo Deck, ignorando le condizioni di Evocazione. Poi, distruggi tutti i mostri che controlli eccetto i \"Golem-Ingranaggio Antico\". Non puoi Evocare tramite Evocazione Normale o Posizionare fino alla fine del tuo prossimo turno."
     ],
-    "487395": [
-      "Spirito dell'Acqua",
-      "Questo antico spirito dell'acqua infesta i monoliti glaciali dell'Antartica. Ha il potere di infiltrarsi nei pori di qualsiasi sostanza e congelarla fino nel profondo."
-    ],
     "674561": [
       "Eruzione Oscura",
       "Scegli come bersaglio 1 mostro OSCURITÀ con ATK 1500 o inferiore nel tuo Cimitero; aggiungi quel bersaglio alla tua mano."
@@ -224,10 +220,6 @@
       "Esplosione di Caos",
       "Quando un mostro del tuo avversario dichiara un attacco: offri come Tributo 1 mostro, poi scegli come bersaglio il mostro attaccante; distruggi quel bersaglio, poi infliggi 1000 danni al tuo avversario."
     ],
-    "5052212": [
-      "Sintonizzato per la Battaglia",
-      "Rimuovi da gioco 1 mostro Tuner dal tuo Cimitero. Un mostro bersaglio scoperto che controlli guadagna ATK pari all'ATK del mostro rimosso."
-    ],
     "5126490": [
       "Neos Uomo Saggio",
       "Non può essere Evocato Normalmente o Posizionato. Deve essere Evocato Specialmente (dalla tua mano) mandando 1 \"Neos EROE Elementale\" scoperto e 1 \"Yubel\" scoperto che controlli al Cimitero, e non può essere Evocato Specialmente in altri modi. Questa carta non può essere distrutta dagli effetti delle carte. Alla fine del Damage Step, se questa carta ha combattuto con un mostro dell'avversario: infliggi danni al tuo avversario pari all'ATK del mostro con cui ha combattuto, e tu guadagni Life Point pari al DEF di quel mostro."
@@ -247,10 +239,6 @@
     "5285665": [
       "Neo Bubbleman EROE Elementale",
       "Questa carta non può essere Evocata tramite Evocazione Normale o Posizionata. Questa carta non può essere Evocata tramite Evocazione Speciale se non mandando \"Bubbleman Eroe Elementale\" dal tuo Terreno e \"Metamorfosi\" dalla tua mano al Cimitero. Il nome di questa carta è considerato \"Bubbleman Eroe Elementale\" fino a quando è scoperta sul Terreno. Distruggi un mostro del tuo avversario che combatte con questa carta alla fine del Damage Step."
-    ],
-    "5309481": [
-      "Re Ha Des Rinato",
-      "\"Zombie Untore\" + 1 o più mostri non-Tuner di Tipo Zombie\nAnnulla gli effetti dei Mostri con Effetto distrutti in battaglia da mostri di Tipo Zombie che controlli."
     ],
     "5368615": [
       "Steam Gyroid",
@@ -295,10 +283,6 @@
     "6007213": [
       "Uria, Signore delle Fiamme Ardenti",
       "Non può essere Evocato Normalmente/Posizionato. Deve essere Evocato Specialmente (dalla tua mano) mandando 3 Trappole scoperte che controlli al Cimitero. Questa carta guadagna 1000 ATK per ogni Trappola Continua nel tuo Cimitero. Una volta per turno: puoi scegliere come bersaglio 1 Magia/Trappola Posizionata controllata dal tuo avversario; distruggi quel bersaglio. Nessun giocatore può attivare Carte Magia/Trappola in risposta all'attivazione di questo effetto."
-    ],
-    "6021033": [
-      "Drago Destino Imperatore",
-      "\"Zombie Untore\" + 1 o più mostri non-Tuner di Tipo Zombie\nQuando questa carta viene Evocata Specialmente: puoi scegliere come bersaglio 1 mostro di Tipo Zombie nel Cimitero del tuo avversario; Evoca Specialmente quel bersaglio sul tuo Terreno scoperto in Posizione di Attacco, ma distruggilo quando questa carta lascia il Terreno."
     ],
     "6137095": [
       "Malfunzionamento",
@@ -368,10 +352,6 @@
       "Spara Metallo",
       "Quando questa carta viene Evocata tramite Evocazione Normale, metti 2 Segnalini su di essa. Questa carta guadagna 800 ATK per ognuno di questi Segnalini. Se questa carta verrebbe distrutta dall'effetto di una carta, rimuovi invece 1 di questi Segnalini."
     ],
-    "7391448": [
-      "Guardiano Goyo",
-      "1 Tuner TERRA + 1+ mostri non-Tuner\nQuando questa carta distrugge un mostro dell'avversario in battaglia e lo manda al Cimitero: puoi Evocare Specialmente quel mostro sul tuo Terreno in Posizione di Difesa."
-    ],
     "7459013": [
       "Zure, Cavaliere del Mondo Oscuro",
       "Il nome di questo illustre cavaliere è conosciuto da tutti gli abitanti del Mondo Oscuro. Non opprime mai i civili."
@@ -395,10 +375,6 @@
     "7736719": [
       "Truppa Vortice",
       "Quando questa carta viene Evocata Normalmente: puoi mischiare 2 carte dalla tua mano nel Deck, poi pescare 2 carte. Se questa carta viene distrutta: pesca 1 carta."
-    ],
-    "7817703": [
-      "Motore Morfotronico",
-      "Equipaggia solo ad un mostro \"Morfotronico\" di Livello 3. Il suo ATK diventa il doppio dell'originale. Durante la seconda Standby Phase dopo l'attivazione di questa carta, distruggi questa carta, e subisci danni pari all'ATK originale del mostro equipaggiato."
     ],
     "8062132": [
       "Vennominaga, la Divinità dei Serpenti Velenosi",
@@ -912,10 +888,6 @@
       "Delfino Aqua Neo-Spaziale",
       "Una volta per turno: puoi scartare 1 carta; guarda la mano del tuo avversario e seleziona 1 mostro. Se controlli un mostro con ATK pari o superiore all'ATK della carta selezionata, distruggi la carta selezionata e, se lo fai, infliggi 500 danni al tuo avversario. Altrimenti, subisci 500 danni."
     ],
-    "18013090": [
-      "Nitro Guerriero",
-      "\"Nitro Synchron\" + 1 o più mostri non-Tuner\nUna volta durante ognuno dei tuoi turni, se attivi una Carta Magia, questa carta guadagna 1000 ATK durante il prossimo attacco in questo turno che coinvolge questa carta, solamente durante il calcolo dei danni. Se questa carta attaccante distrugge un mostro dell'avversario in battaglia, dopo il calcolo dei danni: puoi scegliere come bersaglio 1 mostro scoperto in Posizione di Difesa controllato dal tuo avversario; metti quel bersaglio in Posizione di Attacco, poi questa carta può effettuare un secondo attacco di seguito su quel mostro."
-    ],
     "18158397": [
       "Disastro Naturale",
       "Infliggi 500 danni al tuo avversario ogni volta che una o più carte che controlla è distrutta e mandata al Cimitero dall'effetto di un mostro \"Nubiano\"."
@@ -984,10 +956,6 @@
       "Genex Neutronico",
       "Una volta per turno, durante la End Phase, se questa carta è stata Evocata Normalmente in questo turno: puoi aggiungere 1 mostro Tuner di Tipo Macchina dal tuo Deck alla tua mano."
     ],
-    "19204398": [
-      "Osservatore Luminoso Alleato della Giustizia",
-      "1 Tuner + 1 o più mostri non-Tuner\nQuesta carta guadagna 200 ATK per ogni mostro LUCE nel Cimitero del tuo avversario."
-    ],
     "19327348": [
       "Dharc l'Ammaliatore Oscuro",
       "SCOPRI: Prendi il controllo di 1 mostro OSCURITÀ controllato dal tuo avversario, fino a quando questa carta resta scoperta sul Terreno."
@@ -1004,10 +972,6 @@
       "Uomo Batteria Forza Industriale",
       "Questa carta non può essere Evocata tramite Evocazione Normale o Posizionata. Questa carta non può essere Evocata tramite Evocazione Speciale se non rimuovendo dal gioco 2 mostri \"Uomo Batteria\" dal tuo Cimitero. Una volta per turno puoi rimuovere dal gioco 1 mostro di Tipo Tuono dal tuo Cimitero per distruggere 1 mostro e 1 Carta Magia o Trappola sul Terreno."
     ],
-    "19505896": [
-      "Ortiche",
-      "Se questa carta scoperta verrebbe distrutta, puoi invece distruggere 1 mostro di Tipo Pianta scoperto che controlli."
-    ],
     "19594506": [
       "Esploratore del Neo Spazio",
       "Puoi scartare questa carta al Cimitero per aggiungere alla tua mano un \"Neo-Spazio\" dal tuo Deck o dal tuo Cimitero."
@@ -1023,10 +987,6 @@
     "19844995": [
       "Filtro di Potere",
       "Nessun giocatore può Evocare Specialmente mostri con ATK 1000 o inferiore."
-    ],
-    "19974580": [
-      "Drago Catena di Ferro",
-      "1 Tuner + 1 o più mostri non-Tuner\nPuoi rimuovere dal gioco tutti i mostri \"Catena di Ferro\" dal tuo Cimitero per far guadagnare a questa carta 200 ATK per ogni carta rimossa fino alla End Phase. Quando questa carta infligge danno da combattimento al tuo avversario, manda le prime 3 carte del Deck del tuo avversario al Cimitero."
     ],
     "19980975": [
       "Ciclone di Polvere di Diamanti",
@@ -1047,10 +1007,6 @@
     "20438745": [
       "Re Pyron",
       "Questa carta è considerata come un Mostro Normale fino a quando è scoperta sul Terreno o nel Cimitero. Fino a quando questa carta è scoperta sul Terreno, puoi Evocarla tramite Evocazione Normale per considerarla come un Mostro con Effetto con questo effetto:\n●Una volta per turno, puoi infliggere 1000 danni al tuo avversario."
-    ],
-    "20450925": [
-      "Hanewata",
-      "(Effetto Rapido): puoi scartare questa carta; non subisci danno da effetto in questo turno."
     ],
     "20529766": [
       "Drago Voltaico Super-Elettromagnetico",
@@ -1100,10 +1056,6 @@
       "Acceleratore Tri-Fiammata",
       "(Questa carta viene anche sempre considerata come una carta \"Acceleratore Fiammata\".)\nAttiva questa carta mandando 1 \"Acceleratore Fiammata\" scoperto che controlli al Cimitero. Durante la tua Main Phase: puoi scegliere come bersaglio 1 mostro controllato dal tuo avversario; manda 1 mostro Pyro dalla tua mano al Cimitero e, se lo fai, distruggi quel bersaglio e, se fai quello, infliggi 500 danni al tuo avversario. I tuoi mostri non possono attaccare nel turno in cui attivi questo effetto."
     ],
-    "21454943": [
-      "Comandante Psichico",
-      "Quando un mostro di Tipo Psichico che controlli combatte, durante il Damage Step puoi pagare Life Points in multipli di 100 (massimo 500) per far perdere al mostro con cui sta combattendo altrettanto ATK e DEF, fino alla End Phase."
-    ],
     "21481146": [
       "Forza Riflessa Radiante",
       "Quando un mostro dell'avversario dichiara un attacco mentre lui controlla 3 o più mostri in Posizione di Attacco: distruggi tutti i mostri in Posizione di Attacco controllati dal tuo avversario."
@@ -1115,10 +1067,6 @@
     "21502796": [
       "Ryko, Cacciatore Fedele della Luce",
       "SCOPRI: Applica questi effetti (simultaneamente).\n●Puoi distruggere 1 carta sul Terreno.\n●Manda le prime 3 carte del tuo Deck al Cimitero."
-    ],
-    "21615956": [
-      "Guardia Flamvell",
-      "Un guardiano Flamvell che controlla il fuoco con la sua volontà. La sua barriera di magma bollente protegge le sue truppe dagli intrusi."
     ],
     "21672573": [
       "Imperatore Sem",
@@ -1204,14 +1152,6 @@
       "B.E.S. Nucleo Cristallino",
       "Quando viene Evocata tramite Evocazione Normale, metti 3 Segnalini su questa carta. Questa carta non viene distrutta in seguito ad una battaglia. Se questa carta combatte, rimuovi 1 Segnalino da questa carta alla fine del Damage Step. Se questa carta combatte senza avere un Segnalino, distruggi questa carta alla fine del Damage Step. Una volta per turno, durante la tua Main Phase, puoi cambiare la Posizione di un mostro scoperto in Posizione d'Attacco sul Terreno del tuo avversario in scoperto in Posizione di Difesa."
     ],
-    "22837504": [
-      "Soldato della Valle delle Nebbie",
-      "Alla fine del Damage Step, se questa carta ha combattuto con un mostro dell'avversario che non è stato distrutto: fai ritornare quel mostro dell'avversario nella mano. Devi controllare questa carta scoperta per attivare e risolvere questo effetto."
-    ],
-    "23093604": [
-      "Pashuul Sciabola-X",
-      "Questa carta non può essere distrutta in battaglia. Durante ogni Standby Phase del tuo avversario: tu subisci 1000 danni. Devi controllare questa carta scoperta in Posizione di Difesa per attivare e risolvere questo effetto."
-    ],
     "23115241": [
       "Sciabola-X Anu Piranha",
       "Una donna Guerriero Sciabola-X, famosa per i suoi attacchi aggraziati e la sue scelte ponderate in battaglia. La sua ambizione non conosce pietà, e incute paura nei cuori dei suoi nemici."
@@ -1260,10 +1200,6 @@
       "Rabbia Nubiana",
       "Attiva solo quando uno o più mostri \"Nubiano\" che controlli vengono distrutti dal loro stesso effetto e mandati al Cimitero. Evoca tramite Evocazione Speciale 1 di quei mostri dal tuo Cimitero in Posizione di Attacco e metti 1 Segnalino Nebbia su di esso. Esso non può essere messo in Posizione di Difesa se non per effetto di una carta."
     ],
-    "23693634": [
-      "Combattente Colossale",
-      "1 Tuner + 1 o più mostri non-Tuner\nQuesta carta guadagna 100 ATK per ogni mostro di Tipo Guerriero in qualsiasi Cimitero. Quando questa carta viene distrutta in battaglia e mandata al Cimitero: puoi scegliere come bersaglio 1 mostro di Tipo Guerriero in qualsiasi Cimitero; Evoca Specialmente quel bersaglio."
-    ],
     "23756165": [
       "Regina della Seduzione LV5",
       "Una volta per turno, durante la tua Main Phase, se questa carta è stata Evocata tramite Evocazione Speciale dall'effetto di \"Regina della Seduzione LV3\", puoi selezionare 1 mostro di Livello 5 o meno sul Terreno del tuo avversario ed equipaggiarlo a questa carta. (Solo 1 carta per volta può essere equipaggiata con questo effetto.) Se questa carta verrebbe distrutta in battaglia, distruggi invece il mostro equipaggiato. Durante la tua Standby Phase, manda questa carta al Cimitero mentre è equipaggiata con questo effetto per Evocare tramite Evocazione Speciale 1 \"Regina della Seduzione LV7\" dalla tua mano o dal tuo Deck."
@@ -1271,10 +1207,6 @@
     "23782705": [
       "Mek Cecchino",
       "I mostri non possono attaccare i mostri \"Mek\", eccetto \"Mek Cecchino\"."
-    ],
-    "23842445": [
-      "Unità al Nitro",
-      "Puoi equipaggiare questa carta solo ad un mostro sul Terreno del tuo avversario. Quando un mostro distrugge il mostro equipaggiato in battaglia e lo manda al Cimitero, infliggi un danno al tuo avversario pari all'ATK del mostro equipaggiato."
     ],
     "23846921": [
       "Energia Arcana XXI - Il Mondo",
@@ -1316,10 +1248,6 @@
       "Corvo D.D.",
       "(Effetto Rapido): puoi scartare questa carta al Cimitero, poi scegliere come bersaglio 1 carta nel Cimitero del tuo avversario; bandisci quel bersaglio."
     ],
-    "24545464": [
-      "Deflettore Synchro",
-      "Attiva solo quando un Mostro Synchro scoperto che controlli viene scelto come bersaglio di un attacco. Annulla l'attacco e distruggi 1 mostro controllato dal tuo avversario."
-    ],
     "24643836": [
       "Ojamagia",
       "Se questa carta viene mandata dalla mano o Terreno al Cimitero: aggiungi 1 ciascuno di \"Ojama Verde\", \"Ojama Giallo\" e \"Ojama Nero\" dal tuo Deck alla tua mano."
@@ -1343,10 +1271,6 @@
     "25090294": [
       "Bocciolo di Rosa",
       "Offri come Tributo 1 \"Knospe EROE Elementale\"; Evoca Specialmente 1 \"Rosa Avvelenata EROE Elementale\" dalla tua mano o dal tuo Deck."
-    ],
-    "25132288": [
-      "Drago della Luce Finale",
-      "1 Tuner + 1 o più mostri non-Tuner LUCE\nAlla dichiarazione dell'attacco, se questa carta combatte un altro mostro: puoi far perdere a questa carta 500 ATK e DEF (permanentemente), e il mostro con cui questa carta sta combattendo perde 1500 ATK e DEF fino alla End Phase."
     ],
     "25173686": [
       "Spazzare Via",
@@ -1392,10 +1316,6 @@
       "Super Evocazione Doppia",
       "Scegli 1 mostro \"Gemello\" che controlli ed Evocalo tramite Evocazione Normale. Durante l'End Phase di questo turno, fallo tornare nella tua mano."
     ],
-    "26157485": [
-      "Cannone Catena di Ferro",
-      "Una volta per turno, puoi mandare 1 mostro \"Catena di Ferro\" che controlli al Cimitero per infliggere 800 danni al tuo avversario."
-    ],
     "26254876": [
       "Lanciere Gemello",
       "Questa carta è considerata come un Mostro Normale fino a quando è scoperta sul Terreno o nel Cimitero. Fino a quando questa carta è scoperta sul Terreno, puoi Evocarla tramite Evocazione Normale per considerarla come un Mostro con Effetto con questo effetto:\n●Durante una battaglia tra questa carta attaccante ed un mostro in Posizione di Difesa il cui DEF sia inferiore all'ATK di questa carta, infliggi la differenza al tuo avversario come danno da combattimento."
@@ -1411,10 +1331,6 @@
     "26533075": [
       "Sfera della Sicurezza",
       "Quando un mostro del tuo avversario dichiara un attacco: scegli come bersaglio quel mostro attaccante; cambia la posizione di quel bersaglio. Se questa carta Posizionata viene distrutta dall'effetto di una Magia/Trappola del tuo avversario e mandata al Cimitero: distruggi 1 mostro sul Terreno."
-    ],
-    "26593852": [
-      "Catastor Alleato della Giustizia",
-      "1 Tuner + 1+ mostri non-Tuner\nAll'inizio del Damage Step, se questa carta combatte con un mostro non-OSCURITÀ scoperto: distruggi quel mostro."
     ],
     "26647858": [
       "Annello dell'Eroe",
@@ -1451,10 +1367,6 @@
     "27191436": [
       "Ritorno di Fiamma",
       "Se controlli un \"Burstinatrix EROE Elementale\" scoperto: fai ritornare tutti i mostri \"EROE Elementale\" scoperti sul Terreno nella mano, eccetto \"Burstinatrix EROE Elementale\"."
-    ],
-    "27315304": [
-      "Wurm delle Nebbie",
-      "1 Tuner + 2+ mostri non-Tuner\nSe questa carta viene Synchro Evocata: scegli come bersaglio fino a 3 carte controllate dal tuo avversario; fai ritornare quei bersagli nella mano."
     ],
     "27346636": [
       "Gladiatore Bestia Heraklinos",
@@ -1495,14 +1407,6 @@
     "28062325": [
       "Frammenti di Bamboo",
       "Offri come Tributo 1 Mostro di Tipo Pianta. Evoca tramite Evocazione Speciale 2 \"Segna-Pianta\" (Tipo Pianta/TERRA/Livello1/ATK 800/DEF 500) sul Terreno del tuo avversario in Posizione di Difesa."
-    ],
-    "28124263": [
-      "Macchina Fotografica Morfotronica",
-      "●Fino a quando è in Posizione di Attacco: Quando questa carta viene distrutta in battaglia, puoi Evocare tramite Evocazione Speciale 1 mostro \"Morfotronico\" di Livello 4 o inferiore dalla tua mano o Cimitero, eccetto \"Macchina Fotografica Morfotronica\".\n●Fino a quando è in Posizione di Difesa: I mostri \"Morfotronici\" sul Terreno non possono essere bersaglio di effetti."
-    ],
-    "28284902": [
-      "Telecamera Morfotronica",
-      "Quando un mostro \"Morfotronico\" viene Evocato, puoi metterlo scoperto in Posizione di Difesa."
     ],
     "28297833": [
       "Necrovolto",
@@ -1584,10 +1488,6 @@
       "Le Forze dell'Oscurità",
       "Scegli come bersaglio 2 mostri \"Mondo Oscuro\" nel tuo Cimitero; aggiungi quei bersagli alla tua mano."
     ],
-    "29947751": [
-      "Calamita Morfotronica",
-      "●Fino a quando è in Posizione di Attacco: Se il tuo avversario controlla un mostro scoperto, questa carta può scegliere solo il suo mostro con l'ATK più alto come bersaglio di un attacco.\n●Fino a quando è in Posizione di Difesa: Il tuo avversario non può scegliere un altro mostro come bersaglio di un attacco."
-    ],
     "30042158": [
       "Cyber Ouroboros",
       "Quando questa carta è rimossa dal gioco, puoi mandare 1 carta dalla tua mano al Cimitero per pescare 1 carta."
@@ -1595,10 +1495,6 @@
     "30069398": [
       "Muro d'Edera",
       "SCOPRI: Evoca tramite Evocazione Speciale 1 \"Segna-Edera\" (Tipo Pianta/TERRA/Livello 1/ATK 0/DEF 0) in Posizione di Difesa sul Terreno del tuo avversario. Quando questo Segna-Mostro viene distrutto, il suo controllore subisce 300 danni."
-    ],
-    "30123142": [
-      "Colpo Synchro",
-      "Un mostro bersaglio Evocato tramite Sincronizzazione guadagna 500 ATK per ogni Mostro Materiale da Sincronizzazione utilizzato per Evocarlo fino alla End Phase."
     ],
     "30155789": [
       "Pozione Brutale",
@@ -1724,10 +1620,6 @@
       "Artemis il Magnanimo",
       "Ogni volta che viene attivata una Carta Contro-Trappola, immediatamente dopo che si è risolta, pesca 1 carta."
     ],
-    "32441317": [
-      "De-Sincronizzazione",
-      "Scegli come bersaglio 1 Mostro Synchro sul Terreno; fai ritornare quel bersaglio nell'Extra Deck poi, se tutti i mostri che erano stati utilizzati per la Synchro Evocazione di quel mostro sono nel tuo Cimitero, puoi Evocarli Specialmente tutti."
-    ],
     "32491822": [
       "Hamon, Signore del Tuono Fragoroso",
       "Non può essere Evocato Normalmente/Posizionato. Deve essere Evocato Specialmente (dalla tua mano) mandando 3 Magie Continue scoperte che controlli al Cimitero. Se questa carta distrugge un mostro dell'avversario in battaglia e lo manda al Cimitero: infliggi 1000 danni al tuo avversario. Mentre questa carta è scoperta in Posizione di Difesa, i mostri controllati dal tuo avversario non possono scegliere come bersaglio mostri per gli attacchi, eccetto questo."
@@ -1795,10 +1687,6 @@
     "33365932": [
       "Guscio Vulcanico",
       "Una volta per turno: puoi pagare 500 LP; aggiungi 1 \"Guscio Vulcanico\" dal tuo Deck alla tua mano. Questa carta deve essere nel Cimitero per attivare e risolvere questo effetto."
-    ],
-    "33420078": [
-      "Zombie Untore",
-      "Se questa carta è nel tuo Cimitero: puoi mettere 1 carta dalla tua mano in cima al Deck; Evoca Specialmente questa carta, ma bandiscila quando lascia il Terreno."
     ],
     "33655493": [
       "Belial - Marchese dell'Oscurità",
@@ -1900,10 +1788,6 @@
       "Benedizione Cristallo",
       "Scegli come bersaglio fino a 2 mostri \"Bestia Cristallo\" nel tuo Cimitero; metti quei bersagli nella tua Zona Magie & Trappole scoperti come Magie Continue."
     ],
-    "35537860": [
-      "Onda Esplosiva Synchro",
-      "Se controlli un Mostro Synchro: scegli come bersaglio 1 mostro controllato dal tuo avversario; distruggi quel bersaglio."
-    ],
     "35539880": [
       "Diritto di Nascita",
       "Scegli 1 Mostro Normale dal tuo Cimitero ed Evocalo Specialmente scoperto in Posizione d'Attacco. Quando questa carta viene rimossa dal Terreno, distruggi quel mostro. Quando quel mostro viene rimosso dal Terreno, distruggi questa carta."
@@ -1979,10 +1863,6 @@
     "36733451": [
       "Alchimista Dimensionale",
       "Una volta per turno: puoi attivare questo effetto; bandisci la prima carta del tuo Deck e, se lo fai, fino alla fine di questo turno, questa carta guadagna 500 ATK. Quando questa carta che controlli viene distrutta e mandata al tuo Cimitero: puoi scegliere come bersaglio 1 dei tuoi mostri banditi; aggiungilo alla tua mano."
-    ],
-    "36750412": [
-      "Drago Magno",
-      "Se questa carta infligge danno da combattimento al tuo avversario: essa guadagna 200 ATK."
     ],
     "36935434": [
       "Sacrificio in Corsa",
@@ -2284,10 +2164,6 @@
       "Armityle il Fantasma del Chaos",
       "\"Uria, Signore delle Fiamme Ardenti\" + \"Hamon, Signore del Tuono Fragoroso\" + \"Raviel, il Signore dei Fantasmi\"\nDeve prima essere Evocato Specialmente (dal tuo Extra Deck) bandendo le carte sopra indicate che controlli. (Non utilizzi \"Polimerizzazione\".) Non può essere distrutto in battaglia. Guadagna 10.000 ATK solamente durante il tuo turno."
     ],
-    "43385557": [
-      "Androide Magico",
-      "1 Tuner + 1 o più mostri non-Tuner\nDurante ogni tua End Phase: guadagna 600 LP per ogni mostro di Tipo Psichico che controlli attualmente."
-    ],
     "43405287": [
       "Catena del Destino",
       "Scegli come bersaglio 1 mostro \"EROE del Destino\" che controlli; equipaggia questa carta a quel bersaglio. Esso guadagna 500 ATK. Se esso distrugge un mostro dell'avversario in battaglia e lo manda al Cimitero: infliggi 500 danni al tuo avversario."
@@ -2336,17 +2212,9 @@
       "Caccia di Giada",
       "Mentre questa carta è in Posizione di Attacco, i mostri Macchina che controlli con ATK 1200 o inferiore non possono essere distrutti dagli effetti delle Trappole. Quando questa carta viene distrutta in battaglia e mandata al Cimitero: puoi aggiungere 1 mostro LUCE Macchina di Livello 4 dal tuo Deck alla tua mano."
     ],
-    "44424095": [
-      "Acceleratore Morfotronico",
-      "Fai ritornare 1 mostro \"Morfotronica\" dalla tua mano al Deck. Distruggi una carta sul Terreno e pesca 1 carta."
-    ],
     "44430454": [
       "Ciambellano dei Sei Samurai",
       "I Sei Samurai hanno il supporto di questo misterioso guerriero che si nasconde nell'ombra. Il suo passato è a loro ignoto, ma le sue innumerevoli cicatrici sono prova della sua grande esperienza."
-    ],
-    "44508094": [
-      "Drago Polvere di Stelle",
-      "1 Tuner + 1+ mostri non-Tuner\nQuando viene attivata una carta o un effetto che sta per distruggere una o più carte sul Terreno (Effetto Rapido): puoi offrire come Tributo questa carta; annulla l'attivazione e, se lo fai, distruggila. Durante la End Phase, se questo effetto è stato attivato in questo turno (e non è stato annullato): puoi Evocare Specialmente questa carta dal tuo Cimitero."
     ],
     "44584775": [
       "Danno = Rettile",
@@ -2400,10 +2268,6 @@
       "Simbolo di Retaggio",
       "Puoi attivare questa carta solo quando ci sono 3 carte mostro con lo stesso nome nel tuo Cimitero. Scegli 1 di quei mostri, Evocalo tramite Evocazione Speciale sul tuo Terreno e equipaggialo con questa carta. Quando questa carta viene distrutta, distruggi il mostro equipaggiato."
     ],
-    "45379225": [
-      "Ripristinavita Psichico",
-      "1 Tuner + 1 o più mostri non-Tuner\nUna volta per turno, puoi rimuovere dal gioco 1 mostro di Tipo Psichico dal tuo Cimitero per guadagnare 1200 Life Points."
-    ],
     "45452224": [
       "Kinka-byo",
       "Non può essere Evocato Specialmente. Quando questa carta viene Evocata Normalmente o scoperta: puoi scegliere come bersaglio 1 mostro di Livello 1 nel tuo Cimitero; Evoca Specialmente quel bersaglio, ma bandiscilo quando questa carta lascia il Terreno. Una volta per turno, durante la End Phase, se questa carta è stata Evocata Normalmente o scoperta in questo turno: falla ritornare nella mano."
@@ -2411,14 +2275,6 @@
     "45462639": [
       "Incantatore Rosso Oscuro",
       "Se questa carta viene Evocata Normalmente: metti 2 Segnalini Magia su di essa. Ogni volta che viene attivata una Carta Magia, metti 1 Segnalino Magia su questa carta quando quella Magia si Risolve. Guadagna 300 ATK per ogni Segnalino Magia su di essa. Una volta per turno: puoi rimuovere 2 Segnalini Magia da questa carta; scarta 1 carta a caso dalla mano del tuo avversario."
-    ],
-    "45500495": [
-      "Regina delle Spine",
-      "1 Tuner + 1 o più mostri non-Tuner di Tipo Pianta\nOgni giocatore deve pagare 1000 LP per ogni mostro Evocato Normalmente o Specialmente dalla sua mano, eccetto mostri di Tipo Pianta."
-    ],
-    "45586855": [
-      "Ciclone Creatore Alleato della Giustizia",
-      "Una volta per turno, puoi scartare 1 carta dalla tua mano per far ritornare un numero di Carte Magia/Trappola dal Terreno alla mano pari al numero di mostri Tuner scoperti sul Terreno."
     ],
     "45620686": [
       "Moscerino Rumoroso",
@@ -2472,10 +2328,6 @@
       "Fuochi del Giorno del Giudizio",
       "Evoca Specialmente 2 \"Segna-Giorno del Giudizio\" (Demone/OSCURITÀ/Livello 1/ATK 0/DEF 0) in Posizione di Difesa. Essi non possono essere offerti come Tributo per un'Evocazione tramite Tributo, se non per un mostro OSCURITÀ. Non puoi Evocare altri mostri nel turno in cui attivi questa carta (ma puoi Posizionare Normalmente)."
     ],
-    "46195773": [
-      "Turbo Guerriero",
-      "\"Turbo Synchron\" + 1 o più mostri non-Tuner\nQuando questa carta dichiara un attacco su un Mostro Synchro di Livello 6 o superiore: dimezza l'ATK del bersaglio dell'attacco fino alla fine del Damage Step. Questa carta non può essere scelta come bersaglio dagli effetti dei mostri di Livello 6 o inferiore."
-    ],
     "46427957": [
       "Ruin, Regina dell'Oblio",
       "Puoi Evocare tramite Rituale questa carta con \"Fine del Mondo\". Quando questa carta attaccante distrugge un mostro dell'avversario in battaglia: puoi attivare questo effetto; questa carta può effettuare un secondo attacco di seguito."
@@ -2483,10 +2335,6 @@
     "46508640": [
       "Abitante delle Profondità",
       "Guadagna 300 ATK per ogni Magia Continua nella tua Zona Magie & Trappole."
-    ],
-    "46609443": [
-      "Maestro Fine del Chaos",
-      "Quando questa carta distrugge un mostro dell'avversario in battaglia e lo manda al Cimitero, puoi Evocare Specialmente 1 mostro di Livello 5 o superiore con ATK di 1600 o inferiore dal tuo Deck."
     ],
     "46652477": [
       "La Profezia della Trasmigrazione",
@@ -2520,10 +2368,6 @@
       "Coppia Cristallo",
       "Quando un mostro \"Bestia Cristallo\" che controlli viene distrutto in battaglia e mandato al Cimitero: metti 1 mostro \"Bestia Cristallo\" dal tuo Deck nella tua Zona Magie & Trappole scoperto come una Magia Continua e, se lo fai, non subisci danno da combattimento per il resto di questo turno."
     ],
-    "47217354": [
-      "Il Favoloso Corvo",
-      "Una volta per turno: puoi scartare un qualsiasi numero di carte e, se lo fai, questa carta guadagna 1 Livello e 400 ATK per ogni carta scartata, fino alla fine di questo turno."
-    ],
     "47274077": [
       "Forza Neos",
       "Equipaggia solo ad un \"Neos EROE Elementale\". Esso guadagna 800 ATK. Quando esso distrugge un mostro in battaglia e lo manda al Cimitero: infliggi danni al tuo avversario pari all'ATK originale del mostro distrutto nel Cimitero. Durante la End Phase: mischia questa carta nel Deck."
@@ -2535,10 +2379,6 @@
     "47408488": [
       "Albero di Cristallo",
       "Ogni volta che uno o più mostri \"Bestia Cristallo\" vengono messi nella Zona Magie & Trappole di qualsiasi giocatore, metti 1 Segnalino Cristallo su questa carta. Puoi mandare questa carta al Cimitero; prendi dal tuo Deck un numero di mostri \"Bestia Cristallo\" pari al numero di Segnalini Cristallo che c'erano su questa carta e mettili scoperti nella tua Zona Magie & Trappole come Magie Continue."
-    ],
-    "47421985": [
-      "Idro Genex",
-      "\"Genex Controllore\" + 1 o più mostri ACQUA non-Tuner\nQuando questa carta distrugge un mostro dell'avversario in battaglia e lo manda la Cimitero, tu guadagni Life Points pari all'ATK del mostro distrutto."
     ],
     "47529357": [
       "Corpo di Nebbia",
@@ -2696,10 +2536,6 @@
       "Prodigio Infernale EROE Malvagio",
       "Se non controlli nessun mostro, puoi Evocare Specialmente questa carta (dalla tua mano) in Posizione di Attacco. Una volta per turno, durante la End Phase, se questa carta è stata offerta come Tributo in questo turno per Evocare tramite Tributo un mostro \"EROE\": pesca 1 carta."
     ],
-    "50321796": [
-      "Brionac, Drago della Barriera di Ghiaccio",
-      "1 Tuner + 1+ mostri non-Tuner\nPuoi scartare un qualsiasi numero di carte al Cimitero, poi scegliere come bersaglio lo stesso numero di carte controllate dal tuo avversario; fai ritornare quelle carte nella mano. Puoi utilizzare questo effetto di \"Brionac, Drago della Barriera di Ghiaccio\" una sola volta per turno."
-    ],
     "50323155": [
       "Corno Nero del Paradiso",
       "Quando il tuo avversario sta per Evocare Specialmente esattamente 1 mostro: annulla l'Evocazione Speciale e, se lo fai, distruggilo."
@@ -2796,10 +2632,6 @@
       "Velociraptor Nero",
       "Se questa carta attacca un mostro dell'avversario, questa carta guadagna 400 ATK solamente durante il Damage Step. Se questa carta viene attaccata da un mostro dell'avversario, questa carta perde 400 ATK solamente durante il Damage Step."
     ],
-    "52430902": [
-      "Saltatore Psichico",
-      "Una volta per turno: puoi pagare 1000 LP, poi scegliere come bersaglio 1 mostro scoperto controllato dal tuo avversario e 1 mostro di Tipo Psichico che tu controlli, eccetto \"Saltatore Psichico\"; scambia il controllo di entrambi quei bersagli e, se lo fai, la loro posizione non può essere cambiata in questo turno."
-    ],
     "52496105": [
       "Manica da Battaglia del Gladiatore Bestia",
       "Equipaggia solo ad un mostro \"Gladiatore Bestia\". Questo non può essere distrutto in battaglia (il calcolo dei danni viene applicato normalmente). Quando il mostro equipaggiato torna dal Terreno nel Deck e questa carta è mandata al Cimitero, fai ritornare questa carta nella tua mano."
@@ -2819,14 +2651,6 @@
     "53100061": [
       "Sciabola-X Axel",
       "Fino a quando controlli questa carta scoperta, se un mostro \"Sciabola\" viene distrutto in battaglia e mandato al Cimitero, pesca 1 carta."
-    ],
-    "53152590": [
-      "Spira Catena di Ferro",
-      "Una volta per turno puoi scegliere 1 mostro \"Catena di Ferro\" che controlli per fargli guadagnare 300 ATK e DEF fino a quando questa carta rimane scoperta sul Terreno."
-    ],
-    "53274132": [
-      "Riparatore Catena di Ferro",
-      "Quando questa carta distrugge un mostro in battaglia e lo manda al Cimitero, infiggi 300 danni a tuo avversario. Una volta per turno, puoi Evocare tramite Evocazione Speciale 1 mostro \"Catena di Ferro\" di Livello 4 o inferiore, eccetto \"Riparatore Catena di Ferro\", dal tuo Cimitero. Questa carta non può attaccare nel turno in cui attivi questo effetto."
     ],
     "53334471": [
       "Scontro Gozen",
@@ -2852,10 +2676,6 @@
       "Distruttore Bubble",
       "Puoi equipaggiare questa carta solo a \"Bubbleman Eroe Elementale\". Aumenta l'ATK del mostro equipaggiato di 800 punti. Se il mostro equipaggiato sta per essere distrutto in seguito ad una battaglia, distruggi invece questa carta, ed il danno da combattimento al controllore del mostro equipaggiato diventa 0."
     ],
-    "53714009": [
-      "Uruquizas Flamvell",
-      "1 Tuner + 1+ mostri non-Tuner\nSe questa carta attacca un mostro in Posizione di Difesa, infliggi danno da combattimento perforante. Se questa carta infligge danno da combattimento al tuo avversario: essa guadagna 300 ATK."
-    ],
     "53828396": [
       "Esplosivo Adesivo",
       "Prima del calcolo dei danni, se questa carta è stata attaccata da un mostro dell'avversario e era coperta in Posizione di Difesa all'inizio del Damage Step: equipaggia questa carta al mostro attaccante. Poi, durante la prossima Standby Phase del tuo avversario, distruggi il mostro a cui questa carta è equipaggiata."
@@ -2875,10 +2695,6 @@
     "54306223": [
       "Palude Veleno",
       "Durante ogni End Phase: metti 1 Segnalino Veleno su ogni mostro scoperto, eccetto i mostri \"Veleno\". I mostri perdono 500 ATK per ogni Segnalino Veleno su di essi. Distruggi i mostri se il loro ATK diventa 0 per questo effetto."
-    ],
-    "54326448": [
-      "Arciere Flamvell",
-      "Una volta per turno, puoi offrire come Tributo 1 mostro di Tipo Pyro scoperto che controlli per far guadagnare a tutti i mostri \"Flamvell\" sul Terreno 800 ATK fino alla End Phase."
     ],
     "54493213": [
       "Helios - Il Sole Primordiale",
@@ -2919,10 +2735,6 @@
     "55008284": [
       "La Lega della Nomenclatura Uniforme",
       "Scegli 1 Mostro Normale scoperto di Livello 2 o inferiore sul tuo Terreno per attivare questa carta. Evoca tramite Evocazione Speciale dal tuo Deck sul tuo Terreno tutti i mostri possibili con lo stesso nome del mostro scelto."
-    ],
-    "55119278": [
-      "Radio Morfotronica",
-      "●Fino a quando è in Posizione di Attacco: I mostri \"Morfotronici\" che controlli guadagnano 800 ATK.\n●Fino a quando è in Posizione di Difesa: I mostri \"Morfotronici\" che controlli guadagnano 1000 DEF."
     ],
     "55171412": [
       "Neos Aqua EROE Elementale",
@@ -3172,10 +2984,6 @@
       "Drago Armato LV10",
       "Non può essere Evocato Normalmente/Posizionato. Deve essere Evocato Specialmente (dalla tua mano) offrendo come Tributo 1 \"Drago Armato LV7\". Puoi mandare 1 carta dalla tua mano al Cimitero; distruggi tutti i mostri scoperti controllati dal tuo avversario."
     ],
-    "59575539": [
-      "Krebons",
-      "Quando questa carta viene scelta come bersaglio per un attacco: puoi pagare 800 LP; annulla l'attacco."
-    ],
     "59695933": [
       "Intercettare",
       "Attiva solo quando un mostro viene Evocato tramite Tributo con 1 Tributo. Prendi il controllo di quel mostro."
@@ -3208,10 +3016,6 @@
       "Blizzed, Difensore della Barriera di Ghiaccio",
       "Se questa carta viene distrutta in battaglia e mandata al Cimitero: pesca 1 carta."
     ],
-    "60187739": [
-      "Turbo Booster",
-      "Se hai Evocato tramite Evocazione Normale un mostro in questo turno, puoi Evocare tramite Evocazione Speciale questa carta dalla tua mano. Puoi offrire come Tributo questa carta per distruggere 1 mostro controllato dal tuo avversario che ha combattuto con uno dei tuoi mostri in questo turno."
-    ],
     "60246171": [
       "Soitsu",
       "Apparentemente inaffidabile, si chiede se può nascondere un potenziale incredibile."
@@ -3228,10 +3032,6 @@
       "Semi del Male",
       "Quando un mostro che controlli viene distrutto in una battaglia in cui hai subito danni, se era scoperto in Posizione di Attacco all'inizio del Damage Step e quando è stato distrutto: Evoca Specialmente 1 \"Segna-Semi del Male\" (Tipo Pianta/OSCURITÀ/Livello 1/ATK 100/DEF 100) per ogni 500 danni da combattimento che hai subito da quella battaglia."
     ],
-    "60410769": [
-      "Combattente Jutte",
-      "Una volta per turno, puoi mettere 1 mostro scoperto in Posizione di Attacco controllato dal tuo avversario scoperto in Posizione di Difesa."
-    ],
     "60493189": [
       "Plasma Vice EROE Elementale",
       "\"Sparkman EROE Elementale\" + \"Bladedge EROE Elementale\"\nDeve essere Evocato tramite Fusione. Se questa carta attacca un mostro in Posizione di Difesa, infliggi danno da combattimento perforante. Puoi scartare 1 carta, poi scegliere come bersaglio 1 mostro in Posizione di Attacco controllato dal tuo avversario; distruggi quel bersaglio."
@@ -3247,10 +3047,6 @@
     "60728397": [
       "Colpo Veleno",
       "Attiva solo quando controlli un mostro scoperto \"Veleno\", \"Vennominaga, la Divinità dei Serpenti Velenosi\" o \"Vennominon, il Re dei Serpenti Velenosi\". Manda 1 mostro di Tipo Rettile dal tuo Deck al Cimitero e metti 2 Segnalini Veleno su 1 mostro scoperto controllato dal tuo avversario."
-    ],
-    "60800381": [
-      "Guerriero Rottame",
-      "\"Rottame Synchron\" + 1 o più mostri non-Tuner\nSe questa carta viene Synchro Evocata: essa guadagna ATK pari alla somma degli ATK di tutti i mostri di Livello 2 o inferiore che controlli attualmente."
     ],
     "60876124": [
       "Valore Raro",
@@ -3272,10 +3068,6 @@
       "Mek Soldato",
       "Quando questa carta viene Evocata Normalmente mentre non controlli nessun altro mostro: puoi Evocare Specialmente 1 mostro \"Mek\" dalla tua mano, eccetto \"Mek Soldato\"."
     ],
-    "61032879": [
-      "Reame Synchro",
-      "Ogni volta che Evochi tramite Sincronizzazione un mostro Synchro, infliggi 500 danni al tuo avversario."
-    ],
     "61068510": [
       "Tornado",
       "Attiva solo quando ci sono 3 o più carte nella Zona Carte Magia & Trappola del tuo avversario. Distruggi 1 carta nella Zona Carte Magia & Trappola del tuo avversario."
@@ -3295,10 +3087,6 @@
     "61623148": [
       "Tomo del Mondo Oscuro",
       "Durante la tua End Phase, se scarti uno o più mostri al Cimitero perché avevi nella tua mano più carte del limite massimo: puoi scegliere come bersaglio 1 di quei mostri; Evoca Specialmente quel bersaglio."
-    ],
-    "61632317": [
-      "Meccanismo Sinistro",
-      "Se questa carta viene mandata al Cimitero per l'Evocazione tramite Sincronizzazione di un Mostro Synchro OSCURITÀ, puoi distruggere 1 Carta Magia o Trappola scoperta."
     ],
     "61656650": [
       "Vendetta a Distanza",
@@ -3331,10 +3119,6 @@
     "62107981": [
       "Knospe EROE Elementale",
       "Ogni volta che questa carta infligge danno da combattimento al tuo avversario: essa guadagna 100 ATK e perde 100 DEF. Mentre controlli un altro mostro \"EROE Elementale\" scoperto, il tuo avversario non può scegliere questa carta come bersaglio per un attacco e questa carta può attaccare il tuo avversario direttamente."
-    ],
-    "62154416": [
-      "Mago delle Frequenze",
-      "Quando questa carta viene Evocata tramite Evocazione Normale, metti 1 Segnalino Magia su di essa (massimo 1). Puoi rimuovere 1 Segnalino Magia da questa carta per far guadagnare ad un mostro scoperto che controlli 500 ATK fino alla End Phase."
     ],
     "62271284": [
       "Justi-Frattura",
@@ -3416,10 +3200,6 @@
       "Arcobaleno Gravitazionale",
       "Se hai 7 carte \"Bestia Cristallo\" con nomi diversi sul tuo Terreno e/o nel tuo Cimitero: Evoca Specialmente 1 mostro \"Cristallo Finale\" dal tuo Deck o Cimitero, ignorando le sue condizioni di Evocazione."
     ],
-    "63977008": [
-      "Rottame Synchron",
-      "Quando questa carta viene Evocata Normalmente: puoi scegliere come bersaglio 1 mostro di Livello 2 o inferiore nel tuo Cimitero; Evoca Specialmente quel bersaglio in Posizione di Difesa, ma annulla i suoi effetti."
-    ],
     "64163367": [
       "Cella Incubatrice \"A\"",
       "Ogni volta che un Segnalino-A viene rimosso dal gioco da un effetto di una carta, metti 1 Segnalino-A su questa carta. Quando questa carta è distrutta, distribuisci i Segnalini-A presenti su questa carta tra i mostri scoperti."
@@ -3496,10 +3276,6 @@
       "Horus Oscuro",
       "Una volta per turno, dopo aver risolto una Carta Magia che è stata attivata durante la Main Phase del tuo avversario: puoi scegliere come bersaglio 1 mostro OSCURITÀ di Livello 4 nel tuo Cimitero; Evoca Specialmente quel bersaglio. Questa carta deve essere scoperta sul Terreno per attivare e risolvere questo effetto."
     ],
-    "66331855": [
-      "Datatron Morfotronica",
-      "●Fino a quando è in Posizione di Attacco: Una volta per turno, puoi offrire come Tributo 1 mostro per infliggere 600 danni al tuo avversario.\n●Fino a quando è in Posizione di Difesa: Una volta per turno, puoi infliggere 300 danni al tuo avversario."
-    ],
     "66337215": [
       "Profeta della Creazione",
       "Una volta per turno: puoi scartare 1 carta, poi scegliere come bersaglio 1 mostro di Livello 7 o superiore nel tuo Cimitero; aggiungi quel bersaglio alla tua mano."
@@ -3511,10 +3287,6 @@
     "66436257": [
       "Contrattacco Vulcanico",
       "Quando subisci danno da combattimento mentre questa carta è nel tuo Cimitero: bandiscila dal tuo Cimitero, poi, se c'è un mostro FUOCO diverso da \"Contrattacco Vulcanico\" nel tuo Cimitero, infliggi al tuo avversario danno pari al danno da combattimento che hai subito."
-    ],
-    "66457407": [
-      "Copia Pianta",
-      "Una volta per turno: puoi scegliere come bersaglio 1 altro mostro di Tipo Pianta sul Terreno che ha un Livello; il Livello di questa carta diventa il Livello attuale di quel mostro, fino alla fine di questo turno."
     ],
     "66518841": [
       "Ruggito Orgoglioso",
@@ -3559,10 +3331,6 @@
     "67223587": [
       "Attacco di Squadra",
       "Attiva solo quando Evochi tramite Evocazione Speciale un mostro \"Gladiatore Bestia\". Evoca tramite Evocazione Speciale 1 mostro \"Gladiatore Bestia\" di Livello 4 o inferiore dalla tua mano o dal Deck."
-    ],
-    "67270095": [
-      "Turbo Synchron",
-      "Quando questa carta dichiara un attacco: puoi mettere il bersaglio dell'attacco in Posizione di Difesa. Quando subisci danno da combattimento mentre questa carta sta attaccando: puoi Evocare Specialmente dalla tua mano 1 mostro con ATK pari o inferiore al danno da combattimento che hai subito."
     ],
     "67316075": [
       "Signora Oscura Reficule Infermiera",
@@ -3611,10 +3379,6 @@
     "68462976": [
       "Villaggio Segreto degli Incantatori",
       "Se solo tu controlli un mostro Incantatore, il tuo avversario non può attivare Carte Magia. Se tu non controlli nessun mostro Incantatore, non puoi attivare Carte Magia."
-    ],
-    "68505803": [
-      "Genex Controllore",
-      "Maestro di tutti i poteri ed elementi, questo è uno dei pochi mostri Genex capaci di comunicare con i loro compagni."
     ],
     "68670547": [
       "Paladino del Drago Maledetto",
@@ -3728,25 +3492,13 @@
       "Prigione Dimensionale",
       "Quando un mostro dell'avversario dichiara un attacco: scegli come bersaglio quel mostro attaccante; bandisci quel bersaglio."
     ],
-    "70423794": [
-      "Cavo Morfotronico",
-      "Equipaggia solo ad un mostro \"Morfotronico\". Ogni volta che la posizione del mostro equipaggiato viene cambiata distruggi 1 Carta Magia o Trappola sul Terreno."
-    ],
     "70595331": [
       "Galeogrugno",
       "Questa carta viene considerata come un Mostro Normale mentre è scoperta sul Terreno o nel Cimitero. Mentre questa carta è un Mostro Normale sul Terreno, puoi Evocarla Normalmente per farla diventare un Mostro con Effetto con questo effetto.\n●Una volta per turno: puoi Evocare Specialmente 1 mostro Zombie dalla tua mano o da qualsiasi Cimitero, ma, se questa carta lascia il Terreno, distruggi tutti i mostri Zombie Evocati Specialmente da questo effetto."
     ],
-    "70780151": [
-      "Arcidemone Dominatore dei Pensieri",
-      "1 Tuner + 1+ mostri non-Tuner\nSe questa carta distrugge un mostro in battaglia e lo manda al Cimitero: guadagna LP pari all'ATK originale di quel mostro nel Cimitero. Quando viene attivata una Carta Magia/Trappola che sceglie come bersaglio 1 mostro Psichico (e nessun'altra carta) (Effetto Rapido): puoi pagare 1000 LP; annulla l'attivazione e, se lo fai, distruggila."
-    ],
     "70865988": [
       "Fuoco a Volontà",
       "Dopo l'attivazione di questa carta, manda tutta la tua mano al Cimitero. Infliggi 200 punti di danno ai Life Points del tuo avversario per ogni carta che hai mandato al Cimitero con questo effetto."
-    ],
-    "70902743": [
-      "Arcidemone Drago Rosso",
-      "1 Tuner + 1+ mostri non-Tuner\nDopo il calcolo dei danni, se questa carta ha attaccato un mostro in Posizione di Difesa dell'avversario: distruggi tutti i mostri in Posizione di Difesa controllati dal tuo avversario. Una volta per turno, durante la tua End Phase: distruggi tutti gli altri mostri che controlli che non hanno dichiarato un attacco in questo turno. Questa carta deve essere scoperta sul Terreno per attivare e risolvere questo effetto."
     ],
     "70948327": [
       "Nanobreaker",
@@ -3900,10 +3652,6 @@
       "Scatena la tua Potenza!",
       "Tutti i mostri Gemello che erano sul tuo Terreno quando questa carta è stata attivata sono considerati come Mostri con Effetto, e guadagnano i loro effetti. Durante l'End Phase di questo turno, Posiziona tutti i mostri che hanno subito l'effetto di questa carta."
     ],
-    "73580471": [
-      "Drago Rosa Nera",
-      "1 Tuner + 1+ mostri non-Tuner\nQuando questa carta viene Synchro Evocata: puoi distruggere tutte le carte sul Terreno. Una volta per turno: puoi bandire 1 mostro Pianta dal tuo Cimitero, poi scegliere come bersaglio 1 mostro in Posizione di Difesa controllato dal tuo avversario; metti quel bersaglio scoperto in Posizione di Attacco e, se lo fai, il suo ATK diventa 0 fino alla fine di questo turno."
-    ],
     "73680966": [
       "L'Inizio della Fine",
       "Se hai 7 o più mostri OSCURITÀ nel tuo Cimitero: bandisci 5 mostri OSCURITÀ dal tuo Cimitero; pesca 3 carte."
@@ -3923,10 +3671,6 @@
     "74029853": [
       "Spada di Bambù Dorata",
       "Se controlli una Magia Equipaggiamento \"Spada di Bambù\": pesca 2 carte."
-    ],
-    "74093656": [
-      "Guerriero Sintonia",
-      "L'antenna di questo guerriero si può sintonizzare su qualsiasi onda energetica. Può monitorare le trasmissioni da miglia di distanza, ma soffre sempre di una cattiva ricezione."
     ],
     "74095602": [
       "Cambio d'Eroe - Raggio Riflettore",
@@ -3959,10 +3703,6 @@
     "74711057": [
       "Terraferma EROE Elementale",
       "\"Oceano EROE Elementale\" + \"Woodsman EROE Elementale\"\nDeve essere Evocato tramite Fusione e non può essere Evocato Specialmente in altri modi. Puoi offrire come Tributo 1 mostro \"EROE Elementale\" scoperto: questa carta guadagna ATK pari all'ATK del mostro offerto come Tributo, fino alla End Phase."
-    ],
-    "74741494": [
-      "Aggiustamento di Livello",
-      "Riduci il Livello di tutti i mostri scoperti che controlli di 1, fino all'End Phase."
     ],
     "74825788": [
       "H - Ho il Cuore in Fiamme",
@@ -4140,10 +3880,6 @@
       "Simboli del Dovere",
       "Manda 1 Mostro Normale che controlli al Cimitero, poi scegli come bersaglio 1 mostro nel Cimitero di qualsiasi giocatore; Evocalo Specialmente e, se lo fai, equipaggia questa carta ad esso. Quando questa carta lascia il Terreno, distruggi il mostro equipaggiato."
     ],
-    "78845026": [
-      "Onda di Luce Sintonizzatrice",
-      "Scegli 1 mostro LUCE di Livello 4 che controlli. Esso viene considerato come un mostro Tuner fino a quando è scoperto sul Terreno."
-    ],
     "78868776": [
       "Gladiatore Bestia Laquari",
       "Se questa carta è stata Evocata Specialmente dall'effetto di un mostro \"Gladiatore Bestia\", il suo ATK originale diventa 2100. Alla fine della Battle Phase, se questa carta ha attaccato o è stata attaccata: puoi mischiarla nel Deck; Evoca Specialmente 1 mostro \"Gladiatore Bestia\" dal tuo Deck, eccetto \"Gladiatore Bestia Laquari\"."
@@ -4192,10 +3928,6 @@
       "Catena Paralizzante",
       "Quando una o più carte vengono mandate dal Deck dell'avversario al Cimitero per effetto di una carta, infliggi 300 danni al tuo avversario."
     ],
-    "79814787": [
-      "La Pietra Bianca della Leggenda",
-      "Se questa carta viene mandata al Cimitero: aggiungi 1 \"Drago Bianco Occhi Blu\" dal tuo Deck alla tua mano."
-    ],
     "79816536": [
       "Arte dell'Evocatore",
       "Aggiungi alla tua mano 1 Mostro Normale di Livello 5 o superiore dal tuo Deck."
@@ -4219,10 +3951,6 @@
     "80075749": [
       "Illusione Bubble",
       "Puoi attivare questa carta solo fino a quando c'è un \"Bubbleman Eroe Elementale\" scoperto sul tuo Terreno. Durante questo turno puoi attivare 1 Carta Trappola dalla tua mano."
-    ],
-    "80108118": [
-      "Sciabola-X Urbellum",
-      "1 Tuner + 1 o più mostri non-Tuner\nQuando questa carta infligge danno da combattimento al tuo avversario, se il tuo avversario ha 4 o più carte nella sua mano, metti 1 carta a caso dalla sua mano in cima al suo Deck."
     ],
     "80344569": [
       "Grandiosa Talpa Neo-Spaziale",
@@ -4404,10 +4132,6 @@
       "Valkyria Oscura",
       "Questa carta viene considerata come un Mostro Normale mentre è scoperta sul Terreno o nel Cimitero. Mentre questa carta è un Mostro Normale sul Terreno, puoi Evocarla Normalmente per farla diventare un Mostro con Effetto con questo effetto.\n●Una volta, mentre questa carta è scoperta sul Terreno: puoi mettere 1 Segnalino Magia su di essa. Questa carta guadagna 300 ATK per ogni Segnalino Magia su di essa. Puoi rimuovere 1 Segnalino Magia da questa carta, poi scegliere come bersaglio 1 mostro sul Terreno; distruggi quel bersaglio."
     ],
-    "83602069": [
-      "Comrade, Spadaccino di Landstar",
-      "Tutti i mostri di Tipo Guerriero che controlli guadagnano 400 ATK."
-    ],
     "83604828": [
       "Nubiano - Nebbia Spettrale",
       "Questa carta non può essere Evocata tramite Evocazione Speciale. Tutto il danno da combattimento che entrambi i giocatori ricevono da una battaglia che coinvolge questo mostro diventa 0. Se questa carta è distrutta in battaglia, distribuisci un numero di Segnalini Nebbia pari al Livello del mostro che ha distrutto questa carta fra i mostri scoperti."
@@ -4427,10 +4151,6 @@
     "83778600": [
       "Resurrezione Insensata",
       "Scegli 1 mostro dal Cimitero del tuo avversario ed Evocalo tramite Evocazione Speciale scoperto in Posizione di Difesa sul Terreno del tuo avversario."
-    ],
-    "83810690": [
-      "Sciabola-X Wayne",
-      "1 Tuner + 1 o più mostri non-Tuner\nQuando questa carta viene Synchro Evocata, puoi Evocare Specialmente dalla tua mano 1 mostro di Tipo Guerriero di Livello 4 o inferiore."
     ],
     "83812099": [
       "Blocco Flint",
@@ -4656,10 +4376,6 @@
       "Verme Dimikles",
       "SCOPRI: Questa carta guadagna 300 ATK e DEF."
     ],
-    "88643579": [
-      "Drago Fine Oscura",
-      "1 Tuner + 1 o più mostri non-Tuner OSCURITÀ\nUna volta per turno: puoi scegliere come bersaglio 1 mostro controllato dal tuo avversario; questa carta perde 500 ATK e DEF, poi manda quel bersaglio al Cimitero."
-    ],
     "88650530": [
       "Verme Apocalisse",
       "SCOPRI: Scegli come bersaglio 1 Carta Magia/Trappola sul Terreno; distruggi quel bersaglio."
@@ -4732,10 +4448,6 @@
       "Drago d'Ossidiana",
       "Annulla gli effetti di Carte Magia e Trappola che designano come bersaglio solo 1 mostro OSCURITÀ scoperto che controlli, e distruggile."
     ],
-    "90508760": [
-      "Sciabola-X Airbellum",
-      "Se questa carta infligge danno da combattimento al tuo avversario con un attacco diretto: scarta 1 carta a caso dalla mano del tuo avversario."
-    ],
     "90557975": [
       "Vento Rivelatore",
       "Rimuovi tutti i Segnalini Nebbia dal Terreno. Infliggi 300 danni al tuo avversario per ogni Segnalino Nebbia rimosso."
@@ -4775,10 +4487,6 @@
     "91597389": [
       "Attaccati!",
       "Scegli come bersaglio 1 mostro Unione nel tuo Cimitero; equipaggia quel bersaglio a un mostro appropriato che controlli per l'effetto di quel mostro Unione."
-    ],
-    "91607976": [
-      "Orologio Morfotronico",
-      "●Fino a quando è in Posizione di Attacco: Questa carta guadagna 500 ATK per ogni Segnalino Trasformazione su di essa.\n●Fino a quando è in Posizione di Difesa: Una volta per turno, puoi mettere 1 Segnalino Trasformazione su questa carta. Puoi offrire come Tributo questa carta per infliggere 1000 danni al tuo avversario per ogni Segnalino Trasformazione su di essa."
     ],
     "91623717": [
       "Attacco a Catena",
@@ -4824,10 +4532,6 @@
       "Il Creatore Oscuro",
       "Non può essere Evocato Normalmente/Posizionato. Deve prima essere Evocato Specialmente (dalla tua mano) avendo 5 o più mostri OSCURITÀ nel tuo Cimitero mentre non controlli nessun mostro. Una volta per turno: puoi bandire 1 mostro OSCURITÀ dal tuo Cimitero per scegliere come bersaglio 1 mostro OSCURITÀ nel tuo Cimitero; Evoca Specialmente quel bersaglio."
     ],
-    "92720564": [
-      "Stereo Morfotronico",
-      "●Fino a quando è in Posizione di Attacco: Questa carta può attaccare due volte durante ogni Battle Phase.\n●Fino a quando è in Posizione di Difesa: Una volta per turno, quando un mostro scoperto \"Morfotronico\" che controlli viene scelto come bersaglio di un attacco, puoi annullare l'attacco."
-    ],
     "92773018": [
       "Tecnologia Cibernetica Nascosta",
       "Quando un mostro dell'avversario dichiara un attacco: puoi mandare al Cimitero 1 \"Cyber Drago\" che controlli, o 1 Mostro Fusione che controlli che indica \"Cyber Drago\" come Mostro Materiale da Fusione, poi scegliere come bersaglio il mostro attaccante; distruggi quel bersaglio."
@@ -4835,10 +4539,6 @@
     "92826944": [
       "Mezuki",
       "Puoi bandire questa carta dal tuo Cimitero, poi scegliere come bersaglio 1 mostro Zombie nel tuo Cimitero; Evoca Specialmente quel bersaglio."
-    ],
-    "92890308": [
-      "Morfotransizione",
-      "Attiva solo quando un mostro \"Morfotronico\" scoperto che controlli viene scelto come bersaglio di un attacco. Annulla l'attacco e cambia la posizione del mostro \"Morfotronico\" scelto."
     ],
     "93130021": [
       "Victory Viper XX03",
@@ -4867,10 +4567,6 @@
     "93431862": [
       "Schiacciatore - EROE del Destino",
       "Puoi mandare 1 carta \"EROE del Destino\" dalla tua mano al Cimitero; infliggi 500 danni al tuo avversario."
-    ],
-    "93542102": [
-      "Cellulare Morfotronico",
-      "●Fino a quando è in Posizione di Attacco: Una volta per turno, puoi tirare un dado a sei facce. Rivela carte dalla cima del tuo Deck pari al numero ottenuto ed Evoca Specialmente 1 mostro \"Morfotronico\" di Livello 4 o inferiore tra quelli rivelati, ignorando le condizioni di Evocazione. Mischia le restanti carte nel Deck.\n●Fino a quando è in Posizione di Difesa: Una volta per turno, puoi tirare un dado a sei facce. Guarda un numero di carte dalla cima del tuo Deck pari al numero ottenuto, poi rimettile a posto nello stesso ordine."
     ],
     "93554166": [
       "Fulmine del Mondo Oscuro",
@@ -4907,10 +4603,6 @@
     "94381039": [
       "Celestia, Angelo Fedele della Luce",
       "Quando Evochi tramite Tributo questa carta offrendo come Tributo un mostro \"Fedele della Luce\": puoi mandare le prime 4 carte del tuo Deck al Cimitero, poi scegliere come bersaglio fino a 2 carte controllate dal tuo avversario; distruggi quei bersagli."
-    ],
-    "94634433": [
-      "Messa a Punto Urgente",
-      "Durante la Battle Phase: immediatamente dopo che questo effetto si è risolto, Synchro Evoca 1 Mostro Synchro utilizzando mostri che controlli."
     ],
     "94664694": [
       "Arcidemone Folle",
@@ -4964,10 +4656,6 @@
       "Lady Calore EROE Elementale",
       "Durante ogni tua End Phase: infliggi 200 danni al tuo avversario per ogni mostro \"EROE Elementale\" scoperto che controlli."
     ],
-    "95443805": [
-      "Sciamano della Valle delle Nebbie",
-      "Una volta per turno: puoi far ritornare 1 altro mostro che controlli nella mano; questa carta guadagna 500 ATK fino alla fine di questo turno."
-    ],
     "95503687": [
       "Lumina, Evocatrice Fedele della Luce",
       "Una volta per turno: puoi scartare 1 carta, poi scegliere come bersaglio 1 mostro \"Fedele della Luce\" di Livello 4 o inferiore nel tuo Cimitero; Evocalo Specialmente. Una volta per turno, durante la tua End Phase: manda le prime 3 carte del tuo Deck al Cimitero."
@@ -4979,10 +4667,6 @@
     "95600067": [
       "Bestia Cristallo Tigre Topazio",
       "Se questa carta attacca un mostro dell'avversario, essa guadagna 400 ATK solamente durante il Damage Step. Se questa carta scoperta viene distrutta in una Zona Mostri, puoi metterla scoperta nella tua Zona Magie & Trappole come una Magia Continua, invece di mandarla al Cimitero."
-    ],
-    "95621257": [
-      "Mago Flamvell",
-      "Guadagna 400 ATK mentre controlli un mostro \"Alleato della Giustizia\"."
     ],
     "95701283": [
       "Goryu - Mech Maestoso",
@@ -5000,17 +4684,9 @@
       "Drago Cacciatore",
       "Questo drago ha già abbattuto innumerevoli prede grazie ai suoi artigli affilatissimi. Cerca sempre di colpire per primo, poiché è vulnerabile ai contrattacchi dei nemici."
     ],
-    "96099959": [
-      "Palomuro Sciabola-X",
-      "Quando un altro mostro \"Sciabola\" che controlli viene distrutto in battaglia e mandato al Cimitero, puoi pagare 500 Life Points per Evocare Specialmente questa carta dal Cimitero."
-    ],
     "96148285": [
       "Evocazione Innescata",
       "Attiva solo quando un mostro è Evocato tramite Evocazione Speciale sul Terreno del tuo avversario. Ogni giocatore può Evocare tramite Evocazione Speciale 1 mostro di Livello 4 o inferiore dalla propria mano."
-    ],
-    "96182448": [
-      "Nitro Synchron",
-      "Se questa carta viene mandata al Cimitero per la Synchro Evocazione di un Mostro Synchro \"Nitro\": pesca 1 carta."
     ],
     "96216229": [
       "Carro da Guerra dei Gladiatori Bestia",
@@ -5052,10 +4728,6 @@
       "Altalena dei Ricordi",
       "Scegli come bersaglio 1 Mostro Normale nel tuo Cimitero; Evocalo Specialmente, ma distruggilo durante la End Phase di questo turno."
     ],
-    "96782886": [
-      "Maestro della Mente",
-      "Puoi pagare 800 Life Points e offrire come Tributo 1 mostro di Tipo Psichico, eccetto \"Maestro della Mente\", per Evocare tramite Evocazione Speciale 1 mostro di Tipo Psichico di Livello 4 o inferiore dal tuo Deck, scoperto in Posizione di Attacco."
-    ],
     "96875080": [
       "Bombardamento Orbitale",
       "Manda 1 mostro che include \"Alieno\" nel suo nome dal tuo Terreno al Cimitero per attivare questa carta. Distruggi 1 Carta Magia o Trappola sul Terreno."
@@ -5064,10 +4736,6 @@
       "Ür Signore delle Macchine",
       "Questa carta può attaccare tutti i mostri controllati dal tuo avversario una volta ciascuno. Se questa carta attacca o viene attaccata, il tuo avversario non subisce danno da combattimento."
     ],
-    "97021916": [
-      "Diapason Oscuro",
-      "La prima volta che questa carta sta per essere distrutta in battaglia ogni turno, invece non viene distrutta."
-    ],
     "97023549": [
       "Pattinatrice Lama",
       "Un'immagine di bellezza sul ghiaccio, questa magnifica guerriera fa a pezzi i suoi avversari con il suo attacco speciale Accel Slicer."
@@ -5075,10 +4743,6 @@
     "97127906": [
       "Commando Alieno",
       "Gli alieni hanno usato una misteriosa sostanza biologica per creare il soldato supremo. Questi combattenti non hanno i poteri naturali degli altri alieni, ma possono eseguire dei letali attacchi fisici."
-    ],
-    "97204936": [
-      "Cavaliere Gaia, la Forza della Terra",
-      "1 Tuner + 1 o più mostri non-Tuner"
     ],
     "97234686": [
       "Frusta del Gladiatore",
@@ -5276,17 +4940,9 @@
       "Soldato Erosione",
       "Se questa carta viene distrutta in battaglia o mandata al Cimitero dall'effetto di una carta: puoi aggiungere 1 \"Fusione Fossile\", o 1 carta che indica specificamente \"Fusione Fossile\" nel suo testo, eccetto \"Soldato Erosione\", dal tuo Deck alla tua mano. Puoi utilizzare questo effetto di \"Soldato Erosione\" una sola volta per turno. Una volta per turno, durante la tua End Phase: questa carta perde 600 ATK."
     ],
-    "23950192": [
-      "Criomante della Barriera di Ghiaccio",
-      "Mentre controlli un altro mostro \"Barriera di Ghiaccio\", i mostri di Livello 4 o superiore non possono dichiarare un attacco."
-    ],
     "29054481": [
       "Vigilante della Valle delle Nebbie",
       "Discendente da una famiglia i cui membri da generazioni ricoprono il ruolo di Guardiani della Valle delle Nebbie. Nulla di ciò che accade nella valle sfugge ai suoi occhi, nemmeno la più piccola cosa."
-    ],
-    "30276969": [
-      "Reese, Signora del Ghiaccio",
-      "Questa carta non può essere distrutta in battaglia da un mostro di Livello 4 o superiore."
     ],
     "34187685": [
       "Doppio Attacco",
@@ -5339,10 +4995,6 @@
     "92065772": [
       "Bruco Intorpidito della Barriera di Ghiaccio",
       "Quando questa carta viene Evocata Normalmente, scegli una Zona Carte Mostro non utilizzata. Fino a quando questa carta è scoperta sul Terreno, la Zona Carta Mostro scelta non può essere utilizzata."
-    ],
-    "92933195": [
-      "Signore del Vento della Valle delle Nebbie",
-      "Una volta per turno, se entrambi i giocatori hanno 5 o più carte nella propria mano puoi attivare questo effetto per far mandare ad entrambi i giocatori carte dalla propria mano al Cimitero fino a quando entrambi non hanno 4 carte."
     ],
     "96218085": [
       "Attraverso!",
