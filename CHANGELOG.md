@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Launcher: `YGO-Rogue-Launcher.pyw` for PCs where Windows Smart App Control blocks the unsigned exe (Andi, 2026-12-17: "smart app control hats blockiert"). With Python 3.12+ from python.org it downloads the launcher source of the newest release, installs Pillow and starts the same launcher, with the same config and game folder as the exe next to it. .pyw files are not on Smart App Control's list of blocked file types (.bat, .cmd and .ps1 are). Attached to every release.
+
 ## Mod Studio 0.7.3 (YGO-Rogue 0.2.64) and Launcher 1.4.0
 
 - Era Mode 0.4.0: the Vagabund has three loadouts (Andi, 2026-12-17): **Daily Run**, **Era Journey** (the run with a Duel Monsters duelist to follow, as before) and **Random Run**. Daily and Random roll the start: 1 random relic (never a fused one), 3 random signature cards from the whole card pool and 4 starting boosters, each rolled on its own; they have no character pack, so that shop slot holds a random pack like the others. The Daily Run rolls from the date (UTC), so everyone gets the same start that day (locked packs, cards and relics count too). START RUN asks for Daily and Random whether it is a normal run or an Era Journey. The normal Daily belongs to the Vagabund's era (Duel Monsters) like any run of that duelist; the normal Random Run counts as the newest era, so every era is open and no Era Gate is offered (a run's own era: run["studio_era"]). The Era Journey is rolled from the Duel Monsters era only, no era relics; every 9 duels the next era opens by itself, with no bonus and no other duelist). The normal and the Era Daily each have their own start.

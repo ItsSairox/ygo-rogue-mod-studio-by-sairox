@@ -70,6 +70,7 @@ jobs:
         run: |
           python launcher/test_game_update.py
           python launcher/test_extras.py
+          python launcher/test_start_pyw.py
       - name: Build launcher exe
         run: python launcher/build_exe.py
       - name: Smoke test (interpreter mode)
@@ -90,6 +91,9 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           python -c "import json; built=json.load(open('dist/mods/mods.json')); listed=json.load(open('compat.json'))['games']['0.2.64']['mods']; assert built==listed, (built,listed); print('standard mods match compat.json:', [m['asset'] for m in built])"
           if ($LASTEXITCODE) { exit 1 }
+      # Andi, 2026-12-17: Smart App Control blocks the unsigned exe; the .pyw starts the same launcher with python.org Python
+      - name: Launcher without the exe
+        run: Copy-Item launcher/YGO-Rogue-Launcher.pyw dist/
       - uses: actions/upload-artifact@v4
         with:
           name: release
@@ -303,6 +307,7 @@ jobs:
         with:
           files: |
             dist/YGO-Rogue-Launcher.exe
+            dist/YGO-Rogue-Launcher.pyw
             dist/YGO-Rogue-Mod-Studio-*.zip
             dist/mods/*.ygomod
             dist/news/*.png

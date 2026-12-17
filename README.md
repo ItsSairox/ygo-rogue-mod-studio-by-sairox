@@ -11,6 +11,8 @@ Deutsch: [README.de.md](README.de.md)
 ## Install (recommended: launcher)
 Put `YGO-Rogue-Launcher.exe` from the newest GitHub release into the game folder and start it. It installs and updates the Mod Studio by itself and has buttons for **Play**, **Mod Studio** and **Mods folder**. Python is built in, nothing else to install.
 
+**Smart App Control blocks the exe?** The exe is not signed, so Windows 11 with Smart App Control refuses it. Install Python 3.12+ from [python.org](https://www.python.org/downloads/) instead and start `YGO-Rogue-Launcher.pyw` from the same release (put it where the exe would go). It downloads the launcher of the newest release, installs Pillow and starts the same launcher. If Windows also blocks Pillow, the only way left is to turn Smart App Control off.
+
 **Game updates.** At every start the launcher also looks for a new game version (the newest stable release of the original game on GitHub):
 - If a Mod Studio for the new version exists, the launcher updates the game and the Studio automatically.
 - If there is no Mod Studio for it yet, the launcher says so and only updates the game when you confirm it. Until a matching Studio is released, the game then starts in **base game mode**: no mods and no Mod Studio. The launcher switches back to the modded game by itself once the Studio is out.
