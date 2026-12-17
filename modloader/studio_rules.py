@@ -19,6 +19,8 @@ def tier_groups(opponent):
 
 def encounter_deck(row,round_index,opponent,loop=0,run=None):
     choices=row.get('alternatives') or [row['deck']]
+    later=era_tier_decks(row,run)
+    if later:choices=later
     if len(choices)==1 or run is None:return choices[0]
     # Stable across preview, main/extra reads, retries and save/reload; no global RNG consumption.
     seed=run.get('mod_deck_seed',run.get('started_at',0))
@@ -463,3 +465,62 @@ def unlock_metric(metric):
     except Exception:
         cid = None
     return 'won_as:%d' % (cid if isinstance(cid, int) else -1)
+
+
+# Decks per era (Andi 2026-12-17: "Zane in Zexal ein Cyber Drachen Infinity Deck", Brron and Camula stay relevant): a mod
+# gives an older duelist new decks from an era on, in its characters.json (the Mod Maker's "Decks per era"):
+#   "era_decks": {"<duelist>": {"era": 3, "deck_alternatives": [[tier 1 decks], [tier 2 decks], [tier 3 decks]]}}
+#   (or "decks": [tier 1, tier 2, tier 3], one deck each). <duelist> is a mod duelist's fixed key, a game duelist's
+#   number (Yami Yugi: "0") or a duelist's name.
+# The duelist plays the decks of the latest such era that is open in the run (Era Journey: the current era; a standard
+# run: its duelist's era and every era a gate opened), else their own decks.
+_ERA_DECKS=None
+def era_decks():
+    """{character index: [(era, tier groups)], latest era first} from the installed mods."""
+    global _ERA_DECKS
+    if _ERA_DECKS is not None:return _ERA_DECKS
+    out={}
+    try:
+        import json,mod_hooks
+        from content import CHARACTERS
+        if mod_hooks.enabled() and (mod_hooks.ROOT/'mods/characters.json').exists():
+            index=json.loads((mod_hooks.ROOT/'data/decks/index.json').read_text(encoding='utf8'))
+            exists=lambda d:(mod_hooks.ROOT/'data/decks'/(index.get(d,d)+'.ydk')).exists()
+            by_key={c.get('mod_key'):i for i,c in enumerate(CHARACTERS) if c.get('mod_key')}
+            by_name={}
+            for i,c in enumerate(CHARACTERS):by_name.setdefault(c.get('name'),i)
+            for entry in json.loads((mod_hooks.ROOT/'mods/characters.json').read_text(encoding='utf8')):
+                rows=(entry.get('data') or {}).get('era_decks') or {}
+                for who,raw in (rows.items() if isinstance(rows,dict) else []):
+                    try:
+                        who=str(who)
+                        cid=int(who) if who.isdigit() and int(who)<len(CHARACTERS) else by_key.get(who,by_name.get(who))
+                        era=int(raw.get('era'))
+                        groups=tier_groups(raw)
+                    except (AttributeError,TypeError,ValueError):continue
+                    if cid is None or not all(exists(d) for g in groups for d in g):continue
+                    out.setdefault(cid,[]).append((era,groups))
+    except Exception:out={}
+    for rows in out.values():rows.sort(key=lambda x:-x[0])
+    _ERA_DECKS=out
+    return out
+
+def deck_era(run):
+    """The latest era open in the run, for era decks."""
+    j=_journey_era(run)
+    if j is not None:return j
+    if not isinstance(run,dict):return 0
+    return max([e for e in installed_eras() if era_open(run,e,'era_gate')] or [0])
+
+def era_tier_decks(row,run):
+    """The decks of the row's tier from the duelist's latest open era deck set, or None."""
+    if not isinstance(run,dict):return None
+    try:rows=era_decks().get(int(row.get('character')))
+    except (TypeError,ValueError):return None
+    if not rows:return None
+    era=deck_era(run)
+    for e,groups in rows:
+        if e<=era:
+            try:return groups[int(row.get('tier'))-1]
+            except (IndexError,TypeError,ValueError):return None
+    return None

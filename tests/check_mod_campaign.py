@@ -355,6 +355,19 @@ ids = [h['id'] for h in hosts['hosts']]
 check(0 in ids and 1 in ids, f'Yami Yugi and Seto Kaiba are not offered: {ids}')
 check(all(era_of(i) == 0 and i != vag for i in ids), f'hosts outside Duel Monsters: {ids}')
 check(not any(content.CHARACTERS[i].get(k) for i in ids for k in ('copycat', 'engine_deck', 'randomized', 'one_character_packs', 'random_packs')), 'a special duelist is offered')
+# Decks per era (characters.json "era_decks", the era test mod): an older duelist plays the later era's decks once
+# that era is open, and their own before.
+for cid, rows in studio_rules.era_decks().items():
+    for era_from, groups in rows:
+        own = content.OPPONENT_TIERS.get(str(cid)) or []
+        for row in own:
+            for era in range(last_era + 1):
+                probe = dict(r, era_mode=dict(r['era_mode'], era=era))
+                deck = studio_rules.encounter_deck(row, 3 * (row['tier'] - 1), cid, 0, probe)
+                want = groups[row['tier'] - 1] if era >= era_from else (row.get('alternatives') or [row['deck']])
+                check(deck in want, f"{content.CHARACTERS[cid]['name']} tier {row['tier']} in era {era}: {deck}, not one of {want}")
+check(last_era < 2 or {content.CHARACTERS[c]['name'] for c in studio_rules.era_decks()} >= {'Yami Yugi'},
+      f"the era test mod's decks per era are missing: {studio_rules.era_decks()}")
 seen = {}
 for rd in range(duels):
     era = rd // 9

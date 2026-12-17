@@ -1,5 +1,6 @@
 """A test mod with a third era made of copies of GX duelists (era 2, named "Test Era"), so the Era Journey can be checked
-for an era that Era Mode was not built with (Andi, 2026-12-16: modders add their own eras).
+for an era that Era Mode was not built with (Andi, 2026-12-16: modders add their own eras), and decks per era
+(Andi, 2026-12-17: older duelists get new decks in later eras).
 
   python tests/make_era_test_mod.py --gx gx_expansion_by_sairox_ed954222255b.ygomod --out era_test.ygomod
 """
@@ -29,7 +30,9 @@ def build(gx, out, playable=4, opponents=8):
         for d in (c['opponent'].get('decks') or []) + [x for alts in c['opponent'].get('deck_alternatives') or [] for x in alts]:
             if f'decks/{d}.ydk' in decks:
                 files[f'decks/{d}.ydk'] = decks[f'decks/{d}.ydk']
-    files['characters.json'] = json.dumps({'add': add}, indent=1).encode()
+    # Decks per era: from the third era on, Jaden and Yami Yugi (by name: a game duelist) play the first copy's decks.
+    era_decks = {c: {'era': 2, 'decks': list(add[0]['opponent'].get('decks') or [])} for c in (play[0]['key'], '0')}
+    files['characters.json'] = json.dumps({'add': add, 'era_decks': era_decks}, indent=1).encode()
     files['mod.json'] = json.dumps({'format': 1, 'id': 'era_test_by_sairox', 'name': 'Era test', 'version': '1.0.0',
                                     'author': 'test', 'requires': [gx_id], 'loadAfter': [gx_id]}, indent=1).encode()
     write_zip(out, files)

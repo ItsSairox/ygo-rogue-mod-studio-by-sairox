@@ -284,6 +284,16 @@ DOCUMENTS = {
             F('weight', 'Weight', 'number', min=0, max=100, default=1),
             F('deck', "Use the game's deck-based boosts", 'bool', default=True),
         ]),
+    'era_decks': dict(
+        label='Decks per era', file='characters.json', path=['era_decks'], icon='person', keyed_by='characters',
+        help='New decks for a duelist of an earlier era, from your era on: e.g. Zane plays Cyber Dragon Infinity in ZEXAL. '
+             'Pick any duelist (the game\'s, another mod\'s or your own). In a run where this era is open (Era Journey: '
+             'once it is reached), the duelist plays these decks instead of their own. Your decks are listed under Decks.',
+        item='Duelist', fields=[
+            F('era', 'From era', 'era', default=1),
+            F('deck_alternatives', 'Decks from this era on', 'tiers',
+              help='Three tiers: early, middle and late in a run. Give each tier one or more decks; an encounter picks one.'),
+        ]),
     'lines': dict(
         label='Opponent lines', file='lines.json', path=['opponents'], icon='speech', keyed_by='characters',
         help='What opponents say when a duel starts, in boss duels, and when they win or lose. One line is picked at random.',

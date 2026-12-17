@@ -1003,6 +1003,17 @@ class Maker:
                     raise Problem(f'"{k}" is not a valid key (lowercase letters, digits and _).')
                 if name == 'shop_categories' and not str(row.get('name', '')).strip() and k not in self.shop_category_names():
                     raise Problem('A new shop category needs a name.')
+                if name == 'era_decks':
+                    who = self.ws.characters.get(k, {}).get('name', k) if isinstance(self.ws.characters, dict) else k
+                    try:
+                        era = int(row.get('era'))
+                        groups = rules.tier_groups(dict(deck_alternatives=row.get('deck_alternatives')))
+                    except (TypeError, ValueError):
+                        raise Problem(f'{who}: pick an era and at least one deck for each of the three tiers.')
+                    missing = [d for g in groups for d in g if d not in self.ws.decks]
+                    if missing:
+                        raise Problem(f'{who}: these decks do not exist: {", ".join(missing)}')
+                    row.update(era=era, deck_alternatives=groups)
             path = self.ws.project / d['file']
             data = n.read(path, {})
             cur = data
