@@ -6,14 +6,14 @@ Die GX-Ära kommt nach Rogue Duelist: Duel Academy, Elementar-HELDEN, Cyber-Drac
 
 ## Was die Mod hinzufügt
 
-- **1.428 Karten aus der GX-Ära** mit Artwork
-- **31 neue Booster**: 17 Themen-Booster und 14 Charakter-Booster
-- **14 spielbare GX-Duellanten**, jeder mit Loadouts und einer Freischalt-Aufgabe
+- **1.336 Karten aus der GX-Ära** mit Artwork
+- **54 neue Booster**: 16 Themen-Booster, 16 Misch-Booster, 3 Duel-Academy-Booster und 19 Charakter-Booster
+- **19 spielbare GX-Duellanten**, jeder mit Loadouts und einer Freischalt-Aufgabe
 - **125 Duellanten aus Tag Force 3** als Gegner, eingestuft nach echter Deckstärke. Bosse sind nur Hauptfiguren
 - Neue Relikte: {{relic:gx_gemstone_gleam}} {{relic:gx_ojama_clan}}
 - Shop- und Duellbelohnungs-Kategorien für 13 GX-Archetypen sowie Synchro- und Xyz-Unterstützung
 
-> Die GX-Duellanten werden nach deinem ersten gewonnenen Run freigeschaltet. Fang mit [Jaden oder Chazz](wiki:duelists) an und folge ihren Linien.
+> [Jaden und Chazz](wiki:duelists) sind von Anfang an spielbar. Gewinne einen Run mit einem von ihnen, um den nächsten Duellanten seiner Linie freizuschalten.
 
 ## Packs öffnen
 

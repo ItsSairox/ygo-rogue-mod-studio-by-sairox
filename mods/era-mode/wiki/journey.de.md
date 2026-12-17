@@ -2,7 +2,7 @@
 
 ![Der Vagabund](media/vagabund.webp)
 
-Starte einen neuen Run, wähle einen Duellanten aus **Duel Monsters** und dann **Era Journey**. Der Vagabund übernimmt seine Packs und Karten und wählt 1 von 3 Relikten.
+Wähle in der Duellanten-Auswahl den **Vagabunden** und drück START RUN. Dann wählst du den Duellanten aus **Duel Monsters**, dem der Vagabund folgt (jeden freigeschalteten, außer den Spezial-Duellanten). Der Vagabund übernimmt seine Packs und Karten und wählt 1 von 3 Relikten.
 
 ![Era Mode](media/06-era-mode-intro.webp)
 
@@ -10,8 +10,8 @@ Starte einen neuen Run, wähle einen Duellanten aus **Duel Monsters** und dann *
 
 Nach jeweils 9 Duellen öffnet sich die nächste Ära. Du entscheidest:
 
-- **Folgen**: einer von 3 Duellanten der nächsten Ära. Seine Startkarten und ein Charakter-Pack kommen in deinen Pool, und sein Pack wird zum Charakter-Pack im Shop.
-- **Bleiben**: bei deinem Duellanten, dafür gibt es zwei Charakter-Packs gratis.
+- **Folgen**: einer von 3 Duellanten der nächsten Ära. Seine Startkarten (mit seinen Signaturkarten), ein Charakter-Pack und das Ära-Pack, das er mitbringt, kommen in deinen Pool, und sein Pack wird zum Charakter-Pack im Shop. In GX bringen die drei Duellanten den Ra Yellow (Zauber), Obelisk Blue (Fallen) und Slifer Red (Monster) Duel Academy Booster mit.
+- **Bleiben**: bei deinem Duellanten. Dafür gibt es seine Signaturkarten noch einmal, ein Charakter-Pack und alle Ära-Packs der neuen Ära: mehr Gratis-Karten, aber kein neuer Duellant. Eine Ära ohne solche Packs gibt stattdessen zwei Charakter-Packs.
 
 Dein Deck, deine Relikte und dein Gold kommen immer mit.
 

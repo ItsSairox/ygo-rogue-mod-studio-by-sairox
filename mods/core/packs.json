@@ -145,26 +145,49 @@
     }
    ],
    "last_slot_finish": "divine",
-   "foil_weights": {
-    "Common": {
+   "image": "assets/packs/core_by_sairox_god_booster.jpg",
+   "slot_foils": [
+    {
      "rare": 1
     },
-    "Super Rare": {
+    {
+     "rare": 1
+    },
+    {
+     "rare": 1
+    },
+    {
+     "rare": 1
+    },
+    {
+     "rare": 50,
+     "super": 25,
+     "ultra": 17.5,
+     "secret": 7.5
+    },
+    {
+     "rare": 50,
+     "super": 25,
+     "ultra": 17.5,
+     "secret": 7.5
+    },
+    {
      "super": 50,
      "ultra": 35,
      "secret": 15
     },
-    "Ultra Rare": {
+    {
+     "super": 50,
+     "ultra": 35,
+     "secret": 15
+    },
+    {
      "ultra": 40,
      "secret": 30,
      "ultimate": 20,
      "ghost": 10
-    },
-    "Rare": {
-     "rare": 1
     }
-   },
-   "image": "assets/packs/core_by_sairox_god_booster.jpg"
+   ]
   }
  ]
 }

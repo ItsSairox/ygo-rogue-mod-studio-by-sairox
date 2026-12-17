@@ -345,6 +345,29 @@ def command(name, value=None):
     if isinstance(out.get('result'), dict) and out['result'].get('error'):
         raise ValueError(out['result']['error'])
     return out['result']
+# The Vagabund on the duelist select (Andi 2026-12-17): playable, unlocked from the start, and the window lists only
+# Duel Monsters duelists, not the special ones or the Vagabund.
+check(vag in content.PLAYABLE_IDS, 'the Vagabund cannot be picked on the duelist select')
+check(vag in mod_hooks.ALWAYS_UNLOCKED, 'the Vagabund is locked')
+hosts = command('hosts')
+check(hosts['vagabund'] == vag, f"hosts names {hosts['vagabund']} as the Vagabund")
+ids = [h['id'] for h in hosts['hosts']]
+check(0 in ids and 1 in ids, f'Yami Yugi and Seto Kaiba are not offered: {ids}')
+check(all(era_of(i) == 0 and i != vag for i in ids), f'hosts outside Duel Monsters: {ids}')
+check(not any(content.CHARACTERS[i].get(k) for i in ids for k in ('copycat', 'engine_deck', 'randomized', 'one_character_packs', 'random_packs')), 'a special duelist is offered')
+# Decks per era (characters.json "era_decks", the era test mod): an older duelist plays the later era's decks once
+# that era is open, and their own before.
+for cid, rows in studio_rules.era_decks().items():
+    for era_from, groups in rows:
+        own = content.OPPONENT_TIERS.get(str(cid)) or []
+        for row in own:
+            for era in range(last_era + 1):
+                probe = dict(r, era_mode=dict(r['era_mode'], era=era))
+                deck = studio_rules.encounter_deck(row, 3 * (row['tier'] - 1), cid, 0, probe)
+                want = groups[row['tier'] - 1] if era >= era_from else (row.get('alternatives') or [row['deck']])
+                check(deck in want, f"{content.CHARACTERS[cid]['name']} tier {row['tier']} in era {era}: {deck}, not one of {want}")
+check(last_era < 2 or {content.CHARACTERS[c]['name'] for c in studio_rules.era_decks()} >= {'Yami Yugi'},
+      f"the era test mod's decks per era are missing: {studio_rules.era_decks()}")
 seen = {}
 for rd in range(duels):
     era = rd // 9
@@ -353,16 +376,29 @@ for rd in range(duels):
         offer = command('offer')
         check(len(offer['options']) == 3 and all(era_of(d['id']) == era for d in offer['options']), f'era {era} offer: {offer}')
         before = len(r['pool'])
-        # Staying gives two character packs of the current duelist (Andi, 2026-12-16); tried on a copy of the run.
+        # Staying (tried on a copy of the run): with the era's colour packs (Andi, 2026-12-17) one character pack and
+        # every colour pack; without them two character packs (Andi, 2026-12-16). Each follow option brings one colour pack.
         import copy
         saved = copy.deepcopy(r)
         stay = command('choose', {'pick': 'keep'})
-        size = int(content.PACK_BY_ID[stay['pack']].get('size') or 9) if stay['pack'] in content.PACK_BY_ID else 0
-        check(len(stay['cards']) == 2 * size, f"staying gave {len(stay['cards'])} cards, not two packs of {size}")
+        colors = {p['color'] for p in stay['packs'] if p.get('color')}
+        own = [p for p in stay['packs'] if not p.get('color')]
+        want_own = 1 if colors else 2
+        check(len(own) == want_own and all(p['id'] == stay['pack'] for p in own), f"staying opened {stay['packs']}, expected {want_own} character packs")
+        size = sum(int(content.PACK_BY_ID[p['id']].get('size') or 9) for p in stay['packs']) + int(offer['host'].get('signature_cards') or 0)
+        check(len(stay['cards']) == size, f"staying gave {len(stay['cards'])} cards, not {size}")
+        check([p['id'] for p in offer['stay_packs']] == [p['id'] for p in stay['packs']], f"the offer promised {offer['stay_packs']}, staying opened {stay['packs']}")
+        brought = [d['color_pack']['color'] for d in offer['options'] if d.get('color_pack')]
+        expected = {pid[-1] for pid, p in content.PACK_BY_ID.items() if int(p.get('era') or 0) == era and pid[:-1].endswith('_color_')}
+        check({c[0] for c in colors} == expected, f"era {era}: colour packs {sorted(colors)}, packs with colour ids {sorted(expected)}")
+        check(sorted(brought) == sorted(colors) and len(set(brought)) == len(brought), f"era {era}: follow options bring {brought}, the era has {sorted(colors)}")
         check(all(d.get('starting_cards', 0) >= 0 for d in offer['options']), 'the offer does not say how many starting cards')
         r.clear(); r.update(saved); backend.run = r
         check(offer['era_name'] == studio_rules.era_name(era), f"era {era} is called {offer['era_name']}")
         got = command('choose', {'pick': offer['options'][0]['id']})
+        if offer['options'][0].get('color_pack'):
+            check(offer['options'][0]['color_pack']['id'] in [p['id'] for p in got['packs']], f"following did not open the colour pack: {got['packs']}")
+        print(f"  era {era} change: stay {[p['name'] for p in stay['packs']]}, follow {[(d['name'], (d.get('color_pack') or {}).get('name')) for d in offer['options']]}")
         check(r['era_mode']['era'] == era and r['shop_pack_character'] == offer['options'][0]['id'], 'the choice did not change the duelist')
         check(len(r['pool']) > before, 'the choice gave no cards')
     campaign.restock(r, rng)
@@ -444,6 +480,8 @@ def main(argv=None):
     ap.add_argument('--relic-duels', action='store_true', help='also play the GX relics in the duel engine')
     ap.add_argument('--card-duels', action='store_true',
                     help="also summon the Mod Maker test mod's Synchro and Xyz Monsters in the duel engine (a mod from test_maker.py --export)")
+    ap.add_argument('--tuner-duels', action='store_true',
+                    help="also Synchro Summon with every Tuner the mods add, in the duel engine (tuner_duels.mjs)")
     ap.add_argument('--era', action='store_true', help='also play an Era Journey (needs the Era Mode mod)')
     ap.add_argument('--json', type=Path, help='write the result here (the browser test reads first_playable)')
     a = ap.parse_args(argv)
@@ -512,6 +550,20 @@ def main(argv=None):
                 duels = json.loads(r.stdout.strip().splitlines()[-1])
             except (ValueError, IndexError):
                 duels = {'failures': ['the relic duels did not finish']}
+            for f in duels['failures']:
+                print('  FAIL:', f)
+                ok = False
+        if a.tuner_duels:
+            engine_folder(js, game, web)
+            (js / 'tuner_duels.mjs').write_text((Path(__file__).parent / 'tuner_duels.mjs').read_text(encoding='utf8'), encoding='utf8')
+            r = subprocess.run(['node', '--max-old-space-size=6000', 'tuner_duels.mjs', f'{merged}.content.json', f'{merged}.engine.json',
+                                f'{merged}.scripts.json'], cwd=js, capture_output=True, text=True, encoding='utf8')
+            print(r.stdout[-4000:], r.stderr[-3000:] if r.returncode else '')
+            try:
+                duels = json.loads(r.stdout.strip().splitlines()[-1])
+                print(f"Tuners: {duels['summoned']} of {duels['tuners']} Synchro Summoned; {duels['synchros']} Synchro Monsters")
+            except (ValueError, IndexError, KeyError):
+                duels = {'failures': ['the Tuner duels did not finish']}
             for f in duels['failures']:
                 print('  FAIL:', f)
                 ok = False

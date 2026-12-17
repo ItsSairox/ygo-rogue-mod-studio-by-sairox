@@ -6,14 +6,14 @@ The GX era comes to Rogue Duelist: Duel Academy, Elemental HEROes, Cyber Dragons
 
 ## What it adds
 
-- **1,428 GX-era cards** with artwork
-- **31 new boosters**: 17 themed boosters and 14 character boosters
-- **14 playable GX duelists**, each with loadouts and an unlock challenge
+- **1,336 GX-era cards** with artwork
+- **54 new boosters**: 16 themed boosters, 16 mix boosters, 3 Duel Academy boosters and 19 character boosters
+- **19 playable GX duelists**, each with loadouts and an unlock challenge
 - **125 Tag Force 3 duelists** as opponents, tiered by real deck strength. Bosses are main characters only
 - New relics: {{relic:gx_gemstone_gleam}} {{relic:gx_ojama_clan}}
 - Shop and duel reward categories for 13 GX archetypes, and Synchro and Xyz support
 
-> The GX duelists unlock after your first won run. Start with [Jaden or Chazz](wiki:duelists) and follow their lines.
+> [Jaden and Chazz](wiki:duelists) are playable from the start. Win a run with one of them to unlock the next duelist of their line.
 
 ## Opening packs
 

@@ -72,7 +72,7 @@ def main():
             page = browser.new_page(viewport={'width': 1400, 'height': 900}, bypass_csp=True)  # the test waits with page scripts
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
-            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and not m.text.startswith('Failed to load resource') else None)
+            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and not m.text.startswith(('Failed to load resource', 'OCG')) else None)  # OCG: the test's own broken Lua
             token = re.search(r't=([^&]+)', url).group(1)
             api = lambda path: json.loads(urllib.request.urlopen(urllib.request.Request(url.split('#')[0] + 'api/' + path, headers={'X-Maker-Token': token}), timeout=60).read())
 
@@ -254,6 +254,49 @@ def main():
             check('Artwork added' in text, 'an artwork upload makes the card picture: ' + text)
             page.wait_for_selector('img.card-pic')
             shot('7-card-picture')
+
+            # The same card as its own Lua script (Andi, 2026-12-17): the blocks become Lua, the script is checked and
+            # played in the game's duel engine in the page, an error names its line, and the script is saved with the card.
+            page.click('.tab:has-text("Effects")')
+            page.click('.segmented button:has-text("Own Lua script")')
+            page.click('.modal button:has-text("Turn the blocks into Lua")')
+            page.wait_for_selector('textarea.lua-code', timeout=60000)
+            good = page.input_value('textarea.lua-code')
+            check('Randomizer.BuildReal' in good, 'the blocks become the Lua script the game makes from them')
+            page.click('button:has-text("Check the script")')
+            page.wait_for_selector('.lua-result', timeout=180000)
+            text = page.inner_text('.lua-test-out')
+            check('without errors' in text and 'Summon' in text, 'the script loads in the game\'s duel engine: ' + text[:200].replace('\n', ' '))
+            page.fill('textarea.lua-code', 'local s,id=GetID()\nfunction s.initial_effect(c)\n\tlocal e1=Effect.CreateEffect(c)\n\te1:SetTypo(1)\nend\n')
+            page.click('button:has-text("Check the script")')
+            page.wait_for_selector('.lua-result.bad', timeout=60000)
+            text = page.inner_text('.lua-result.bad')
+            check('Line 4' in text and 'SetTypo' in text, 'a script error is shown with its line: ' + text[:200].replace('\n', ' '))
+            page.fill('textarea.lua-code', good)
+            page.click('button:has-text("Test duel…")')
+            page.click('button:has-text("Start the duel")')
+            page.wait_for_selector('.duel-board', timeout=180000)
+            page.click('.duel-choices button.primary:has-text("Summon · Browser Test Dragon")')
+            for _ in range(6):   # where it goes, then "If this card is Normal Summoned: You can draw 1 card." asks
+                labels = page.eval_on_selector_all('.duel-choices button', 'bs => bs.map(b => b.textContent)')
+                pick = next((x for x in labels if x.startswith('Yes') or x.startswith('Your monster zone')), None)
+                if not pick:
+                    break
+                page.click(f'.duel-choices button:text-is("{pick}")')
+            log = page.inner_text('.duel-log')
+            check('Browser Test Dragon activates' in log and not page.query_selector('.duel-test .lua-result.bad'),
+                  'in the test duel the Summoned card\'s Lua effect activates without errors')
+            shot('7b-card-lua-test-duel')
+            page.click('.modal-head button')
+            clear_toast()
+            page.click('.sticky-actions >> text=Save')
+            text = toast_text()
+            rec = api(f'record/cards/{card_id}')
+            check('Saved' in text and 'Randomizer.BuildReal' in (rec.get('_lua') or '') and not rec.get('effects') and rec.get('desc'),
+                  'the card is saved with its own Lua script instead of blocks: ' + text)
+            # The saved card's page draws again (its picture), on its first tab, before we leave it.
+            page.wait_for_selector('.tab.on:text-is("Card")', timeout=60000)
+            check('draw 1 card' in page.input_value('textarea').lower(), 'the Lua card keeps the text its blocks wrote')
 
             # A Synchro Monster: its own timing block in the picker (not the Fusion/Ritual one), materials line, saved.
             page.evaluate('location.hash = "#/cards"')

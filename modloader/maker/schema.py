@@ -4,7 +4,7 @@
 
 Field types (the browser's form.js draws each):
   text, textarea, int, number, bool, select (options), era, image (dir), ref (kind, multi, extra), cards (card ids),
-  cardnames (card names), unlock, slot_weights, foil_weights, rarity_weights, pack_cards, tiers (opponent decks),
+  cardnames (card names), unlock, slot_weights, slot_foils, rarity_weights, pack_cards, tiers (opponent decks),
   list (fields: a list of small forms), studio_effects, blocks (relic effect blocks), archetype, json (advanced only).
 Fields the form does not know stay in the record untouched (round trip), and show under Advanced.
 """
@@ -86,8 +86,8 @@ KINDS = {
             dict(title='Odds', fields=[
                 F('slot_weights', 'Rarity per slot (9 slots)', 'slot_weights',
                   help='Each slot of the pack rolls its own rarity. Slot 9 is the last, most generous card.'),
-                F('foil_weights', 'Foil per card rarity', 'foil_weights',
-                  help='Every pulled copy rolls its foil from its card rarity. Ghost Rare only happens in the last slot.'),
+                F('slot_foils', 'Foil per slot (9 slots)', 'slot_foils',
+                  help='Every pulled copy rolls its foil from its slot, whatever the card is. Ghost Rare only happens in the last slot.'),
             ]),
             dict(title='Unlock', fields=[F('unlock', 'Locked until', 'unlock', help=UNLOCK_HELP)]),
         ]),
@@ -283,6 +283,16 @@ DOCUMENTS = {
         item='Relic', fields=[
             F('weight', 'Weight', 'number', min=0, max=100, default=1),
             F('deck', "Use the game's deck-based boosts", 'bool', default=True),
+        ]),
+    'era_decks': dict(
+        label='Decks per era', file='characters.json', path=['era_decks'], icon='person', keyed_by='characters',
+        help='New decks for a duelist of an earlier era, from your era on: e.g. Zane plays Cyber Dragon Infinity in ZEXAL. '
+             'Pick any duelist (the game\'s, another mod\'s or your own). In a run where this era is open (Era Journey: '
+             'once it is reached), the duelist plays these decks instead of their own. Your decks are listed under Decks.',
+        item='Duelist', fields=[
+            F('era', 'From era', 'era', default=1),
+            F('deck_alternatives', 'Decks from this era on', 'tiers',
+              help='Three tiers: early, middle and late in a run. Give each tier one or more decks; an encounter picks one.'),
         ]),
     'lines': dict(
         label='Opponent lines', file='lines.json', path=['opponents'], icon='speech', keyed_by='characters',

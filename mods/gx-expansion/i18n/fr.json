@@ -28,10 +28,6 @@
       "Rouage Magique",
       "Envoyez 3 cartes \"Rouages Ancients\" que vous contrôlez au Cimetière. Vous pouvez Invoquer Spécialement jusqu'à 1 \"Golem Rouages Ancients\" depuis votre main et 1 depuis votre Deck, sans tenir compte des conditions d'Invocation. Puis, détruisez tous les monstres que vous contrôlez excepté \"Golem Rouages Ancients\". Vous ne pouvez pas Invoquer Normalement ou Poser jusqu'à la fin de votre prochain tour."
     ],
-    "487395": [
-      "Gremlin des Eaux",
-      "Cette créature aquatique hante les monolithes glaciaires de l'Antarctique. Son pouvoir surnaturel lui permet de s'infiltrer dans les pores de n'importe quelle substance pour la transformer en glace."
-    ],
     "674561": [
       "Éruption des Ténèbres",
       "Ciblez 1 monstre TÉNÈBRES avec max. 1500 ATK dans votre Cimetière ; ajoutez la cible à votre main."
@@ -224,10 +220,6 @@
       "Explosion Chaotique",
       "Lorsqu'un monstre de votre adversaire déclare une attaque : Sacrifiez 1 monstre, puis ciblez le monstre attaquant ; détruisez la cible, puis infligez 1000 points de dommages à votre adversaire."
     ],
-    "5052212": [
-      "Syntonisation de Combat",
-      "Retirez du jeu 1 monstre Syntoniseur depuis votre Cimetière. Ciblez un monstre face recto que vous contrôlez, il gagne un montant d'ATK égal à l'ATK du monstre retiré."
-    ],
     "5126490": [
       "Néos le Sage",
       "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut pas être Invoquée Spécialement, excepté en envoyant 1 \"Néos, HÉROS Élémentaire\" face recto et 1 \"Yubel\" face recto que vous contrôlez au Cimetière. Cette carte ne peut pas être détruite par les effets d'une carte. Si cette carte combat un monstre de l'adversaire, à la fin de la Damage Step, infligez des dommages à votre adversaire égaux à l'ATK du monstre qu'il a combattu, et gagnez des Life Points équivalents à la DEF de ce monstre."
@@ -247,10 +239,6 @@
     "5285665": [
       "Néo-Bubbleman, HÉROS Élémentaire",
       "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale, excepté en envoyant \"Bubbleman, HÉROS Élémentaire\" de votre Terrain et \"Métamorphose\" de votre main au Cimetière. Le nom de cette carte est traité comme \"Bubbleman, HÉROS Élémentaire\" tant qu'elle est face recto sur le Terrain. Détruisez un monstre de votre adversaire qui combat cette carte à la fin de la Damage Step."
-    ],
-    "5309481": [
-      "Roi Ha Dès Ressuscité",
-      "\"Zombie Épidémique\" + 1 monstre non Syntoniseur de Type Zombie ou plus\nAnnulez les effets des Monstres à Effet détruits au combat par des monstres de Type Zombie que vous contrôlez."
     ],
     "5368615": [
       "Steam Gyroid",
@@ -295,10 +283,6 @@
     "6007213": [
       "Uria, Seigneur des Flammes Aveuglantes",
       "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 Pièges face recto que vous contrôlez au Cimetière. Cette carte gagne 1000 ATK pour chaque Piège Continu dans votre Cimetière. Une fois par tour : vous pouvez cibler 1 Magie/Piège Posé contrôlé par votre adversaire ; détruisez la cible. Aucun joueur ne peut activer de Cartes Magie/Piège en réponse à l'activation de cet effet."
-    ],
-    "6021033": [
-      "Empereur Dragon de la Damnation",
-      "\"Zombie Épidémique\" + 1 monstre non-Syntoniseur de Type Zombie ou plus\nLorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 monstre de Type Zombie dans le Cimetière de votre adversaire ; Invoquez Spécialement la cible sur votre Terrain en Position d'Attaque face recto, mais détruisez-la lorsque cette carte quitte le Terrain."
     ],
     "6137095": [
       "Dysfonction",
@@ -368,10 +352,6 @@
       "Tireur Métallique",
       "Lorsque cette carte est Invoquée par Invocation Normale, placez 2 compteurs sur elle. Cette carte gagne 800 points d'ATK pour chaque compteur placé sur elle. Si cette carte doit être détruite par un effet de carte, retirez 1 des compteurs de cette carte à la place."
     ],
-    "7391448": [
-      "Gardien Goyo",
-      "1 Syntoniseur TERRE + 1+ monstre non-Syntoniseur\nLorsque cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement le monstre sur votre Terrain en Position de Défense."
-    ],
     "7459013": [
       "Zure, Chevalier du Monde Ténébreux",
       "Le nom de cet illustre chevalier est connu dans tout le Monde Ténébreux. Il ne pense jamais à opprimer le commun des mortels."
@@ -395,10 +375,6 @@
     "7736719": [
       "Cavalier du Vortex",
       "Lorsque cette carte est Invoquée Normalement : vous pouvez mélanger 2 cartes depuis votre main dans le Deck, puis piochez 2 cartes. Si cette carte est détruite : piochez 1 carte."
-    ],
-    "7817703": [
-      "Unité d'Énergie Morphtronique",
-      "Équipable uniquement à un monstre \"Morphtronique\" de niveau 3. Son ATK devient le double de son ATK d'origine. Durant votre deuxième Standby Phase après l'activation de cette carte, détruisez-la et recevez des dommages égaux à l'ATK d'origine du monstre équipé."
     ],
     "8062132": [
       "Vénominaga, Déesse des Serpents Venimeux",
@@ -912,10 +888,6 @@
       "Dauphin Aquatique Néo-Spacien",
       "Une fois par tour : vous pouvez défausser 1 carte ; regardez la main de votre adversaire et choisissez 1 monstre. Si vous contrôlez un monstre avec une ATK supérieure ou égale à l'ATK de la carte choisie, détruisez la carte choisie, et si vous le faites, infligez 500 points de dommages à votre adversaire. Sinon, recevez 500 points de dommages."
     ],
-    "18013090": [
-      "Guerrier Nitro",
-      "\"Nitro Synchronique\" + 1 monstre non-Syntoniseur ou plus\nUne fois durant chacun de vos tours, si vous activez une Carte Magie, durant le calcul des dommages uniquement, cette carte gagne 1000 ATK durant la prochaine attaque de ce tour impliquant cette carte. Si cette carte attaquante détruit un monstre de votre adversaire au combat, après le calcul des dommages : vous pouvez cibler 1 monstre en Position de Défense face recto contrôlé par votre adversaire ; changez la cible en Position d'Attaque, puis cette carte peut attaquer le monstre une seconde fois à la suite."
-    ],
     "18158397": [
       "Désastre Naturel",
       "Infligez 500 points de dommage à votre adversaire chaque fois qu'une carte qu'il contrôle est détruite puis envoyée au Cimetière par l'effet d'un monstre \"Nuagien\"."
@@ -980,14 +952,6 @@
       "Invocateur Gémeau",
       "Une fois par tour, durant la End Phase de votre adversaire : vous pouvez payer 500 LP ; Invoquez Normalement ou Posez Normalement 1 monstre Gémeau depuis votre main, ou Invoquez Normalement 1 monstre Gémeau face recto que vous contrôlez. La première fois que cette carte va être détruite au combat chaque tour, elle n'est pas détruite."
     ],
-    "19182751": [
-      "Neutron Genex",
-      "Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ce tour : vous pouvez ajouter 1 monstre Syntoniseur de Type Machine depuis votre Deck à votre main."
-    ],
-    "19204398": [
-      "Contemplateur de Lumière, Allié de la Justice",
-      "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nCette carte gagne 200 points d'ATK pour chaque monstre LUMIÈRE dans le Cimetière de votre adversaire."
-    ],
     "19327348": [
       "Dharc la Charmeuse des Ténèbres",
       "FLIP : Prenez le contrôle d'1 monstre TÉNÈBRES contrôlé par votre adversaire, tant que cette carte reste face recto sur le Terrain."
@@ -1004,10 +968,6 @@
       "Dynamo Industriel Homme-Batterie",
       "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut pas être Invoquée Spécialement, excepté en retirant du jeu 2 monstres \"Homme-Batterie\" depuis votre Cimetière. Une fois par tour, vous pouvez retirer du jeu 1 monstre de Type Tonnerre depuis votre Cimetière pour détruire 1 monstre et 1 Carte Magie ou Piège sur le Terrain."
     ],
-    "19505896": [
-      "Orties",
-      "Si cette carte face recto doit être détruite, vous pouvez détruire 1 monstre de Type Plante face recto que vous contrôlez à la place."
-    ],
     "19594506": [
       "Éclaireur Néo-Space",
       "Vous pouvez vous défausser de cette carte vers le Cimetière pour ajouter 1 \"Néo-Space\" à votre main depuis votre Deck ou votre Cimetière."
@@ -1023,10 +983,6 @@
     "19844995": [
       "Filtre de Puissance",
       "Aucun joueur ne peut Invoquer Spécialement de monstres avec max. 1000 ATK."
-    ],
-    "19974580": [
-      "Dragon Chaîne de Fer",
-      "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nVous pouvez retirer du jeu tous les monstres \"Chaîne de Fer\" depuis votre Cimetière pour augmenter l'ATK de cette carte de 200 points pour chaque carte retirée, jusqu'à la End Phase. Lorsque cette carte inflige des dommages de combat à votre adversaire, envoyez les 3 cartes du dessus du Deck de votre adversaire au Cimetière."
     ],
     "19980975": [
       "Cyclone de Diamant",
@@ -1047,10 +1003,6 @@
     "20438745": [
       "Pyron, Roi Ardent",
       "Cette carte est traitée comme un Monstre Normal lorsqu'elle est face recto sur le Terrain ou se trouve dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour la transformer en Monstre à Effet avec l'effet suivant :\n ● Une fois par tour, vous pouvez infliger 1000 points de dommages à votre adversaire."
-    ],
-    "20450925": [
-      "Coton-Plume",
-      "(Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage d'effet ce tour."
     ],
     "20529766": [
       "Dragon Voltaïque Super-Électromagnétique",
@@ -1100,10 +1052,6 @@
       "Accélérateur Tri-Flammes",
       "(Cette carte est toujours aussi traitée comme une carte \"Accélérateur de Flammes\".)\nActivez cette carte en envoyant 1 \"Accélérateur de Flammes\" face recto que vous contrôlez au Cimetière. Durant votre Main Phase : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; envoyez 1 monstre Pyro depuis votre main au Cimetière, et si vous le faites, détruisez la cible, et si vous faites ça, infligez 500 points de dommages à votre adversaire. Vos monstres ne peuvent pas attaquer le tour où vous activez cet effet."
     ],
-    "21454943": [
-      "Commandant Psychique",
-      "Lorsqu'un monstre de Type Psychique que vous contrôlez combat, durant la Damage Step vous pouvez payer des Life Points en multiples de 100 (max. 500) pour que le monstre qu'il combat perde ce même montant en ATK et DEF, jusqu'à la End Phase."
-    ],
     "21481146": [
       "Force du Miroir Radieux",
       "Lorsqu'un monstre de votre adversaire déclare une attaque tant qu'il contrôle min. 3 monstres en Position d'Attaque : détruisez tous les monstres en Position d'Attaque contrôlés par votre adversaire."
@@ -1115,10 +1063,6 @@
     "21502796": [
       "Ryko le Chasseur, Seigneur Lumière",
       "FLIP : Appliquez ces effets (simultanément).\n●Vous pouvez détruire 1 carte sur le Terrain.\n●Envoyez les 3 cartes du dessus de votre Deck au Cimetière."
-    ],
-    "21615956": [
-      "Sentinelle de la Cloche de Feu",
-      "Un gardien qui contrôle le feu à volonté. Son bouclier de magma brûlant repousse les attaques de ses ennemis."
     ],
     "21672573": [
       "Empereur Stym",
@@ -1204,14 +1148,6 @@
       "B.E.S. Cœur Cristallin",
       "Mettez 3 compteurs sur cette carte lorsque vous en faites l'Invocation Normale. Cette carte ne peut pas être détruite à l'issue d'un combat. Si cette carte combat un monstre, retirez 1 compteur de cette carte à la fin de la Damage Step. Si cette carte combat sans compteur, détruisez cette carte à la fin de la Damage Step. Une fois par tour, durant votre Main Phase, vous pouvez changer 1 monstre en Position d'Attaque face recto sur le Terrain de votre adversaire en Position de Défense face recto."
     ],
-    "22837504": [
-      "Guerrier de la Vallée de Brume",
-      "À la fin de la Damage Step, si cette carte a combattu un monstre de l'adversaire qui n'a pas été détruit : renvoyez le monstre de l'adversaire à la main. Vous devez contrôler cette carte face recto pour activer et résoudre cet effet."
-    ],
-    "23093604": [
-      "Pashuul, Sabre X",
-      "Cette carte ne peut pas être détruite au combat. Durant chaque Standby Phase de votre adversaire : vous recevez 1000 points de dommage. Vous devez contrôler cette carte en Position de Défense face recto pour activer et résoudre cet effet."
-    ],
     "23115241": [
       "Anapelera, Sabre X",
       "Une guerrière Sabre X redoutée pour ses attaques félines et son sang-froid durant les batailles. Son ambition sans limite et ses assauts impitoyables provoquent la peur au plus profond de ses ennemis."
@@ -1248,10 +1184,6 @@
       "Limiteur d'Invocation",
       "Aucun joueur ne peut Invoquer plus de deux fois par tour. (Les Invocations annulées comptent dans le calcul de cette limite. Les cartes/effets annulés qui vont Invoquer ne comptent pas.)"
     ],
-    "23571046": [
-      "Hérisson à Boulons",
-      "Si cette carte est dans votre Cimetière : vous pouvez Invoquer Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain. Vous devez contrôler un Syntoniseur pour activer et résoudre cet effet."
-    ],
     "23635815": [
       "Homme Haricot Jerry",
       "Jerry, le soldat haricot, pense être le guerrier le plus puissant au monde, mais ses véritables capacités n'ont pas encore été testées."
@@ -1260,10 +1192,6 @@
       "Colère du Nuagien",
       "Activable uniquement lorsqu'un (ou plusieurs) monstre(s) \"Nuagien\" que vous contrôlez est (sont) détruit(s) par son (leur) propre effet et envoyé(s) au Cimetière. Invoquez Spécialement 1 de ces monstres depuis votre Cimetière en Position d'Attaque et placez 1 Compteur Brume dessus. Il ne peut pas être changé en Position de Défense par l'effet d'une carte."
     ],
-    "23693634": [
-      "Guerrier Colossal",
-      "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\nCette carte gagne 100 ATK pour chaque monstre de Type Guerrier dans les Cimetières. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez cibler 1 monstre de Type Guerrier dans l'un des Cimetières ; Invoquez Spécialement la cible."
-    ],
     "23756165": [
       "Reine Charmeuse LV5",
       "Une fois par tour, durant votre Main Phase, si cette carte a été Invoquée par Invocation Spéciale par l'effet d'une \"Reine Charmeuse LV3\", vous pouvez sélectionner 1 monstre de Niveau 5 ou moins sur le Terrain de votre adversaire et l'équiper à cette carte. (1 seule carte peut être équipée à la fois par cet effet). Si cette carte doit être détruite au combat, le monstre équipé est détruit à la place. Durant votre Standby Phase, en envoyant cette carte au Cimetière alors qu'elle est équipée par cet effet, faites l'Invocation Spéciale d' 1 \"Reine Charmeuse LV7\" depuis votre main ou votre Deck."
@@ -1271,10 +1199,6 @@
     "23782705": [
       "Sniper Méchabot",
       "Les monstres ne peuvent pas attaquer de monstres \"Méchabot\" (\"Sniper Méchabot\" exclu)."
-    ],
-    "23842445": [
-      "Unité Nitro",
-      "Vous ne pouvez équiper cette carte qu'à un monstre sur le Terrain de votre adversaire. Lorsqu'un monstre détruit le monstre équipé à l'issue du combat et l'envoie au Cimetière, infligez aux Life Points de votre adversaire des dommages égaux à l'ATK du monstre équipé."
     ],
     "23846921": [
       "Force Arcane XXI - Le Monde",
@@ -1316,10 +1240,6 @@
       "Corbeau D.D.",
       "(Effet Rapide) : vous pouvez défausser cette carte au Cimetière, puis ciblez 1 carte dans le Cimetière de votre adversaire ; bannissez la cible."
     ],
-    "24545464": [
-      "Réfraction Synchronique",
-      "Activable uniquement lorsqu'un monstre Synchro face recto que vous contrôlez est sélectionné comme cible d'une attaque. Annulez l'attaque et détruisez 1 monstre contrôlé par votre adversaire."
-    ],
     "24643836": [
       "Ojamagic",
       "Si cette carte est envoyée depuis la main ou Terrain au Cimetière : ajoutez 1 \"Ojama Vert\", 1 \"Ojama Jaune\" et 1 \"Ojama Noir\" depuis votre Deck à votre main."
@@ -1343,10 +1263,6 @@
     "25090294": [
       "Bouton de Rose",
       "Sacrifiez 1 \"Bourgeon, HÉROS Élémentaire\" que vous contrôlez. Invoquez Spécialement 1 \"Rose Vénéneuse, HÉROS Élémentaire\" depuis votre main ou votre Deck."
-    ],
-    "25132288": [
-      "Dragon Ultime de Lumière",
-      "1 Syntoniseur + 1 monstre non-Syntoniseur LUMIÈRE ou plus\nÀ la déclaration d'attaque, si cette carte combat un autre monstre : vous pouvez faire perdre 500 ATK/DEF (définitivement) à cette carte, et jusqu'à la End Phase, le monstre que cette carte combat perd 1500 ATK/DEF."
     ],
     "25173686": [
       "Suite Royale",
@@ -1392,10 +1308,6 @@
       "Super Double Invocation",
       "Sélectionnez 1 monstre Gémeaux que vous contrôlez et Invoquez-le Normalement. Durant la End Phase de ce tour, renvoyez-le dans votre main."
     ],
-    "26157485": [
-      "Bombardier Chaîne de Fer",
-      "Une fois par tour, vous pouvez envoyer 1 monstre \"Chaîne de Fer\" que vous contrôlez au Cimetière pour infliger 800 points de dommage à votre adversaire."
-    ],
     "26254876": [
       "Lancier Gémeau",
       "Cette carte est traitée comme un Monstre Normal lorsqu'elle est face recto sur le Terrain ou se trouve dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour la transformer en Monstre à Effet avec l'effet suivant :\n ●Durant un combat entre cette carte attaquant et un monstre en Position de Défense dont la DEF est inférieure à l'ATK de cette carte, infligez la différence en tant que dommages de combat à votre adversaire."
@@ -1411,10 +1323,6 @@
     "26533075": [
       "Orbe de Sécurité",
       "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; changez la position de combat de la cible. Si cette carte Posée est détruite par un effet de Magie/Piège de votre adversaire et envoyée au Cimetière : détruisez 1 monstre sur le Terrain."
-    ],
-    "26593852": [
-      "Kalidor, Allié de la Justice",
-      "1 Syntoniseur + 1+ monstre non-Syntoniseur\nAu début de la Damage Step, si cette carte combat un monstre non-TÉNÈBRES face recto : détruisez le monstre."
     ],
     "26647858": [
       "Anneau du Héros",
@@ -1451,10 +1359,6 @@
     "27191436": [
       "Retour Explosif",
       "Vous ne pouvez activer cette carte tant qu'il y a une \"Burstinatrix, HÉROS Élémentaire\" face recto sur votre Terrain. Renvoyez dans la main de leur propriétaire tous les monstres sur le Terrain qui incluent \"HÉROS Élémentaire\" dans leur nom de carte, exceptée \"Burstinatrix, HÉROS Élémentaire\"."
-    ],
-    "27315304": [
-      "Larve de Brume",
-      "1 Syntoniseur + 2+ monstres non-Syntoniseur\nSi cette carte est Invoquée par Synchronisation : ciblez max. 3 cartes contrôlées par votre adversaire ; renvoyez les cibles à la main."
     ],
     "27346636": [
       "Heraklinos, Bête Gladiateur",
@@ -1495,14 +1399,6 @@
     "28062325": [
       "Copeau de Bambou",
       "Sacrifiez 1 monstre de Type Plante. Invoquez Spécialement 2 \"Jetons Plante\" (Type Plante/TERRE/Niveau 1/ATK 800/DEF 500) sur le Terrain de votre adversaire en Position de Défense."
-    ],
-    "28124263": [
-      "Caméran Morphtronique",
-      "●En Position d'Attaque : Lorsque cette carte est détruite au combat, vous pouvez Invoquer Spécialement 1 monstre \"Morphtronique\" de Niveau 4 ou moins depuis votre main ou Cimetière, excepté \"Caméran Morphtronique\". \n ●En Position de Défense : Les monstres \"Morphtronique\" sur le Terrain ne peuvent pas être ciblés par les effets."
-    ],
-    "28284902": [
-      "Monitron Morphtronique",
-      "Lorsqu'un monstre \"Morphtronique\" est Invoqué, vous pouvez le changer en Position de Défense face recto."
     ],
     "28297833": [
       "Visage Nécro",
@@ -1584,10 +1480,6 @@
       "Les Forces des Ténèbres",
       "Ciblez 2 monstres \"Monde Ténébreux\" dans votre Cimetière ; ajoutez les cibles à votre main."
     ],
-    "29947751": [
-      "Magnéton Morphtronique",
-      "●En Position d'Attaque : Si votre adversaire contrôle un monstre face recto, cette carte ne peut sélectionner que son monstre avec la plus haute ATK comme cible d'une attaque.\n ●En Position de Défense : Votre adversaire ne peut pas sélectionner un autre monstre comme cible d'une attaque."
-    ],
     "30042158": [
       "Ouroboros Cyber",
       "Lorsque cette carte est retirée du jeu, vous pouvez envoyer 1 carte depuis votre main au Cimetière pour piocher 1 carte."
@@ -1595,10 +1487,6 @@
     "30069398": [
       "Mur de Lierre",
       "FLIP : Invoquez Spécialement 1 \"Jeton Lierre\" (Type Plante/TERRE/Niveau 1/ATK 0/DEF 0) en Position de Défense sur le Terrain de votre adversaire. Lorsque ce Jeton est détruit, son contrôleur reçoit 300 points de dommage."
-    ],
-    "30123142": [
-      "Attaque Synchro",
-      "Le monstre Invoqué par Synchronisation ciblé, gagne 500 points d'ATK pour chaque Monstre-Matériel de Synchro utilisé pour l'Invoquer, jusqu'à la End Phase."
     ],
     "30155789": [
       "Potion de Brutalité",
@@ -1724,10 +1612,6 @@
       "Artémis, le Généreux",
       "Chaque fois qu'une Carte Contre-Piège est activée, immédiatement après sa résolution, piochez 1 carte."
     ],
-    "32441317": [
-      "Désynchronisation",
-      "Ciblez 1 Monstre Synchro sur le Terrain ; renvoyez la cible à l'Extra Deck, puis, si tous les monstres qui ont été utilisés pour l'Invocation Synchro du monstre sont dans votre Cimetière, vous pouvez tous les Invoquer Spécialement."
-    ],
     "32491822": [
       "Hamon, Seigneur du Tonnerre Fracassant",
       "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 Magies Continues face recto que vous contrôlez au Cimetière. Si cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : infligez 1000 points de dommages à votre adversaire. Tant que cette carte est en Position de Défense face recto, les monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres (celui-ci exclu) avec une attaque."
@@ -1795,10 +1679,6 @@
     "33365932": [
       "Obus Volcanique",
       "Une fois par tour : vous pouvez payer 500 LP ; ajoutez 1 \"Obus Volcanique\" depuis votre Deck à votre main. Cette carte doit être dans le Cimetière pour activer et résoudre cet effet."
-    ],
-    "33420078": [
-      "Zombie Épidémique",
-      "Si cette carte est dans votre Cimetière : vous pouvez placer 1 carte depuis votre main au-dessus du Deck ; Invoquez Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain."
     ],
     "33655493": [
       "Bélial le Marquis des Ténèbres",
@@ -1900,10 +1780,6 @@
       "Bénédiction du Cristal",
       "Ciblez max. 2 monstres \"Bête Cristalline\" dans votre Cimetière ; placez les cibles face recto dans votre Zone Magie & Piège comme Magies Continues."
     ],
-    "35537860": [
-      "Vague Mentale Fréquentielle",
-      "Si vous contrôlez un Monstre Synchro : ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible."
-    ],
     "35539880": [
       "Droit d'Aînesse",
       "Sélectionnez 1 Monstre Normal depuis votre Cimetière et Invoquez-le Spécialement en Position d'Attaque face recto. Lorsque cette carte est retirée du Terrain, détruisez ce monstre. Lorsque ce monstre est retiré du Terrain, détruisez cette carte."
@@ -1979,10 +1855,6 @@
     "36733451": [
       "Alchimiste Dimensionnel",
       "Une fois par tour : vous pouvez activer cet effet ; bannissez la carte du dessus de votre Deck, et si vous le faites, cette carte gagne 500 ATK jusqu'à la fin de ce tour. Lorsque cette carte que vous contrôlez est détruite et envoyée à votre Cimetière : vous pouvez cibler 1 de vos monstres bannis ; ajoutez-le à votre main."
-    ],
-    "36750412": [
-      "Dragon Magma",
-      "Si cette carte inflige des dommages de combat à votre adversaire, elle gagne 200 d'ATK."
     ],
     "36935434": [
       "Sacrifice de Byroad",
@@ -2284,10 +2156,6 @@
       "Armityle le Spectre du Chaos",
       "\"Uria, Seigneur des Flammes Aveuglantes\" + \"Hamon, Seigneur du Tonnerre Fracassant\" + \"Raviel, Empereur des Phantasmes\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. (N'utilisez pas \"Polymérisation\".) Non destructible au combat. Gagne 10 000 ATK durant votre tour uniquement."
     ],
-    "43385557": [
-      "Android Magique",
-      "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\n Durant chacune de vos End Phases : gagnez 600 LP pour chaque monstre de Type Psychique que vous contrôlez actuellement."
-    ],
     "43405287": [
       "Chaîne de la Destinée",
       "Ciblez 1 monstre \"HÉROS de la Destinée\" que vous contrôlez ; équipez cette carte à la cible. Il gagne 500 ATK. S'il détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : infligez 500 points de dommages à votre adversaire."
@@ -2336,17 +2204,9 @@
       "Chasseur de Jade",
       "Tant que cette carte est en Position d'Attaque, les monstres Machine que vous contrôlez avec max. 1200 ATK ne peuvent pas être détruits par des effets de Piège. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez ajouter 1 monstre LUMIÈRE Machine de Niveau 4 depuis votre Deck à votre main."
     ],
-    "44424095": [
-      "Accélérateur Morphtronique",
-      "Renvoyez 1 monstre \"Morphtronique\" depuis votre main au Deck. Détruisez 1 carte sur le Terrain et piochez 1 carte."
-    ],
     "44430454": [
       "Chambellan des Six Samouraïs",
       "Ce silencieux et mystérieux guerrier est l'éminence grise qui aide en secret les Six Samouraïs. Personne ne connaît son passé, mais ses nombreuses cicatrices sont la preuve de son immense expérience."
-    ],
-    "44508094": [
-      "Dragon Poussière d'Étoile",
-      "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsqu'une carte ou un effet qui va détruire une ou plusieurs cartes sur le Terrain est activé (Effet Rapide) : vous pouvez Sacrifier cette carte ; annulez l'activation, et si vous le faites, détruisez-la. Durant la End Phase, si cet effet a été activé ce tour (et n'a pas été annulé) : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière."
     ],
     "44584775": [
       "Dommages = Reptile",
@@ -2400,10 +2260,6 @@
       "Symbole d'Héritage",
       "Vous ne pouvez activer cette carte que tant qu'il y a 3 cartes monstre avec le même nom de carte dans votre Cimetière. Sélectionnez 1 de ces monstres, Invoquez-le par Invocation Spéciale sur votre Terrain et équipez-le avec cette carte. Lorsque cette carte est détruite, détruisez le monstre équipé."
     ],
-    "45379225": [
-      "Vitalisatrice Psychique",
-      "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nUne fois par tour, vous pouvez retirer du jeu 1 monstre de Type Psychique depuis votre Cimetière pour gagner 1200 Life Points."
-    ],
     "45452224": [
       "Chat Lunaire Kinka",
       "Non Invocable Spécialement. Lorsque cette carte est Invoquée Normalement ou retournée face recto : vous pouvez cibler 1 monstre de Niveau 1 dans votre Cimetière ; Invoquez Spécialement la cible, mais bannissez-la lorsque cette carte quitte le Terrain. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ou retournée face recto ce tour : renvoyez-la à la main."
@@ -2411,14 +2267,6 @@
     "45462639": [
       "Enchanteur Écarlate",
       "Si cette carte est Invoquée Normalement : placez 2 Compteurs Magie sur elle. Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte lorsque la Magie est résolue. Gagne 300 ATK pour chaque Compteur Magie sur elle. Une fois par tour : vous pouvez retirer 2 Compteurs Magie de cette carte ; défaussez 1 carte au hasard à votre adversaire."
-    ],
-    "45500495": [
-      "Reine des Épines",
-      "1 Syntoniseur + 1 monstre non-Syntoniseur de Type Plante ou plus\nChaque joueur doit payer 1000 LP pour chaque monstre Invoqué Normalement ou Spécialement depuis sa main (monstres de Type Plante exclus)."
-    ],
-    "45586855": [
-      "Créateur de Cyclone, Allié de la Justice",
-      "Une fois par tour, vous pouvez défausser 1 carte depuis votre main et renvoyer un nombre de Cartes Magie et/ou Piège depuis le Terrain à la main égal au nombre de monstres Syntoniseur face recto sur le Terrain."
     ],
     "45620686": [
       "Cigale DJ",
@@ -2472,10 +2320,6 @@
       "Flammes du Jugement Dernier",
       "Invoquez Spécialement 2 \"Jeton Jugement Dernier\" (Démon/TÉNÈBRES/Niveau 1/ATK 0/DEF 0) en Position de Défense. Ils ne peuvent pas être Sacrifiés pour une Invocation Sacrifice, sauf si c'est pour un monstre TÉNÈBRES. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser Normalement)."
     ],
-    "46195773": [
-      "Guerrier Turbo",
-      "\"Turbo Synchronique\" + 1 monstre non-Syntoniseur ou plus\nLorsque cette carte déclare une attaque sur un Monstre Synchro de min. Niveau 6 : jusqu'à la fin de la Damage Step, divisez par deux l'ATK de la cible de l'attaque. Cette carte ne peut pas être ciblée par des effets de monstre de max. Niveau 6."
-    ],
     "46427957": [
       "Ruine, Reine de l'Oubli",
       "Vous pouvez Invoquer Rituellement cette carte avec \"Fin du Monde\". Lorsque cette carte attaquante détruit un monstre de l'adversaire au combat : vous pouvez activer cet effet ; cette carte peut faire une seconde attaque à la suite."
@@ -2483,10 +2327,6 @@
     "46508640": [
       "Résident des Profondeurs",
       "Gagne 300 ATK pour chaque Magie Continue dans votre Zone Magie & Piège."
-    ],
-    "46609443": [
-      "Maître Ultime du Chaos",
-      "Lorsque cette carte détruit un monstre adverse au combat et l'envoie au Cimetière, vous pouvez Invoquer Spécialement 1 monstre de Niveau 5 ou plus avec 1600 ATK ou moins depuis votre Deck."
     ],
     "46652477": [
       "La Prophétie de la Transmigration",
@@ -2520,10 +2360,6 @@
       "Paire Cristalline",
       "Lorsqu'un monstre \"Bête Cristalline\" que vous contrôlez est détruit au combat et envoyé au Cimetière : placez 1 monstre \"Bête Cristalline\" depuis votre Deck face recto dans votre Zone Magie & Piège comme Magie Continue, et si vous le faites, vous ne recevez aucun dommage de combat le reste de ce tour."
     ],
-    "47217354": [
-      "Raven Mythologique",
-      "Une fois par tour : vous pouvez défausser un nombre de votre choix de cartes, et si vous le faites, jusqu'à la fin de ce tour, cette carte gagne 1 Niveau et 400 ATK pour chaque carte défaussée."
-    ],
     "47274077": [
       "Force de Néos",
       "Équipable uniquement à \"Néos, HÉROS Élémentaire\". Celui-ci gagne 800 points d'ATK. Lorsqu'il détruit un monstre au combat et l'envoie au Cimetière, infligez à votre adversaire des dommages égaux à l'ATK d'origine du monstre détruit. Durant la End Phase, mélangez cette carte dans le Deck."
@@ -2535,10 +2371,6 @@
     "47408488": [
       "Arbre Cristallin",
       "Chaque fois qu'un ou plusieurs monstres \"Bête Cristalline\" sont placés dans la Zone Magie & Piège de l'un des joueurs, placez 1 Compteur Cristal sur cette carte. Vous pouvez envoyer cette carte au Cimetière ; prenez un nombre de monstres \"Bête Cristalline\" depuis votre Deck égal au nombre de Compteurs Cristal qui étaient sur cette carte, et placez-les face recto dans votre Zone Magie & Piège comme Magies Continues."
-    ],
-    "47421985": [
-      "Hydro Genex",
-      "\"Contrôleur Genex\" + 1 monstre EAU non Syntoniseur ou plus\nLorsque cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière, gagnez des Life Points équivalents à l'ATK du monstre détruit."
     ],
     "47529357": [
       "Corps Brumeux",
@@ -2696,10 +2528,6 @@
       "Prodige Infernal, HÉROS du Mal",
       "Si vous ne contrôlez aucun monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position d'Attaque. Une fois par tour, durant la End Phase, si cette carte a été Sacrifiée ce tour pour Invoquer par Sacrifice un monstre \"HÉROS\" : piochez 1 carte."
     ],
-    "50321796": [
-      "Brionac, Dragon de la Barrière de Glace",
-      "1 Syntoniseur + 1+ monstre non-Syntoniseur\nVous pouvez défausser un nombre de votre choix de cartes au Cimetière, puis ciblez le même nombre de cartes contrôlées par votre adversaire ; renvoyez ces cartes à la main. Vous ne pouvez utiliser cet effet de \"Brionac, Dragon de la Barrière de Glace\" qu'une fois par tour."
-    ],
     "50323155": [
       "Corne Céleste Ténébreuse",
       "Lorsque votre adversaire va Invoquer Spécialement exactement 1 monstre : annulez l'Invocation Spéciale, et si vous le faites, détruisez-le."
@@ -2796,10 +2624,6 @@
       "Velociraptor Noir",
       "Si cette carte attaque un monstre de votre adversaire, durant la Damage Step uniquement, cette carte gagne 400 ATK. Si cette carte est attaquée par un monstre de votre adversaire, durant la Damage Step uniquement, cette carte perd 400 ATK."
     ],
-    "52430902": [
-      "Permuteur Psychique",
-      "Une fois par tour : vous pouvez payer 1000 LP, puis ciblez 1 monstre face recto contrôlé par votre adversaire et 1 monstre de Type Psychique que vous contrôlez (\"Permuteur Psychique\" exclu) ; échangez le contrôle des deux cibles, et si vous le faites, leur position de combat ne peut pas être changée ce tour."
-    ],
     "52496105": [
       "Manica de Combat des Bêtes Gladiateurs",
       "Équipable uniquement sur un monstre \"Bête Gladiateur\". Il ne peut pas être détruit au combat (le calcul des dommages s'applique normalement). Lorsque le monstre équipé est renvoyé depuis votre Terrain au Deck et que cette carte est envoyée au Cimetière, renvoyez cette carte dans votre main."
@@ -2819,14 +2643,6 @@
     "53100061": [
       "Axel, Sabre X",
       "Tant que vous contrôlez cette carte face recto, lorsqu'un monstre \"Sabre\" est détruit au combat puis envoyé au Cimetière, piochez 1 carte."
-    ],
-    "53152590": [
-      "Bobine Chaîne de Fer",
-      "Une fois par tour, vous pouvez sélectionner 1 monstre \"Chaîne de Fer\" que vous contrôlez pour augmenter son ATK et sa DEF de 300 points tant que cette carte est face recto sur le Terrain."
-    ],
-    "53274132": [
-      "Forgeron Chaîne de Fer",
-      "Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière, infligez 300 points de dommage à votre adversaire. Une fois par tour, vous pouvez Invoquer Spécialement 1 monstre \"Chaîne de Fer\" de Niveau 4 ou moins depuis votre Cimetière, excepté \"Forgeron Chaîne de Fer\". Cette carte ne peut pas attaquer le tour où vous activez cet effet."
     ],
     "53334471": [
       "Combat en Présence de l'Empereur",
@@ -2852,10 +2668,6 @@
       "Blaster à Bulle",
       "Vous ne pouvez équiper cette carte qu'à \"Bubbleman, HÉROS Élémentaire\". Augmentez l'ATK du monstre équipé de 800 points. Si le monstre équipé devait être détruit à l'issue d'un combat, détruisez cette carte à la place, et les dommages de combat infligés au contrôleur du monstre équipé sont de 0."
     ],
-    "53714009": [
-      "Urkisass de la Cloche de Feu",
-      "1 Syntoniseur + 1+ monstre non-Syntoniseur\nSi cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte inflige des dommages de combat à votre adversaire : elle gagne 300 ATK."
-    ],
     "53828396": [
       "Explosif Adhésif",
       "Avant le calcul des dommages, si cette carte a été attaquée par un monstre de votre adversaire et était en Position de Défense face verso au début de la Damage Step : équipez cette carte au monstre attaquant. Puis, durant la prochaine Standby Phase de votre adversaire, détruisez le monstre équipé à cette carte."
@@ -2875,10 +2687,6 @@
     "54306223": [
       "Marais Venin",
       "Les monstres perdent 500 points d'ATK pour chaque Compteur Venin placé sur eux. Détruisez un monstre si son ATK devient 0 par cet effet. Durant la End Phase de chaque joueur, placez 1 Compteur Venin sur chaque monstre face recto, excepté les monstres \"Venin\"."
-    ],
-    "54326448": [
-      "Archer de la Cloche de Feu",
-      "Une fois par tour, vous pouvez Sacrifier 1 monstre de Type Pyro face recto que vous contrôlez pour augmenter l'ATK de tous les monstres \"Cloche de Feu\" sur le Terrain de 800 points."
     ],
     "54493213": [
       "Hélios, le Soleil Primordial",
@@ -2919,10 +2727,6 @@
     "55008284": [
       "La Ligue de la Nomenclature Uniforme",
       "Sélectionnez 1 monstre Normal de Niveau 2 ou moins face recto sur votre Terrain pour activer cette carte. Faites l'Invocation Spéciale depuis votre Deck sur votre Terrain d'autant de monstres que possible avec le même nom que le monstre sélectionné."
-    ],
-    "55119278": [
-      "Radion Morphtronique",
-      "●En Position d'Attaque : Les monstres \"Morphtronique\" que vous contrôlez gagnent 800 points d'ATK.\n ●En Position de Défense : Les monstres \"Morphtronique\" que vous contrôlez gagnent 1000 points de DEF."
     ],
     "55171412": [
       "Néos Aquatique, HÉROS Élémentaire",
@@ -3172,10 +2976,6 @@
       "Dragon Armé LV10",
       "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 1 \"Dragon Armé LV7\". Vous pouvez envoyer 1 carte depuis votre main au Cimetière ; détruisez tous les monstres face recto contrôlés par votre adversaire."
     ],
-    "59575539": [
-      "Arlequin Psy",
-      "Lorsque cette carte est ciblée par une attaque : vous pouvez payer 800 LP ; annulez l'attaque."
-    ],
     "59695933": [
       "Interception",
       "Activable uniquement lorsqu'un monstre est Invoqué par Invocation Sacrifice avec 1 Sacrifice. Prenez le contrôle de ce monstre."
@@ -3208,10 +3008,6 @@
       "Blizz, Défenseur de la Barrière de Glace",
       "Si cette carte est détruite au combat et envoyée au Cimetière : piochez 1 carte."
     ],
-    "60187739": [
-      "Fusée Turbo",
-      "Si vous avez Invoqué Normalement un monstre pendant ce tour, vous pouvez Invoquer Spécialement cette carte depuis votre main. Vous pouvez Sacrifier cette carte pour détruire 1 monstre contrôlé par votre adversaire qui a combattu un de vos monstres ce tour."
-    ],
     "60246171": [
       "Soitsu",
       "Apparemment pas du tout fiable, il se demande s'il dispose d'un énorme potentiel."
@@ -3228,10 +3024,6 @@
       "Graines de Rose Démoniaque",
       "Lorsqu'un monstre que vous contrôlez est détruit par un combat où vous avez reçu des dommages, et qu'il était en Position d'Attaque face recto au début de la Damage Step et lorsqu'il a été détruit : Invoquez Spécialement 1 \"Jeton Graines de Rose Démoniaque\" (Type Plante/TÉNÈBRES/Niveau 1/ATK 100/DEF 100) pour chaque 500 points de dommages de combat que vous avez reçus de ce combat."
     ],
-    "60410769": [
-      "Guerrier au Jitte",
-      "Une fois par tour, vous pouvez changer en Position de Défense face recto, 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire."
-    ],
     "60493189": [
       "Anti Plasma, HÉROS Élémentaire",
       "\"Sparkman, HÉROS Élémentaire\" + \"Tranchant, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Vous pouvez défausser 1 carte, puis ciblez 1 monstre en Position d'Attaque contrôlé par votre adversaire ; détruisez la cible."
@@ -3247,10 +3039,6 @@
     "60728397": [
       "Salve Venin",
       "Activable uniquement tant que vous contrôlez un monstre \"Venin\", \"Vénominaga, Déesse des Serpents Venimeux\" ou \"Vénominon, Roi des Serpents Venimeux\" face recto. Envoyez 1 monstre de type Reptile depuis votre Deck au Cimetière et placez 2 Compteurs Venin sur 1 monstre face recto contrôlé par votre adversaire."
-    ],
-    "60800381": [
-      "Robot Guerrier",
-      "\"Robot Synchronique\" + 1 monstre non-Syntoniseur ou plus\nSi cette carte est Invoquée par Synchronisation : elle gagne une ATK égale à la somme des ATK de tous les monstres de max. Niveau 2 que vous contrôlez actuellement."
     ],
     "60876124": [
       "Grande Valeur",
@@ -3272,10 +3060,6 @@
       "Soldat Méchabot",
       "Lorsque cette carte est Invoquée Normalement tant que vous ne contrôlez aucun autre monstre : vous pouvez Invoquer Spécialement 1 monstre \"Méchabot\" (\"Soldat Méchabot\" exclu) depuis votre main."
     ],
-    "61032879": [
-      "Royaume Psychique",
-      "Chaque fois que vous faites l'Invocation Synchro d'un monstre Synchro, infligez 500 points de dommages à votre adversaire."
-    ],
     "61068510": [
       "Tornade",
       "Activable uniquement lorsqu'il y a 3 cartes ou plus dans la Zone Carte Magie & Piège de votre adversaire. Détruisez 1 carte dans la Zone Carte Magie & Piège de votre adversaire."
@@ -3295,10 +3079,6 @@
     "61623148": [
       "Grimoire du Monde Ténébreux",
       "Durant votre End Phase, si vous défaussez un ou plusieurs monstres au Cimetière parce que vous aviez plus de cartes que votre limite de cartes dans la main : vous pouvez cibler 1 de ces monstres ; Invoquez Spécialement la cible."
-    ],
-    "61632317": [
-      "Engrenage des Ténèbres",
-      "Si cette carte est envoyée au Cimetière pour l'Invocation Synchro d'un Monstre Synchro TÉNÈBRES, vous pouvez détruire 1 Carte Magie ou Piège face recto."
     ],
     "61656650": [
       "Vengeance Télécommandée",
@@ -3331,10 +3111,6 @@
     "62107981": [
       "Bourgeon, HÉROS Élémentaire",
       "À chaque fois que cette carte inflige des dommages de combat à votre adversaire, elle gagne 100 points d'ATK et perd 100 points de DEF. Tant que vous contrôlez un autre monstre \"HÉROS Élémentaire\" face recto, votre adversaire ne peut pas sélectionner cette carte comme cible d'une attaque, et cette carte peut attaquer directement votre adversaire."
-    ],
-    "62154416": [
-      "Magicien des Fréquences",
-      "Lorsque cette carte est Invoquée Normalement, placez 1 Compteur Magie sur elle (max. 1). Vous pouvez retirer 1 Compteur Magie de cette carte pour qu'1 monstre face recto que vous contrôlez gagne 500 points d'ATK jusqu'à la End Phase."
     ],
     "62271284": [
       "Justi-Fracture",
@@ -3416,10 +3192,6 @@
       "Gravité Arc-en-Ciel",
       "Si vous avez 7 cartes \"Bête Cristalline\" de noms différents sur votre Terrain et/ou dans votre Cimetière : Invoquez Spécialement 1 monstre \"Cristal Ultime\" depuis votre Deck ou Cimetière, en ignorant ses conditions d'Invocation."
     ],
-    "63977008": [
-      "Robot Synchronique",
-      "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre de max. Niveau 2 dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense, mais annulez ses effets."
-    ],
     "64163367": [
       "Incubateur de Cellules \"A\"",
       "Chaque fois qu'un Compteur-A est retiré du jeu par l'effet d'une carte, placez 1 Compteur-A sur cette carte. Lorsque cette carte est détruite, distribuez les Compteurs-A de cette carte entre les monstres face recto."
@@ -3496,10 +3268,6 @@
       "Horus le Dragon des Ténèbres",
       "Une fois par tour, après avoir résolu une Carte Magie qui a été activée durant la Main Phase de votre adversaire : vous pouvez cibler 1 monstre TÉNÈBRES de Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
     ],
-    "66331855": [
-      "Datatron Morphtronique",
-      "●En Position d'Attaque : Une fois par tour, vous pouvez Sacrifier 1 monstre pour infliger 600 points de dommage à votre adversaire.\n ●En Position de Défense : Une fois par tour, vous pouvez infliger 300 points de dommage à votre adversaire."
-    ],
     "66337215": [
       "Prophète de la Création",
       "Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre de min. Niveau 7 dans votre Cimetière ; ajoutez la cible à votre main."
@@ -3511,10 +3279,6 @@
     "66436257": [
       "Triceratops Volcanique",
       "Lorsque vous recevez des dommages de combat tant que cette carte est dans votre Cimetière : bannissez-la depuis votre Cimetière, puis s'il y a un monstre FEU autre que \"Triceratops Volcanique\" dans votre Cimetière, infligez des dommages à votre adversaire égaux au montant des dommages de combat que vous avez reçus."
-    ],
-    "66457407": [
-      "Plante Mimétique",
-      "Une fois par tour : vous pouvez cibler 1 autre monstre de Type Plante sur le Terrain qui a un Niveau ; jusqu'à la fin de ce tour, le Niveau de cette carte devient du Niveau actuel du monstre."
     ],
     "66518841": [
       "Rugissement d'Orgueil",
@@ -3559,10 +3323,6 @@
     "67223587": [
       "Double Équipe Tag",
       "Activable uniquement lorsque vous Invoquez Spécialement un monstre \"Bête Gladiateur\". Invoquez Spécialement 1 monstre \"Bête Gladiateur\" de Niveau 4 ou moins depuis votre main ou votre Deck."
-    ],
-    "67270095": [
-      "Turbo Synchronique",
-      "Lorsque cette carte déclare une attaque : vous pouvez changer la cible de l'attaque en Position de Défense. Lorsque vous recevez des dommages de combat tant que cette carte attaque : vous pouvez Invoquer Spécialement 1 monstre avec une ATK inférieure ou égale aux dommages de combat que vous avez reçus depuis votre main."
     ],
     "67316075": [
       "Infirmière Réficule, Ange Déchue",
@@ -3611,10 +3371,6 @@
     "68462976": [
       "Village Secret des Magiciens",
       "Si vous seul contrôlez un monstre Magicien, votre adversaire ne peut pas activer de Cartes Magie. Si vous ne contrôlez aucun monstre Magicien, vous ne pouvez pas activer de Cartes Magie."
-    ],
-    "68505803": [
-      "Contrôleur Genex",
-      "Un maître qui contrôle le pouvoir des éléments. L'un des rares monstres Genex à pouvoir communiquer avec ses compagnons."
     ],
     "68670547": [
       "Paladin du Dragon Maudit",
@@ -3728,25 +3484,13 @@
       "Prison Dimensionnelle",
       "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; bannissez la cible."
     ],
-    "70423794": [
-      "Câble Morphtronique",
-      "Équipable uniquement à un monstre \"Morphtronique\". Chaque fois que la position de combat du monstre équipé est changée, détruisez 1 Carte Magie ou Piège sur le Terrain."
-    ],
     "70595331": [
       "Sang Putride, Le Gardien des Limbes",
       "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre Zombie depuis votre main ou l'un des Cimetières, mais si cette carte quitte le Terrain, détruisez tous les monstres Zombie Invoqués Spécialement par cet effet."
     ],
-    "70780151": [
-      "Archdémon du Monde Mental",
-      "1 Syntoniseur + 1+ monstre non-Syntoniseur\nSi cette carte détruit un monstre au combat et l'envoie au Cimetière : gagnez des LP égaux à l'ATK d'origine du monstre dans le Cimetière. Lorsqu'une Carte Magie/Piège qui cible 1 monstre Psychique (et aucune autre carte) est activée (Effet Rapide) : vous pouvez payer 1000 LP ; annulez l'activation, et si vous le faites, détruisez-la."
-    ],
     "70865988": [
       "Salve Intégrale",
       "Après l'activation de cette carte, envoyez votre main entière au Cimetière. Infligez 200 points de dommages aux Life Points de votre adversaire pour chaque carte que vous avez envoyée au Cimetière par cet effet."
-    ],
-    "70902743": [
-      "Dragon Rouge Archdémon",
-      "1 Syntoniseur + 1+ monstre non-Syntoniseur\nAprès le calcul des dommages, si cette carte a attaqué un monstre de l'adversaire en Position de Défense : détruisez tous les monstres en Position de Défense contrôlés par votre adversaire. Une fois par tour, durant votre End Phase : détruisez tous les autres monstres que vous contrôlez qui n'ont pas déclaré d'attaque ce tour. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
     ],
     "70948327": [
       "Nano Casseur",
@@ -3900,10 +3644,6 @@
       "Déchaînement de Puissance",
       "Lorsque cette carte est activée, tous les monstres Gémeaux sur votre Terrain sont traités comme des Monstres à Effet et gagnent leur(s) effet(s). Durant la End Phase de ce tour, Posez tous les monstres affectés par l'effet de cette carte."
     ],
-    "73580471": [
-      "Dragon Rose Noire",
-      "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez détruire toutes les cartes sur le Terrain. Une fois par tour : vous pouvez bannir 1 monstre Plante depuis votre Cimetière, puis ciblez 1 monstre en Position de Défense contrôlé par votre adversaire ; changez la cible en Position d'Attaque face recto, et si vous le faites, son ATK devient 0 jusqu'à la fin de ce tour."
-    ],
     "73680966": [
       "Le Début de la Fin",
       "Si vous avez min. 7 monstres TÉNÈBRES dans votre Cimetière : bannissez 5 monstres TÉNÈBRES depuis votre Cimetière ; piochez 3 cartes."
@@ -3923,10 +3663,6 @@
     "74029853": [
       "Épée de Bambou d'Or",
       "Si vous contrôlez une Magie d'Équipement \"Épée de Bambou\" : piochez 2 cartes."
-    ],
-    "74093656": [
-      "Guerrier Syntoniseur",
-      "Les antennes de ce guerrier peuvent s'adapter à toutes les fréquences d'énergie. Elles peuvent également capter les communications à longue distance, mais la réception est de mauvaise qualité."
     ],
     "74095602": [
       "Changement de Héros - Rayon Réflecteur",
@@ -3959,10 +3695,6 @@
     "74711057": [
       "Terre Ferme, HÉROS Élémentaire",
       "\"Océan, HÉROS Élémentaire\" + \"Noueux, HÉROS Élémentaire\"\nCe monstre ne peut pas être Invoqué Spécialement, excepté par Invocation Fusion. Vous pouvez Sacrifier 1 monstre \"HÉROS Élémentaire\" face recto pour que cette carte gagne, jusqu'à la End Phase, un montant d'ATK égal à l'ATK du monstre Sacrifié."
-    ],
-    "74741494": [
-      "Réglage de Niveau",
-      "Réduisez le Niveau de tous les monstres face recto que vous contrôlez de 1, jusqu'à la End Phase."
     ],
     "74825788": [
       "H - Cœur Passionné",
@@ -4140,10 +3872,6 @@
       "Symboles du Devoir",
       "Envoyez 1 Monstre Normal que vous contrôlez au Cimetière, puis ciblez 1 monstre dans l'un des Cimetières ; Invoquez-le Spécialement, et si vous le faites, équipez-lui cette carte. Lorsque cette carte quitte le Terrain, détruisez le monstre équipé."
     ],
-    "78845026": [
-      "Syntonisation de Lumière",
-      "Sélectionnez 1 monstre LUMIÈRE de Niveau 4 que vous contrôlez. Il est traité comme un monstre Syntoniseur tant qu'il est face recto sur le Terrain."
-    ],
     "78868776": [
       "Laquearius, Bête Gladiateur",
       "Si cette carte a été Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", son ATK d'origine devient 2100. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée : vous pouvez la mélanger dans le Deck ; Invoquez Spécialement 1 monstre \"Bête Gladiateur\" (\"Laquearius, Bête Gladiateur\" exclu) depuis votre Deck."
@@ -4192,10 +3920,6 @@
       "Chaîne de Paralysie",
       "Lorsqu'une ou plusieurs cartes sont envoyées depuis le Deck de votre adversaire au Cimetière par l'effet d'une carte, infligez 300 points de dommage à votre adversaire."
     ],
-    "79814787": [
-      "Pierre Blanche Légendaire",
-      "Si cette carte est envoyée au Cimetière : ajoutez 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre Deck à votre main."
-    ],
     "79816536": [
       "Habileté de l'Invocateur",
       "Ajoutez 1 Monstre Normal de min. Niveau 5 depuis votre Deck à votre main."
@@ -4219,10 +3943,6 @@
     "80075749": [
       "Simulacre de Bulle",
       "Vous ne pouvez activer cette carte tant qu'il y a un \"Bubbleman, HÉROS Élémentaire\" face recto sur votre Terrain. Durant ce tour, vous pouvez activer 1 Carte Piège depuis votre main."
-    ],
-    "80108118": [
-      "Urbellum, Sabre X",
-      "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nSi votre adversaire possède 4 cartes ou plus dans sa main et que cette carte inflige des dommages de combat à votre adversaire, placez 1 carte au hasard de sa main au-dessus de son Deck."
     ],
     "80344569": [
       "Taupe Géante Néo-Spacien",
@@ -4404,10 +4124,6 @@
       "Valkyrie des Ténèbres",
       "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Une fois, tant que cette carte est face recto sur le Terrain : vous pouvez placer 1 Compteur Magie sur elle. Cette carte gagne 300 ATK pour chaque Compteur Magie sur elle. Vous pouvez retirer 1 Compteur Magie de cette carte, puis ciblez 1 monstre sur le Terrain ; détruisez la cible."
     ],
-    "83602069": [
-      "Compagnon du Spadassin de Landstar",
-      "Tous les monstres de Type Guerrier que vous contrôlez gagnent 400 ATK."
-    ],
     "83604828": [
       "Nuagien - Brume de Fantôme",
       "Cette carte ne peut pas être Invoquée Spécialement. Tous les dommages de combat infligés aux joueurs à l'issue d'un combat impliquant cette carte deviennent 0. Si cette carte est détruite au combat, distribuez entre les monstres face recto un nombre de nouveaux Compteurs Brume égal au Niveau du monstre qui a détruit cette carte."
@@ -4428,17 +4144,9 @@
       "Résurrection Absurde",
       "Sélectionnez 1 monstre du Cimetière de votre adversaire et Invoquez-le Spécialement en Position de Défense face recto sur le Terrain de votre adversaire."
     ],
-    "83810690": [
-      "Wayne, Sabre X",
-      "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nLorsque cette carte est Invoquée par Synchronisation, vous pouvez Invoquer Spécialement 1 monstre de Type Guerrier de Niveau 4 ou moins depuis votre main."
-    ],
     "83812099": [
       "Serrure Flint",
       "Une fois par tour : vous pouvez cibler 1 \"Flint\" dans la Zone Magie & Piège ; équipez-le à cette carte. Durant votre Main Phase : vous pouvez cibler 1 \"Flint\" équipé à cette carte, et 1 monstre face recto sur le Terrain (cette carte exclue) ; équipez le \"Flint\" au monstre ciblé. Cette carte ne peut être équipée qu'avec 1 \"Flint\". Tant qu'elle est équipée avec \"Flint\", cette carte n'est pas affectée par l'effet de \"Flint\", et elle ne peut pas être détruite au combat."
-    ],
-    "83903521": [
-      "Incarnation du Pharaon",
-      "Si cette carte est envoyée au Cimetière pour une Invocation Synchro : vous pouvez cibler 1 monstre Zombie de max. Niveau 4 dans votre Cimetière ; Invoquez Spécialement la cible."
     ],
     "83965310": [
       "Plasma - HÉROS de la Destinée",
@@ -4656,10 +4364,6 @@
       "Ver - Dimikles",
       "FLIP : Cette carte gagne 300 points d'ATK et de DEF."
     ],
-    "88643579": [
-      "Dragon Ultime des Ténèbres",
-      "1 Syntoniseur + 1 monstre non-Syntoniseur TÉNÈBRES ou plus\nUne fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; cette carte perd 500 ATK/DEF et vous envoyez la cible au Cimetière."
-    ],
     "88650530": [
       "Ver - Apocalypse",
       "FLIP : Ciblez 1 Carte Magie/Piège sur le Terrain ; détruisez la cible."
@@ -4732,10 +4436,6 @@
       "Dragon Obsidien",
       "Annulez l'effet des Cartes Magie et Piège qui ciblent seulement 1 monstre TÉNÈBRES face recto que vous contrôlez, puis détruisez-les."
     ],
-    "90508760": [
-      "Airbel, Sabre X",
-      "Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez 1 carte au hasard à votre adversaire."
-    ],
     "90557975": [
       "Courant Ascendant",
       "Retirez tous les Compteurs Brume du Terrain. Infligez 300 points de dommage à votre adversaire pour chaque Compteur Brume que vous avez retiré."
@@ -4775,10 +4475,6 @@
     "91597389": [
       "Lancement !",
       "Ciblez 1 monstre Union dans votre Cimetière ; équipez la cible à un monstre approprié que vous contrôlez pour l'effet du monstre Union."
-    ],
-    "91607976": [
-      "Chronon Morphtronique",
-      "●En Position d'Attaque : Cette carte gagne 500 points d'ATK pour chaque Compteur Morphe sur elle.\n ●En Position de Défense : Une fois par tour, vous pouvez placer 1 Compteur Morphe sur cette carte. Vous pouvez Sacrifier cette carte pour infliger 1000 points de dommage à votre adversaire pour chaque Compteur Morphe sur elle."
     ],
     "91623717": [
       "Frappes en Chaîne",
@@ -4824,10 +4520,6 @@
       "Le Créateur des Ténèbres",
       "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre main) en ayant min. 5 monstres TÉNÈBRES dans votre Cimetière tant que vous ne contrôlez aucun monstre. Une fois par tour : vous pouvez bannir 1 monstre TÉNÈBRES depuis votre Cimetière pour cibler 1 monstre TÉNÈBRES dans votre Cimetière ; Invoquez Spécialement la cible."
     ],
-    "92720564": [
-      "Transiston Morphtronique",
-      "●En Position d'Attaque : Cette carte peut attaquer deux fois durant chaque Battle Phase.\n ●En Position de Défense : Une fois par tour, lorsqu'un monstre \"Morphtronique\" face recto que vous contrôlez est sélectionné comme cible d'une attaque, vous pouvez annuler l'attaque."
-    ],
     "92773018": [
       "Technologie Cybernétique Secrète",
       "Lorsqu'un monstre de votre adversaire déclare une attaque : vous pouvez envoyer 1 \"Cyber Dragon\" que vous contrôlez ou 1 Monstre de Fusion que vous contrôlez qui liste \"Cyber Dragon\" comme Monstre-Matériel de Fusion au Cimetière, puis ciblez le monstre attaquant ; détruisez la cible."
@@ -4835,10 +4527,6 @@
     "92826944": [
       "Mezuki",
       "Vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre Zombie dans votre Cimetière ; Invoquez Spécialement la cible."
-    ],
-    "92890308": [
-      "Transmorphisme",
-      "Activable uniquement lorsqu'un monstre \"Morphtronique\" face recto que vous contrôlez est sélectionné comme cible d'une attaque. Annulez l'attaque et changez la position de bataille du monstre \"Morphtronique\" sélectionné."
     ],
     "93130021": [
       "Vipère de la Victoire XX03",
@@ -4868,10 +4556,6 @@
       "Dunker - HÉROS de la Destinée",
       "Vous pouvez envoyer 1 carte \"HÉROS de la Destinée\" depuis votre main au Cimetière pour infliger 500 points de dommages à votre adversaire."
     ],
-    "93542102": [
-      "Téléphon Morphtronique",
-      "●En Position d'Attaque : Une fois par tour, vous pouvez lancer un dé à 6 faces. Révélez un nombre de cartes du dessus de votre Deck égal au lancer et Invoquez Spécialement 1 monstre \"Morphtronique\" de Niveau 4 ou moins parmi celles-ci, sans tenir compte des conditions d'Invocation. Mélangez les autres cartes dans votre Deck.\n ●En Position de Défense : Une fois par tour, vous pouvez lancer un dé à 6 faces. Regardez un nombre de cartes du dessus de votre Deck égal au lancer, puis renvoyez-les dans le même ordre."
-    ],
     "93554166": [
       "Foudre du Monde Ténébreux",
       "Ciblez 1 carte Posée sur le Terrain ; détruisez la cible, puis défaussez 1 carte."
@@ -4892,10 +4576,6 @@
       "Explosion de Haine",
       "Lorsqu'un monstre de Type Démon que vous contrôlez est ciblé par une attaque : ciblez le monstre attaquant de votre adversaire et le monstre que vous contrôlez ; détruisez les deux cibles, et si vous le faites, infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre de votre adversaire détruit."
     ],
-    "93912845": [
-      "Cadeau de Rétablissement",
-      "Sélectionnez 1 monstre Syntoniseur depuis votre Cimetière et Invoquez-le Spécialement. Ses effets sont annulés. Invoquez Spécialement 2 \"Jetons Cadeau Démoniaque\" (Type Démon/TÉNÈBRES/Niveau 3/ATK 1500/DEF 1500) sur le Terrain de votre adversaire."
-    ],
     "94253609": [
       "Absorbeur Élémentaire",
       "Retirez du jeu 1 Carte Monstre de votre main. Tant que cette carte est sur le Terrain, les monstres de votre adversaire qui ont le même Attribut que le monstre retiré du jeu par cet effet ne peuvent pas déclarer d'attaque."
@@ -4907,10 +4587,6 @@
     "94381039": [
       "Celestia l'Ange, Seigneur Lumière",
       "Lorsque vous Invoquez par Sacrifice cette carte en Sacrifiant un monstre \"Seigneur Lumière\" : vous pouvez envoyer les 4 cartes du dessus de votre Deck au Cimetière, puis ciblez max. 2 cartes contrôlées par votre adversaire ; détruisez les cibles."
-    ],
-    "94634433": [
-      "Syntonisation Urgente",
-      "Durant la Battle Phase : immédiatement après la résolution de cet effet, Invoquez par Synchronisation 1 Monstre Synchro en utilisant des monstres que vous contrôlez."
     ],
     "94664694": [
       "Archdémon Dément",
@@ -4964,10 +4640,6 @@
       "Miss Chaleur, HÉROS Élémentaire",
       "Durant chacune de vos End Phases, infligez 200 points de dommages à votre adversaire pour chaque monstre \"HÉROS Élémentaire\" face recto que vous contrôlez."
     ],
-    "95443805": [
-      "Shaman de la Vallée de Brume",
-      "Une fois par tour : vous pouvez renvoyer 1 autre monstre que vous contrôlez à la main ; jusqu'à la fin de ce tour, cette carte gagne 500 ATK."
-    ],
     "95503687": [
       "Lumina l'Invocatrice, Seigneur Lumière",
       "Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre \"Seigneur Lumière\" de max. Niveau 4 dans votre Cimetière ; Invoquez-le Spécialement. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
@@ -4979,10 +4651,6 @@
     "95600067": [
       "Bête Cristalline : Tigre de Topaze",
       "Si cette carte attaque un monstre de l'adversaire, elle gagne 400 ATK durant la Damage Step uniquement. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
-    ],
-    "95621257": [
-      "Magicien de la Cloche de Feu",
-      "Gagne 400 ATK tant que vous contrôlez un monstre \"Allié de la Justice\"."
     ],
     "95701283": [
       "Goryu - Méca Majestueux",
@@ -5000,17 +4668,9 @@
       "Dragon Chasseur",
       "Ce dragon a terrassé d'innombrables proies à l'aide de ses griffes acérées. Ses attaques sont rapides comme l'éclair, mais il possède une faible défense."
     ],
-    "96099959": [
-      "Palomuro, Sabre X",
-      "Lorsqu'un autre monstre \"Sabre\" que vous contrôlez est détruit au combat et envoyé au Cimetière, vous pouvez payer 500 Life Points pour Invoquer Spécialement cette carte depuis le Cimetière."
-    ],
     "96148285": [
       "Invocation Déclenchée",
       "Activable uniquement lorsqu'un monstre est Invoqué Spécialement sur le Terrain de votre adversaire. Chaque joueur peut Invoquer Spécialement 1 monstre de Niveau 4 ou moins depuis sa main."
-    ],
-    "96182448": [
-      "Nitro Synchronique",
-      "Si cette carte est envoyée au Cimetière pour l'Invocation Synchro d'un Monstre Synchro \"Nitro\" : piochez 1 carte."
     ],
     "96216229": [
       "Chariot de Guerre des Bêtes Gladiateurs",
@@ -5052,10 +4712,6 @@
       "Balançoire des Souvenirs",
       "Ciblez 1 Monstre Normal dans votre Cimetière ; Invoquez-le Spécialement, mais détruisez-le durant la End Phase de ce tour."
     ],
-    "96782886": [
-      "Maître à Penser",
-      "Vous pouvez payer 800 Life Points et Sacrifier 1 monstre de Type Psychique, excepté \"Maître à Penser\", pour Invoquer Spécialement depuis votre Deck, 1 monstre de Type Psychique de Niveau 4 ou moins en Position d'Attaque face recto."
-    ],
     "96875080": [
       "Bombardement Orbital",
       "Envoyez 1 monstre qui inclut \"Alien\" dans son nom de carte depuis votre Terrain au Cimetière pour activer cette carte. Détruisez 1 Carte Magie ou Piège sur le Terrain."
@@ -5064,10 +4720,6 @@
       "Ür le Seigneur des Machines",
       "Cette carte peut attaquer une fois chacun des monstres contrôlés par votre adversaire. Si cette carte attaque ou est attaquée, votre adversaire ne reçoit aucun dommage de combat."
     ],
-    "97021916": [
-      "Diapason des Ténèbres",
-      "La première fois que cette carte va être détruite au combat chaque tour, elle n'est pas détruite."
-    ],
     "97023549": [
       "Patineuse à Lame",
       "Image de la beauté sur la glace, cette superbe guerrière taille ses adversaires en pièces avec son élégante attaque de l'Axel Trancheur."
@@ -5075,10 +4727,6 @@
     "97127906": [
       "Soldat d'Élite Alien",
       "Les Aliens ont utilisé une mystérieuse substance biologique pour créer une race de soldats ultimes. Ils ne possèdent pas les pouvoirs naturels des autres Aliens, mais compensent par une incroyable force physique."
-    ],
-    "97204936": [
-      "Chevalier Gaia, Force de la Terre",
-      "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus"
     ],
     "97234686": [
       "Fouet du Gladiateur",
@@ -5127,10 +4775,6 @@
     "98049038": [
       "Furtiroid",
       "Si cette carte attaque, détruisez 1 Carte Magie ou Piège à la fin de la Battle Phase si vous contrôlez un autre monstre \"roid\"."
-    ],
-    "98143165": [
-      "Turbo Synchro",
-      "Le monstre équipé gagne 500 points d'ATK et son Niveau augmente de 1."
     ],
     "98259197": [
       "Ojamuscle",
@@ -5268,17 +4912,9 @@
       "Soldat Météo",
       "Si cette carte est détruite au combat ou envoyée au Cimetière par un effet de carte : vous pouvez ajouter 1 \"Fusion Fossile\" ou 1 carte qui liste spécifiquement \"Fusion Fossile\" dans son texte (\"Soldat Météo\" exclu), depuis votre Deck à votre main. Vous ne pouvez utiliser cet effet de \"Soldat Météo\" qu'une fois par tour. Une fois par tour, durant votre End Phase : cette carte perd 600 ATK."
     ],
-    "23950192": [
-      "Sorcier de la Barrière de Glace",
-      "Tant que vous contrôlez un autre monstre \"Barrière de Glace\", les monstres de min. Niveau 4 ne peuvent pas déclarer d'attaque."
-    ],
     "29054481": [
       "Protecteur de la Vallée de Brume",
       "Sa famille garde la Vallée de Brume depuis des générations. Rien ne peut échapper à sa vigilance. Il sait tout ce qu'il se passe dans la vallée, à chaque instant."
-    ],
-    "30276969": [
-      "Reese, Maîtresse de la Glace",
-      "Cette carte ne peut pas être détruite au combat avec un monstre de min. Niveau 4."
     ],
     "34187685": [
       "Double Attaque",
@@ -5331,10 +4967,6 @@
     "92065772": [
       "Chenille Paralysante de la Barrière de Glace",
       "Lorsque vous Invoquez Normalement cette carte, sélectionnez une Zone Carte Monstre qui n'est pas utilisée. Tant que cette carte est sur le Terrain face recto, la Zone Carte Monstre sélectionnée ne peut être utilisée."
-    ],
-    "92933195": [
-      "Maître du Vent de la Vallée de Brume",
-      "Une fois par tour, si les deux joueurs ont 5 cartes ou plus dans leur main, vous pouvez activer cet effet pour que les deux joueurs envoient les cartes de leur main au Cimetière jusqu'à ce qu'ils ne possèdent plus que 4 cartes."
     ],
     "96218085": [
       "Percée !",

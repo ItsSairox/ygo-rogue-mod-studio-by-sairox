@@ -11,6 +11,7 @@ from archive_limits import MAX_BYTES as MAX, MAX_MIB, MAX_FILES
 import studio_foil_patch as foil_patch
 import studio_collection_patch as collection_patch
 import studio_wiki_patch as wiki_patch
+import studio_roster_patch as roster_patch
 # The launcher's version choice (1.3.0) starts an older installed version on its own address, so its browser saves stay
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
@@ -271,6 +272,7 @@ def patch_campaign_bundle(raw):
  foil_patch.bundle(files,replace_once)
  collection_patch.bundle(files,replace_once)
  wiki_patch.bundle(files,replace_once)
+ roster_patch.bundle(files,replace_once)
  # Studio 0.7 online (Andi, 2026-12-16): the admin panel's run manipulators in Tag runs (studio_admin.py).
  files['mod_hooks.py']=replace_once(files['mod_hooks.py'],'packs=content.PACKS, modCoinRules=coin_rules,',"packs=content.PACKS, adminPacks=getattr(content,'ADMIN_PACKS',[]), modCoinRules=coin_rules,")
  files['studio_admin.py']=Path(__file__).with_name('studio_admin.py').read_text(encoding='utf8')
@@ -299,6 +301,30 @@ def studio_card_art():
  try:return sorted(int(p.stem) for p in (WEB/'assets/cards').glob('*.jpg') if p.stem.isdigit() and int(p.stem)<=99999999)
  except OSError:return []
 
+# Studio 0.7.3: the Extra Deck window says why its Synchro Monsters cannot be Summoned right now (Andi 2026-12-16: the
+# Extra Deck showed the cards but no "Special Summon", with a Tuner and monsters on the field). Outside your Main Phase it
+# says so; in it, a Synchro Monster with no Summon gets the rule and the Levels of your Tuners and other monsters.
+EXTRA_HINT_JS=r"""
+const STUDIO_EXTRA_WORDS={en:{phase:'Extra Deck monsters can only be Summoned in your Main Phase.',synchro:'Synchro Summon: 1 Tuner + non-Tuner monsters whose Levels add up to the Synchro Monster\u2019s Level.',field:'Your field',tuners:'Tuners',others:'non-Tuners',none:'none'},
+ de:{phase:'Extra-Deck-Monster kannst du nur in deiner Main Phase beschwören.',synchro:'Synchrobeschwörung: 1 Empfänger + Nicht-Empfänger-Monster, deren Stufen zusammen die Stufe des Synchromonsters ergeben.',field:'Dein Feld',tuners:'Empfänger',others:'Nicht-Empfänger',none:'keine'}};
+function studioExtraHint(player,kind){
+ if(kind!=='extra'||player!==0||tagUI?.watching||!engine)return '';
+ const w=STUDIO_EXTRA_WORDS[currentLanguage()]||STUDIO_EXTRA_WORDS.en,m=engine.pending,type=c=>Number(engine.data?.[c.code]?.type)||0;
+ const extra=(engine.query(0,L.EXTRA)||[]).filter(Boolean),synchros=extra.filter(c=>type(c)&0x2000);
+ if(!synchros.length)return '';
+ if(!(m?.player===0&&m.type===M.SELECT_IDLECMD))return `<p class="studio-extra-hint">${esc(w.phase)}</p>`;
+ const offered=new Set((m.special_summons||[]).filter(c=>c.location===L.EXTRA).map(c=>c.code));
+ if(synchros.every(c=>offered.has(c.code)))return '';
+ const field=(engine.query(0,L.MZONE)||[]).filter(c=>c&&c.position&5),lv=c=>Number(c.level)||0;
+ const list=a=>a.length?a.map(c=>`${engine.name(c.code)} (${lv(c)})`).join(', '):w.none;
+ const tuners=field.filter(c=>type(c)&0x1000),others=field.filter(c=>!(type(c)&0x1000));
+ return `<p class="studio-extra-hint">${esc(w.synchro)}<br>${esc(w.field)}: ${esc(w.tuners)}: ${esc(list(tuners))} \u00b7 ${esc(w.others)}: ${esc(list(others))}</p>`;
+}
+"""
+def extra_deck_hint(source):
+ source=replace_once(source,"${cards.length?'':'<p>This pile is empty.</p>'}${riteSpellsMarkup(player,kind)}","${cards.length?'':'<p>This pile is empty.</p>'}${studioExtraHint(player,kind)}${riteSpellsMarkup(player,kind)}")
+ return source+EXTRA_HINT_JS
+
 def original_transform(name,source):
  if name=='duel.js':
   # The native AI checks legality/eligibility first; change only the ranking of its activation candidates.
@@ -320,7 +346,7 @@ def original_transform(name,source):
   source=replace_once(source,"/Fusion/.test(card.type||'')&&card.materials?.length>0||","/Fusion/.test(card.type||'')&&card.materials?.length>0||!!(card.synchro||card.xyz)||")
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
  if name=='mobile.js':
-  return source.replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")
+  return extra_deck_hint(source).replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")
  if name=='engine.js':
   # MR2 only when an Xyz monster actually participates in the duel (unless explicit rules were supplied).
   marker='flags:rules===2?D.MODE_MR2:(D.MODE_MR1??D.MODE_GOAT)'
@@ -353,10 +379,27 @@ def original_transform(name,source):
  if name=='replays.js':
   # The duel log (studio-online.js): only with the player's consent, once per finished duel.
   return replace_once(source,"export function saveRecording(engine){clearTimeout(engine.replaySaveTimer);","export function saveRecording(engine){clearTimeout(engine.replaySaveTimer);if(engine?.replayRecord?.ended)globalThis.studioDuelLog?.(engine);")
+ if name=='localized-cards.js':
+  # Studio 0.7.3: the type line of a translated card picture names Synchro, Xyz and Tuner (Andi 2026-12-16: "Der weiße
+  # Stein der Legende" read [Drache/Effekt], nowhere did a Tuner say Tuner). The game only knew the GX-era kinds.
+  # RENDER +100: pictures cached with the old line are drawn again.
+  source=replace_once(source,"const RENDER=4;","const RENDER=104;")
+  source=replace_once(source,"[[0x40,'Fusion'],[0x80,'Ritual'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x200000,'Flip']]",
+   "[[0x40,'Fusion'],[0x80,'Ritual'],[0x2000,'Synchro'],[0x800000,'Xyz'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x1000,'Tuner'],[0x200000,'Flip']]")
+  return replace_once(source,"flavor:!(type&0x20)&&parts.length===2&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2&&!(type&0x8020c0)}")
+ if name=='card-inspection.js':
+  # Studio 0.7.3: Synchro and Xyz Monsters are named so in the card window (before: "Effect Monster").
+  return replace_once(source,"if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':","if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':")
  if name=='mod-folder.js':
   # Keep original IndexedDB install/trust and seen logic; adapt the folder I/O to HTTP.
   old='function bridge(){'
   if not need(source,old):return source
+  # Studio 0.7.3: the standard mods the launcher installed and checked are trusted without asking (archives(), standard).
+  source=replace_once(source,"await installMod({files,...info},{from:name});out.installed.push(info.code.length?`${info.manifest.name} (has code: open Mods to trust it)`:info.manifest.name)",
+   "const std=!!file.standard&&String(file.standard)===String(info.manifest.id)&&String(file.version||'')===String(info.manifest.version||'');await installMod({files,...info},{from:name,trusted:std});out.installed.push(info.code.length&&!std?`${info.manifest.name} (has code: open Mods to trust it)`:info.manifest.name)")
+  # Installed before (untrusted, from an older Studio): trusted now if it is still the launcher's checked file.
+  source=replace_once(source," save();\n"," save();\n for(const f of files){if(!f?.standard)continue;try{const m=await getModInfo(String(f.standard));if(m&&!m.trusted&&m.code?.length&&String(m.manifest?.version||'')===String(f.version||''))await updateMod(m.id,{trusted:true})}catch{}}\n")
+  source=replace_once(source,"import {getModInfo,installMod} from './mod-store.js';","import {getModInfo,installMod,updateMod} from './mod-store.js';")
   source=source.replace(old,old+"""
  return {
   list:async()=>{const r=await fetch('/__ygomod/list',{cache:'no-store'});if(!r.ok)throw Error('Mod folder unavailable');return r.json()},
@@ -371,6 +414,11 @@ def original_transform(name,source):
 
 def online_transform(name,source):
  if name=='mobile.js':
+  # Studio 0.7.3: a mod's own start for a duelist (Era Mode: the Vagabund, Andi 2026-12-17 "es gibt den Vagabunden als
+  # Charakter"). Each function in globalThis.studioNewRunHooks gets the picked duelist before the New run window; it can
+  # start the run itself (select another duelist, start(mode) opens the save slots) and answer true, or hide modes there.
+  source=replace_once(source,"async function newRun(){const level=selectedLevels[selected]||0;","async function newRun(){const studioRun={character:content.characters[selected],index:selected,select:i=>{selected=i},start:mode=>{newRunEasy=false;newRunMode=mode||'';return showRunSlots(true)},hide:new Set()};for(const hook of globalThis.studioNewRunHooks||[]){try{if(await hook(studioRun))return}catch(error){console.warn('New run hook',error)}}const level=selectedLevels[selected]||0;")
+  source=replace_once(source,"${easyRowMarkup(content)}${modeRowsMarkup(content)}","${easyRowMarkup(content)}${modeRowsMarkup(content.modModes?{...content,modModes:{...content.modModes,modes:(content.modModes.modes||[]).filter(m=>!studioRun.hide.has(m.id))}}:content)}")
   # Admin packs (Core Mod god boosters, "admin_only") are not in content.packs; the admin panel can still put one in a
   # Tag shop (studio_admin.py), so the shop and the pack opening find its name and picture in content.adminPacks.
   source=replace_once(source,"const packInfo=id=>content.packs.find(p=>p.id===id)||","const packInfo=id=>content.packs.find(p=>p.id===id)||(content.adminPacks||[]).find(p=>p.id===id)||")
@@ -380,7 +428,7 @@ def online_transform(name,source):
 def transform(name,source):
  global CURRENT_FILE
  CURRENT_FILE=name
- try:return online_transform(name,wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once))
+ try:return online_transform(name,roster_patch.transform(name,wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once),replace_once))
  finally:CURRENT_FILE=''
 
 def online_page(html,servers):
@@ -435,14 +483,36 @@ def patch_report(web=None):
   return PATCH_MISSES
  finally:PATCH_MISSES=None;CURRENT_FILE=''
 
-TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js')+foil_patch.FILES+collection_patch.FILES
+TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js','localized-cards.js','card-inspection.js')+foil_patch.FILES+collection_patch.FILES
 
+STANDARD_SHA={}
+def standard_mod(p,s):
+ """The id and version of a standard mod the launcher installed and checked (mods/.launcher/standard-mods.json, the
+ sha256 from compat.json), or None. The game trusts these without asking (Andi 2026-12-17: Core, GX, Era Relics, Era
+ Mode, later 5D's and Zexal: every mod compat.json lists as standard); any other mod with code is still asked about."""
+ try:state=json.loads((MODS/'.launcher/standard-mods.json').read_text(encoding='utf8'))
+ except (OSError,ValueError):return None
+ mid=p.name[:-len('.ygomod')] if p.name.endswith('.ygomod') else ''
+ known=state.get(mid) if isinstance(state,dict) else None
+ if not isinstance(known,dict) or not known.get('installed') or not known.get('sha256'):return None
+ key=(p.name,s.st_size,s.st_mtime_ns)
+ if key not in STANDARD_SHA:
+  import hashlib
+  h=hashlib.sha256()
+  with p.open('rb') as f:
+   for block in iter(lambda:f.read(1<<20),b''):h.update(block)
+  STANDARD_SHA[key]=h.hexdigest()
+ if STANDARD_SHA[key]!=str(known['sha256']).lower():return None
+ return mid,str(known.get('version') or '')
 def archives():
  MODS.mkdir(exist_ok=True)
  rows=[]
  for p in sorted(MODS.iterdir()):
   if p.is_file() and not p.is_symlink() and p.suffix.lower() in ('.ygomod','.zip'):
-   s=p.stat();rows.append(dict(name=p.name,size=s.st_size,modified=s.st_mtime_ns//1000000))
+   s=p.stat();row=dict(name=p.name,size=s.st_size,modified=s.st_mtime_ns//1000000)
+   std=standard_mod(p,s)
+   if std:row.update(standard=std[0],version=std[1])
+   rows.append(row)
  return rows
 class StudioServer(ThreadingHTTPServer):
  # On Windows SO_REUSEADDR can let two local servers bind the same endpoint.
@@ -516,6 +586,8 @@ class Handler(SimpleHTTPRequestHandler):
    self.reply(Path(__file__).with_name(name).read_bytes(),collection_patch.STATIC[name]);return
   if name in wiki_patch.STATIC:
    self.reply(Path(__file__).with_name(name).read_bytes(),wiki_patch.STATIC[name]);return
+  if name in roster_patch.STATIC:
+   self.reply(Path(__file__).with_name(name).read_bytes(),roster_patch.STATIC[name]);return
   if name in TRANSFORMED:
    # CSS must be served as CSS, including when a source transformation is applied.
    mime='text/css; charset=utf-8' if name.endswith('.css') else 'text/javascript; charset=utf-8'
@@ -597,7 +669,7 @@ def main():
  # Detect unsupported campaign source or missing foil resources before opening the browser.
  try:
   patch_campaign_bundle((WEB/'campaign-files.json').read_text(encoding='utf8'))
-  for n in (*foil_patch.STATIC,*collection_patch.STATIC,*wiki_patch.STATIC,*BOOT_FILES): (Path(__file__).with_name(n)).read_bytes()
+  for n in (*foil_patch.STATIC,*collection_patch.STATIC,*wiki_patch.STATIC,*roster_patch.STATIC,*BOOT_FILES): (Path(__file__).with_name(n)).read_bytes()
  except Exception as e:raise SystemExit('Mod Studio campaign/foil preflight failed: '+str(e)) from e
  duplicates=duplicate_archives()
  if duplicates:raise SystemExit('Duplicate mod IDs in mods/: '+json.dumps(duplicates,ensure_ascii=False))
