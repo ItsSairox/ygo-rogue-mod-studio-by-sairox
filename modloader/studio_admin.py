@@ -10,13 +10,16 @@ shop-pack    the next shop offers this booster to buy; with "last" its last card
              card in this foil, even if the pack can't normally hold it. Without "last" the last card is drawn normally.
 shop-card    the next shop offers this card to buy
 reward-card  the next duel victory adds this card (to one seat's pool, or both)
+gift-pack    after the current match, one seat opens this booster for free (Andi 2026-12-17): each slot may be a chosen
+             card (any card of the pool) and/or a chosen foil; an empty slot is drawn normally from the booster
 
 Nothing is gifted for free except the reward card: shop items still cost their normal price.
 Pending actions live in the team's shared run data ('studio_admin'), so they survive a save and reach both devices.
 """
 import re
 
-KINDS=('next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card')
+KINDS=('next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card','gift-pack')
+GIFT_SLOTS_MAX=15
 KEY=re.compile(r'^[a-z0-9_-]{1,64}$')
 RARITY_NAMES={'common':'Common','rare':'Rare','super':'Super Rare','super_rare':'Super Rare','super-rare':'Super Rare','ultra':'Ultra Rare','ultra_rare':'Ultra Rare','ultra-rare':'Ultra Rare'}
 
@@ -78,8 +81,22 @@ def _checked(kind,action,store):
         side=action.get('side')
         if side not in (0,1,None):raise ValueError('Seat must be 0 or 1.')
         store.setdefault('reward',[]).append({'code':_card(action.get('code')),'side':side})
+    elif kind=='gift-pack':
+        pack,side,slots=action.get('pack'),action.get('side'),action.get('slots')
+        if not isinstance(pack,str) or pack not in content.PACK_BY_ID:raise ValueError('Unknown booster.')
+        if side not in (0,1):raise ValueError('Seat must be 0 or 1.')
+        if not isinstance(slots,list) or len(slots)>GIFT_SLOTS_MAX:raise ValueError('Unknown slots.')
+        clean=[]
+        for slot in slots:
+            if slot is None:clean.append(None);continue
+            if not isinstance(slot,dict):raise ValueError('Unknown slot.')
+            code,foil=slot.get('code'),slot.get('foil')
+            if code is not None:_card(code)
+            if foil is not None and foil not in _finishes():raise ValueError('Unknown foil.')
+            clean.append(None if code is None and foil is None else {'code':code,'foil':foil})
+        store.setdefault('gift',[]).append({'pack':pack,'side':side,'slots':clean})
     else:raise ValueError('Unknown room tool action.')
-    for key in ('shop','reward'):
+    for key in ('shop','reward','gift'):
         if key in store:store[key]=store[key][-12:]
     return store
 
@@ -123,7 +140,31 @@ def after_duel(tag,host,winner):
             for seat in seats:
                 run=tag.players[seat];run.setdefault('pool',[]).append(gift['code'])
                 run['studio_gift']=list(run.get('studio_gift') or [])[-8:]+[gift['code']]
+    for gift in store.pop('gift',None) or []:
+        try:give_pack(tag.players[gift['side']],gift)
+        except Exception as error:print('Studio gift pack:',error)
     for key in [k for k,v in store.items() if v in ([],{},None)]:store.pop(key)
+
+
+def give_pack(run,gift,rng=None):
+    """A gift booster for one seat: drawn normally, then the admin's slots replace cards and/or foils. The seat's client
+    opens it like a free Random Pack (run['free_packs'], tag-ui), and the cards and foils are in the pool already."""
+    import random, campaign, content, studio_foils
+    from card_rarity import ULTRA
+    pack=content.PACK_BY_ID[gift['pack']]
+    cards=list(campaign.open_pack(gift['pack'],rng or random))
+    slots=gift.get('slots') or []
+    while len(cards)<len(slots):cards.append(slots[len(cards)]['code'] if slots[len(cards)] and slots[len(cards)].get('code') else cards[-1] if cards else None)
+    for i,slot in enumerate(slots):
+        if slot and slot.get('code') is not None:cards[i]=slot['code']
+    cards=[c for c in cards if c is not None]
+    pool=run.setdefault('pool',[]);start=len(pool)
+    studio_foils.record_pack(run,start,pack,cards,ULTRA)
+    for i,slot in enumerate(slots):
+        if slot and slot.get('foil') and i<len(cards):studio_foils.set_finish(run,start+i,slot['foil'])
+    pool.extend(cards)
+    run['free_packs']=list(run.get('free_packs') or [])+[{'id':gift['pack'],'cards':cards,'studio_gift':True}]
+    run['studio_gift']=list(run.get('studio_gift') or [])[-8:]+cards
 
 
 def pack_cards(run,item,cards):

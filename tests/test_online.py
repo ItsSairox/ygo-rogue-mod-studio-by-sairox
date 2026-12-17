@@ -34,6 +34,7 @@ def check(ok, text):
 class Fake(BaseHTTPRequestHandler):
     calls = []
     maintenance = {'on': False}
+    renamed = None
 
     def do_GET(self):
         if self.path.split('?')[0] == '/studio/status':
@@ -71,6 +72,8 @@ class Fake(BaseHTTPRequestHandler):
             return self.answer(200, {'id': 'a' * 32, 'token': 'b' * 64, 'name': body.get('name')})
         if path == '/studio/room/names':
             return self.answer(200, {'players': [{'name': 'Tester', 'seat': 0, 'me': True}, {'name': 'Partner', 'seat': 1, 'me': False}]})
+        if path == '/studio/name/me':
+            return self.answer(200, {'name': Fake.renamed or body.get('name', 'Tester')})
         if path == '/v2/create':
             return self.answer(200, {'code': 'ABCDE', 'seat': 0, 'token': 'c' * 64})
         if path == '/v1/duel-logs':
@@ -159,7 +162,7 @@ def launcher_checks(game):
                 _, _, js = get(port, '/studio-online.js')
                 check(json.dumps(online) in js.decode('utf8'), 'online: studio-online.js carries the addresses')
             _, _, room_admin = get(port, '/room-admin.js')
-            check(b"'shop-pack','shop-card','reward-card'" in room_admin, f'{mode}: Tag hosts apply the run manipulators')
+            check(b"'shop-pack','shop-card','reward-card','gift-pack'" in room_admin, f'{mode}: Tag hosts apply the run manipulators')
             _, _, loader = get(port, '/mod-loader.js')
             check(b"+'+s'+" in loader, f'{mode}: room version carries the Studio mark')
         finally:
@@ -235,6 +238,22 @@ run['studio_admin'] = {'next-pack': {'foil': 'ghost', 'rarity': 'rare'}}
 start = len(run['pool']); got = campaign.buy(run, 1)
 check(studio_foils.finish_at(run, start + len(got) - 1) == 'ghost', 'next-pack foil missing')
 check('next-pack' not in run['studio_admin'], 'next-pack was not used up')
+# gift-pack: after the next match seat 1 gets the booster (free), slot 1 the chosen card in Divine, slot 3 a drawn card in Ghost.
+for bad in ({'kind': 'gift-pack', 'pack': pack, 'side': 2, 'slots': []}, {'kind': 'gift-pack', 'pack': pack, 'side': 0, 'slots': [{'code': 1}]},
+            {'kind': 'gift-pack', 'pack': pack, 'side': 0, 'slots': [{'foil': 'gold'}]}, {'kind': 'gift-pack', 'pack': 'NOPE', 'side': 0, 'slots': []}):
+    try:
+        tag.admin(bad); failures.append(f'accepted {bad}')
+    except ValueError: pass
+tag.admin({'kind': 'gift-pack', 'pack': pack, 'side': 1, 'slots': [{'code': last, 'foil': 'divine'}, None, {'code': None, 'foil': 'ghost'}]})
+before = [len(r['pool']) for r in tag.players]; tag.players[1]['free_packs'] = []
+studio_admin.after_duel(tag, host, 1)
+gifted = tag.players[1]
+check(len(tag.players[0]['pool']) == before[0], 'gift went to seat 0')
+check(len(gifted['free_packs']) == 1 and gifted['free_packs'][0]['id'] == pack, f'free packs: {gifted.get("free_packs")}')
+cards = gifted['free_packs'][0]['cards']
+check(gifted['pool'][before[1]:] == cards and cards[0] == last, f'gift cards {cards}')
+check(studio_foils.finish_at(gifted, before[1]) == 'divine' and studio_foils.finish_at(gifted, before[1] + 2) == 'ghost', 'gift foils')
+check(not studio_admin.pending(tag.shared), f'gift left over: {tag.shared.get("studio_admin")}')
 print(json.dumps({'failures': failures}))
 '''
 
@@ -358,6 +377,18 @@ def browser_checks(game, python):
             off = page.evaluate('()=>studioOnline.checkMaintenance()')
             check(on is True and 'Update läuft, gleich wieder da' in bar and off is False and page.locator('.studio-maintenance').count() == 0,
                   f'browser: maintenance bar shown and removed ({on}, {bar!r}, {off})')
+            # An admin renamed the username: the device takes the new name from the server.
+            Fake.renamed = 'Umbenannt'
+            name = page.evaluate('async()=>(await studioOnline.refreshName())?.name')
+            check(name == 'Umbenannt', f'browser: admin rename reaches the device ({name!r})')
+            # A kick for another player changes nothing; a kick for this device shows the message and reloads.
+            mine = page.evaluate('()=>studioOnline.user().id')
+            other = page.evaluate('()=>[studioOnline.kicked({kind:"kick",user:"f".repeat(32)}),studioOnline.kicked({kind:"kick",user:studioOnline.user().id})]')
+            check(other == [False, True], f'browser: only the named player is kicked ({other})')
+            page.evaluate('()=>{window.__beforeKick=1;studioHubMessage(JSON.stringify({hub:"admin",action:{kind:"kick",id:"k1",user:studioOnline.user().id,seat:0,message:"Tschüss vom Admin"}}))}')
+            page.wait_for_function('()=>[...document.querySelectorAll(".studio-announce")].some(b=>b.textContent.includes("Tschüss vom Admin"))', timeout=5000)
+            page.wait_for_function('()=>!window.__beforeKick', timeout=15000)
+            check(bool(mine), 'browser: a kick shows its message and returns to the title')
             # No other host: the page policy blocks it.
             refused = page.evaluate('async()=>{try{await fetch("https://example.com/");return false}catch{return true}}')
             check(refused, 'browser: other hosts are blocked')

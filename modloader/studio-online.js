@@ -80,6 +80,7 @@ globalThis.fetch=async function(input,init){
  if(me&&!body.studioUser)body.studioUser={id:me.id,token:me.token};
  const response=await nativeFetch(input,{...init,body:JSON.stringify(body)});
  if(call.op==='out'){showRoom(null);return response}
+ if(response.status===403)refreshName();
  if(response.ok)response.clone().json().then(answer=>{const code=String(answer?.code||answer?.room?.code||body.code||'').toUpperCase();if(/^[A-Z0-9]{4,8}$/.test(code))showRoom({mode:call.mode,code})}).catch(()=>{});
  return response;
 };
@@ -119,10 +120,23 @@ export function showAnnouncement(a){
  shownTimer=setTimeout(()=>{box.classList.add('leaving');setTimeout(()=>{box.remove();if(shown===box)shown=null},450)},seconds*1000);
  return true;
 }
+// An admin's kick (rooms server: {kind:'kick', user:<studio id>, message}): only the named player leaves. The message
+// shows, then the game reloads to the title (the server keeps that player out of the room for a while).
+export function kicked(a,me=user()){return !!(a&&a.kind==='kick'&&me&&a.user===me.id)}
+let leaving=false;
 globalThis.studioHubMessage=data=>{
- if(typeof data!=='string'||!data.includes('announce'))return;
- try{const m=JSON.parse(data),a=m?.action;if((m?.hub==='admin'||m?.t==='admin')&&a?.kind==='announce')showAnnouncement(a)}catch{}
+ if(typeof data!=='string'||!(data.includes('announce')||data.includes('kick')))return;
+ try{const m=JSON.parse(data),a=m?.action;if(m?.hub!=='admin'&&m?.t!=='admin')return;
+  if(a?.kind==='announce')showAnnouncement(a);
+  if(kicked(a)&&!leaving){leaving=true;showAnnouncement({text:typeof a.message==='string'&&a.message?a.message:'An admin removed you from the room.',seconds:8});setTimeout(()=>location.reload(),5000)}
+ }catch{}
 };
+// An admin may rename a username (unsuitable names): the device asks the server for its current name.
+export async function refreshName(){
+ const me=user();if(!me||!ROOMS)return me;
+ try{const {status,data}=await post('/studio/name/me',{id:me.id,token:me.token});if(status===200&&typeof data?.name==='string'&&data.name!==me.name)store.set(KEYS.user,{...me,name:data.name})}catch{}
+ return user();
+}
 
 // ---------- maintenance (rooms server /studio/status; the admin panel switches it) ----------
 // While it is on, no new rooms open (the server refuses them with the same message) and a bar at the bottom says why.
@@ -202,11 +216,11 @@ function otherDialogOpen(){
 function start(){
  if(!ROOMS||!globalThis.document?.body)return;
  ensureStyle();
- checkMaintenance();setInterval(checkMaintenance,120000);
+ checkMaintenance();setInterval(checkMaintenance,120000);refreshName();
  document.body.append(el('button',{className:'studio-online-button',textContent:'Online',title:'Online settings (Mod Studio)',onclick:openSettings}));
  // The duel-log question waits until no other dialog of the game is open (e.g. "Start with mods?"), so two
  // dialogs never cover each other.
  if(consent()===null){let quiet=0;const wait=setInterval(()=>{if(consent()!==null){clearInterval(wait);return}quiet=otherDialogOpen()?0:quiet+1;if(quiet>=3){clearInterval(wait);askConsent()}},1000)}
 }
-globalThis.studioOnline={checkMaintenance,user,askName,showAnnouncement,consent,askConsent,sendDuelLog,openSettings,config:CONFIG};
+globalThis.studioOnline={checkMaintenance,refreshName,kicked,user,askName,showAnnouncement,consent,askConsent,sendDuelLog,openSettings,config:CONFIG};
 if(globalThis.document){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}

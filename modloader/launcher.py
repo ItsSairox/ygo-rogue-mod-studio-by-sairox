@@ -385,7 +385,7 @@ def original_transform(name,source):
   return source.replace(old,'export const servers='+json.dumps(ONLINE)+';',1)
  if name=='room-admin.js':
   # The admin panel's run manipulators (studio_admin.py) are run changes: the Tag host applies them (TagSession.admin).
-  return replace_once(source,"const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool']);","const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool','next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card']);")
+  return replace_once(source,"const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool']);","const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool','next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card','gift-pack']);")
  if name=='hub-socket.js':
   # Announcements reach every room hub (Tag, Draft, Collector, spectators): studio-online.js shows them.
   return replace_once(source,"   this.onMessage(e.data);","   globalThis.studioHubMessage?.(e.data);\n   this.onMessage(e.data);")
