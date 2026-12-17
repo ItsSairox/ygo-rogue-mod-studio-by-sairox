@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Era Mode 0.3.0: a new era brings its Monster, Spell and Trap packs (GX: Slifer Red, Ra Yellow and Obelisk Blue Duel Academy Boosters). Each of the three new duelists brings one of them besides its starting cards (with its signature cards) and a character pack; staying gives the duelist's signature cards again, one character pack and all three. Mods mark such packs with packs.json "era_color" ("monster", "spell", "trap") or an id ending in "_color_m", "_color_s" or "_color_t".
+
+## Unreleased
+
 - GX Expansion 1.2.0: booster rarities follow a card's strength, not its printed rarity. Staples were Common in many packs (Monster Reborn, Brain Control, Sakuretsu Armor, Gold Sarcophagus: 13 to 41 % per pack), while weak fusions such as Elemental HERO Flame Wingman, Tempest or Bladedge were Ultra Rare (0.6 %). Now: strength = Master Duel rarity (Normal Monsters at most Rare), the more NPC duelists play a card the rarer it is (Mystical Space Typhoon, Mirror Force, Monster Reborn: Ultra Rare and drawn least), and every booster has at least 30 % Commons and at most 12 % Ultra Rares. `tools/booster_rarity.py` applies the rule to any packs.json, also the 5D's and Zexal drafts.
 - GX Expansion 1.2.0: GX has no Synchros and Tuners in its boosters any more (Andi: Synchros start in 5D's). The Synchro Dawn booster moves to the 5D's boosters, the Synchros and Tuners of the other boosters (Bastion: 22) leave them, and the 8 opponents that dropped Synchro Dawn drop the GX booster closest to their decks.
 - GX Expansion 1.2.0: 19 more boosters, so a GX card is in three boosters instead of one (in the shop next to the 53 Duel Monsters boosters, a booster with a given GX card turns up about 2.3 times as often). 16 mix boosters hold half of two themes each, paired by which archetypes NPC decks play together (`tools/extra_packs.py`). The Slifer Red, Ra Yellow and Obelisk Blue Duel Academy boosters (shop only) hold every GX Monster, Spell and Trap.

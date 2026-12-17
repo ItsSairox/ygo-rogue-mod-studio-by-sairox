@@ -22,10 +22,16 @@ export default function (api) {
       let done = false;
       const pick = value => { if (done) return; done = true; resolve(value); };
       const option = (d, value, label) => `<button type="button" class="era-pick" data-era-pick="${esc(value)}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;min-width:130px;max-width:190px">${portrait(d)}<b>${esc(d.name)}</b><small>${esc(label)}</small></button>`;
-      const follow = d => `${d.starting_cards ? `${d.starting_cards} starting cards + ` : ''}1 character pack; their pack becomes your shop pack`;
+      const kind = {monster: 'Monster', spell: 'Spell', trap: 'Trap'};
+      const packName = p => `${p.name}${p.color ? ` (${kind[p.color]} pack)` : ''}`;
+      const follow = d => `${d.starting_cards ? `${d.starting_cards} starting cards + ` : ''}1 character pack${d.color_pack ? ` + ${packName(d.color_pack)}` : ''}; their pack becomes your shop pack`;
+      const stayPacks = offer.stay_packs || [];
+      const own = stayPacks.filter(p => !p.color).length, colors = stayPacks.filter(p => p.color);
+      const sig = offer.host.signature_cards ? `${offer.host.signature_cards} signature cards + ` : '';
+      const stay = `Stay: ${sig}${own} character pack${own === 1 ? '' : 's'} of ${offer.host.name}${colors.length ? ` + ${colors.map(packName).join(', ')}` : ''}`;
       const body = `<p>A new era begins: <b>${esc(offer.era_name)}</b>. Follow a new duelist or stay with ${esc(offer.host.name)}:</p>
-        <ul><li><b>Follow</b>: the duelist's starting cards and one of their character packs. Their pack becomes the character pack in your shop.</li><li><b>Stay</b>: two free character packs of ${esc(offer.host.name)}. Your shop keeps their pack.</li></ul>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${offer.options.map(d => option(d, d.id, 'Follow: ' + follow(d))).join('')}${option(offer.host, 'keep', 'Stay: 2 free character packs')}</div>`;
+        <ul><li><b>Follow</b>: the duelist's starting cards, one of their character packs${offer.options.some(d => d.color_pack) ? ' and the era pack they bring' : ''}. Their pack becomes the character pack in your shop.</li><li><b>Stay</b>: ${esc(stay.replace(/^Stay: /, ''))}. Your shop keeps their pack.</li></ul>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${offer.options.map(d => option(d, d.id, 'Follow: ' + follow(d))).join('')}${option(offer.host, 'keep', stay)}</div>`;
       api.dialog(`Era ${offer.era + 1}: ${offer.era_name}`, body, false);
       const m = modal();
       m.querySelectorAll('[data-era-pick]').forEach(b => b.addEventListener('click', e => {
@@ -48,7 +54,7 @@ export default function (api) {
       if (modal()?.open) modal().close();
       await refresh();
       const names = (got.cards || []).map(cardName);
-      api.dialog(`${got.era_name}: ${got.host.name}`, `<div style="display:flex;gap:14px;align-items:flex-start">${portrait(got.host)}<div><p>${choice === 'keep' ? 'The Vagabund stays.' : `The Vagabund now follows ${esc(got.host.name)}.`} These cards joined your card pool:</p><ul>${names.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div></div>`);
+      api.dialog(`${got.era_name}: ${got.host.name}`, `<div style="display:flex;gap:14px;align-items:flex-start">${portrait(got.host)}<div><p>${choice === 'keep' ? 'The Vagabund stays.' : `The Vagabund now follows ${esc(got.host.name)}.`} ${(got.packs || []).length ? ` Opened: ${esc(got.packs.map(p => p.name).join(', '))}.` : ''} These cards joined your card pool:</p><ul>${names.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div></div>`);
     } catch (error) {
       api.toast(String(error?.message || error).split('\n').filter(Boolean).at(-1)?.replace(/^ValueError: /, '') || 'The era choice failed.');
     } finally {

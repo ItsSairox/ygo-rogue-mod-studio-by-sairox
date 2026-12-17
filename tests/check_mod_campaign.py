@@ -353,16 +353,29 @@ for rd in range(duels):
         offer = command('offer')
         check(len(offer['options']) == 3 and all(era_of(d['id']) == era for d in offer['options']), f'era {era} offer: {offer}')
         before = len(r['pool'])
-        # Staying gives two character packs of the current duelist (Andi, 2026-12-16); tried on a copy of the run.
+        # Staying (tried on a copy of the run): with the era's colour packs (Andi, 2026-12-17) one character pack and
+        # every colour pack; without them two character packs (Andi, 2026-12-16). Each follow option brings one colour pack.
         import copy
         saved = copy.deepcopy(r)
         stay = command('choose', {'pick': 'keep'})
-        size = int(content.PACK_BY_ID[stay['pack']].get('size') or 9) if stay['pack'] in content.PACK_BY_ID else 0
-        check(len(stay['cards']) == 2 * size, f"staying gave {len(stay['cards'])} cards, not two packs of {size}")
+        colors = {p['color'] for p in stay['packs'] if p.get('color')}
+        own = [p for p in stay['packs'] if not p.get('color')]
+        want_own = 1 if colors else 2
+        check(len(own) == want_own and all(p['id'] == stay['pack'] for p in own), f"staying opened {stay['packs']}, expected {want_own} character packs")
+        size = sum(int(content.PACK_BY_ID[p['id']].get('size') or 9) for p in stay['packs']) + int(offer['host'].get('signature_cards') or 0)
+        check(len(stay['cards']) == size, f"staying gave {len(stay['cards'])} cards, not {size}")
+        check([p['id'] for p in offer['stay_packs']] == [p['id'] for p in stay['packs']], f"the offer promised {offer['stay_packs']}, staying opened {stay['packs']}")
+        brought = [d['color_pack']['color'] for d in offer['options'] if d.get('color_pack')]
+        expected = {pid[-1] for pid, p in content.PACK_BY_ID.items() if int(p.get('era') or 0) == era and pid[:-1].endswith('_color_')}
+        check({c[0] for c in colors} == expected, f"era {era}: colour packs {sorted(colors)}, packs with colour ids {sorted(expected)}")
+        check(sorted(brought) == sorted(colors) and len(set(brought)) == len(brought), f"era {era}: follow options bring {brought}, the era has {sorted(colors)}")
         check(all(d.get('starting_cards', 0) >= 0 for d in offer['options']), 'the offer does not say how many starting cards')
         r.clear(); r.update(saved); backend.run = r
         check(offer['era_name'] == studio_rules.era_name(era), f"era {era} is called {offer['era_name']}")
         got = command('choose', {'pick': offer['options'][0]['id']})
+        if offer['options'][0].get('color_pack'):
+            check(offer['options'][0]['color_pack']['id'] in [p['id'] for p in got['packs']], f"following did not open the colour pack: {got['packs']}")
+        print(f"  era {era} change: stay {[p['name'] for p in stay['packs']]}, follow {[(d['name'], (d.get('color_pack') or {}).get('name')) for d in offer['options']]}")
         check(r['era_mode']['era'] == era and r['shop_pack_character'] == offer['options'][0]['id'], 'the choice did not change the duelist')
         check(len(r['pool']) > before, 'the choice gave no cards')
     campaign.restock(r, rng)
