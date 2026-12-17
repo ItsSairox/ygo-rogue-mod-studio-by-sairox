@@ -16,7 +16,7 @@ const OFFICIAL=new Set(['gx_expansion_by_sairox_ed954222255b','era_relics_by_sai
 const official=m=>OFFICIAL.has(m.id)||/_by_sairox(?:_|$)/.test(m.id)&&String(m.manifest?.author||'').toLowerCase()==='sairox';
 
 // ---- Words ---------------------------------------------------------------------------------------------------------
-const DE={
+const DE={'Close':'Schließen',
  'Wiki':'Wiki','Home':'Start','Booster finder':'Booster-Finder','Duelists':'Duellanten','Boosters':'Booster','Relics':'Relikte',
  'Opponents':'Gegner','Game modes':'Spielmodi','Eras':'Ären','Foils':'Foils','Mods':'Mods','Back':'Zurück',
  'Search':'Suchen','Search the wiki':'Wiki durchsuchen','Find a card':'Karte suchen','Type a card name':'Kartenname eingeben',
@@ -126,11 +126,50 @@ const packImage=p=>assetURL('assets/packs/'+p.id+'.jpg');
 const sprite=c=>c?.sprite?assetURL('assets/'+c.sprite):'';
 const cardImg=id=>api.image(Number(id));
 
+// ---- Overlay (Andi, 2026-12-17: the wiki "so gut wie überall auffindbar" instead of a main menu card) -----------------
+// The wiki opens over whatever is on screen (menu, shop, deck, duel) and closes back to it: F1 or the book button
+// opens it, F1, Esc or × close it. Nothing under it is re-rendered, so a duel or a shop keeps its state.
+let overlay=null,lastFocus=null;
+const wikiShown=()=>!!overlay||api?.screen?.()==='studio-wiki';
+function wikiShell(title,body,tools='',cls=''){
+ if(!overlay){api.shell(title,body,tools,cls);return}
+ const keep=overlay.querySelector('.wiki-article')?.scrollTop||0,same=overlay.dataset.view===view.page+'|'+view.arg;
+ overlay.innerHTML=`<div class="page ${cls}"><header><h2>${title}</h2><div class="tools"><button class="navigation-icon-button" data-studio-wiki-close aria-label="${esc(L('Close'))}" title="${esc(L('Close'))} (F1 / Esc)"><svg class="navigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>${body}</div>`;
+ overlay.dataset.view=view.page+'|'+view.arg;
+ const art=overlay.querySelector('.wiki-article');if(art&&same)art.scrollTop=keep;
+}
+export function studioWikiShow(){
+ if(overlay)return;
+ lastFocus=document.activeElement;
+ overlay=document.createElement('div');overlay.className='studio-wiki-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Wiki');
+ document.body.append(overlay);document.documentElement.classList.add('studio-wiki-open');
+ void (data?render():studioWikiRender());
+}
+export function studioWikiHide(){
+ if(!overlay)return;
+ overlay.remove();overlay=null;document.documentElement.classList.remove('studio-wiki-open');
+ try{lastFocus?.focus?.({preventScroll:true})}catch{}
+}
+export function studioWikiToggle(){overlay?studioWikiHide():studioWikiShow()}
+export const studioWikiButton=(cls='navigation-icon-button')=>`<button class="${cls} studio-wiki-button" data-do="studio-wiki-toggle" aria-label="Wiki (F1)" title="Wiki (F1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7M9 11h5"/></svg></button>`;
+function wikiKeys(e){
+ // A card or booster window of the game (a <dialog>) above the wiki handles its own Esc.
+ const dialogOpen=!!document.querySelector('dialog[open]');
+ if(e.key==='F1'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();if(dialogOpen&&overlay)return;studioWikiToggle();return}
+ if(!overlay)return;
+ if(e.key==='Escape'&&!dialogOpen){e.preventDefault();e.stopImmediatePropagation();studioWikiHide();return}
+ // While the wiki is open, the game's own hotkeys (duel actions, menu arrows) stay off; typing in the search works.
+ if(!dialogOpen)e.stopImmediatePropagation();
+}
+
 // ---- Navigation ----------------------------------------------------------------------------------------------------
+// Registered when the module loads, before the game installs its hotkeys, so it runs first and can keep keys from them.
+window.addEventListener('keydown',e=>{if(api)wikiKeys(e)},true);
 export function studioWikiInit(a){api=a;
  document.addEventListener('click',e=>{
+  if(e.target.closest('[data-studio-wiki-close]')){e.preventDefault();studioWikiHide();return}
   const go=e.target.closest('[data-wiki-go]');
-  if(go&&api.screen()==='studio-wiki'){e.preventDefault();open(go.dataset.wikiGo,go.dataset.wikiArg||'');return}
+  if(go&&wikiShown()){e.preventDefault();open(go.dataset.wikiGo,go.dataset.wikiArg||'');return}
   const find=e.target.closest('[data-studio-wiki-card]');
   if(find){e.preventDefault();void finderDialog(Number(find.dataset.studioWikiCard));return}
   const spoiler=e.target.closest('[data-wiki-spoiler]');if(spoiler){spoiler.classList.add('shown');return}
@@ -163,20 +202,20 @@ const SECTIONS=[['home','Home'],['finder','Booster finder'],['duelists','Duelist
 
 export async function studioWikiRender(){
  const keepFocus=arguments[0]===true;
- if(!data){api.shell(L('Wiki'),`<div class="wiki-loading" data-no-i18n>${esc(L('Loading the wiki…'))}</div>`,'','studio-wiki-page');
-  try{await load()}catch(e){api.shell(L('Wiki'),`<p class="wiki-error">${esc(e.message||e)}</p>`,'','studio-wiki-page');return}
-  if(api.screen()!=='studio-wiki')return}
+ if(!data){wikiShell(L('Wiki'),`<div class="wiki-loading" data-no-i18n>${esc(L('Loading the wiki…'))}</div>`,'','studio-wiki-page');
+  try{await load()}catch(e){wikiShell(L('Wiki'),`<p class="wiki-error">${esc(e.message||e)}</p>`,'','studio-wiki-page');return}
+  if(!wikiShown())return}
  await render(keepFocus);
 }
 async function render(keepFocus=false){
- if(api.screen()!=='studio-wiki')return;
+ if(!wikiShown())return;
  if(!data){await studioWikiRender();return}
  const focus=keepFocus&&document.activeElement?.matches?.('[data-wiki-search]')?document.activeElement.selectionStart:null;
  const body=await pageBody();
  const nav=`<nav class="wiki-nav" aria-label="Wiki">${SECTIONS.map(([k,label])=>`<button data-wiki-go="${k}" class="${view.page===k?'primary':''}">${esc(L(label))}</button>`).join('')}
   ${data.mods.mods.filter(m=>!m.hidden).length?`<h4>${esc(L('Mods'))}</h4>${data.mods.mods.filter(m=>!m.hidden).map(m=>`<button data-wiki-go="mod" data-wiki-arg="${esc(m.id)}" class="${view.page==='mod'&&view.arg===m.id||view.page==='modpage'&&view.arg.startsWith(m.id+'/')?'primary':''}">${m.official?'<i class="wiki-star" aria-hidden="true">★</i>':''}${esc(m.manifest.name||m.id)}</button>`).join('')}`:''}</nav>`;
  const tools=trail.length?`<button class="wiki-back" data-wiki-go="back">← ${esc(L('Back'))}</button>`:'';
- api.shell(L('Wiki'),`<div class="wiki-layout" data-no-i18n>${nav}<article class="panel wiki-article">${tools}${body}</article></div>`,'','studio-wiki-page');
+ wikiShell(L('Wiki'),`<div class="wiki-layout" data-no-i18n>${nav}<article class="panel wiki-article">${tools}${body}</article></div>`,'','studio-wiki-page');
  if(focus!==null){const input=document.querySelector('[data-wiki-search]');if(input){input.focus();try{input.setSelectionRange(focus,focus)}catch{}}}
  await hydrate();
 }

@@ -2,8 +2,9 @@
 aktuellste stand"). The newest version is the game folder itself. An older one, with the Mod Studio release made for it
 in compat.json, is installed beside it in <game>/versions/<version>/ and never touches the newest one:
 
-- it runs on its own local address (port_for), so the browser keeps its saves apart; a save moves over with the game's
-  own Export save / Import save;
+- it runs on the same local address as the newest one (port_for), so every version and every launcher profile uses the
+  same browser save (Andi, 2026-12-17: "die profile müssen sich aber ein safefile teilen"); before, each version had
+  its own address and started without a save;
 - it has its own mods folder: the standard mods of that version, plus copies of the player's own mods.
 
 Only versions from the first launcher with this choice on are offered (Andi: Studio 0.7.0 and newer).
@@ -27,10 +28,8 @@ def choices(compat):
 
 
 def port_for(version, newest):
-    if version == newest:
-        return NEWEST_PORT
-    parts = (list(version_key(version)) + [0, 0, 0])[:3]
-    return 5000 + (parts[1] % 10) * 100 + parts[2] % 100
+    """One address for every version: the browser keeps the save per address, and all versions share one save."""
+    return NEWEST_PORT
 
 
 def root_for(main_root, version, newest):
@@ -62,9 +61,17 @@ def ensure(main_root, version, compat, gu, up, extras, out=print, progress=None)
     step(0.62, 'Card databases')
     gu.prepare_build(target, out=out)
     step(0.7, 'Mod Studio')
-    up.run(target, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), out=out)
+    ready = gu.studio_supports(target, version)
+    try:
+        up.run(target, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), out=out)
+    except Exception as e:
+        if not ready:
+            raise
+        out(f'Version {version}: no Studio update check ({e}); playing the installed one.')
+        return target   # offline: an installed version still starts
     standard = {m.get('id') for m in ((compat.get('games') or {}).get(version) or {}).get('mods') or []}
     for name in copy_own_mods(main_root, target, standard):
         out(f'Copied your mod {name} to version {version}.')
-    extras(target, up, compat, version, out=out, progress=lambda f, t='': step(0.75 + 0.25 * f, t))
+    if compat:
+        extras(target, up, compat, version, out=out, progress=lambda f, t='': step(0.75 + 0.25 * f, t))
     return target

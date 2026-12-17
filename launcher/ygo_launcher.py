@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.3.1'
+LAUNCHER_VERSION = '1.4.0'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -60,6 +60,7 @@ def interpreter_mode(argv):
 
 
 CONFIG = APP.with_name('YGO-Rogue-Launcher.json')
+DISCORD_URL = 'https://discord.gg/QD36Q3VG7F'   # the game's own Discord button (android/web/mobile.js renderTitle)
 DEFAULT_INSTALL = APP.parent / 'YGO-Rogue-Duelist'
 
 
@@ -73,11 +74,8 @@ def remembered_root():
 
 
 def remember_root(root):
-    import json
-    try:
-        CONFIG.write_text(json.dumps({'game_root': str(root)}, indent=1), encoding='utf8')
-    except OSError:
-        pass
+    import profiles
+    profiles.write_config(CONFIG, game_root=str(root))  # keeps the profiles
 
 
 def game_root():
@@ -92,6 +90,18 @@ def game_root():
         if (base / 'VERSION').is_file():
             return base
     return None
+
+
+def open_game_window(root, url, out=print):
+    """The game in a window of its own (modloader/app_window.py of the game folder), else a browser tab."""
+    path = Path(root) / 'modloader/app_window.py'
+    try:
+        if path.is_file():
+            return runpy.run_path(str(path))['open_game'](url, out=out)
+    except Exception as e:  # an old Studio without it, or a broken file: the tab as before
+        out(f'Game window: {e}')
+    import webbrowser
+    return webbrowser.open(url)
 
 
 def stop_tree(proc):
@@ -245,8 +255,9 @@ class LauncherApp:
         self.root_dir = root_dir
         self.game_proc = None
         self.base_server = None
-        self.maker_proc = self.maker_url = None
+        self.maker_proc = self.maker_url = self.maker_root = None
         self.modded = True  # False: no Mod Studio for this game version, Play starts the base game
+        self.busy = self.playing = False
         self.events = queue.Queue()
         self.images = []      # Tk keeps no reference of its own
         self.animations = []
@@ -277,6 +288,7 @@ class LauncherApp:
         style.configure('TCombobox', fieldbackground=CARD, background=CARD, foreground=TEXT, arrowcolor=TEXT)
         style.map('TCombobox', fieldbackground=[('readonly', CARD)], foreground=[('readonly', TEXT)],
                   selectbackground=[('readonly', CARD)], selectforeground=[('readonly', TEXT)])
+        style.configure('TEntry', fieldbackground=CARD, foreground=TEXT, insertcolor=TEXT)
         self.win.option_add('*TCombobox*Listbox.background', CARD)
         self.win.option_add('*TCombobox*Listbox.foreground', TEXT)
         style.configure('Vertical.TScrollbar', background=CARD, troughcolor=BG, bordercolor=BG, arrowcolor=MUTED,
@@ -305,20 +317,28 @@ class LauncherApp:
         vrow = tk.Frame(left, bg=PANEL)
         vrow.grid(row=7, column=0, padx=20, pady=(10, 0), sticky='ew')
         vrow.columnconfigure(1, weight=1)
-        tk.Label(vrow, text='Version', bg=PANEL, fg=MUTED, font=('Segoe UI', 9)).grid(row=0, column=0, padx=(0, 8))
-        self.version = tk.StringVar(value='Newest')
-        self.version_box = ttk.Combobox(vrow, textvariable=self.version, state='readonly', values=['Newest'])
+        tk.Label(vrow, text='Profile', bg=PANEL, fg=MUTED, font=('Segoe UI', 9)).grid(row=0, column=0, padx=(0, 8))
+        import profiles
+        self.compat, self.newest, self.games = {}, None, []
+        self.profiles, self.profile_name = profiles.load(CONFIG)
+        self.profile_var = tk.StringVar()
+        self.version_box = ttk.Combobox(vrow, textvariable=self.profile_var, state='readonly')
         self.version_box.grid(row=0, column=1, sticky='ew')
-        self.compat, self.newest = {}, None
+        self.version_box.bind('<<ComboboxSelected>>', self.pick_profile)
+        edit = ttk.Button(vrow, text='Edit', width=5, command=self.edit_profiles)
+        edit.grid(row=0, column=2, padx=(6, 0))
+        self.buttons['profiles'] = edit
         small = tk.Frame(left, bg=PANEL)
         small.grid(row=8, column=0, padx=16, pady=12, sticky='ew')
         for i, (key, text, cmd) in enumerate([('maker', 'Mod Maker', self.maker), ('studio', 'Old editor', self.studio), ('mods', 'Mods folder', self.open_mods),
-                                              ('update', 'Check updates', self.check_updates), ('log', 'Show log', self.toggle_log)]):
+                                              ('update', 'Check updates', self.check_updates), ('log', 'Show log', self.toggle_log),
+                                              ('discord', 'Discord', self.discord)]):
             small.columnconfigure(i % 2, weight=1, uniform='s')
             b = ttk.Button(small, text=text, command=cmd)
             b.grid(row=i // 2, column=i % 2, sticky='ew', padx=4, pady=4)
             self.buttons[key] = b
         left.rowconfigure(9, weight=1)
+        self.show_profiles()
 
         right = tk.Frame(self.win, bg=BG)
         right.grid(row=0, column=1, sticky='nsew')
@@ -543,23 +563,25 @@ class LauncherApp:
             elif kind == 'news':
                 self.show_news(*value)
             elif kind == 'versions':
-                self.compat, self.newest, games = value
-                labels = [f'Newest ({self.newest})'] + [g for g in games if g != self.newest]
-                self.version_box['values'] = labels
-                if self.version.get() not in labels:
-                    self.version.set(labels[0])
+                self.compat, self.newest, self.games = value
+                self.show_profiles()
+            elif kind == 'newest':
+                if not self.newest:
+                    self.newest = value
+                    self.show_profiles()
             elif kind == 'busy':
-                for key in ('play', 'maker', 'studio', 'update'):
+                self.busy = value
+                for key in ('play', 'maker', 'studio', 'update', 'profiles'):
                     self.buttons[key]['state'] = 'disabled' if value else 'normal'
-                if not value and not self.modded:
-                    self.buttons['studio']['state'] = self.buttons['maker']['state'] = 'disabled'
+                self.version_box['state'] = 'disabled' if value else 'readonly'
+                if not value:
+                    self.show_mode_buttons()
             elif kind == 'playing':
-                self.buttons['play']['text'] = 'Stop game' if value else ('Play' if self.modded else 'Play (base game)')
+                self.playing = value
+                self.show_mode_buttons()
             elif kind == 'mode':
                 self.modded = value
-                if not (self.game_proc or self.base_server):
-                    self.buttons['play']['text'] = 'Play' if value else 'Play (base game)'
-                self.buttons['studio']['state'] = self.buttons['maker']['state'] = 'normal' if value else 'disabled'
+                self.show_mode_buttons()
             elif kind == 'installed':
                 self.buttons['play']['text'] = 'Play'
                 self.load_logo()
@@ -631,6 +653,7 @@ class LauncherApp:
 
     def show_mode(self, game):
         import game_update as gu
+        self.events.put(('newest', game))   # offline: the installed game is the newest one known
         modded = gu.studio_supports(self.root_dir, game)
         self.events.put(('mode', modded))
         if modded:
@@ -727,23 +750,17 @@ class LauncherApp:
             self.log('Base game stopped.')
             self.events.put(('playing', False))
             return
-        if not self.modded:
+        chosen = self.profile_version()
+        # Only the newest version can lack a Mod Studio (base game mode). An older profile version always has one; before,
+        # base game mode started the newest version whatever was chosen (Andi, 2026-12-17: "er hat dann aber nur das neue
+        # starten lassen").
+        if not self.modded and not self.is_older(chosen):
             self.play_base_game()
             return
 
-        chosen = self.version.get()
-
         def work():
-            import game_update as gu, card_images, versions
-            root, env = self.root_dir, None
-            if self.newest and not chosen.startswith('Newest') and chosen != self.newest:
-                # An older version: its own folder, address (browser saves) and mods (versions.py).
-                self.events.put(('status', f'Preparing version {chosen} ...'))
-                root = versions.ensure(self.root_dir, chosen, self.compat, gu, load_updater(self.root_dir), install_extras,
-                                       out=self.log, progress=self.phase(0, 0.5))
-                env = dict(os.environ, YGO_ROGUE_PORT=str(versions.port_for(chosen, self.newest)))
-                self.log(f'Version {chosen} keeps its own saves. To take a save along, use Export save in the newest '
-                         f'version and Import save in this one (game options).')
+            import game_update as gu, card_images
+            root, env = self.profile_root(chosen)
             self.set_progress(0.5, 'Card databases')
             gu.prepare_build(root, out=self.log)  # a ZIP download of the game lacks the EDOPro submodules
             self.set_progress(0.55, 'Card pictures')
@@ -758,7 +775,7 @@ class LauncherApp:
             else:
                 self.set_progress(0.85, 'Starting the game')
                 self.events.put(('status', 'Starting the game ...'))
-            self.log(f'Starting the modded game{" " + chosen if env else ""} ...')
+            self.log(f'Starting the modded game{" " + chosen if env else ""} (profile {self.profile_name}) ...')
             self.game_proc = self.spawn('launcher.py', '--build', root=root, env=env)
             if self.game_proc:
                 self.events.put(('playing', True))
@@ -766,7 +783,7 @@ class LauncherApp:
 
     def play_base_game(self):
         def work():
-            import game_update as gu, webbrowser
+            import game_update as gu
             if gu.build_missing(self.root_dir):
                 self.set_progress(0.2, 'Building the game')
                 gu.build_game(self.root_dir, python_cmd(), out=self.log)
@@ -774,26 +791,183 @@ class LauncherApp:
             self.log(f'Base game (no mods) running at {url}')
             self.set_progress(1, 'Game running')
             self.events.put(('playing', True))
-            webbrowser.open(url)
+            open_game_window(self.root_dir, url, self.log)
         self.background(work)
 
+    # ---- Profiles (profiles.py) ------------------------------------------------------------------------------------
+    def profile(self):
+        import profiles
+        return profiles.find(self.profiles, self.profile_name)
+
+    def profile_version(self):
+        import profiles
+        return profiles.game_version(self.profile(), self.newest) or self.newest
+
+    def is_older(self, version):
+        return bool(self.newest and version and version != self.newest)
+
+    def profile_root(self, version=None, install=True):
+        """(game folder, env) of the chosen profile's version. Worker thread: an older version is installed first."""
+        version = version or self.profile_version()
+        if not self.is_older(version):
+            return self.root_dir, None
+        import versions
+        if not install:
+            return versions.root_for(self.root_dir, version, self.newest), None
+        import game_update as gu
+        self.events.put(('status', f'Preparing version {version} ...'))
+        root = versions.ensure(self.root_dir, version, self.compat, gu, load_updater(self.root_dir), install_extras,
+                               out=self.log, progress=self.phase(0, 0.5))
+        # The same address as the newest version, so every profile plays the same save.
+        return root, dict(os.environ, YGO_ROGUE_PORT=str(versions.port_for(version, self.newest)))
+
+    def profile_modded(self):
+        """An older profile version always has its Mod Studio; only the newest can be in base game mode."""
+        return self.modded or self.is_older(self.profile_version())
+
+    def show_mode_buttons(self):
+        modded = self.profile_modded()
+        if self.playing:
+            self.buttons['play']['text'] = 'Stop game'
+        else:
+            self.buttons['play']['text'] = 'Play' if modded else 'Play (base game)'
+        if not self.busy:
+            self.buttons['studio']['state'] = self.buttons['maker']['state'] = 'normal' if modded else 'disabled'
+
+    def show_profiles(self):
+        import profiles
+        labels = [profiles.label(p, self.newest) for p in self.profiles]
+        self.version_box['values'] = labels
+        self.profile_var.set(profiles.label(self.profile(), self.newest))
+        self.show_mode_buttons()
+
+    def pick_profile(self, _event=None):
+        import profiles
+        i = self.version_box.current()
+        if 0 <= i < len(self.profiles):
+            self.profiles, self.profile_name = profiles.save(CONFIG, self.profiles, self.profiles[i]['name'])
+            self.log(f'Profile {self.profile_name}: game {self.profile_version() or "newest"}.')
+            self.show_profiles()
+
+    def edit_profiles(self):
+        """A small window like the Minecraft launcher's installations: name and game version per profile."""
+        import profiles
+        tk, ttk = self.tk, self.ttk
+        w = tk.Toplevel(self.win)
+        w.title('Profiles')
+        w.configure(bg=PANEL)
+        w.transient(self.win)
+        w.resizable(False, False)
+        rows = [dict(p) for p in self.profiles]
+        newest_label = profiles.version_label(profiles.NEWEST, self.newest)
+        versions_ = [newest_label] + [g for g in (self.games or [])]
+        box = tk.Listbox(w, height=8, width=34, bg=CARD, fg=TEXT, selectbackground=ACCENT, highlightthickness=0,
+                         borderwidth=0, exportselection=False, font=('Segoe UI', 10))
+        box.grid(row=0, column=0, rowspan=6, padx=14, pady=14, sticky='ns')
+        name, version = tk.StringVar(), tk.StringVar()
+        tk.Label(w, text='Name', bg=PANEL, fg=MUTED).grid(row=0, column=1, sticky='w', padx=(0, 14), pady=(14, 0))
+        ttk.Entry(w, textvariable=name, width=28).grid(row=1, column=1, sticky='ew', padx=(0, 14))
+        tk.Label(w, text='Game version', bg=PANEL, fg=MUTED).grid(row=2, column=1, sticky='w', padx=(0, 14), pady=(8, 0))
+        ttk.Combobox(w, textvariable=version, values=versions_, state='readonly', width=26).grid(row=3, column=1, sticky='ew', padx=(0, 14))
+        tk.Label(w, text='All profiles share one save.\n"Newest" follows every game update.', bg=PANEL, fg=MUTED,
+                 justify='left', font=('Segoe UI', 9)).grid(row=4, column=1, sticky='w', padx=(0, 14), pady=8)
+        state = {'i': None}
+
+        def refill(select=None):
+            box.delete(0, 'end')
+            for p in rows:
+                box.insert('end', profiles.label(p, self.newest))
+            if select is not None and rows:
+                select = max(0, min(select, len(rows) - 1))
+                box.selection_clear(0, 'end')
+                box.selection_set(select)
+                show(select)
+
+        def show(i):
+            state['i'] = i
+            name.set(rows[i]['name'])
+            version.set(profiles.version_label(rows[i]['version'], self.newest))
+
+        def keep():
+            i = state['i']
+            if i is None or not name.get().strip():
+                return
+            v = version.get()
+            rows[i] = {'name': name.get().strip()[:40], 'version': profiles.NEWEST if v == newest_label else v}
+
+        def selected(_e=None):
+            sel = box.curselection()
+            if sel and sel[0] != state['i']:
+                keep()
+                refill(sel[0])
+
+        def add():
+            keep()
+            n, k = 'New profile', 2
+            while any(p['name'].lower() == n.lower() for p in rows):
+                n, k = f'New profile {k}', k + 1
+            rows.append({'name': n, 'version': self.newest if self.newest else profiles.NEWEST})
+            refill(len(rows) - 1)
+
+        def remove():
+            i = state['i']
+            if i is None or len(rows) < 2:
+                return
+            del rows[i]
+            state['i'] = None
+            refill(i)
+
+        def done():
+            keep()
+            current = self.profile_name
+            i = state['i']
+            if i is not None and i < len(rows):
+                current = rows[i]['name']
+            self.profiles, self.profile_name = profiles.save(CONFIG, rows, current)
+            self.show_profiles()
+            w.destroy()
+
+        box.bind('<<ListboxSelect>>', selected)
+        btns = tk.Frame(w, bg=PANEL)
+        btns.grid(row=6, column=0, columnspan=2, sticky='ew', padx=14, pady=(0, 14))
+        for text, cmd in (('New', add), ('Delete', remove), ('Save', done)):
+            ttk.Button(btns, text=text, command=cmd).pack(side='left', padx=(0, 6))
+        w.protocol('WM_DELETE_WINDOW', done)
+        start = next((i for i, p in enumerate(rows) if p['name'] == self.profile_name), 0)
+        refill(start)
+
     def studio(self):
-        self.log('Opening the Mod Studio ...')
-        self.spawn('editor.py')
+        def work():
+            root, _ = self.profile_root()
+            self.log('Opening the Mod Studio ...')
+            self.spawn('editor.py', root=root)
+        self.background(work)
 
     def maker(self):
         import webbrowser
-        if self.maker_proc and self.maker_proc.poll() is None:
-            if self.maker_url:
-                webbrowser.open(self.maker_url)
-            return
-        self.log('Opening the Mod Maker ...')
-        self.maker_url = None
-        self.maker_proc = self.spawn('maker/server.py')
+
+        def work():
+            root, _ = self.profile_root()
+            if self.maker_proc and self.maker_proc.poll() is None:
+                if self.maker_root == root:
+                    if self.maker_url:
+                        webbrowser.open(self.maker_url)
+                    return
+                self.maker_proc.kill()   # another profile's version: its own Mod Maker
+            self.log('Opening the Mod Maker ...')
+            self.maker_url, self.maker_root = None, root
+            self.maker_proc = self.spawn('maker/server.py', root=root)
+        self.background(work)
+
+    def discord(self):
+        """The game's Discord, the same invite as the game's own Discord button on the title screen (Andi, 2026-12-17)."""
+        import webbrowser
+        webbrowser.open(DISCORD_URL)
 
     def open_mods(self):
-        folder = self.root_dir / 'mods'
-        folder.mkdir(exist_ok=True)
+        root, _ = self.profile_root(install=False)
+        folder = Path(root) / 'mods'
+        folder.mkdir(parents=True, exist_ok=True)
         if os.name == 'nt':
             os.startfile(folder)
         else:

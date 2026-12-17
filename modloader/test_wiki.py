@@ -58,8 +58,11 @@ if (game / 'android/web/mobile.js').is_file():
     import launcher
     assert not launcher.patch_report(), launcher.patch_report()
     js = launcher.transform('mobile.js', (game / 'android/web/mobile.js').read_text(encoding='utf8'))
-    for needle in ("'studio-wiki':()=>void studioWikiRender()", "['Wiki',70791313,", 'studioWikiCardButton(id)', 'studioWikiInit({'):
+    for needle in ("'studio-wiki':()=>void studioWikiRender()", 'studioWikiCardButton(id)', 'studioWikiInit({',
+                   "if(a==='studio-wiki-toggle'){studioWikiToggle();return}", "studioWikiButton('studio-wiki-title-button')",
+                   'studioFlatMenu:mountMenuMotion', 'studioMenuSplit(menu)'):
         assert needle in js, needle
+    assert "['Wiki',70791313," not in js   # no main menu card any more: F1 and the book button
     files = json.loads(launcher.patch_campaign_bundle((game / 'android/web/campaign-files.json').read_text(encoding='utf8')))
     assert 'studio_wiki.py' in files and "action in ('studio-wiki','studio-wiki-card')" in files['mobile_backend.py']
     print('wiki patch on the game: ok')

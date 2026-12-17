@@ -126,13 +126,14 @@ def main(argv=None):
                 return {packs:d.packs.length,duelists:d.characters.filter(c=>c.playable).length,relics:d.relics.length,eras:d.eras.length,neos,finder:f.packs.length}})()""")
             print('[first start] wiki:', wiki, flush=True)
             assert wiki['packs'] > 100 and wiki['eras'] >= 2 and wiki['finder'] > 0, f'the wiki index is incomplete: {wiki}'
-            page.evaluate("""(async()=>{const m=await import('/studio-wiki.js');m.studioWikiOpen('finder');[...document.querySelectorAll('.menu-card')].find(b=>b.dataset.menuTitle==='Wiki'||b.querySelector('h3')?.textContent.trim()==='Wiki').click()})()""")
-            page.wait_for_timeout(1500)
-            page.evaluate("""[...document.querySelectorAll('.menu-card')].find(b=>b.dataset.menuTitle==='Wiki'||b.querySelector('h3')?.textContent.trim()==='Wiki')?.click()""")
-            page.wait_for_selector('.wiki-layout', timeout=120000)
-            page.wait_for_selector('.wiki-nav [data-wiki-go="mod"]', timeout=60000)
+            # The wiki is no main menu card (Studio 0.7.3): the book button on the title screen opens it over the screen.
+            page.evaluate("""(async()=>{const m=await import('/studio-wiki.js');m.studioWikiOpen('finder');document.querySelector('.studio-wiki-title-button').click()})()""")
+            page.wait_for_selector('.studio-wiki-overlay .wiki-layout', timeout=120000)
+            page.wait_for_selector('.studio-wiki-overlay .wiki-nav [data-wiki-go="mod"]', timeout=60000)
             page.screenshot(path=str(a.shots / '0-wiki.png'))
-            page.evaluate("window.shadowTest&&document.querySelector('[data-do=\"title\"]')?.click()")
+            page.keyboard.press('Escape')
+            page.wait_for_selector('.studio-wiki-overlay', state='detached', timeout=10000)
+            assert page.evaluate("window.shadowTest.screen()") == 'title', 'Esc did not close the wiki back to the title screen'
             unlock(page, a.character)
             run = page.evaluate(f'''(async()=>{{const t=window.shadowTest;await t.command("new",{{character:{a.character},level:0,variant:0,slot:1,replace:true}});
                 await t.command("auto");const r=t.state().run;return {{character:r.character,packs:r.pack_ids,routes:r.routes}}}})()''')
