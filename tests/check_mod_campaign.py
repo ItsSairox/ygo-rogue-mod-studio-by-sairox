@@ -450,7 +450,8 @@ def rolled(run, name, era=None):
     if era is not None:
         check(all(int(content.PACK_BY_ID[p].get('era') or 0) == era for p in run['pack_ids']), f"{name}: packs of later eras {run['pack_ids']}")
         check(all(era in studio_rules.card_eras(c) for c in sigs), f'{name}: signature cards of other eras {sigs}')
-        check(run['starting_relic'] not in ('era_gate', 'era_gate_gx', 'time_traveler'), f"{name}: era relic {run['starting_relic']}")
+        if run.get('era_mode'):
+            check(run['starting_relic'] not in ('era_gate', 'era_gate_gx', 'time_traveler'), f"{name}: era relic {run['starting_relic']}")
     return st
 def no_character_pack(run, name, rounds=8):
     for n in range(rounds):
@@ -464,7 +465,13 @@ for v, kind in ((0, 'daily'), (3, 'random')):
     for mode in (None, 'era-journey'):
         name = f'{kind} run' + (' (Era Journey)' if mode else '')
         run = campaign.new_run(vag, rng, variant=v, mode=mode)
-        st = rolled(run, name, 0 if mode else None)
+        # The normal Daily: the Vagabund's era (Duel Monsters); the normal Random: the newest era, every era open (Andi).
+        st = rolled(run, name, 0 if mode or kind == 'daily' else None)
+        if kind == 'random' and not mode:
+            check(studio_rules.run_era(run) == last_era and all(studio_rules.era_open(run, e, 'era_gate') for e in range(last_era + 1)), f'{name}: not every era is open')
+            check(not any(studio_rules.relic_allowed(run, k) for k in ('era_gate_gx', 'era_gate', 'time_traveler')), f'{name}: an Era Gate can be offered')
+        if kind == 'daily' and not mode:
+            check(studio_rules.run_era(run) == 0, f'{name}: plays era {studio_rules.run_era(run)}, not the Vagabund\'s')
         check(st.get('kind') == kind and st.get('journey') == bool(mode), f'{name}: state {st}')
         if mode:
             check((run.get('era_mode') or {}).get('rolled') == kind and not run['era_mode'].get('invalid'), f"{name}: era state {run.get('era_mode')}")

@@ -35,7 +35,7 @@ Die anderen zwei Loadouts des Vagabunden würfeln den Start aus: **1 zufälliges
 
 Bei START RUN wählst du die Art des Runs:
 
-- **Normaler Run**: aus dem ganzen Spiel gewürfelt, alle Ären.
+- **Normaler Run**: Der Daily wird aus der Ära des Vagabunden gewürfelt (Duel Monsters), wie jeder Run eines Duel-Monsters-Duellanten. Der Random Run zählt als neueste Ära: aus dem ganzen Spiel gewürfelt, alle Ären offen, keine Era Gates.
 - **Ära-Reise**: nur aus der Duel-Monsters-Ära gewürfelt, ohne Ära-Relikte. Alle 9 Duelle öffnet sich die nächste Ära von selbst, ohne Bonus und ohne anderen Duellanten: Du bist der Vagabund. Ein harter Modus.
 
 Der normale Daily und der Ära-Daily haben jeweils ihren eigenen Start.

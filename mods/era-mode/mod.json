@@ -22,7 +22,8 @@
     "The Vagabund has three loadouts: Daily Run, Era Journey and Random Run.",
     "Daily Run and Random Run roll the start: 1 relic (never a fused one), 3 signature cards from the whole card pool and 4 boosters, each rolled on its own. No character pack: its shop slot holds a random pack like the others.",
     "The Daily Run rolls from the date (UTC): everyone gets the same start that day, locked packs, cards and relics included.",
-    "Both have a switch between a normal run and an Era Journey. As an Era Journey the start comes from the Duel Monsters era only, with no era relics, and every 9 duels the next era opens by itself: no bonus, no duelist choice."
+    "Both have a switch between a normal run and an Era Journey. As an Era Journey the start comes from the Duel Monsters era only, with no era relics, and every 9 duels the next era opens by itself: no bonus, no duelist choice.",
+    "The normal Daily belongs to the Vagabund's era (Duel Monsters); the normal Random Run counts as the newest era: every era open, no Era Gates."
    ]
   },
   {
