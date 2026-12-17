@@ -128,7 +128,7 @@ class Versions(unittest.TestCase):
                             '0.2.64': {'studio': '0.7.1'}}}
         self.assertEqual(versions.choices(compat), ['0.2.64', '0.2.63'])       # nothing before Studio 0.7.0
         self.assertEqual(versions.port_for('0.2.64', '0.2.64'), 4187)
-        self.assertEqual(versions.port_for('0.2.63', '0.2.64'), 5263)
+        self.assertEqual(versions.port_for('0.2.63', '0.2.64'), 4187)  # one shared save
         main, target = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
         (main / 'mods').mkdir()
         (main / 'mods/gx.ygomod').write_bytes(b'standard')
@@ -136,6 +136,36 @@ class Versions(unittest.TestCase):
         self.assertEqual(versions.copy_own_mods(main, target, {'gx'}), ['mine.ygomod'])
         self.assertEqual(versions.copy_own_mods(main, target, {'gx'}), [])
         self.assertEqual(versions.root_for(main, '0.2.63', '0.2.64'), main / 'versions/0.2.63')
+
+class Profiles(unittest.TestCase):
+    def test_profiles_remembered_and_cleaned(self):
+        import profiles
+        cfg = Path(tempfile.mkdtemp()) / 'YGO-Rogue-Launcher.json'
+        self.assertEqual(profiles.load(cfg), (profiles.DEFAULT, 'Newest'))
+        profiles.write_config(cfg, game_root='C:/game')
+        rows = [{'name': 'Newest', 'version': 'newest'}, {'name': ' Old ', 'version': '0.2.63'}, {'name': 'old', 'version': 'x'}, {}]
+        self.assertEqual(profiles.save(cfg, rows, 'Old')[1], 'Old')
+        got, chosen = profiles.load(cfg)
+        self.assertEqual(chosen, 'Old')
+        self.assertEqual([p['name'] for p in got], ['Newest', 'Old'])                 # unique names, empty ones dropped
+        self.assertEqual(profiles.read_config(cfg)['game_root'], 'C:/game')          # the game folder stays
+        self.assertEqual(profiles.game_version(got[0], '0.2.64'), '0.2.64')
+        self.assertEqual(profiles.game_version(got[1], '0.2.64'), '0.2.63')
+        self.assertEqual(profiles.save(cfg, [], 'gone'), (profiles.DEFAULT, 'Newest'))  # never without a profile
+
+
+class GameWindow(unittest.TestCase):
+    def test_app_window_only_in_the_browser_with_the_saves(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'modloader'))
+        import app_window
+        exe = Path(tempfile.mkdtemp()) / 'chrome.exe'
+        exe.write_bytes(b'')
+        self.assertEqual(app_window.window_browser('', str(exe)), str(exe))
+        self.assertIsNone(app_window.window_browser('tab', str(exe)))
+        self.assertIsNone(app_window.window_browser('', r'C:/Program Files/Mozilla Firefox/firefox.exe'))
+        self.assertEqual(app_window._exe_of('"C:\\B\\brave.exe" --single-argument %1'), 'C:\\B\\brave.exe')
+        self.assertIn('--app=http://127.0.0.1:4187/x', app_window.window_args(str(exe), 'http://127.0.0.1:4187/x'))
+
 
 class OldLauncher(unittest.TestCase):
     def test_leftovers_go_once_unlocked(self):
