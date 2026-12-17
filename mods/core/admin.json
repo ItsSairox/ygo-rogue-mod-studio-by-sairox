@@ -3,7 +3,8 @@
  "packs": [
   {
    "id": "core_by_sairox_god_booster",
-   "name": "God Booster"
+   "name": "God Booster",
+   "size": 9
   }
  ],
  "relics": [],
@@ -23,5 +24,11 @@
   "Super Rare",
   "Ultra Rare"
  ],
- "media": []
+ "media": [],
+ "bosses": [
+  {
+   "key": "core_by_sairox_boss_sairox",
+   "name": "Sairox (Pflanzen-Synchro, braucht Zexal)"
+  }
+ ]
 }

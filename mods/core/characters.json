@@ -1,0 +1,22 @@
+{
+ "add": [
+  {
+   "name": "Sairox",
+   "key": "core_by_sairox_boss_sairox",
+   "sprite": "mods/core_by_sairox/characters/core_by_sairox_boss_sairox.png",
+   "playable": false,
+   "boss_allowed": false,
+   "admin_boss": true,
+   "wiki_hidden": true,
+   "pack": "core_by_sairox_god_booster",
+   "opponent": {
+    "decks": [
+     "core_by_sairox_sairox_plant_synchro",
+     "core_by_sairox_sairox_plant_synchro",
+     "core_by_sairox_sairox_plant_synchro"
+    ]
+   },
+   "loadouts": []
+  }
+ ]
+}

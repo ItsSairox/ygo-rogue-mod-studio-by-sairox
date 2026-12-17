@@ -55,6 +55,10 @@ for rd in range(9):
     for idx in eligible:
         if not isinstance(idx, int) or idx < base:
             continue
+        # Admin-only bosses (Core Mod: Sairox) never come in a normal run; the admin's "next boss" checks their Deck
+        # (studio_admin.admin_boss_ready: refused while the mods lack a card of it).
+        if content.CHARACTERS[idx].get('admin_boss'):
+            continue
         try:
             content.opponent_record(rd, idx)
             read += 1

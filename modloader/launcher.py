@@ -227,7 +227,7 @@ def patch_campaign_bundle(raw):
  # A mod pack''')
  files['pack_odds.py']=src
  if 'campaign_catalog.py' in files:
-  files['campaign_catalog.py']=replace_once(files['campaign_catalog.py'],"  for i in content.eligible_opponents(tier*3+1):add(i,content.opponent_record(tier*3+1,i),'Tier '+str(tier+1))",'''  for i in content.eligible_opponents(tier*3+1):
+  files['campaign_catalog.py']=replace_once(files['campaign_catalog.py'],"  for i in content.eligible_opponents(tier*3+1):add(i,content.opponent_record(tier*3+1,i),'Tier '+str(tier+1))",'''  for i in __import__('studio_admin').regular(content.eligible_opponents(tier*3+1)):  # Studio 0.7.5: no admin-only bosses
    record=content.opponent_record(tier*3+1,i)
    alternatives=record.get('alternatives',[])
    if len(alternatives)>1:
@@ -289,10 +289,16 @@ def patch_campaign_bundle(raw):
  # Studio 0.7 online (Andi, 2026-12-16): the admin panel's run manipulators in Tag runs (studio_admin.py).
  files['mod_hooks.py']=replace_once(files['mod_hooks.py'],'packs=content.PACKS, modCoinRules=coin_rules,',"packs=content.PACKS, adminPacks=getattr(content,'ADMIN_PACKS',[]), modCoinRules=coin_rules,")
  files['studio_admin.py']=Path(__file__).with_name('studio_admin.py').read_text(encoding='utf8')
+ # Admin-only bosses (Core Mod: Sairox, "admin_boss"; Andi 2026-12-17) never come in a normal run: every list of
+ # opponents to pick from drops them (they stay eligible, so a boss the admin set is still accepted).
+ files['campaign_expansion.py']=replace_once(files['campaign_expansion.py'],"  choices=mod_hooks.route_override(run,choices,boss)\n","  choices=__import__('studio_admin').regular(mod_hooks.route_override(run,choices,boss))\n")
+ files['reward_slots.py']=replace_once(files['reward_slots.py'],"    for opponent in eligible_opponents(round_index,loop):\n","    for opponent in __import__('studio_admin').regular(eligible_opponents(round_index,loop)):\n")
  if 'tag_campaign.py' in files:
   src=files['tag_campaign.py']
   src=replace_once(src,"  else:raise ValueError('Unknown room tool action.')","  elif kind in __import__('studio_admin').KINDS:__import__('studio_admin').queue(self,action)\n  else:raise ValueError('Unknown room tool action.')")
   src=replace_once(src,"   run['routes']=[i for i in run['routes'] if i not in excluded]\n","   run['routes']=[i for i in run['routes'] if i not in excluded]\n   if boss and seat==0:__import__('studio_admin').boss(self,run,excluded)\n")
+  src=replace_once(src,"   choices=[i for i in mod_hooks.route_override(run,content.eligible_opponents(run['round']),boss) if","   choices=[i for i in __import__('studio_admin').regular(mod_hooks.route_override(run,content.eligible_opponents(run['round']),boss)) if")
+  src=replace_once(src,"    rest=[i for i in content.eligible_opponents(run['round']) if i not in excluded","    rest=[i for i in __import__('studio_admin').regular(content.eligible_opponents(run['round'])) if i not in excluded")
   old="  for key in ('gold','lp','artifacts','shop','round','curses','cursed_offer','cursed_artifacts','shop_rerolls','relic_locks','relic_skips','relic_banishes'):self.shared[key]=deepcopy(host.get(key))"
   src=replace_once(src,old,old+"\n  __import__('studio_admin').after_duel(self,host,winner)")
   # A booster bought in Tag may use up the queued rarity/foil: the buyer's run hands it back to the team.

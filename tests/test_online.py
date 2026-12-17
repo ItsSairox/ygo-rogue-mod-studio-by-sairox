@@ -238,6 +238,27 @@ run['studio_admin'] = {'next-pack': {'foil': 'ghost', 'rarity': 'rare'}}
 start = len(run['pool']); got = campaign.buy(run, 1)
 check(studio_foils.finish_at(run, start + len(got) - 1) == 'ghost', 'next-pack foil missing')
 check('next-pack' not in run['studio_admin'], 'next-pack was not used up')
+# An admin-only boss ("admin_boss", the Core Mod's Sairox): never offered in a normal run, but an admin can set him,
+# by number or by key, and only when every card of his Deck is in the pool.
+import mod_hooks
+special = next(i for i in content.eligible_opponents(2) if i not in (0, 1, boss) and str(i) in content.FIXED_OPPONENTS)
+content.CHARACTERS[special]['admin_boss'] = True; mod_hooks.CHARACTER_KEYS['test_admin_boss'] = special
+check(special not in studio_admin.regular(content.eligible_opponents(2)), 'admin boss is still offered')
+offered = set()
+for seed in range(12):
+    t = tag_campaign.TagCampaign([0, 1], [prof, prof], seed=seed)
+    for rd in range(0, 6):
+        t.shared['round'] = rd; t.sync(); t.routes(); offered.update(t.players[0]['routes'])
+check(special not in offered, 'admin boss came in a normal Tag run')
+record = content.opponent_record(7, special); gone = record['main'][0]; kept = campaign.BY_ID.pop(gone)
+try:
+    tag.admin({'kind': 'next-boss', 'boss': 'test_admin_boss'}); failures.append('admin boss accepted with cards missing')
+except ValueError: pass
+campaign.BY_ID[gone] = kept
+tag.admin({'kind': 'next-boss', 'boss': 'test_admin_boss'})
+check(studio_admin.pending(tag.shared).get('next-boss') == special, 'admin boss by key was not queued')
+tag.shared['round'] = 5; tag.sync(); tag.routes()
+check(tag.players[0]['routes'][0] == special, f'admin boss round: {tag.players[0]["routes"]}')
 # gift-pack: after the next match seat 1 gets the booster (free), slot 1 the chosen card in Divine, slot 3 a drawn card in Ghost.
 for bad in ({'kind': 'gift-pack', 'pack': pack, 'side': 2, 'slots': []}, {'kind': 'gift-pack', 'pack': pack, 'side': 0, 'slots': [{'code': 1}]},
             {'kind': 'gift-pack', 'pack': pack, 'side': 0, 'slots': [{'foil': 'gold'}]}, {'kind': 'gift-pack', 'pack': 'NOPE', 'side': 0, 'slots': []}):

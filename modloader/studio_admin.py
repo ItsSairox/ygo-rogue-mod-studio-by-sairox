@@ -35,6 +35,25 @@ def _card(code):
     return code
 
 
+def admin_boss_ready(cid):
+    """An admin-only boss (Core Mod: Sairox, "admin_boss") needs every card of his Deck in the card pool. Sairox plays
+    Synchros and an Xyz: without the 5D's and Zexal cards the game would cut his Deck apart, so he is refused."""
+    import content, campaign
+    rows=content.FIXED_OPPONENTS.get(str(cid)) or []
+    if not rows:raise ValueError('This boss has no Deck.')
+    try:record=content.opponent_record(7,cid)
+    except Exception as error:raise ValueError(f'This boss has no Deck ({error}).')
+    missing=[c for c in list(record.get('main') or [])+list(record.get('extra') or []) if c not in campaign.BY_ID]
+    if missing:raise ValueError(f"{content.CHARACTERS[cid]['name']} needs cards the installed mods don't have yet (from the Zexal expansion on): {len(set(missing))} missing.")
+
+
+def regular(choices):
+    """Admin-only bosses never come in a normal run: they leave every list of opponents to pick from (they stay
+    eligible, so a boss an admin set is still accepted)."""
+    import content
+    return [i for i in choices if not (0<=i<len(content.CHARACTERS) and content.CHARACTERS[i].get('admin_boss'))]
+
+
 def pending(run_or_shared):
     value=run_or_shared.get('studio_admin')
     return value if isinstance(value,dict) else {}
@@ -52,7 +71,13 @@ def _checked(kind,action,store):
     store={k:list(v) if isinstance(v,list) else v for k,v in store.items()}
     if kind=='next-boss':
         boss=action.get('boss')
-        if type(boss) is not int or not 0<=boss<len(content.CHARACTERS) or not content.CHARACTERS[boss].get('boss_allowed',True):raise ValueError('Unknown boss.')
+        if isinstance(boss,str):  # a mod duelist's key (its number depends on the installed mods)
+            import mod_hooks
+            boss=getattr(mod_hooks,'CHARACTER_KEYS',{}).get(boss)
+        if type(boss) is not int or not 0<=boss<len(content.CHARACTERS):raise ValueError('Unknown boss.')
+        c=content.CHARACTERS[boss]
+        if c.get('admin_boss'):admin_boss_ready(boss)
+        elif not c.get('boss_allowed',True):raise ValueError('Unknown boss.')
         store['next-boss']=boss
     elif kind=='next-pack':
         rarity,foil=action.get('rarity'),action.get('foil')
