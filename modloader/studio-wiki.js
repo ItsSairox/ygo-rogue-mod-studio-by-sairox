@@ -1,4 +1,4 @@
-// In-game wiki (Studio 0.7.3; Andi, 2026-12-16: "eine anständige ingame wiki" and "ein booster finder für karten").
+// In-game wiki (Studio 0.8; Andi, 2026-12-16: "eine anständige ingame wiki" and "ein booster finder für karten").
 // Every page is made from the game as it runs, the game's own data merged with the active mods (studio_wiki.py), so the
 // wiki always shows the installed mods and works offline. Mods add their own pages in wiki/ (Markdown, pictures, GIFs,
 // videos; see docs in the Mod Maker guide). studio-wiki.css draws it.
