@@ -2,7 +2,7 @@
 
 ![The Vagabund](media/vagabund.webp)
 
-Pick the **Vagabund** on the duelist select and press START RUN. Then pick the **Duel Monsters** duelist the Vagabund follows (any you have unlocked, not the special ones). The Vagabund takes over their packs and cards and picks 1 of 3 relics.
+Pick the **Vagabund** on the duelist select, the loadout **Era Journey**, and press START RUN. Then pick the **Duel Monsters** duelist the Vagabund follows (any you have unlocked, not the special ones). The Vagabund takes over their packs and cards and picks 1 of 3 relics.
 
 ![Era Mode](media/06-era-mode-intro.webp)
 
@@ -25,3 +25,17 @@ Your deck, relics and gold always come along.
 - Era Mode grows with your mods: every era a mod adds opponents for (without a gap) adds 9 more duels. A mod can name its own era (the Mod Maker's "Name of the era" on a duelist).
 
 ![The GX route](media/08-era-gx-route.webp)
+
+## Daily Run and Random Run
+
+The Vagabund's other two loadouts roll their start: **1 random relic** (never a fused one), **3 random signature cards** from the whole card pool and **4 starting boosters**, each rolled on its own. There is no character pack: its shop slot holds a random pack like the others.
+
+- **Daily Run**: rolled from the date (UTC). Everyone gets the same start that day.
+- **Random Run**: a new roll every time.
+
+START RUN asks which kind of run it is:
+
+- **Normal run**: rolled from the whole game, every era.
+- **Era Journey**: rolled from the Duel Monsters era only, with no era relics. Every 9 duels the next era opens by itself, with no bonus and no other duelist to follow: you are the Vagabund. A hard mode.
+
+The normal Daily and the Era Daily each have their own start.

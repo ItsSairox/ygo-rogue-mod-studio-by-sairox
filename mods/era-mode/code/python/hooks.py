@@ -56,7 +56,10 @@ def _era_cards(era, exclude):
 
 
 def on_shop_stocked(run, items, rng):
+    from . import vagabund
+    vagabund.era_advance(run)
     if not isinstance(run.get('era_mode'), dict):
+        vagabund.shop_pack_slot(run, items, rng or random)
         return
     items[:] = [i for i in items if not (i.get('kind') == 'artifact' and i.get('id') in ERA_RELICS)]
     import content
@@ -68,6 +71,7 @@ def on_shop_stocked(run, items, rng):
         items[:] = [i for i in items if i.get('kind') != 'artifact']
     if not _limited(run):
         return
+    vagabund.shop_pack_slot(run, items, rng)
     era = _era(run)
     own = (content.CHARACTERS[run.get('shop_pack_character', run.get('character'))] or {}).get('pack')
     present = {i.get('id') for i in items}
@@ -86,6 +90,8 @@ def on_shop_stocked(run, items, rng):
 
 def on_routes(run, rng):
     """The opponents' guaranteed packs come from the current era or an earlier one too."""
+    from . import vagabund
+    vagabund.era_advance(run)
     if not _limited(run):
         return
     import content

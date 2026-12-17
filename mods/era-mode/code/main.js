@@ -9,7 +9,7 @@ export default function (api) {
   const run = () => api.state()?.run || null;
   const pending = r => {
     const e = r?.era_mode;
-    return !!(e && !e.invalid && ['shop', 'draft'].includes(r.stage) && Math.floor((Number(r.round) || 0) / 9) > (Number(e.era) || 0));
+    return !!(e && !e.invalid && !e.rolled && ['shop', 'draft'].includes(r.stage) && Math.floor((Number(r.round) || 0) / 9) > (Number(e.era) || 0));
   };
   // A game command that saves the run and answers with the whole state, so the screen draws the run Python changed.
   // (Free packs are shown with the duel's rewards, before the shop, so none wait here.)
@@ -92,9 +92,34 @@ export default function (api) {
     });
   }
   const isVagabund = (studioRun) => studioRun.character?.mod_key === 'era_vagabund' || (vagabund != null && studioRun.index === vagabund);
+  // The Vagabund's loadouts (Andi, 2026-12-17): 0 Daily Run, 2 Era Journey (follow a duelist), 3 Random Run. Studio 0.7.4
+  // hands over the picked loadout; older Studios: the loadout button that is active on the duelist select.
+  const DAILY = 0, ERA = 2, RANDOM = 3;
+  const loadoutOf = studioRun => Number(studioRun.variant ?? document.querySelector('[data-do="choose-variant"].active')?.dataset.variant ?? 0) || 0;
+  // Daily Run and Random Run: the switch between a normal run and an Era Journey (Andi: "nen switch ... zwischen era und
+  // normal"). Both roll their start (code/python/vagabund.py); the Era Journey rolls from the Duel Monsters era only.
+  function pickKind(variant, start) {
+    const daily = variant === DAILY;
+    const day = new Date().toISOString().slice(0, 10);
+    const what = daily
+      ? `<p><b>Daily Run, ${esc(day)} (UTC)</b>: everyone gets the same start today: 1 random relic, 3 random signature cards and 4 random boosters. The normal Daily and the Era Daily each have their own start.</p>`
+      : `<p><b>Random Run</b>: 1 random relic (never a fused one), 3 random signature cards and 4 boosters, each rolled on its own.</p>`;
+    const button = (mode, title, text) => `<button type="button" class="era-kind" data-era-kind="${mode}" style="display:flex;flex-direction:column;gap:6px;padding:12px;width:240px;text-align:left"><b>${title}</b><small>${text}</small></button>`;
+    api.dialog(daily ? 'Daily Run' : 'Random Run', `${what}<p>No character pack: its shop slot holds a random pack like the others.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      ${button('normal', 'Normal run', 'Rolled from the whole game: every era\'s cards, boosters and relics.')}
+      ${button('era', 'Era Journey', 'Rolled from the Duel Monsters era only, no era relics. Every 9 duels the next era opens: no bonus and no other duelist, you are the Vagabund.')}
+      </div>`);
+    modal()?.querySelectorAll('[data-era-kind]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      start(b.dataset.eraKind === 'era' ? 'era-journey' : '');
+    }));
+  }
   (globalThis.studioNewRunHooks ||= []).push(async studioRun => {
     if (vagabund == null) { try { await hostList(); } catch (e) { console.warn('Era Mode hosts', e); } }
     if (!isVagabund(studioRun)) { studioRun.hide.add('era-journey'); return false; }
+    const variant = loadoutOf(studioRun);
+    if (variant === DAILY || variant === RANDOM) { pickKind(variant, mode => studioRun.start(mode)); return true; }
     await pickHost(host => { studioRun.select(host); studioRun.start('era-journey'); });
     return true;
   });
