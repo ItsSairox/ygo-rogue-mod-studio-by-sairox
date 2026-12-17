@@ -25,7 +25,10 @@ GAME_PATH=f"/studio-game-{STUDIO_VERSION}.html"
 # Studio 0.7 online (Andi, 2026-12-16): the game goes online only with the Studio's own servers, named in
 # <game folder>/mods/.launcher/online.json as {"rooms": "https://…", "replays": "https://…", "stats": "https://…"}.
 # Without that file (or with a bad one) everything stays offline as before. Thronior's servers are never used.
+# Studio 0.7.4 (Andi, 2026-12-17): the Studio ships Andi's servers in modloader/online-servers.json and uses them when
+# there is no online.json. {"offline": true} in online.json keeps a game offline; other addresses in it win.
 ONLINE_FILE=MODS/'.launcher'/'online.json'
+DEFAULT_ONLINE_FILE=Path(__file__).with_name('online-servers.json')
 THRONIOR_HOSTS=('hadow--un--esktop.workers.dev',)
 def online_servers(path=None):
  """The three server addresses from online.json ({rooms, replays, stats}, https origins), or None = offline."""
@@ -47,7 +50,15 @@ def online_servers(path=None):
   if any(host==t or host.endswith('.'+t) for t in THRONIOR_HOSTS):return None
   out[key]='https://'+host
  return out
-ONLINE=online_servers()
+def configured_servers(own=None,default=None):
+ own=Path(own or ONLINE_FILE);default=Path(default or DEFAULT_ONLINE_FILE)
+ if own.is_file():
+  try:
+   if json.loads(own.read_text(encoding='utf-8-sig')).get('offline') is True:return None
+  except (OSError,ValueError,AttributeError):return None
+  return online_servers(own)
+ return online_servers(default) if default.is_file() else None
+ONLINE=configured_servers()
 def online_csp(servers):
  origins=list(dict.fromkeys(servers.values()))
  return "connect-src 'self' blob: data: "+' '.join(f"{o} {'wss' if o.startswith('https:') else 'ws'}:{o.split(':',1)[1]}" for o in origins)

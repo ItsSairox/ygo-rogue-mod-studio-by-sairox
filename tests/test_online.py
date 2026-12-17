@@ -106,6 +106,17 @@ def launcher_checks(game):
             check(l.online_servers(f) is None, f'bad online.json stays offline: {json.dumps(bad)[:90]}')
         f.write_text('{broken')
         check(l.online_servers(f) is None, 'broken online.json stays offline')
+        own, default = Path(td) / 'own.json', Path(td) / 'default.json'
+        default.write_text(json.dumps(good))
+        check(l.configured_servers(own, default) == servers, 'no online.json: the shipped servers are used')
+        own.write_text('{"offline": true}')
+        check(l.configured_servers(own, default) is None, 'online.json {"offline": true}: offline')
+        other = {k: v.replace('example', 'other') for k, v in good.items()}
+        own.write_text(json.dumps(other))
+        check(l.configured_servers(own, default) == l.online_servers(own), 'an own online.json wins over the shipped servers')
+        check(l.configured_servers(own, Path(td) / 'none.json') == l.online_servers(own) and l.configured_servers(Path(td) / 'x.json', Path(td) / 'none.json') is None, 'nothing configured: offline')
+    if l.DEFAULT_ONLINE_FILE.is_file():
+        check(l.online_servers(l.DEFAULT_ONLINE_FILE) is not None, f'the shipped servers are valid ({l.DEFAULT_ONLINE_FILE.name})')
     web = l.WEB
     original_build = (web / 'official-build.js').read_text(encoding='utf8')
     for mode, online in (('offline', None), ('online', {'rooms': 'https://ygomod-rooms.example.workers.dev', 'replays': 'https://ygomod-replays.example.workers.dev', 'stats': 'https://ygomod-stats.example.workers.dev'})):
