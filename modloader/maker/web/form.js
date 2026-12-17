@@ -6,7 +6,7 @@ import { state } from './state.js';
 import { pickCards, pickRef, refName, cardTile, card, cardByName, deckBuilder, eraName } from './pickers.js';
 
 export const W = {};
-export const WIDE = new Set(['gives', 'list', 'blocks', 'pack_cards', 'slot_weights', 'foil_weights', 'tiers', 'unlock', 'cards', 'cardnames', 'studio_effects', 'textarea']);
+export const WIDE = new Set(['gives', 'list', 'blocks', 'pack_cards', 'slot_weights', 'slot_foils', 'foil_weights', 'tiers', 'unlock', 'cards', 'cardnames', 'studio_effects', 'textarea']);
 export function renderFields(fields, rec, ctx) {
   return fields.map(f => {
     const widget = W[f.type] || W.text;
@@ -194,7 +194,9 @@ function weightTable(rows, cols, labels, onchange) {
   return h('table', { class: 'weights' }, h('thead', {}, h('tr', {}, h('th', {}), cols.map(([, l]) => h('th', {}, l)))), h('tbody', {}, cells));
 }
 const DEFAULT_SLOTS = () => [...Array(5)].map(() => ({ Common: 100 })).concat([{ Common: 80, Rare: 20 }, { Common: 80, Rare: 20 }, { Rare: 87, 'Super Rare': 10, 'Ultra Rare': 3 }, { Rare: 70, 'Super Rare': 20, 'Ultra Rare': 10 }]);
-const DEFAULT_FOILS = () => ({ Common: { common: 1 }, Rare: { rare: 1 }, 'Super Rare': { rare: 75, super: 20, ultra: 5 }, 'Ultra Rare': { super: 55, ultra: 30, secret: 10, ultimate: 4, ghost: 1 } });
+const DEFAULT_SLOT_FOILS = () => [...Array(5)].map(() => ({ common: 90, rare: 7, super: 2, ultra: 0.8, secret: 0.15, ultimate: 0.05 }))
+  .concat([...Array(2)].map(() => ({ common: 80, rare: 13, super: 4.5, ultra: 1.8, secret: 0.5, ultimate: 0.2 })))
+  .concat([{ common: 60, rare: 25, super: 10, ultra: 4, secret: 0.8, ultimate: 0.2 }, { common: 40, rare: 30, super: 18, ultra: 8, secret: 2.5, ultimate: 1, ghost: 0.5 }]);
 W.slot_weights = (f, rec, ctx) => {
   const wrap = h('div', {});
   const draw = () => {
@@ -206,13 +208,13 @@ W.slot_weights = (f, rec, ctx) => {
   draw();
   return wrap;
 };
-W.foil_weights = (f, rec, ctx) => {
+W.slot_foils = (f, rec, ctx) => {
   const wrap = h('div', {});
   const draw = () => {
-    if (!rec[f.key]) rec[f.key] = DEFAULT_FOILS();
-    const rows = state.schema.rarities.map(r => (rec[f.key][r] = rec[f.key][r] || DEFAULT_FOILS()[r]));
-    wrap.replaceChildren(weightTable(rows, state.schema.finishes, state.schema.rarities, ctx.changed),
-      h('button', { type: 'button', class: 'ghost', onclick: () => { rec[f.key] = DEFAULT_FOILS(); ctx.changed(); draw(); } }, 'Reset to the Studio defaults'));
+    if (!Array.isArray(rec[f.key])) rec[f.key] = DEFAULT_SLOT_FOILS();
+    delete rec.foil_weights; // the old per-card-rarity foils are no longer used (Studio 0.7.3)
+    wrap.replaceChildren(weightTable(rec[f.key], state.schema.finishes.filter(([c]) => c !== 'divine'), [...Array(9)].map((_, i) => 'Slot ' + (i + 1)), ctx.changed),
+      h('button', { type: 'button', class: 'ghost', onclick: () => { rec[f.key] = DEFAULT_SLOT_FOILS(); ctx.changed(); draw(); } }, 'Reset to the Studio defaults'));
   };
   draw();
   return wrap;

@@ -4,7 +4,7 @@
 
 Field types (the browser's form.js draws each):
   text, textarea, int, number, bool, select (options), era, image (dir), ref (kind, multi, extra), cards (card ids),
-  cardnames (card names), unlock, slot_weights, foil_weights, rarity_weights, pack_cards, tiers (opponent decks),
+  cardnames (card names), unlock, slot_weights, slot_foils, rarity_weights, pack_cards, tiers (opponent decks),
   list (fields: a list of small forms), studio_effects, blocks (relic effect blocks), archetype, json (advanced only).
 Fields the form does not know stay in the record untouched (round trip), and show under Advanced.
 """
@@ -86,8 +86,8 @@ KINDS = {
             dict(title='Odds', fields=[
                 F('slot_weights', 'Rarity per slot (9 slots)', 'slot_weights',
                   help='Each slot of the pack rolls its own rarity. Slot 9 is the last, most generous card.'),
-                F('foil_weights', 'Foil per card rarity', 'foil_weights',
-                  help='Every pulled copy rolls its foil from its card rarity. Ghost Rare only happens in the last slot.'),
+                F('slot_foils', 'Foil per slot (9 slots)', 'slot_foils',
+                  help='Every pulled copy rolls its foil from its slot, whatever the card is. Ghost Rare only happens in the last slot.'),
             ]),
             dict(title='Unlock', fields=[F('unlock', 'Locked until', 'unlock', help=UNLOCK_HELP)]),
         ]),

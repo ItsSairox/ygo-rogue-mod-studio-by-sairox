@@ -28,10 +28,6 @@
       "Engrenagem Mágica",
       "Envie 3 cartas \"Ancient Gear\" que você controla ao Cemitério. Você pode Special Summon até 1 \"Ancient Gear Golem\" da sua mão e 1 do seu Deck, ignorando as condições de invocação. Depois disso, destrua todos os monstros que você controla exceto \"Ancient Gear Golems\". Você não pode Normal Summon ou Set até o fim do seu próximo turno.\n"
     ],
-    "487395": [
-      "Espírito da Água",
-      "''Este espírito antigo da água assombra os monólitos glaciais da Antártica. Ele tem o poder de escoar entre os poros de qualquer substância e resfriá-la até o osso.''\n"
-    ],
     "674561": [
       "Erupção Negra",
       "Escolha 1 monstro de TREVAS com 1500 ou menos de ATK no seu Cemitério; adicione o alvo à sua mão."
@@ -220,10 +216,6 @@
       "Herói Elementar Neo Homem Bolha",
       "Esta carta não pode ser Normal Summoned ou Set. Esta carta não pode ser Special Summoned, exceto por enviar \"Elemental Hero Bubbleman\" que você controla e \"Metamorphosis\" na sua mão ao Cemitério. O nome desta carta é tratado como \"Elemental Hero Bubbleman\" enquanto estiver virada para cima no campo. Destrua um monstro do seu oponente que batalha com esta carta no fim da Damage Step.\n"
     ],
-    "5309481": [
-      "Rei Revivido Ha Des",
-      "\"Plaguespreader Zombie\" + 1 ou mais monstros do Tipo Zumbi não-Reguladores\r\nNegue os efeitos de Monstros de Efeito destruídos em batalha com monstros do Tipo Zumbi que você controla.\n"
-    ],
     "5368615": [
       "Giroide a Vapor",
       "\"Giroide\" + \"Vaporoide\""
@@ -263,10 +255,6 @@
     "6007213": [
       "Uria, o Senhor das Chamas Cortantes",
       "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial (da sua mão) ao enviar 3 Armadilhas com a face para cima que você controla para o Cemitério. Este card ganha 1000 de ATK para cada Armadilha Contínua no seu Cemitério. Uma vez por turno: você pode escolher 1 Magia/Armadilha Baixada que seu oponente controla; destrua o alvo. Nenhum duelista pode ativar Cards de Magia/Armadilha em resposta à ativação deste efeito."
-    ],
-    "6021033": [
-      "Dragão Imperador da Condenação",
-      "\"Zumbi Espalha-praga\" + 1+ monstros Zumbi não-Reguladores\nQuando este card for Invocado por Invocação-Especial: você pode escolher 1 monstro Zumbi no Cemitério do seu oponente; Invoque o alvo por Invocação-Especial no seu campo em Posição de Ataque, mas destrua-o quando este card deixar o campo."
     ],
     "6178850": [
       "Espírito Lutador",
@@ -324,10 +312,6 @@
       "Atirador de Metal",
       "Quando esta carta é Normal Summoned, coloque 2 counters nela. Esta carta ganha 800 ATK por cada counter colocado nela por este efeito. Se esta carta é destroyed por efeito de uma carta, remova 1 counter dela, e ela não é destroyed.\n"
     ],
-    "7391448": [
-      "Guardião Goyo",
-      "1 Regulador de TERRA + 1+ monstros não-Reguladores\nQuando este card destruir um monstro do oponente em batalha e enviá-lo para o Cemitério: você pode Invocar esse monstro por Invocação-Especial no seu campo em Posição de Defesa."
-    ],
     "7459013": [
       "Zure, Cavaleiro do Mundo das Trevas",
       "''O nome deste ilustre cavaleiro é conhecido por todos os habitantes do Mundo das Trevas. Ele nunca oprime os comuns.''\n"
@@ -351,10 +335,6 @@
     "7736719": [
       "Patrulheiro Vortex",
       "Quando este card for Invocado por Invocação-Normal: você pode embaralhar no Deck 2 cards da sua mão e, depois, comprar 2 cards. Se este card for destruído: compre 1 card."
-    ],
-    "7817703": [
-      "Motor Morfotronico",
-      "Equipe somente em um monstro \"Morphtronic\" de Nível 3. O ATK dele se torna o dobro do ATK original. Durante a sua 2ª Standby Phase após a ativação desta carta, destrua esta carta e receba dano igual ao ATK original do monstro equipado.\n"
     ],
     "8062132": [
       "Vennominaga, a Divindade das Serpentes Venenosas",
@@ -784,10 +764,6 @@
       "Golfinho Aqua Neoespacial",
       "Uma vez por turno: você pode descartar 1 card; olhe a mão do seu oponente e selecione 1 monstro. Se você controlar um monstro com ATK igual ou maior que o ATK do card selecionado, destrua o card selecionado e, se isso acontecer, cause 500 de dano ao seu oponente. Caso contrário, sofra 500 de dano."
     ],
-    "18013090": [
-      "Guerreiro Nitro",
-      "\"Nitro Sincron\" + 1 ou mais monstros não-Reguladores\nUma vez durante cada um dos seus turnos, se você ativar um Card de Magia, apenas durante o cálculo de dano, este card ganha 1000 de ATK durante o próximo ataque neste turno envolvendo este card. Se este card atacante destruir um monstro do oponente em batalha, depois do cálculo de dano: você pode escolher 1 monstro com a face para cima em Posição de Defesa que seu oponente controla; coloque o alvo em Posição de Ataque e, depois, este card pode realizar um segundo ataque, em seguida, contra esse monstro."
-    ],
     "18158397": [
       "Desastre da Natureza",
       "Inflija 500 pontos de dano ao seu oponente cada vez que uma ou mais cartas que ele controla são destruídas e enviadas ao Cemitério pelo efeito de um monstro \"Cloudian\".\n"
@@ -836,14 +812,6 @@
       "Invocador de Gêmeos",
       "Uma vez por turno, durante a Fase Final do seu oponente: você pode pagar 500 PV; Invoque por Invocação-Normal/Baixe 1 monstro Gêmeos da sua mão ou Invoque por Invocação-Normal 1 monstro Gêmeos com a face para cima que você controla. Na primeira vez que este card seria destruído em batalha a cada turno, ele não é destruído."
     ],
-    "19182751": [
-      "Genex Nêutron",
-      "Uma vez por turno, durante a Fase Final, se este card foi Invocado por Invocação-Normal neste turno: você pode adicionar 1 monstro Regulador do Tipo Máquina do seu Deck à sua mão."
-    ],
-    "19204398": [
-      "Aliado da Justiça Contemplador de Luz",
-      "1 Tuner + 1 ou mais monstros não-Tuner\r\nEsta carta ganha 200 de ATK para cada monstro LIGHT no Cemitério do seu oponente.\n"
-    ],
     "19327348": [
       "Dharc, o Encantador das Trevas",
       "VIRE: Escolha 1 monstro de TREVAS que seu oponente controla; tome o controle dele enquanto este card estiver com a face para cima no campo."
@@ -864,10 +832,6 @@
       "Filtro de Poder",
       "Nenhum duelista pode Invocar por Invocação-Especial monstros com 1000 ou menos de ATK."
     ],
-    "19974580": [
-      "Dragão da Corrente de Malha de Ferro",
-      "1 Tuner + 1 ou mais monstros não Tuner\r\nVocê pode remover do jogo todos os monstros \"Iron Chain\" do seu Cemitério para fazer com que esta carta ganhe 200 pontos de ATK para cada monstro removido, até a End Phase. Quando esta carta inflige Dano de Batalha ao seu oponente, envie as 3 cartas do topo do Deck do seu oponente ao Cemitério.\n"
-    ],
     "19980975": [
       "Ciclone de Pó de Diamante",
       "Selecione 1 monstro com 4 ou mais Marcadores de Neblina. Destrua-o e, depois, compre 1 card para cada 4 Marcadores de Neblina que havia nele.\n"
@@ -883,10 +847,6 @@
     "20193924": [
       "Rainha Branca da Noite",
       "Não pode ser Invocado por Invocação-Especial. Uma vez por turno: você pode escolher 1 card Baixado; destrua o alvo."
-    ],
-    "20450925": [
-      "Hanewata",
-      "(Efeito Rápido): você pode descartar este card; você não sofre dano de efeito neste turno."
     ],
     "20529766": [
       "Super-Eletromagnético Dragão Voltech",
@@ -939,10 +899,6 @@
     "21502796": [
       "Ryko, Caçador Luminoso",
       "VIRE: Aplique esses efeitos (simultaneamente).\n●Você pode destruir 1 card no campo.\n●Envie os 3 cards do topo do seu Deck para o Cemitério."
-    ],
-    "21615956": [
-      "Guarda Flamvell",
-      "Um guardião de Flamvell que comanda o fogo com sua força de vontade. Sua ardente barreira de magma protege suas tropas de invasores."
     ],
     "21672573": [
       "Imperador Sem",
@@ -1024,14 +980,6 @@
       "B.E.S. Núcleo de Cristal",
       "Quando você Invoca, por Invocação-Normal, este card, ponha 3 contadores neste card. Este card não é destruído como resultado de um combate. Se este card combater, remova 1 contador deste card no final da Damage Step. Se este card combater sem contadores, destrua este card no final da Damage Step. Uma vez por turno, durante a sua Main Phase, você pode mudar 1 monstro no Campo do seu adversário em Posição de Ataque com a face para cima para a Posição de Defesa com a face para cima."
     ],
-    "22837504": [
-      "Soldado do Vale das Névoas",
-      "No final da Etapa de Dano, se este card batalhou um monstro do oponente que não foi destruído: devolva esse monstro do oponente para a mão. Você deve controlar este card com a face para cima para ativar e resolver este efeito."
-    ],
-    "23093604": [
-      "X-Sabre Pashuul",
-      "Esta carta não pode ser destruída em batalha. Durante cada uma das Standby Phases do seu oponente, se esta carta está virada para cima na Posição de Defesa, você recebe 1000 de dano.\n"
-    ],
     "23115241": [
       "X-Sabre Anu Piranha",
       "''Uma guerreira X-Saber conhecida por seus graciosos ataques e calmas decisões feitas em batalha. Sua ambição é impiedosa, e impinge medo nos corações de seus inimigos.''\n"
@@ -1060,10 +1008,6 @@
       "Limitar Invocação",
       "Nenhum duelista pode Invocar mais de duas vezes por turno. (Invocações negadas contam para esse limite. Efeitos/cards negados que resultariam em uma Invocação não contam.)"
     ],
-    "23571046": [
-      "Ouriço Parafusado",
-      "Se este card estiver no seu Cemitério: você pode Invocar este card por Invocação-Especial, mas bana-o quando ele deixar o campo. Você deve controlar um Regulador para ativar e resolver este efeito."
-    ],
     "23635815": [
       "Jerry, Homem Feijão",
       "Jerry, um soldado feijão, acredita que é o mais forte guerreiro do mundo, mas as suas verdadeiras habilidades ainda não foram testadas."
@@ -1072,10 +1016,6 @@
       "Cloudian Agressivo",
       "Ative somente quando um ou mais monstros \"Cloudian\" que você controla são destruídos por seu próprio efeito e enviados ao Cemitério. Special Summon 1 daqueles monstros do seu Cemitério na Posição de Ataque e coloque 1 Fog Counter nele. Ele não pode ser mudado para a Posição de Defesa por efeitos de cartas.\n"
     ],
-    "23693634": [
-      "Lutador Colossal",
-      "1 Regulador + 1+ monstros não-Reguladores\nGanha 100 de ATK para cada monstro Guerreiro nos Cemitérios. Quando este card for destruído em batalha e enviado para o Cemitério: você pode escolher 1 monstro Guerreiro em qualquer Cemitério; Invoque o alvo por Invocação-Especial."
-    ],
     "23756165": [
       "Rainha Fascinante LV5",
       "Uma vez por turno, durante sua Fase Principal, se este card foi Invocado por Invocação-Especial pelo efeito de \"Rainha Fascinante LV3\", você pode selecionar 1 monstro de Nível 5 ou menos no campo do seu oponente e equipá-lo neste card. (Apenas 1 card por vez pode estar equipado por este efeito.) Se este card seria destruído em batalha, em vez disso, destrua o monstro equipado. Durante sua Fase de Apoio, ao enviar este card para o Cemitério enquanto ele estiver equipado por seu próprio efeito, Invoque por Invocação-Especial 1 \"Rainha Fascinante LV7\" da sua mão ou Deck.\n"
@@ -1083,10 +1023,6 @@
     "23782705": [
       "Franco-atirador Autômato",
       "Monstros não podem atacar monstros \"Autômata(o)\", exceto \"Franco-atirador Autômato\"."
-    ],
-    "23842445": [
-      "Unidade Nitro",
-      "Você pode equipar este card apenas a um monstro no Campo do seu adversário. Quando um monstro destrói o monstro equipado como resultado de um combate e o envia para o Cemitério, inflija dano aos Life Points do seu adversário igual ao ATK do monstro equipado."
     ],
     "23846921": [
       "Força Arcana XXI - O Mundo",
@@ -1136,10 +1072,6 @@
       "Encantadora do Frio",
       "Você pode descartar 1 carta para colocar 1 Ice Counter em 1 monstro virado para cima no campo. Esta carta ganha 300 pontos de ATK para cada Ice Counter no campo.\n"
     ],
-    "25132288": [
-      "Dragão da Luz Final",
-      "1 Tuner + 1 ou mais monstros LUZ não-Tuner\r\nVocê somente pode ativar o efeito desta carta quando você declara um ataque. Se o fizer, esta carta perde permanentemente 500 de ATK e DEF, e o monstro que está batalhando perde 1500 de ATK e DEF até a End Phase.\n"
-    ],
     "25173686": [
       "Sequência de Naipe",
       "Se seu oponente controlar um card em cada uma das Zonas de Magias & Armadilhas dele: destrua todos os cards nas Zonas de Magias & Armadilhas dele."
@@ -1180,10 +1112,6 @@
       "Super Invocação Dupla",
       "Selecione 1 monstro Gemini que você controla e o Normal Summon. Durante a End Phase deste turno, retorne o monstro selecionado para sua mão.\n"
     ],
-    "26157485": [
-      "Disparador Corrente de Ferro",
-      "Uma vez por turno, você pode enviar 1 monstro \"Iron Chain\" virado para cima que você controla ao Cemitério para infligir 800 pontos de dano ao seu oponente.\n"
-    ],
     "26439287": [
       "Primeiro Dragão Cibernético",
       "O nome deste card se torna \"Dragão Cibernético\" enquanto estiver no campo."
@@ -1191,10 +1119,6 @@
     "26533075": [
       "Orbe de Segurança",
       "Quando um monstro do seu oponente declarar um ataque: escolha o monstro atacante; mude a posição de batalha do alvo. Se este card Baixado for destruído por um efeito de Magia/Armadilha do seu oponente e enviado para o Cemitério: destrua 1 monstro no campo."
-    ],
-    "26593852": [
-      "Catastor, Aliado da Justiça",
-      "1 Regulador + 1+ monstros não-Reguladores\nNo começo da Etapa de Dano, se este card batalhar um monstro com a face para cima que não seja de TREVAS: destrua esse monstro."
     ],
     "26647858": [
       "Anel do Herói",
@@ -1219,10 +1143,6 @@
     "27178262": [
       "Astúcia dos Seis Samurais",
       "Envie 1 monstro \"Seis Samurais\" com a face para cima que você controla para o Cemitério e, depois, escolher 1 monstro \"Seis Samurais\" no Cemitério de qualquer duelista; Invoque-o por Invocação-Especial.\n"
-    ],
-    "27315304": [
-      "Verme da Névoa",
-      "1 Regulador + 2+ monstros não-Reguladores\nSe este card for Invocado por Invocação-Sincro: escolha até 3 cards que seu oponente controla; devolva os alvos para a mão."
     ],
     "27346636": [
       "Besta Gladiadora Heraklinos",
@@ -1251,14 +1171,6 @@
     "28062325": [
       "Restolhos de Bambu",
       "Tribute 1 monstro Tipo Planta. Special Summon 2 \"Plant Token\" (TERRA/Tipo Planta/Nivel 1/ATK 800/DEF 500) para o lado do campo do seu oponente na Posição de Defesa.\n"
-    ],
-    "28124263": [
-      "Câmera Morfotronica",
-      "● Enquanto estiver na Posição de Ataque: Quando esta carta é destruída em batalha, você pode Special Summon 1 monstro \"Morphtronic\" de Nível 4 ou menor da sua mão ou Cemitério, exceto \"Morphtronic Cameran\". ● Enquanto estiver na Posição de Defesa: Monstros \"Morphtronic\" no campo não podem ser alvos de efeitos.\n"
-    ],
-    "28284902": [
-      "Morfotronica Monitora",
-      "Quando um monstro \"Morphtronic\" é Normal, Flip ou Special Summoned, você pode alterar a sua Posição de Batalha, colocando-o virado para cima na Posição de Defesa.\n"
     ],
     "28297833": [
       "Necroface",
@@ -1315,10 +1227,6 @@
     "29826127": [
       "As Forças das Trevas",
       "Escolha 2 monstros \"Mundo Negro\" no seu Cemitério; adicione os alvos à sua mão."
-    ],
-    "29947751": [
-      "Morfotronica do Magnetismo",
-      "● Enquanto em Posição de Ataque: Se o teu oponente controlar um monstro virado para cima, esta carta somente pode selecionar como alvo de ataque o seu monstro com maior ATK . ● Enquanto na Posição de Defesa: O teu oponente não pode selecionar outro monstro como alvo de ataque.\n"
     ],
     "30155789": [
       "Poção Brutal",
@@ -1436,10 +1344,6 @@
       "Artemis Benfeitor",
       "Sempre que um Card de Armadilha de Resposta for ativado, imediatamente depois que ele resolver, compre 1 card."
     ],
-    "32441317": [
-      "Se-Sincro",
-      "Escolha 1 Monstro Sincro no campo; devolva o alvo para o Deck Adicional e, depois, se todos os monstros que foram usados para a Invocação-Sincro desse monstro estiverem no seu Cemitério, você pode Invocar todos eles por Invocação-Especial."
-    ],
     "32491822": [
       "Hamon, o Senhor do Trovão Impactante",
       "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial (da sua mão) ao enviar 3 Magias Contínuas com a face para cima que você controla para o Cemitério. Se este card destruir um monstro do oponente em batalha e enviá-lo para o Cemitério: cause 1000 de dano ao seu oponente. Enquanto este card estiver com a face para cima em Posição de Defesa, monstros que seu oponente controla não podem escolher monstros como alvo de ataques, exceto este."
@@ -1495,10 +1399,6 @@
     "33365932": [
       "Cápsula Vulcânica",
       "Uma vez por turno: você pode pagar 500 PV; adicione 1 \"Cápsula Vulcânica\" do seu Deck à sua mão. Este card deve estar no Cemitério para ativar e resolver este efeito."
-    ],
-    "33420078": [
-      "Zumbi Espalha-praga",
-      "Se este card estiver no seu Cemitério: você pode colocar 1 card da sua mão no topo do Deck; Invoque este card por Invocação-Especial, mas bana-o quando ele deixar o campo."
     ],
     "33655493": [
       "Belial - Marquês da Escuridão",
@@ -1592,10 +1492,6 @@
       "Bênção Cristalina",
       "Escolha até 2 monstros \"Fera Cristalina\" no seu Cemitério; coloque os alvos com a face para cima na sua Zona de Magias & Armadilhas como Magias Contínuas."
     ],
-    "35537860": [
-      "Onda Explosiva Sincro",
-      "Se você controlar um Monstro Sincro: escolha 1 monstro que seu oponente controla; destrua o alvo."
-    ],
     "35539880": [
       "Direito de Nascença",
       "Ative este card ao escolher 1 Monstro Normal no seu Cemitério; Invoque o alvo por Invocação-Especial com a face para cima em Posição de Ataque. Quando este card deixar o campo, destrua esse monstro. Quando esse monstro deixar o campo, destrua este card."
@@ -1667,10 +1563,6 @@
     "36733451": [
       "Alquimista Dimensional",
       "Uma vez por turno: você pode ativar este efeito; bana o card do topo do seu Deck e, se isso acontecer, até o final deste turno, este card ganha 500 de ATK. Quando este card que você controla for destruído e enviado para o Cemitério: você pode escolher 1 dos seus monstros banidos; adicione-o à sua mão.\n"
-    ],
-    "36750412": [
-      "Magna Drago",
-      "Se este card causar dano de batalha ao seu oponente: ele ganha 200 de ATK."
     ],
     "36995273": [
       "Circuito Degenerativo",
@@ -1920,10 +1812,6 @@
       "Armityle, o Fantasma do Caos",
       "\"Uria, o Senhor das Chamas Cortantes\" + \"Hamon, o Senhor do Trovão Impactante\" + \"Raviel, o Senhor dos Fantasmas\"\nPrimeiro deve ser Invocado por Invocação-Especial (do seu Deck Adicional) ao banir os cards acima que você controla. (Você não usa \"Polimerização\".) Não pode ser destruído em batalha. Ganha 10.000 de ATK apenas durante o seu turno."
     ],
-    "43385557": [
-      "Androide Mágico",
-      "1 Regulador + 1 ou mais monstros não-Reguladores\nDurante cada uma das suas Fases Finais: ganhe 600 PV para cada monstros do Tipo Psíquico que você controla atualmente."
-    ],
     "43405287": [
       "Corrente-D",
       "Escolha 1 monstro \"HERÓI do Destino\" que você controla; equipe este card no alvo. Ele ganha 500 de ATK. Se ele destruir um monstro do oponente em batalha e enviá-lo para o Cemitério: cause 500 de dano ao seu oponente."
@@ -1964,17 +1852,9 @@
       "Cavaleiro Jade",
       "Enquanto este card estiver em Posição de Ataque, os monstros do Tipo Máquina que você controla com 1200 ou menos de ATK não podem ser destruídos por efeitos de Armadilha. Quando este card for destruído em batalha e enviado para o Cemitério, se ele estava com a face para cima no começo da Etapa de Dano: você pode adicionar 1 monstro de LUZ de Nível 4 do seu Deck à sua mão."
     ],
-    "44424095": [
-      "Acelerador Morfotronico",
-      "Retorne 1 monstro \"Morphtronic\" da sua mão ao Deck. Destrua 1 carta no campo e compre 1 carta.\n"
-    ],
     "44430454": [
       "Camareiro dos Seis Samurai",
       "Os Seis Samurai são auxiliados das sombras por este guerreiro silencioso e misterioso. Seu passado é desconhecido para eles, mas suas inúmeras cicatrizes são prova de sua experiência."
-    ],
-    "44508094": [
-      "Dragão da Poeira Estelar",
-      "1 Regulador + 1+ monstros não-Reguladores\nQuando um card ou efeito que destruiria um ou mais cards no campo for ativado (Efeito Rápido): você pode oferecer este card como Tributo; negue a ativação e, se isso acontecer, destrua-o. Durante a Fase Final, se este efeito foi ativado neste turno (e não foi negado): você pode Invocar este card por Invocação-Especial do seu Cemitério."
     ],
     "44584775": [
       "Dano = Réptil",
@@ -2004,10 +1884,6 @@
       "Máscara da Rosa",
       "Ative este card ao banir 1 monstro Planta do seu Cemitério e, depois, escolha 1 monstro com a face para cima que seu oponente controla; equipe este card a ele. Tome o controle do monstro equipado. Uma vez por turno, durante sua Fase Final: negue o efeito deste card até sua próxima Fase de Apoio."
     ],
-    "45379225": [
-      "Trocavida Psíquico",
-      "1 Regulador + 1 ou mais monstros não-Reguladores\r\nUma vez por turno, você pode banir 1 monstro do Tipo Psíquico do seu Cemitério para ganhar 1200 Pontos de Vida.\n"
-    ],
     "45452224": [
       "Kinka-byo",
       "Não pode ser Invocado por Invocação-Especial. Quando este card for Invocado por Invocação-Normal ou virado com a face para cima: você pode escolher 1 monstro de Nível 1 no seu Cemitério; Invoque o alvo por Invocação-Especial, mas bana-o quando este card deixar o campo. Uma vez por turno, durante a Fase Final, se este card foi Invocado por Invocação-Normal ou virado com a face para cima neste turno: devolva-o para a mão."
@@ -2015,14 +1891,6 @@
     "45462639": [
       "Bruxo Vermelho Negro",
       "Se este card for Invocado por Invocação-Normal: coloque 2 Marcadores de Magia sobre ele. Sempre que um Card de Magia for ativado, coloque 1 Marcador de Magia neste card quando essa Magia resolver. Ganha 300 de ATK para cada Marcador de Magia sobre ele. Uma vez por turno: você pode remover 2 Marcadores de Magia deste card; descarte 1 card aleatório da mão do seu oponente."
-    ],
-    "45500495": [
-      "Rainha dos Espinhos",
-      "1 Regulador + 1 ou mais monstros não-Reguladores do Tipo Planta\nCada duelista deve pagar 1000 PV para cada monstro Invocado por Invocação-Normal ou Especial da mão dele, exceto monstros do Tipo Planta."
-    ],
-    "45586855": [
-      "Aliado da Justiça Criador de Ciclones",
-      "Uma vez por tunro, você pode descartar 1 card da sua mão para devolver Cards de Magia/Armadilha do campo para a mão numa quantidade igual à de monstros Reguladores com a face para cima no campo.\n"
     ],
     "45653036": [
       "Tempestade Chuvosa",
@@ -2064,10 +1932,6 @@
       "Fogos do Juízo Final",
       "Invoque por Invocação-Especial 2 \"Fichas de Juízo Final\" (Demônio/TREVAS/Nível 1/ATK 0/DEF 0) em Posição de Defesa. Elas não podem ser oferecidas como Tributo para uma Invocação-Tributo, a não ser que seja para um monstro de TREVAS. Você não pode Invocar outros monstros no turno em que ativar este card (mas pode Baixar de forma Normal)."
     ],
-    "46195773": [
-      "Guerreiro Turbo",
-      "\"Turbo Sincron\" + 1 ou mais monstros não-Reguladores\nQuando este card declarar um ataque contra um Monstro Sincro de Nível 6 ou mais: até o final da Etapa de Dano, diminua pela metade o ATK do alvo do ataque. Este card não pode ser escolhido como alvo de efeitos de monstros de Nível 6 ou menos."
-    ],
     "46427957": [
       "Ruína, a Rainha do Esquecimento",
       "Você pode Invocar este card por Invocação-Ritual com \"Fim do Mundo\". Quando este card atacante destruir um monstro do oponente em batalha: você pode ativar este efeito; este card pode realizar um segundo ataque em seguida."
@@ -2075,10 +1939,6 @@
     "46508640": [
       "Morador das Profundezas",
       "Ganha 300 de ATK para cada Magia Contínua na sua Zona de Magias & Armadilhas."
-    ],
-    "46609443": [
-      "Mestre do Caos Final",
-      "Quando esta carta destrói um monstro do seu oponente em batalha e envia-o ao Cemitério, você pode Special Summon 1 monstro de Nível 5 ou maior com 1600 de ATK ou menos do seu Deck.\n"
     ],
     "46652477": [
       "A Profecia da Transmigração",
@@ -2104,10 +1964,6 @@
       "Par Cristalino",
       "Quando um monstro \"Fera Cristalina\" que você controla for destruído em batalha e enviado para o Cemitério: coloque 1 monstro \"Fera Cristalina\" do seu Deck com a face para cima na sua Zona de Magias & Armadilhas como uma Magia Contínua e, se isso acontecer, você não sofre dano de batalha pelo resto deste turno."
     ],
-    "47217354": [
-      "Corvo Mitológico",
-      "Uma vez por turno: você pode descartar qualquer número de cards e, se isso acontecer, até o final deste turno, este card ganha 1 Nível e 400 de ATK para cada card descartado."
-    ],
     "47297616": [
       "Dragão da Luz e das Trevas",
       "Não pode ser Invocado por Invocação-Especial. Enquanto estiver com a face para cima no campo, este card também é do Atributo TREVAS. Uma vez por Corrente, durante o turno de qualquer duelista, quando um Card de Magia, Card de Armadilha ou um efeito de monstro for ativado: este card perde exatamente 500 de ATK e DEF e essa ativação e negada. Quando este card for destruído e enviado para o Cemitério: escolha 1 monstro em seu Cemitério (se possível); destrua todos os cards que você controla, além disso, Invoque esse monstro por Invocação-Especial (se houver).\n"
@@ -2115,10 +1971,6 @@
     "47408488": [
       "Árvore Cristalina",
       "Sempre que um ou mais monstros \"Fera Cristalina\" forem colocados na Zona de Magias & Armadilhas de qualquer duelista, coloque 1 Marcador Cristalino neste card. Você pode enviar este card para o Cemitério; pegue um número de monstros \"Fera Cristalina\" do seu Deck igual ao número de Marcadores Cristalinos que estavam neste card e coloque-os com a face para cima na sua Zona de Magias & Armadilhas como Magias Contínuas."
-    ],
-    "47421985": [
-      "Hidro Genex",
-      "\"Genex Controller\" + 1 ou mais monstros WATER não-Tuner\r\nQuando esta carta destrói um monstro em batalha e envia-o ao Cemitério, ganhe LPs igual ao ATK do monstro destruído.\n"
     ],
     "47529357": [
       "Corpo de Névoa",
@@ -2260,10 +2112,6 @@
       "HERÓI Maligno Prodígio Infernal",
       "Se você não controlar nenhum monstro, você pode Invocar este card por Invocação-Especial (da sua mão) em Posição de Ataque. Uma vez por turno, durante a Fase Final, se este card foi oferecido como Tributo neste turno para a Invocação-Tributo de um monstro \"HERÓI\": compre 1 card."
     ],
-    "50321796": [
-      "Brionac, o Dragão da Barreira de Gelo",
-      "1 Regulador + 1+ monstros não-Reguladores\nVocê pode descartar qualquer número de cards para o Cemitério e, depois, escolha o mesmo número de cards que seu oponente controla; devolva esses cards para a mão. Você só pode usar este efeito de \"Brionac, o Dragão da Barreira de Gelo\" uma vez por turno."
-    ],
     "50323155": [
       "Chifre Negro Celestial",
       "Quando seu oponente Invocaria exatamente 1 monstro por Invocação-Especial: negue a Invocação-Especial e, se isso acontecer, destrua-o."
@@ -2344,10 +2192,6 @@
       "Veloci Negro",
       "Se este card atacar um monstro do oponente, este card ganha 400 de ATK, apenas durante a Etapa de Dano. Se este card for atacado por um monstro do oponente, este card perde 400 de ATK, apenas durante a Etapa de Dano."
     ],
-    "52430902": [
-      "Saltador Psíquico",
-      "Uma vez por turno: você pode pagar 1000 PV e, depois, escolher 1 monstro com a face para cima que seu oponente controla e 1 monstro do Tipo Psíquico que você controla, exceto \"Saltador Psíquico\"; troque o controle desses alvos e, se isso acontecer, suas posições de batalha não podem ser mudadas neste turno."
-    ],
     "52496105": [
       "Manica de Batalha das Feras Gladiadoras",
       "Equipe esta carta somente em um monstro \"Gladiator Beast\". O monstro equipado com esta carta não pode ser destruído por batalha (O Cálculo de Dano é aplicado normalmente). Quando o monstro equipado é retornado ao Deck e esta carta é enviada ao Cemitério, retorne esta carta para a sua mão.\n"
@@ -2368,10 +2212,6 @@
       "X-Sabre Axel",
       "Enquanto você controla esta carta virada para cima, quando um monstro \"Saber\" é destruído em batalha e enviado ao Cemitério, compre 1 carta.\n"
     ],
-    "53274132": [
-      "Raparador Corrente de Ferro",
-      "Quando esta carta destrói um monstro em batalha e o envia ao Cemitério, inflija 300 pontos de dano ao seu oponente. Uma vez por turno, você pode Special Summon 1 monstro \"Iron Chain\" de Nível 4 ou menor do seu Cemitério, exceto \"Iron Chain Repairman\". Esta carta não pode atacar no turno que você ativou este efeito.\n"
-    ],
     "53334471": [
       "Duelo Gozen",
       "Cada duelista só pode controlar monstros de 1 único Atributo. Envie todos os outros monstros com a face para cima que eles controlam para o Cemitério."
@@ -2388,10 +2228,6 @@
       "Ataque de Ícaro",
       "Ofereça como Tributo 1 monstro Besta Alada e, depois, escolha 2 cards no campo; destrua-os."
     ],
-    "53714009": [
-      "Flamvell Uruquizas",
-      "1 Regulador + 1+ monstros não-Reguladores\nSe este card atacar um monstro em Posição de Defesa, cause dano de batalha perfurante. Se este card causar dano de batalha ao seu oponente: ele ganha 300 de ATK."
-    ],
     "53828396": [
       "Explosivo Adesivo",
       "Antes do cálculo de dano, se este card foi atacado por um monstro do oponente e estava com a face para baixo em Posição de Defesa no começo da Etapa de Dano: equipe este card no monstro atacante. Depois, durante a próxima Fase de Apoio do seu oponente, destrua o monstro no qual este card está equipado."
@@ -2407,10 +2243,6 @@
     "54306223": [
       "Pântano Peçonhento",
       "Durante a End Phase de cada jogador, coloque 1 \"Venom Counter\" em cada monstro virado para cima no campo, exceto em monstros com \"Venom\" no nome. Para cada \"Venom Counter\", o monstro perde 500 pontos de ATK. Se o ATK do monstro é reduzido a 0 por este efeito, ele é destruído.\n"
-    ],
-    "54326448": [
-      "Flamvell Arqueiro",
-      "Uma vez por turno, você pode Tributar 1 monstro Pyro-Type para fazer com que um monstro \"Flamvell\" virado para cima no campo ganhe 800 de ATK, até a sua End Phase.\n"
     ],
     "54493213": [
       "Helios-O Sol Primordial",
@@ -2439,10 +2271,6 @@
     "54976796": [
       "Limite de Nível - Área A",
       "Coloque em Posição de Ataque todos os monstros de Nível 3 ou menos com a face para cima."
-    ],
-    "55119278": [
-      "Morfotronica do Rádio",
-      "● Enquanto estiver na Posição de Ataque: Monstros \"Morphtronic\" que você controla ganham 800 de ATK. ● Enquanto estiver na Posição de Defesa: Monstros \"Morphtronic\" que você controla ganham 1000 de DEF.\n"
     ],
     "55171412": [
       "Herói do Elementar, Neos da Água",
@@ -2652,10 +2480,6 @@
       "Dragão Armado LV10",
       "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial (da sua mão) ao oferecer como Tributo 1 \"Dragão Armado LV7\". Você pode enviar 1 card da sua mão para o Cemitério; destrua todos os monstros com a face para cima que seu oponente controla."
     ],
-    "59575539": [
-      "Krebons",
-      "Quando este card for alvo de um ataque: você pode pagar 800 PV; negue o ataque."
-    ],
     "59695933": [
       "Interceptar",
       "Ative somente quando um monstro é Tribute Summoned com 1 Tributo. Tome o controle daquele monstro.\n"
@@ -2687,10 +2511,6 @@
     "60161788": [
       "Blizzed, o Defensor da Barreira de Gelo",
       "Se este card for destruído em batalha e enviado para o Cemitério: compre 1 card."
-    ],
-    "60187739": [
-      "Intensificador Turbo",
-      "Se você Normal Summoned um monstro neste turno, você pode Special Summon esta carta da sua mão. Você pode Tributar esta carta para destruir 1 monstro do seu oponente que batalhou com um dos seus monstros neste turno.\n"
     ],
     "60246171": [
       "Soitsu",
@@ -2724,10 +2544,6 @@
       "Tiro Peçonhento",
       "Ative somente quando você controla um monstro \"Venom\", \"Vennominaga the Deity of Poisonous Snakes\" ou \"Vennominon the King of Poisonous Snakes\" virado para cima no campo. Envie 1 monstro Reptile-Type do seu Deck ao Cemitério, e coloque 2 \"Venom Counter\" em 1 monstro virado para cima no lado do campo do seu oponente.\n"
     ],
-    "60800381": [
-      "Guerreiro Sucata",
-      "\"Sucata Sincron\" + 1 ou mais monstros não-Reguladores\nSe este card for Invocado por Invocação-Sincro: ele ganha ATK igual ao ATK total de todos os monstros de Nível 2 ou menos que você controla atualmente."
-    ],
     "60876124": [
       "Valor Raro",
       "Se você controlar 2 ou mais cards \"Fera Cristalina\" na sua Zona de Magias & Armadilhas: seu oponente seleciona 1 card \"Fera Cristalina\" na sua Zona de Magias & Armadilhas, envie-o para o Cemitério e, se isso acontecer, compre 2 cards."
@@ -2748,10 +2564,6 @@
       "Soldado Autômato",
       "Quando este card for Invocado por Invocação-Normal enquanto você não controlar nenhum outro monstro: você pode Invocar por Invocação-Especial 1 monstro \"Autômata(o)\" da sua mão, exceto \"Soldado Autômato\"."
     ],
-    "61032879": [
-      "Reinado Sincronizado",
-      "Cada vez que você faz Synchro Summon de um Synchro monster, cause 500 de dano ao seu oponente.\n"
-    ],
     "61068510": [
       "Tornado",
       "Ative somente quando existem 3 ou mais cartas no Spell e Trap Card Zone do seu oponente. Destrói 1 Spell ou Trap Card no campo dele.\n"
@@ -2771,10 +2583,6 @@
     "61623148": [
       "Grimório do Mundo Negro",
       "Durante sua Fase Final, se você descartar um ou mais monstros para o Cemitério porque você tinha mais cards que o seu limite de cards na mão: você pode escolher 1 desses monstros; Invoque o alvo por Invocação-Especial."
-    ],
-    "61632317": [
-      "Roda dentada sinistra",
-      "Se esta carta é enviada ao Cemitério para um Synchro Summon de um Synchro Monster DARK, você pode destruir 1 Spell ou Trap Card virada para cima no campo.\n"
     ],
     "61656650": [
       "Vingança Remota",
@@ -2799,10 +2607,6 @@
     "62107981": [
       "Heroí Elementar Knospe",
       "Cada vez que esta carta inflige Dano de Batalha ao seu oponente, ela ganha 100 de ATK e perde 100 de DEF. Enquanto você controla outro monstro \"Elemental Hero\", seu oponente não pode selecionar esta carta como alvo de um ataque, e esta carta pode atacar seu oponente diretamente.\n"
-    ],
-    "62154416": [
-      "Mago da Frequência",
-      "Quando esta carta é Normal Summoned, coloque 1 Spell Counter nela (máx.1). Você pode remover 1 Spell Counter desta carta para fazer com que 1 monstro virado para cima que você controla ganhe 500 pontos de ATK até a End Phase.\n"
     ],
     "62271284": [
       "Justiquebra",
@@ -2868,10 +2672,6 @@
       "Gravidade Arco-Íris",
       "Se você tiver 7 cards \"Fera Cristalina\" com nomes diferentes no seu campo e/ou no seu Cemitério: Invoque por Invocação-Especial 1 monstro \"Cristalino(a) Definitivo(a)\" do seu Deck ou Cemitério, ignorando suas condições de Invocação."
     ],
-    "63977008": [
-      "Sucata Sincron",
-      "Quando este card for Invocado por Invocação-Normal: você pode escolher 1 monstro de Nível 2 ou menos no seu Cemitério; Invoque o alvo por Invocação-Especial em Posição de Defesa, mas negue seus efeitos."
-    ],
     "64163367": [
       "Incubador de Células \"A\"",
       "Toda vez que um A-Counter(s) é removido do campo por um efeito de carta, coloque 1 A-Counter nesta carta. Quando esta carta é destruída, distribua o mesmo número de A-Counters nesta carta em monstros virados para cima.\n"
@@ -2936,10 +2736,6 @@
       "Hórus Negro",
       "Uma vez por turno, quando um Spell Card é ativado durante a Main Phase do seu oponente, você pode Special Summon 1 monstro DARK de Nível 4 do seu Cemitério.\n"
     ],
-    "66331855": [
-      "Datatron Morfotronico",
-      "● Enquanto estiver na Posição de Ataque: Uma vez por turno, você pode Tributar 1 monstro para infligir 600 pontos de dano ao seu oponente. ● Enquanto estiver na Posição de Defesa: Uma vez por turno, você pode infligir 300 pontos de dano ao seu oponente.\n"
-    ],
     "66337215": [
       "Arauto da Criação",
       "Uma vez por turno: você pode descartar 1 card e, depois, escolher 1 monstro de Nível 7 ou mais no seu Cemitério; adicione o alvo à sua mão."
@@ -2951,10 +2747,6 @@
     "66436257": [
       "Marcador Vulcânico",
       "Quando você sofer dano de batalha enquanto este card estiver em seu Cemitério: bana-o do seu Cemitério e, depois, se houver outro monstro de FOGO, exceto \"Marcador Vulcânico\", em seu Cemitério, cause ao seu oponente um valor de dano igual ao dano de batalha que você sofreu."
-    ],
-    "66457407": [
-      "Planta Copiadora",
-      "Uma vez por turno: você pode escolher 1 outro monstro do Tipo Planta no campo que tenha Nível; até o final deste turno, o Nível deste card se torna o Nível atual desse monstro."
     ],
     "66518841": [
       "Rugido Orgulhoso",
@@ -2991,10 +2783,6 @@
     "67223587": [
       "Equipe Dupla de Luta",
       "Somente pode ativar este card quando fazer Invocação, por Invocação-Especial, de um monstro \"Besta Gladiadora\". Faça Invocação, por Invocação-Especial, de um monstro \"Besta Gladiadora\" de nível 4 ou menos da sua mão ou do seu Deck.\n"
-    ],
-    "67270095": [
-      "Turbo Sincron",
-      "Quando este card declarar um ataque: você pode colocar o alvo do ataque em Posição de Defesa. Quando você sofrer dano de batalha enquanto este card estiver atacando: você pode Invocar por Invocação-Especial 1 monstro da sua mão com ATK menor ou igual ao dano de batalha que você sofreu."
     ],
     "67316075": [
       "Senhora Obscura Enfermeira Reficule",
@@ -3039,10 +2827,6 @@
     "68462976": [
       "Vila Secreta dos Magos",
       "Se somente você controlar um monstro Mago, seu oponente não pode ativar Cards de Magia. Se você não controlar nenhum monstro Mago, você não pode ativar Cards de Magia."
-    ],
-    "68505803": [
-      "Controlador Genex",
-      "Como um mestre de todos os poderes e elementos, este é um dos poucos monstros Genex capazes de se comunicar com seus companheiros."
     ],
     "68670547": [
       "Paladino do Dragão Amaldiçoado",
@@ -3148,25 +2932,13 @@
       "Prisão Dimensional",
       "Quando um monstro do oponente declarar um ataque: escolha o monstro atacante; bana o alvo."
     ],
-    "70423794": [
-      "Corda Morfotronica",
-      "Equipe somente em um monstro \"Morphtronic\". Cada vez que a Posição de Batalha do monstro equipado é alterada, destrua 1 Spell ou Trap Card no campo.\n"
-    ],
     "70595331": [
       "Sangue Ruim",
       "Este card é considerado um Monstro Normal enquanto estiver com a face para cima no campo ou Cemitério. Enquanto este card for um Monstro Normal no campo, você pode Invocá-lo por Invocação-Normal para fazer com que ele se torne um Monstro de Efeito com este efeito.\n●Uma vez por turno: você pode Invocar por Invocação-Especial 1 monstro Zumbi da sua mão ou de qualquer Cemitério, mas se este card deixar o campo, destrua todos os monstros Zumbi Invocados por Invocação-Especial por este efeito."
     ],
-    "70780151": [
-      "Arquidemônio Senhor dos Pensamentos",
-      "1 Regulador + 1+ monstros não-Reguladores\nSe este card destruir um monstro em batalha e enviá-lo para o Cemitério: ganhe PV igual ao ATK original desse monstro no Cemitério. Quando um Card de Magia/Armadilha for ativado que escolha como alvo 1 monstro Psíquico (e nenhum outro card) (Efeito Rápido): você pode pagar 1000 PV; negue a ativação e, se isso acontecer, destrua-o."
-    ],
     "70865988": [
       "Fogo à Vontade",
       "Quando este card resolver, envie toda a sua mão para o Cemitério. Inflija 200 pontos de dano ao seu oponente para cada card enviado ao Cemitério por este efeito.\n"
-    ],
-    "70902743": [
-      "Dragão Vermelho Arquidemônio",
-      "1 Regulador + 1+ monstros não-Reguladores\nDepois do cálculo de dano, se este card atacou um monstro do oponente em Posição de Defesa: destrua todos os monstros em Posição de Defesa que seu oponente controla. Uma vez por turno, durante sua Fase Final: destrua todos os outros monstros que você controla que não declararam um ataque neste turno. Este card deve estar com a face para cima no campo para ativar e resolver este efeito."
     ],
     "70948327": [
       "Nanobreaker",
@@ -3276,10 +3048,6 @@
       "Liberta o Teu Poder!",
       "Quando esta carta é ativada, todos os monstros Gemini que estão no seu lado do campo são tratados como Effect Monsters e ganham os seus próprios efeitos. Durante a End Phase deste turno, todos os monstros afetados por este efeito são virados para baixo na Posição de Defesa.\n"
     ],
-    "73580471": [
-      "Dragão da Rosa Negra",
-      "1 Regulador + 1+ monstros não-Reguladores\nQuando este card for Invocado por Invocação-Sincro: você pode destruir todos os cards no campo. Uma vez por turno: você pode banir 1 monstro Planta do seu Cemitério e, depois, escolha 1 monstro em Posição de Defesa que seu oponente controla; coloque o alvo com a face para cima em Posição de Ataque e, se isso acontecer, o ATK dele se torna 0 até o final deste turno."
-    ],
     "73680966": [
       "O Começo do Fim",
       "Se você tiver 7 ou mais monstros de TREVAS no seu Cemitério: bana 5 monstros de TREVAS do seu Cemitério; compre 3 cards."
@@ -3295,10 +3063,6 @@
     "74029853": [
       "Espada Bambu Dourada",
       "Se você controlar uma Magia de Equipamento \"Espada Bambu\": compre 2 cards."
-    ],
-    "74093656": [
-      "Guerreiro da Sintonia",
-      "''A antena deste guerreiro o adapta à qualquer onda de energia. Pode monitorar transmissões à milhas de distância, mas sempre sofre com má recepção.''\n"
     ],
     "74117290": [
       "Negócios do Mundo Negro",
@@ -3484,10 +3248,6 @@
       "Símbolos do Devir",
       "Envie 1 Monstro Normal que você controla para o Cemitério e, depois, escolha 1 monstro no Cemitério de qualquer duelista; Invoque-o por Invocação-Especial e, se isso acontecer, equipe este card a ele. Quando este card deixar o campo, destrua o monstro equipado."
     ],
-    "78845026": [
-      "Sintonização de Ondas Luminosas",
-      "Selecione 1 monstro LIGHT de Nível 4 que você controla. Ele é tratado como um monstro Tuner enquanto estiver virado para cima no campo.\n"
-    ],
     "78868776": [
       "Besta Gladiadora Laquari",
       "Quando este card foi Invocado por Invocação-Especial pelo efeito de um monstro \"Besta Gladiadora\", seu ATK original se torna 2100. No final da Fase de Batalha, se este card atacou ou foi atacado: você pode embaralhá-lo no Deck; Invoque por Invocação-Especial 1 monstro \"Besta Gladiadora\" do seu Deck, exceto \"Besta Gladiadora Laquari\".\n"
@@ -3532,10 +3292,6 @@
       "Cloudian - Altus",
       "Esta carta não pode ser destruída por batalha. Se esta carta está virada para cima na Posição de Defesa, destrua-a. Quando você Normal Summon esta carta, coloque 1 Fog Counter nela para cada monstro \"Cloudian\" no campo. Você pode remover 3 Fog Counters de qualquer lugar do campo para descartar aleatoriamente 1 carta da mão do seu oponente.\n"
     ],
-    "79814787": [
-      "A Pedra Branca das Lendas",
-      "Se este card for enviado para o Cemitério: adicione 1 \"Dragão Branco de Olhos Azuis\" do seu Deck à sua mão."
-    ],
     "79816536": [
       "Arte do Invocador",
       "Adicione 1 Monstro Normal de Nível 5 ou mais do seu Deck à sua mão."
@@ -3559,10 +3315,6 @@
     "80075749": [
       "Ilusão de Bolha",
       "Você somente pode ativer esta carta quando existe um virado para cima \"Elemental Hero Bubbleman\" no seu lado do campo. Durante este Turno, você pode ativar uma Carta Armadilha da sua mão.\n"
-    ],
-    "80108118": [
-      "X-Sabre Urbellum",
-      "1 Afinador + 1 ou mais monstros não Afinadores\r\nQuando esta carta inflige Dano de Batalha ao seu oponente, se seu oponente tem 4 ou mais cartas na mão, coloque aleatoriamente 1 carta da mão dele no topo do Deck.\n"
     ],
     "80344569": [
       "Grande Toupeira Neoespacial",
@@ -3720,10 +3472,6 @@
       "Valquíria Negra",
       "Este card é considerado um Monstro Normal enquanto estiver com a face para cima no campo ou no Cemitério. Enquanto este card for um Monstro Normal no campo, você pode Invocá-lo por Invocação-Normal para fazer com que ele se torne um Monstro de Efeito com este efeito.\n●Uma vez, enquanto este card estiver com a face para cima no campo: você pode colocar 1 Marcador de Magia sobre ele. Este card ganha 300 de ATK para cada Marcador de Magia sobre ele. Você pode remover 1 Marcador de Magia deste card e, depois, escolher 1 monstro no campo; destrua o alvo."
     ],
-    "83602069": [
-      "Companheiro Espadachim de Landstar",
-      "Todos os monstros do Tipo Guerreiro que você controla ganham 400 de ATK."
-    ],
     "83604828": [
       "Cloudian - Fantasma Nevoeiro",
       "Esta carta não pode ser Special Summoned. Todo Dano de Batalha aos dois jogadores envolvendo este monstro torna-se 0. Se esta carta é destruída por batalha, distribua Fog Counters igual ao Nível do monstro que a destruiu entre os monstros virados para cima no campo.\n"
@@ -3744,17 +3492,9 @@
       "Ressurreição Tola",
       "Escolha 1 monstro no Cemitério do seu oponente; Invocá-lo por Invocação-Especial no lado do oponente em Posição de Defesa.\n"
     ],
-    "83810690": [
-      "Sabre-X Wayne",
-      "1 Regulador + 1 ou mais monstros não Regulares\r\nQuando este card é Invocado por Invocação-Sincro, você pode Invocar por Invocação-Especial 1 monstro do Tipo Guerreiro de Nível 4 ou menor da sua mão para o seu lado do campo.\n"
-    ],
     "83812099": [
       "Trava Flint",
       "Uma vez por turno: você pode escolher 1 \"Flint\" na Zona de Magias & Armadilhas; equipe-o a este card. Durante sua Fase Principal: você pode escolher 1 \"Flint\" equipado a este card e 1 monstro com a face para cima no campo, exceto este card; equipe esse \"Flint\" a esse monstro alvo. Este card só pode ser equipado com 1 \"Flint\". Enquanto equipado com \"Flint\", este card não é afetado pelo efeito de \"Flint\" e não pode ser destruído em batalha."
-    ],
-    "83903521": [
-      "Besta do Faraó",
-      "Se este card for enviado para o Cemitério para uma Invocação-Sincro: você pode escolher 1 monstro Zumbi de Nível 4 ou menos no seu Cemitério; Invoque o alvo por Invocação-Especial."
     ],
     "83965310": [
       "HERÓI do Destino - Plasma",
@@ -3936,10 +3676,6 @@
       "Verme Dimikles",
       "FLIP: Esta carta ganha 300 de ATK e DEF.\n"
     ],
-    "88643579": [
-      "Dragão da Escuridão Final",
-      "1 Tuner + 1 ou mais monstros DARK não Tuner\r\nUma vez por turno, você pode fazer com que esta carta perca 500 de ATK e DEF, e enviar 1 monstro que o seu oponente controla ao Cemitério.\n"
-    ],
     "88650530": [
       "Lombriga Apocalipse",
       "VIRE: Escolha 1 Card de Magia/Armadilha no campo; destrua o alvo."
@@ -4008,10 +3744,6 @@
       "Dragão de Obisidia",
       "Negue os efeitos de Spell e Trap Cards que tenham como alvo somente 1 monstro DARK virado para cima que você controla, e destrua-as.\n"
     ],
-    "90508760": [
-      "Sabre-X Airbellum",
-      "Se este card causar dano de batalha ao seu oponente com um ataque direto: descarte 1 card aleatório da mão do seu oponente."
-    ],
     "90557975": [
       "Corrente Ascendente",
       "Remova todos os Marcadores de Neblina do campo. Cause 300 de dano ao seu oponente para cada Marcador de Neblina removido.\n"
@@ -4051,10 +3783,6 @@
     "91597389": [
       "Roll Out!",
       "Escolha 1 monstro União no seu Cemitério; equipe o alvo a um monstro que você controla que seria um alvo apropriado para o efeito do monstro União."
-    ],
-    "91607976": [
-      "Morfotronico Cloken",
-      "● Enquanto estiver na Posição de Ataque: Esta carta ganha 500 de ATK para cada Morph Counter nela. ● Enquanto estiver na Posição de Defesa: Uma vez por turno, você pode colocar 1 Morph Counter nesta carta. Você pode Tributar esta carta para infligir 1000 pontos de dano ao seu oponente para cada Morph Counter nela.\n"
     ],
     "91623717": [
       "Ataque de Corrente",
@@ -4096,10 +3824,6 @@
       "O Criador Negro",
       "Esta carta não pode ser Normal Summoned ou Set. Esta carta somente pode ser Special Summoned, havendo 5 ou mais monstros DARK no seu Cemitério enquanto você não controla monstros no campo. Uma vez por turno, você pode remover do jogo 1 monstro DARK do seu Cemitério para Special Summon 1 monstro DARK do seu Cemitério.\n"
     ],
-    "92720564": [
-      "Boomboxen Morfotronico",
-      "● Enquanto estiver na Posição de Ataque: Esta carta pode atacar duas vezes durante cada Battle Phase. \r\n● Enquanto estiver na Posição de Defesa: Uma vez por turno, quando um monstro \"Morphtronic\" virado para cima que você controla é selecionado como alvo de um ataque, você pode negar o ataque.\n"
-    ],
     "92773018": [
       "Tecnologia Cibernética Oculta",
       "Quando um monstro do oponente declarar um ataque: você pode enviar para o Cemitério 1 \"Dragão Cibernético\" que você controla ou 1 Monstro de Fusão que você controla que lista \"Dragão Cibernético\" como um Monstro-Matéria de Fusão e, depois, escolher o monstro atacante; destrua o alvo."
@@ -4107,10 +3831,6 @@
     "92826944": [
       "Mezuki",
       "Você pode banir este card do seu Cemitério e, depois, escolher 1 monstro Zumbi no seu Cemitério; Invoque o alvo por Invocação-Especial."
-    ],
-    "92890308": [
-      "Morfotransformação",
-      "Ative somente quando um monstro \"Morphtronic\" virado para cima que você controla é selecionado como alvo de um ataque. Negue o ataque, e altere a Posição de Batalha do monstro \"Morphtronic\" selecionado.\n"
     ],
     "93130021": [
       "Vitória Víbora XX03",
@@ -4132,10 +3852,6 @@
       "Portal para o Mundo Negro",
       "Escolha 1 monstro \"Mundo Negro\" no seu Cemitério; Invoque o alvo por Invocação-Especial. Você não pode Invocar outros monstros no turno em que ativar este card (mas pode Baixá-los)."
     ],
-    "93542102": [
-      "Celular Morftronico",
-      "● Enquanto estiver na Posição de Ataque: Uma vez por turno, você pode rolar um dado. Revele cartas do topo do seu Deck igual ao número rolado e Special Summon 1 monstro \"Morphtronic\" de Nível 4 ou menor dentre aquelas cartas, ignorando as condições de invocação. Embaralhe as outras cartas no Deck. ● Enquanto estiver na Posição de Defesa: Uma vez por turno, você pode rolar um dado. Olhe as cartas do topo do seu Deck igual ao número rolado, depois disso, retorne-as na mesma ordem.\n"
-    ],
     "93554166": [
       "Relâmpago do Mundo Negro",
       "Escolha 1 card Baixado no campo; destrua o alvo e, depois, descarte 1 card."
@@ -4151,10 +3867,6 @@
     "94381039": [
       "Celestia, Anja Luminosa",
       "Quando você Invocar este card por Invocação-Tributo ao oferecer como Tributo um monstro \"Luminoso(a)\": você pode enviar os 4 cards do topo do seu Deck para o Cemitério e, depois, escolher até 2 cards que seu oponente controla; destrua os alvos."
-    ],
-    "94634433": [
-      "Afinação Urgente",
-      "Durante a Fase de Batalha: imediatamente depois que este efeito resolver, Invoque por Invocação-Sincro 1 Monstro Sincro usando monstros que você controla."
     ],
     "94664694": [
       "Arquidemônio Louco",
@@ -4200,10 +3912,6 @@
       "Heroí Elementar Dama do Calor",
       "Durante sua End Phase, inflija 200 em seu oponente para cada \"Heroí do Elemento\" que você controle de face para cima no campo.\n"
     ],
-    "95443805": [
-      "Xamã do Vale das Névoas",
-      "Uma vez por turno: você pode devolver 1 outro monstro que você controla para a mão; este card ganha 500 de ATK até o final deste turno."
-    ],
     "95503687": [
       "Lumina, a Invocadora Luminosa",
       "Uma vez por turno: você pode descartar 1 card e, depois, escolha 1 monstro \"Luminoso(a)\" de Nível 4 ou menos no seu Cemitério; Invoque-o por Invocação-Especial. Uma vez por turno, durante sua Fase Final: envie os 3 cards do topo do seu Deck para o Cemitério."
@@ -4215,10 +3923,6 @@
     "95600067": [
       "Fera Cristalina Tigre Topázio",
       "Se este card atacar um monstro do oponente, ele ganha 400 de ATK, apenas durante a Etapa de Dano. Se este card com a face para cima for destruído em uma Zona de Monstros, em vez de enviá-lo para o Cemitério, você pode colocá-lo com a face para cima na sua Zona de Magias & Armadilhas como uma Magia Contínua."
-    ],
-    "95621257": [
-      "Mago Flamvell",
-      "Ganha 400 de ATK enquanto você controlar um monstro \"Aliado da Justiça\"."
     ],
     "95701283": [
       "Mecha Majestoso - Goryu",
@@ -4236,17 +3940,9 @@
       "Dragão Caçador",
       "Este dragão já derrotou muitas vítimas com suas presas afiadas. Ele ataca muito rapidamente, porque se não atacar primeiro, fica vulnerável ao contra-ataque."
     ],
-    "96099959": [
-      "X-Sabre Palomuro",
-      "Quando um outro monstro \"Saber\" virado para cima que você controla é destruído em batalha e enviado ao Cemitério, você pode pagar 500 LPs para Special Summon esta carta do seu Cemitério para o seu lado do campo.\n"
-    ],
     "96148285": [
       "Gatilho de Invocação",
       "Ative somente quando um monstro é Special Summoned no lado do campo de seu oponente. Ambos jogadores podem Special Summon 1 monstro com Level 4 ou menos da mão.\n"
-    ],
-    "96182448": [
-      "Nitro Sincron",
-      "Se este card for enviado para o Cemitério para a Invocação-Sincro de um Monstro Sincro \"Nitro\": compre 1 card."
     ],
     "96216229": [
       "Carruagem de Guerra da Besta Gladiadora",
@@ -4288,10 +3984,6 @@
       "Balanço das Memórias",
       "Escolha 1 Monstro Normal no seu Cemitério; Invoque-o por Invocação-Especial, mas destrua-o durante a Fase Final deste turno."
     ],
-    "96782886": [
-      "Mestre da Mente",
-      "Você pode pagar 800 LPs e Tributar 1 monstro Psychic-Type, exceto \"Mind Master\", para Special Summon 1 monstro Psychic-Type de Nível 4 ou menor do seu Deck virado para cima na Posição de Ataque.\n"
-    ],
     "96875080": [
       "Bombardeio Orbital",
       "Envie 1 monstro \"Alienígena\" do seu lado do campo para o Cemitério para ativar este card. Destrua 1 Card de Magia ou Armadilha no campo.\n"
@@ -4300,10 +3992,6 @@
       "Senhor da Máquina Ür",
       "Este card pode atacar todos os monstros que seu oponente controla uma vez cada. Se este card atacar ou for atacado, seu oponente não sofre dano de batalha."
     ],
-    "97021916": [
-      "Ressonador Negro",
-      "Na primeira vez que este card seria destruído em batalha a cada turno, ele não é destruído."
-    ],
     "97023549": [
       "Skater de Lâmina",
       "Essa linda guerreira, uma imagem de beleza no gelo, rasga seus oponentes em pedaços com seu estiloso ataque Accel Slicer."
@@ -4311,10 +3999,6 @@
     "97127906": [
       "Alienígena Tropa de Choque",
       "''Os aliens usaram uma misteriosa substância biológica para criar uma suprema raça de soldados. Eles não tem os poderes dos outros aliens, mas podem desferir ataques físicos formidáveis.''\n"
-    ],
-    "97204936": [
-      "Cavaleiro Gaia, a Força da Terra",
-      "1 Regulador + 1 ou mais monstros não-Reguladores"
     ],
     "97362768": [
       "Arma Spark",
@@ -4359,10 +4043,6 @@
     "98049038": [
       "Furtivoroide",
       "No final da sua Fase de Batalha, se este card batalhou: escolha 1 Magia/Armadilha no campo; destrua-o. Você deve controlar outro monstro \"roide\" para ativar e resolver este efeito."
-    ],
-    "98143165": [
-      "Aumento da Sincronia",
-      "O monstro equipado ganha 500 pontos de ATK, e seu Nível é aumentado em 1.\n"
     ],
     "98259197": [
       "Ojamúsculo",
@@ -4480,10 +4160,6 @@
       "Soldado Desgastado",
       "Se este card for destruído em batalha ou enviado para o Cemitério por um efeito de card: você pode adicionar 1 \"Fusão Fóssil\", ou 1 card que liste especificamente \"Fusão Fóssil\" em seu texto, exceto \"Soldado Desgastado\", do seu Deck à sua mão. Você só pode usar este efeito de \"Soldado Desgastado\" uma vez por turno. Uma vez por turno, durante sua Fase Final: este card perde 600 de ATK."
     ],
-    "23950192": [
-      "Criomante da Barreira de Gelo",
-      "Enquanto você controlar outro monstro \"Barreira de Gelo\", os monstros de Nível 4 ou mais não podem declarar ataques."
-    ],
     "29054481": [
       "Vigilante do Vale Nebuloso",
       "''Ele é descendente de uma família de guardas que proteje o \"Mist Valley\" por gerações.''\n"
@@ -4539,10 +4215,6 @@
     "92065772": [
       "Larva entorpecida da Barreira de Gelo",
       "Quando esta carta é Normal Summoned, selecione 1 Monster Card Zone desocupado no campo. Enquanto esta carta estiver virada para cima no campo, nenhum jogador pode utilizar a zona selecionada.\n"
-    ],
-    "92933195": [
-      "Mestre do Vento do Vale Nebuloso",
-      "Uma vez por turno, se ambos os jogadores possuem 5 ou mais cartas na mão, cada jogador deve enviar cartas da própria mão ao Cemitério até possuirem 4 cartas na mão.\n"
     ],
     "96897184": [
       "Guerreiro Fóssil Rei Caveira",

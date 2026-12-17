@@ -41,7 +41,7 @@ Without the launcher you can also double-click `Start-Mod-Maker.bat` in the Stud
 
 - **Cards and rarities:** add cards with the card picker. Rarity (Common, Rare, Super Rare, Ultra Rare, ...) decides
   how often a card is pulled. A booster needs at least nine different cards.
-- **Odds:** *Rarity per slot* sets what each of the 9 slots can roll. *Foil per card rarity* sets the foil chances.
+- **Odds:** *Rarity per slot* sets what each of the 9 slots can roll. *Foil per slot* sets the foil chances of each slot, whatever card lands there.
 - **Character pack:** a booster that only appears through its duelist, never in the random shop slots.
 - **Booster picture:** any picture; PNG with transparency is kept. The export makes it small enough for the game.
 - **Unlock:** keep it locked until an achievement or a duelist is done.

@@ -480,6 +480,8 @@ def main(argv=None):
     ap.add_argument('--relic-duels', action='store_true', help='also play the GX relics in the duel engine')
     ap.add_argument('--card-duels', action='store_true',
                     help="also summon the Mod Maker test mod's Synchro and Xyz Monsters in the duel engine (a mod from test_maker.py --export)")
+    ap.add_argument('--tuner-duels', action='store_true',
+                    help="also Synchro Summon with every Tuner the mods add, in the duel engine (tuner_duels.mjs)")
     ap.add_argument('--era', action='store_true', help='also play an Era Journey (needs the Era Mode mod)')
     ap.add_argument('--json', type=Path, help='write the result here (the browser test reads first_playable)')
     a = ap.parse_args(argv)
@@ -548,6 +550,20 @@ def main(argv=None):
                 duels = json.loads(r.stdout.strip().splitlines()[-1])
             except (ValueError, IndexError):
                 duels = {'failures': ['the relic duels did not finish']}
+            for f in duels['failures']:
+                print('  FAIL:', f)
+                ok = False
+        if a.tuner_duels:
+            engine_folder(js, game, web)
+            (js / 'tuner_duels.mjs').write_text((Path(__file__).parent / 'tuner_duels.mjs').read_text(encoding='utf8'), encoding='utf8')
+            r = subprocess.run(['node', '--max-old-space-size=6000', 'tuner_duels.mjs', f'{merged}.content.json', f'{merged}.engine.json',
+                                f'{merged}.scripts.json'], cwd=js, capture_output=True, text=True, encoding='utf8')
+            print(r.stdout[-4000:], r.stderr[-3000:] if r.returncode else '')
+            try:
+                duels = json.loads(r.stdout.strip().splitlines()[-1])
+                print(f"Tuners: {duels['summoned']} of {duels['tuners']} Synchro Summoned; {duels['synchros']} Synchro Monsters")
+            except (ValueError, IndexError, KeyError):
+                duels = {'failures': ['the Tuner duels did not finish']}
             for f in duels['failures']:
                 print('  FAIL:', f)
                 ok = False

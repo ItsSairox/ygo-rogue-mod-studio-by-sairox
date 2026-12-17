@@ -413,7 +413,7 @@ class Maker:
             rec['era'] = era
         if kind == 'packs':
             rec.update(size=9, draft_only=False, common=[], rare=[], slot_weights=copy.deepcopy(rules.DEFAULT_SLOTS),
-                       foil_weights=copy.deepcopy(rules.DEFAULT_FOILS), rarity_draw_weights=dict(rules.DEFAULT_WEIGHTS))
+                       slot_foils=copy.deepcopy(rules.DEFAULT_SLOT_FOILS), rarity_draw_weights=dict(rules.DEFAULT_WEIGHTS))
         elif kind == 'characters':
             rec.update(playable=True, boss_allowed=True, starting_relic='random', loadouts=[])
         elif kind == 'relics':
@@ -628,7 +628,7 @@ class Maker:
             missing = [i for i in ids if i not in ws.cards]
             if missing:
                 out.append(f'{name}: {len(missing)} cards are not available (import them or add the mod that has them).' + self.elsewhere('cards', missing))
-            for field, fn in (('slot_weights', rules.slot_weights), ('foil_weights', rules.foil_weights),
+            for field, fn in (('slot_weights', rules.slot_weights), ('slot_foils', rules.slot_foils), ('foil_weights', rules.foil_weights),
                               ('rarity_draw_weights', rules.rarity_weights)):
                 if field in r:
                     try:

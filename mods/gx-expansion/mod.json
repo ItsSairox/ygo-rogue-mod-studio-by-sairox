@@ -16,6 +16,16 @@
  "description": "Adding GX Era Cards, Characters, Opponents, Decks, etc. to the Game",
  "changelog": [
   {
+   "version": "1.2.0",
+   "date": "2026-12-17",
+   "notes": [
+    "GX opponents play without 5D's cards: the 12 decks built around Synchro Monsters are gone (every duelist keeps their other decks), and 16 more decks lost their Synchro Monsters, Tuners and Synchro support, filled up with their own cards.",
+    "Booster rarities follow a card's strength: staples such as Monster Reborn or Sakuretsu Armor are Super or Ultra Rare, weak cards such as Elemental HERO Flame Wingman are Rare. Every booster has at least 30 % Commons and at most 12 % Ultra Rares.",
+    "No Synchros and Tuners in GX: the Synchro Dawn booster and 92 Synchro and Tuner related cards move to the 5D's era.",
+    "18 more boosters: 16 mix boosters (half of two themes each) and the Slifer Red, Ra Yellow and Obelisk Blue Duel Academy boosters (every GX Monster, Spell or Trap). Every theme and mix booster has 5 staples."
+   ]
+  },
+  {
    "version": "1.1.0",
    "date": "2026-12-16",
    "notes": [

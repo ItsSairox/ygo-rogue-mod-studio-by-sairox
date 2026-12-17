@@ -11,6 +11,8 @@ Every era card is in one theme booster. This adds, from the theme boosters of a 
 Rarities come from tools/booster_rarity.py, the same rule as every other booster. Running it again replaces the boosters
 it made before (their ids start with "<prefix>_mix_" and "<prefix>_color_"), so it can be rerun after theme changes.
 
+Mix booster names: tools/data/mix-names.json.
+
   python tools/extra_packs.py PACKS.json --era 1 --prefix gx_expansion_by_sairox_ed95 --era-cards CARDS.json
       [--decks decks.json] [--images DIR]
 """
@@ -130,11 +132,12 @@ def build(packs_path, era, prefix, era_cards, decks=None, images=None, label='GX
                  rarity_weights={}, **{k: v for k, v in common.items() if k != 'size'})
         br.rerate(p, data)
         return p
+    names = json.loads((Path(__file__).resolve().parent / 'data' / 'mix-names.json').read_text(encoding='utf-8'))
     new = []
     for i, j in enumerate(perm):
         a, b = themes[i], themes[j]
         key = hashlib.md5(f'{a["id"]}|{b["id"]}'.encode()).hexdigest()[:10]
-        new.append(pack(f'{prefix}_mix_{key}', f'{a["name"]} × {b["name"]}', split[i][0] + split[j][1]))
+        new.append(pack(f'{prefix}_mix_{key}', names.get(key, f'{a["name"]} × {b["name"]}'), split[i][0] + split[j][1]))
     all_era = [c for cards in theme_era for c in cards]
     for name, kind, rgb in COLOURS.get(era, ()):
         cards = [c for c in all_era if (data.get(str(c), {}).get('kind') or eras[c]) == kind ]
