@@ -2,7 +2,7 @@
  "format": 1,
  "id": "gx_expansion_by_sairox_ed954222255b",
  "name": "GX Expansion",
- "version": "1.1.0",
+ "version": "1.2.0",
  "game": "0.2.55",
  "requires": [
   "core_by_sairox"
@@ -15,6 +15,13 @@
  "author": "Sairox",
  "description": "Adding GX Era Cards, Characters, Opponents, Decks, etc. to the Game",
  "changelog": [
+  {
+   "version": "1.2.0",
+   "date": "2026-12-17",
+   "notes": [
+    "GX opponents play without 5D's cards: the 12 decks built around Synchro Monsters are gone (every duelist keeps their other decks), and 16 more decks lost their Synchro Monsters, Tuners and Synchro support, filled up with their own cards."
+   ]
+  },
   {
    "version": "1.1.0",
    "date": "2026-12-16",
