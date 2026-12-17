@@ -67,6 +67,27 @@ jobs:
         with:
           name: release
           path: dist/*
+      # Andi, 2026-12-17 ("kann ich die eigentlich auch irgendwie testen vor release?"): the same files as a folder the
+      # launcher can install from (YGO_STUDIO_SOURCE), so a build can be tried before it is released. Players never see it.
+      - name: Test build (install before the release)
+        shell: pwsh
+        run: |
+          $t = 'studio-test'
+          New-Item -ItemType Directory -Force $t | Out-Null
+          Copy-Item compat.json, dist/YGO-Rogue-Mod-Studio-*.zip, dist/mods/*.ygomod $t
+          @(
+            '@echo off',
+            'rem Testbuild: startet den Launcher im Spielordner mit diesem Ordner statt dem veroeffentlichten Stand.',
+            'rem Den Ordner studio-test in den Spielordner legen (neben YGO-Rogue-Launcher.exe) und diese Datei starten.',
+            'rem Zurueck zum normalen Stand: den Launcher wieder ganz normal starten.',
+            'set "YGO_STUDIO_SOURCE=%~dp0."',
+            'cd /d "%~dp0.."',
+            'start "" "%~dp0..\YGO-Rogue-Launcher.exe"'
+          ) | Set-Content -Encoding ascii (Join-Path $t 'Test-Starten.bat')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-build
+          path: studio-test
 
   # Andi, 2026-12-16: "das muss stabil laufen wenn ichs publiziere". Nothing is attached to a release unless the real
   # exe gets through a player's first start on Windows: only the exe, a folder with spaces and brackets, the game
