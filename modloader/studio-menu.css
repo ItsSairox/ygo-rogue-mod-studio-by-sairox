@@ -1,0 +1,15 @@
+/* Main menu: four big cards side by side and a row of tiles (studio-menu.js) */
+.title .carousel.studio-flat{position:relative;display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,34px);overflow:visible;touch-action:auto;flex:1 1 auto;min-height:0}
+.title .carousel.studio-flat .menu-card{position:relative!important;left:auto!important;top:auto!important;transform:none;translate:none!important;scale:none!important;
+ --flat-height:min(var(--landscape-card-height,min(calc(56 * var(--menu-vh,1vh)),400px)),calc((100vw - 140px) / 4 / var(--menu-card-ratio,.685)),calc(100dvh - 300px));
+ height:var(--flat-height);width:calc(var(--flat-height) * var(--menu-card-ratio,.685));max-height:none;flex:none;animation:none!important;
+ filter:brightness(.8);transition:filter .15s,transform .15s}
+.title .carousel.studio-flat .menu-card[hidden]{display:block}
+.title .carousel.studio-flat .menu-card.studio-current,.title .carousel.studio-flat .menu-card:hover,.title .carousel.studio-flat .menu-card:focus-visible{filter:drop-shadow(0 0 10px #ffd66bcc) drop-shadow(0 12px 18px #000a);transform:translateY(-8px);outline:none}
+.title .carousel.studio-flat [data-menu-duplicate]{display:none}
+.studio-menu-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px auto 10px;max-width:min(1100px,94vw);position:relative;z-index:20}
+.studio-tile{display:flex;align-items:center;gap:9px;min-width:150px;padding:6px 14px 6px 6px;border-radius:10px;background:#0b1a28d9;border:1px solid #537e8b99;color:#f1ead6;font-size:14px;font-weight:600;letter-spacing:.02em;text-align:left;transition:background .15s,border-color .15s,transform .15s}
+.studio-tile:hover,.studio-tile:focus-visible{background:#1d3b47;border-color:#ffd66b;transform:translateY(-2px)}
+.studio-tile img{width:40px;height:40px;border-radius:7px;object-fit:cover;flex:none;box-shadow:0 0 0 1px #0008}
+.studio-tile.spell img{outline:2px solid #1f8f7a}.studio-tile.trap img{outline:2px solid #a3367f}.studio-tile.effect img{outline:2px solid #c56a2a}.studio-tile.normal img{outline:2px solid #c9a74a}
+@media(orientation:portrait){.title .carousel.studio-flat{flex-wrap:wrap}.title .carousel.studio-flat .menu-card{--flat-height:min(34dvh,calc((100vw - 60px) / 2 / var(--menu-card-ratio,.685)))}}
