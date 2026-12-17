@@ -1,7 +1,11 @@
 # Changelog
 
-## Mod Studio 0.7.3 (YGO-Rogue 0.2.64)
+## Mod Studio 0.7.3 (YGO-Rogue 0.2.64) and Launcher 1.4.0
 
+- New: the game opens in a window of its own instead of a browser tab (Andi: "browser nervt immer weils dann irgendwo bei einem fenster nen tab aufmacht"). The saves live in the browser, so the window comes from your default browser as an app window (Edge, Chrome, Brave, Vivaldi: no tabs, no address bar, its own taskbar entry) and keeps the same saves. With Firefox or another browser without app windows the game stays a tab there, so no save goes missing. `YGO_GAME_WINDOW=tab` keeps the tab, `YGO_GAME_WINDOW=edge` always uses Edge. Also for Start-Modded-YGO.bat and the base game mode.
+- Launcher: profiles, like the Minecraft launcher's installations (Andi: "wär cool wenn das ungefähr wie beim minecraft launcher funktionieren würde"). A profile has a name and a game version ("Newest" follows every update, a fixed version stays). Edit next to the profile choice adds, renames and deletes them; the launcher remembers the chosen profile, and Play, Mod Maker, Old editor and Mods folder all work on its version.
+- Launcher: all profiles and versions share one save (Andi: "die profile müssen sich aber ein safefile teilen"). Older versions ran on their own address and started without a save; now every version uses the newest one's address.
+- Fix: choosing an older version still started the newest one when the newest game had no Mod Studio yet (base game mode), and an older version needed the update check to be online. Now the chosen version starts, also offline once it is installed.
 - Release: a release that only changes pictures gets a quick picture check (every picture readable, not too large, named by the mod) instead of the full Windows test.
 - Mod Maker: cards can have their own Lua script instead of blocks ("Own Lua script" in the Effects tab): start from the blocks' script, a real card's EDOPro script, an example or a .lua file, then check it (Lua errors with line numbers) and play a short test duel in the game's own engine, right in the page.
 - Synchro: translated card pictures name Synchro, Xyz and Tuner in the type line, the card window calls Synchro and Xyz Monsters so, and the Extra Deck window says why a Synchro Monster cannot be Summoned yet (outside the Main Phase, or the Levels of your Tuners and non-Tuners). GX Expansion 1.2.0: the opponents' decks have no 5D's cards any more.

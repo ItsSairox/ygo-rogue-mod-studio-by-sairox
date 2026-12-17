@@ -689,7 +689,9 @@ def main():
    print('Modded game:',url,'(keep this window open; Ctrl+C to stop)',flush=True)
    print('Game root:',ROOT,'\nServer check:',f'http://127.0.0.1:{PORT}{STATUS_PATH}',flush=True)
    if not a.no_browser:
-    if not webbrowser.open(url):print('Browser did not open automatically. Open the Modded game URL above.',flush=True)
+    # A window of its own instead of a browser tab, in the browser that has the saves (app_window.py).
+    import app_window
+    if not app_window.open_game(url,out=lambda t:print(t,flush=True)):print('Browser did not open automatically. Open the Modded game URL above.',flush=True)
    while worker.is_alive():worker.join(0.5)
   except KeyboardInterrupt:pass
   finally:server.shutdown();worker.join()
