@@ -3,7 +3,9 @@
 Both roll the start: 1 random relic (never a fused one: "sonst zu OP"), 3 signature cards from the whole card pool and
 4 starting boosters, each rolled on its own. They have no character pack: the shop's character pack slot is a random
 pack like the others. Each can be a normal run or an Era Journey (the switch in the New run window, code/main.js):
-  - normal run: everything comes from the whole game (every installed era);
+  - normal Daily: from the era of the duelist played (the Vagabund: Duel Monsters), like any run of that duelist;
+  - normal Random: from the whole game; the run counts as the newest era (run['studio_era']), so every era is open
+    in the shop and the opponents and no Era Gate is offered;
   - Era Journey: the start comes from the Duel Monsters era only; a new era brings no bonus and no duelist to follow
     (the Vagabund is the duelist), only its packs and cards in the shop and its opponents.
 The Daily Run rolls from the date (UTC): everyone gets the same start on the same day (with the same mods), the normal
@@ -48,6 +50,23 @@ def start_kind(run):
 
 def journey(run):
     return run.get('mode') == JOURNEY
+
+
+def _character_era(run):
+    try:
+        import studio_rules
+        return studio_rules.character_era(run.get('character', 0))
+    except ImportError:
+        return 0
+
+
+def _newest_era():
+    try:
+        import studio_rules
+        return studio_rules.journey_last_era()
+    except (ImportError, AttributeError):
+        import content
+        return max(int(c.get('era') or 0) for c in content.CHARACTERS)
 
 
 def today():
@@ -135,9 +154,9 @@ def signatures(era, rng):
     return out
 
 
-def relics(run, era=None):
+def relics(run, journey=False):
     """Relics a rolled start may give: no fused relic, no shadow relic, no loadout-only relic; an Era Journey has none of
-    the era relics, a normal run only those the Studio's era rules allow it."""
+    the era relics, a normal run only those the Studio's era rules allow it (none for the Random Run, the newest era)."""
     import content
     import cursed_relics
     import relic_fusions
@@ -161,7 +180,7 @@ def relics(run, era=None):
             continue
         if not unlocks.available('relic', k):
             continue
-        if era is not None:
+        if journey:
             if k in ERA_RELICS or (studio_rules and studio_rules.part_of(k)):
                 continue
         elif studio_rules and not studio_rules.relic_allowed(run, k):
@@ -253,12 +272,20 @@ def roll_start(run):
     if k == 'daily':
         state['date'] = today()
     run['vagabund'] = state
-    era = 0 if state['journey'] else None
+    # Andi, 2026-12-17: the normal Daily Run belongs to the era of the duelist played (the Vagabund: Duel Monsters); the
+    # normal Random Run counts as the newest era, so every era is open and the Era Gates are never offered.
+    if state['journey']:
+        era = 0
+    elif k == 'daily':
+        era = _character_era(run)
+    else:
+        era = None
+        run['studio_era'] = _newest_era()
     rng = rng_for(run, 0)
     with everything_open(run):
         sigs = signatures(era, rng)
         pack_ids, opened = boosters(era, sigs, rng)
-        relic = 'none' if int(run.get('challenge_level') or 0) == -1 else (rng.choice(relics(run, era) or ['none']))
+        relic = 'none' if int(run.get('challenge_level') or 0) == -1 else (rng.choice(relics(run, state['journey']) or ['none']))
     # The cards new_run gave (signature cards, then the starting packs) make room for the rolled ones; what came after
     # them (Easy's removal cards, a mode's cards...) stays, and stays in the Deck if it was.
     head = len(run.get('guaranteed') or []) + sum(len(p) for p in run.get('packs') or [])

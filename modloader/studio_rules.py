@@ -222,6 +222,11 @@ def character_era(index):
     except (IndexError,TypeError,ValueError):return 0
 
 def run_era(run):
+    # A run may set its own era (run['studio_era']): the Vagabund's Random Run counts as the newest era (Andi 2026-12-17:
+    # "random ist also immer wie die neuste era zu betrachten"), so every era is open and no Era Gate is offered.
+    if isinstance(run,dict) and run.get('studio_era') is not None:
+        try:return int(run['studio_era'])
+        except (TypeError,ValueError):pass
     return character_era(run.get('character',0))
 
 def pack_era(pid):

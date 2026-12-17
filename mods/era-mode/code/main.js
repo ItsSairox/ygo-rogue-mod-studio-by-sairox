@@ -107,7 +107,7 @@ export default function (api) {
     const button = (mode, title, text) => `<button type="button" class="era-kind" data-era-kind="${mode}" style="display:flex;flex-direction:column;gap:6px;padding:12px;width:240px;text-align:left"><b>${title}</b><small>${text}</small></button>`;
     api.dialog(daily ? 'Daily Run' : 'Random Run', `${what}<p>No character pack: its shop slot holds a random pack like the others.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-      ${button('normal', 'Normal run', 'Rolled from the whole game: every era\'s cards, boosters and relics.')}
+      ${button('normal', 'Normal run', daily ? 'Rolled from the Vagabund\'s era (Duel Monsters), like any Duel Monsters run; Era Gates open later eras.' : 'Counts as the newest era: rolled from the whole game, every era open, no Era Gates.')}
       ${button('era', 'Era Journey', 'Rolled from the Duel Monsters era only, no era relics. Every 9 duels the next era opens: no bonus and no other duelist, you are the Vagabund.')}
       </div>`);
     modal()?.querySelectorAll('[data-era-kind]').forEach(b => b.addEventListener('click', e => {

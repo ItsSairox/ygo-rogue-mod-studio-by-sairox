@@ -35,7 +35,7 @@ The Vagabund's other two loadouts roll their start: **1 random relic** (never a 
 
 START RUN asks which kind of run it is:
 
-- **Normal run**: rolled from the whole game, every era.
+- **Normal run**: the Daily is rolled from the Vagabund's era (Duel Monsters), like any run of a Duel Monsters duelist. The Random Run counts as the newest era: rolled from the whole game, every era open, no Era Gates.
 - **Era Journey**: rolled from the Duel Monsters era only, with no era relics. Every 9 duels the next era opens by itself, with no bonus and no other duelist to follow: you are the Vagabund. A hard mode.
 
 The normal Daily and the Era Daily each have their own start.
