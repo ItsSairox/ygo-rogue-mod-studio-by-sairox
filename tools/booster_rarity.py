@@ -142,10 +142,18 @@ def build_data(ygojson, deck_sources, packs):
         doc = json.loads(Path(path).read_text(encoding='utf-8'))
         for p in doc['add'] if isinstance(doc, dict) else doc: ids |= set(p.get('common', []) + p.get('rare', []))
     cards = {}
+    series = Path(ygojson).with_name('series.json')   # YGOJSON aggregate/series.json next to cards.json
+    arch = {}
+    if series.is_file():
+        for x in json.loads(series.read_text(encoding='utf-8')):
+            if x.get('archetype'): arch[x['id']] = x['name']['en']
     for c in json.loads(Path(ygojson).read_text(encoding='utf-8')):
         e = dict(name=c['text']['en']['name'], md=(c.get('masterDuel') or {}).get('rarity'), dl=(c.get('duelLinks') or {}).get('rarity'))
+        e['kind'] = {'monster': 'm', 'spell': 's', 'trap': 't'}.get(c.get('cardType'))
         if c.get('cardType') == 'monster' and 'effect' not in c.get('classifications', []) and not c.get('monsterCardTypes'):
             e['vanilla'] = 1
+        if any(x in arch for x in c.get('series', [])): e['arch'] = sorted(arch[x] for x in c['series'] if x in arch)
+        if len(c.get('passwords', [])) > 1: e['alt'] = 1   # printed with other artworks under other passwords
         for pw in c.get('passwords', []):
             m = re.match(r'\d+', pw)
             if m: cards.setdefault(int(m.group()), e)

@@ -7,7 +7,7 @@ The GX era comes to Rogue Duelist: Duel Academy, Elemental HEROes, Cyber Dragons
 ## What it adds
 
 - **1,428 GX-era cards** with artwork
-- **31 new boosters**: 17 themed boosters and 14 character boosters
+- **51 new boosters**: 17 themed boosters, 17 mix boosters, 3 Duel Academy boosters and 14 character boosters
 - **14 playable GX duelists**, each with loadouts and an unlock challenge
 - **125 Tag Force 3 duelists** as opponents, tiered by real deck strength. Bosses are main characters only
 - New relics: {{relic:gx_gemstone_gleam}} {{relic:gx_ojama_clan}}

@@ -1,6 +1,8 @@
 # GX-Booster
 
-17 Themen-Booster decken die Archetypen der GX-Ära ab, und 14 Charakter-Booster enthalten die Karten der einzelnen Duellanten.
+17 Themen-Booster decken die Archetypen der GX-Ära ab, und 14 Charakter-Booster enthalten die Karten der einzelnen Duellanten. 17 Misch-Booster enthalten je die Hälfte von zwei Themen, so steckt jede GX-Karte in zwei Boostern, wie die Nachdrucke der echten Sets. Die drei Duel-Academy-Booster im Shop enthalten alle GX-Monster (Slifer Red), -Zauber (Ra Yellow) oder -Fallen (Obelisk Blue).
+
+{{pack:gx_expansion_by_sairox_ed95_color_m}} {{pack:gx_expansion_by_sairox_ed95_color_s}} {{pack:gx_expansion_by_sairox_ed95_color_t}}
 
 {{pack:gx_expansion_by_sairox_ed95_542df7bc2b4b}} {{pack:gx_expansion_by_sairox_ed95_47bf4e91a822}} {{pack:gx_expansion_by_sairox_ed95_1f671a58c748}}
 
