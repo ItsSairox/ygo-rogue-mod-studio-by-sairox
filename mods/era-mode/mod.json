@@ -2,7 +2,7 @@
  "format": 1,
  "id": "era_mode_by_sairox",
  "name": "Era Mode",
- "version": "0.4.0",
+ "version": "0.4.1",
  "author": "Sairox",
  "description": "Era Journey: the Vagabund travels through the eras of Duel Monsters. The Vagabund has three loadouts: a Daily Run (the same rolled start for everyone each day), the Era Journey (follow a Duel Monsters duelist, and after every 9 duels pick a duelist of the next era or keep your own) and a Random Run (relic, signature cards and boosters rolled). Daily and Random can be a normal run or an Era Journey.",
  "separateSave": true,
@@ -15,6 +15,13 @@
   "gx_expansion_by_sairox_ed954222255b"
  ],
  "changelog": [
+  {
+   "version": "0.4.1",
+   "date": "2026-12-17",
+   "notes": [
+    "Daily Run and Random Run: the starting packs open face-up again, with their foils."
+   ]
+  },
   {
    "version": "0.4.0",
    "date": "2026-12-17",

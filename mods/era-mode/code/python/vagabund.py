@@ -258,6 +258,17 @@ def _swap_relic(run, relic, rng):
         g.ensure_bounty(run, rng)
 
 
+def _start_foils(run, sigs, pack_ids, opened):
+    """The Mod Studio's foils (studio_foils.py) of the rolled packs: new_run gave the foils of the packs it opened, so
+    the pack opening found no foil for the rolled cards and stayed face-down (Andi, 2026-12-17)."""
+    try:
+        import studio_foils, card_rarity, campaign_expansion
+    except ImportError:
+        return
+    # The same pack table and Ultra Rares as new_run (campaign_expansion.new_run calls start_packs too).
+    studio_foils.start_packs(run, sigs, pack_ids, opened, campaign_expansion.PACK_BY_ID, card_rarity.ULTRA)
+
+
 def _drop(run, spot):
     run['pool'].pop(spot)
     run['selected'] = [i - (i > spot) for i in run.get('selected', []) if i != spot]
@@ -298,6 +309,7 @@ def roll_start(run):
     run['packs'] = opened
     run['pack_ids'] = pack_ids
     run['new_cards_from'] = 0
+    _start_foils(run, sigs, pack_ids, opened)
     _swap_relic(run, relic, rng)
     name = NAMES[k] + (f" {state['date']}" if k == 'daily' else '')
     run['variant_name'] = name + (' (Era Journey)' if state['journey'] else '')

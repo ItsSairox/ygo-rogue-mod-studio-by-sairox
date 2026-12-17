@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix: in the Vagabund's Daily Run and Random Run the starting packs stayed face-down when opened (Andi): the rolled packs had no foils, and the pack opening then called a function game 0.2.64 no longer has. Era Mode 0.4.1 gives the rolled packs their foils.
+- Fix: the pack opening shows each card with its foil per slot again (the glow and the R/SR badge followed the printed rarity since game 0.2.64), and a card without a stored foil falls back to the printed rarity instead of staying face-down.
+
 ## Mod Studio 0.7.3 (YGO-Rogue 0.2.64) and Launcher 1.4.0
 
 - Era Mode 0.4.0: the Vagabund has three loadouts (Andi, 2026-12-17): **Daily Run**, **Era Journey** (the run with a Duel Monsters duelist to follow, as before) and **Random Run**. Daily and Random roll the start: 1 random relic (never a fused one), 3 random signature cards from the whole card pool and 4 starting boosters, each rolled on its own; they have no character pack, so that shop slot holds a random pack like the others. The Daily Run rolls from the date (UTC), so everyone gets the same start that day (locked packs, cards and relics count too). START RUN asks for Daily and Random whether it is a normal run or an Era Journey. The normal Daily belongs to the Vagabund's era (Duel Monsters) like any run of that duelist; the normal Random Run counts as the newest era, so every era is open and no Era Gate is offered (a run's own era: run["studio_era"]). The Era Journey is rolled from the Duel Monsters era only, no era relics; every 9 duels the next era opens by itself, with no bonus and no other duelist). The normal and the Era Daily each have their own start.
