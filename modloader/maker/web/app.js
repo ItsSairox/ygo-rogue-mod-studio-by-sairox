@@ -12,7 +12,7 @@ const main = document.getElementById('main'), nav = document.getElementById('nav
 let dirty = false;
 const NAV = [['mod', 'Mod'], ['packs', 'Boosters'], ['characters', 'Duelists'], ['relics', 'Relics'], ['decks', 'Decks'], ['cards', 'Cards'],
   ['#', 'Shop & rewards'], ['shop_categories', 'Shop categories'], ['relic_weights', 'Relic weights'], ['shop_items', 'Shop specials'], ['starter_decks', 'Starter decks'],
-  ['#', 'Progress & duels'], ['achievements', 'Achievements'], ['curses', 'Curses'],
+  ['#', 'Progress & duels'], ['achievements', 'Achievements'], ['curses', 'Curses'], ['era_decks', 'Decks per era'],
   ['#', 'Looks & sound'], ['sleeves', 'Card sleeves'], ['lines', 'Opponent lines'],
   ['#', 'Wiki'], ['wiki', 'Wiki pages'],
   ['#', ''], ['check', 'Check & export'], ['advanced', 'Advanced']];
@@ -305,7 +305,7 @@ async function documentPage(name) {
     h('div', { class: 'form-grid' }, renderFields(d.fields, row, ctx)))));
   const add = async () => {
     let key;
-    if (d.keyed_by) { key = await pickRef(d.keyed_by, { title: 'Which relic?' }); if (!key) return; }
+    if (d.keyed_by) { key = await pickRef(d.keyed_by, { title: 'Which ' + d.item.toLowerCase() + '?' }); if (!key) return; }
     let first = {};
     if (d.extend) {
       const which = await new Promise(res => { const m = modal('Add a ' + d.item.toLowerCase(), h('p', {}, 'Make a new category, or add cards and relics to one of the game\'s categories?'),

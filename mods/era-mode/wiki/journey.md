@@ -2,7 +2,7 @@
 
 ![The Vagabund](media/vagabund.webp)
 
-Start a new run, pick a **Duel Monsters** duelist and choose **Era Journey**. The Vagabund takes over their packs and cards and picks 1 of 3 relics.
+Pick the **Vagabund** on the duelist select and press START RUN. Then pick the **Duel Monsters** duelist the Vagabund follows (any you have unlocked, not the special ones). The Vagabund takes over their packs and cards and picks 1 of 3 relics.
 
 ![Era Mode](media/06-era-mode-intro.webp)
 
@@ -10,8 +10,8 @@ Start a new run, pick a **Duel Monsters** duelist and choose **Era Journey**. Th
 
 After every 9 duels the next era opens. You choose:
 
-- **Follow** one of 3 duelists of the next era: their starting cards and a character pack join your pool, and their pack becomes the shop's character pack.
-- **Stay** with your duelist and take two free character packs.
+- **Follow** one of 3 duelists of the next era: their starting cards (with their signature cards), a character pack and the era pack they bring join your pool, and their pack becomes the shop's character pack. In GX the three duelists bring the Ra Yellow (Spells), Obelisk Blue (Traps) and Slifer Red (Monsters) Duel Academy Booster.
+- **Stay** with your duelist: their signature cards again, one character pack and all of the new era's packs. More free cards, but no new duelist. An era without such packs gives two character packs instead.
 
 Your deck, relics and gold always come along.
 

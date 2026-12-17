@@ -70,6 +70,10 @@ Ohne Launcher geht es auch per Doppelklick auf `Start-Mod-Maker.bat` im Studio-O
 - **Import .ydk...** liest Deck-Dateien aus EDOPro, YGOPro oder Dueling Nexus. Karten, die das Spiel nicht kennt,
   werden genannt und weggelassen; Extra-Deck-Monster im Main Deck werden verschoben.
 - **AI** wählt, wie der Computer das Deck spielt.
+- **Decks per era** gibt einem Duellanten einer früheren Ära neue Decks ab deiner Ära, zum Beispiel Zane mit Cyber
+  Dragon Infinity in ZEXAL. Wähle den Duellanten (aus dem Spiel, einer anderen Mod oder deiner eigenen), die Ära und
+  drei Stufen Decks. Sobald diese Ära in einem Run offen ist (in der Era Journey: sobald die Reise sie erreicht),
+  spielt der Duellant diese Decks.
 
 ## Relikte
 

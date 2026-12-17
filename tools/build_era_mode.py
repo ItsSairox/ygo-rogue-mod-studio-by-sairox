@@ -55,7 +55,7 @@ def timeline(eras):
 def modes(last):
     return {'modes': [{
         'id': 'era-journey', 'name': 'Era Journey', 'timeline': 'era-journey', 'endless': False, 'unlocks': True,
-        'description': ('The Vagabund travels through every era your mods add, 9 duels each. Pick a Duel Monsters duelist: the Vagabund '
+        'description': ('The Vagabund travels through every era your mods add, 9 duels each. Pick the Vagabund, then a Duel Monsters duelist: the Vagabund '
                         'takes their packs and cards and picks 1 of 3 relics. After every 9 duels, follow a duelist of '
                         'the next era (their starting cards and a character pack) or stay (two free character packs). Relics are sold only after boss duels.'),
         'rules': [{'when': 'run_start', 'do': {'python': 'modes/era_start.py'}}]}]}

@@ -121,6 +121,14 @@ def make_everything(m):
     m.save_document('shop_categories', {**m.document('shop_categories'), 'test_cat': {'name': 'Test Category', 'add_cards': ids[:5], 'only_cards': True, 'add_relics': [made['relics']]}, 'Dragon': {'add_relics': [made['relics']]}})
     m.save_document('relic_weights', {**m.document('relic_weights'), made['relics']: {'weight': 2, 'deck': False}})
     m.save_document('lines', {**m.document('lines'), made['characters']: {'start': ['Let us duel!'], 'win': ['Too easy.']}})
+    # Decks per era (Andi 2026-12-17): a game duelist (Yami Yugi, "0") plays the mod's deck from era 2 on.
+    m.save_document('era_decks', {'0': {'era': '2', 'deck_alternatives': [[made['decks']]] * 3}})
+    check(m.document('era_decks') == {'0': {'era': 2, 'deck_alternatives': [[made['decks']]] * 3}}, 'decks per era: saved with the era as a number')
+    try:
+        m.save_document('era_decks', {'0': {'era': 2, 'deck_alternatives': [[made['decks']], [], []]}})
+        check(False, 'decks per era: a tier without a deck is refused')
+    except Problem:
+        pass
     for kind in ('achievements', 'curses', 'starter_decks', 'sleeves', 'shop_items'):
         check(any(str(x[schema.KINDS[kind]['id']]) == made[kind] for x in m._own_rows(kind)), f'{kind}: a new entry is saved')
     problems = [p for p in m.validate() if 'Test' in p['text']]

@@ -392,6 +392,12 @@ def original_transform(name,source):
   # Keep original IndexedDB install/trust and seen logic; adapt the folder I/O to HTTP.
   old='function bridge(){'
   if not need(source,old):return source
+  # Studio 0.7.3: the standard mods the launcher installed and checked are trusted without asking (archives(), standard).
+  source=replace_once(source,"await installMod({files,...info},{from:name});out.installed.push(info.code.length?`${info.manifest.name} (has code: open Mods to trust it)`:info.manifest.name)",
+   "const std=!!file.standard&&String(file.standard)===String(info.manifest.id)&&String(file.version||'')===String(info.manifest.version||'');await installMod({files,...info},{from:name,trusted:std});out.installed.push(info.code.length&&!std?`${info.manifest.name} (has code: open Mods to trust it)`:info.manifest.name)")
+  # Installed before (untrusted, from an older Studio): trusted now if it is still the launcher's checked file.
+  source=replace_once(source," save();\n"," save();\n for(const f of files){if(!f?.standard)continue;try{const m=await getModInfo(String(f.standard));if(m&&!m.trusted&&m.code?.length&&String(m.manifest?.version||'')===String(f.version||''))await updateMod(m.id,{trusted:true})}catch{}}\n")
+  source=replace_once(source,"import {getModInfo,installMod} from './mod-store.js';","import {getModInfo,installMod,updateMod} from './mod-store.js';")
   source=source.replace(old,old+"""
  return {
   list:async()=>{const r=await fetch('/__ygomod/list',{cache:'no-store'});if(!r.ok)throw Error('Mod folder unavailable');return r.json()},
@@ -406,6 +412,11 @@ def original_transform(name,source):
 
 def online_transform(name,source):
  if name=='mobile.js':
+  # Studio 0.7.3: a mod's own start for a duelist (Era Mode: the Vagabund, Andi 2026-12-17 "es gibt den Vagabunden als
+  # Charakter"). Each function in globalThis.studioNewRunHooks gets the picked duelist before the New run window; it can
+  # start the run itself (select another duelist, start(mode) opens the save slots) and answer true, or hide modes there.
+  source=replace_once(source,"async function newRun(){const level=selectedLevels[selected]||0;","async function newRun(){const studioRun={character:content.characters[selected],index:selected,select:i=>{selected=i},start:mode=>{newRunEasy=false;newRunMode=mode||'';return showRunSlots(true)},hide:new Set()};for(const hook of globalThis.studioNewRunHooks||[]){try{if(await hook(studioRun))return}catch(error){console.warn('New run hook',error)}}const level=selectedLevels[selected]||0;")
+  source=replace_once(source,"${easyRowMarkup(content)}${modeRowsMarkup(content)}","${easyRowMarkup(content)}${modeRowsMarkup(content.modModes?{...content,modModes:{...content.modModes,modes:(content.modModes.modes||[]).filter(m=>!studioRun.hide.has(m.id))}}:content)}")
   # Admin packs (Core Mod god boosters, "admin_only") are not in content.packs; the admin panel can still put one in a
   # Tag shop (studio_admin.py), so the shop and the pack opening find its name and picture in content.adminPacks.
   source=replace_once(source,"const packInfo=id=>content.packs.find(p=>p.id===id)||","const packInfo=id=>content.packs.find(p=>p.id===id)||(content.adminPacks||[]).find(p=>p.id===id)||")
@@ -472,12 +483,34 @@ def patch_report(web=None):
 
 TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js','localized-cards.js','card-inspection.js')+foil_patch.FILES+collection_patch.FILES
 
+STANDARD_SHA={}
+def standard_mod(p,s):
+ """The id and version of a standard mod the launcher installed and checked (mods/.launcher/standard-mods.json, the
+ sha256 from compat.json), or None. The game trusts these without asking (Andi 2026-12-17: Core, GX, Era Relics, Era
+ Mode, later 5D's and Zexal: every mod compat.json lists as standard); any other mod with code is still asked about."""
+ try:state=json.loads((MODS/'.launcher/standard-mods.json').read_text(encoding='utf8'))
+ except (OSError,ValueError):return None
+ mid=p.name[:-len('.ygomod')] if p.name.endswith('.ygomod') else ''
+ known=state.get(mid) if isinstance(state,dict) else None
+ if not isinstance(known,dict) or not known.get('installed') or not known.get('sha256'):return None
+ key=(p.name,s.st_size,s.st_mtime_ns)
+ if key not in STANDARD_SHA:
+  import hashlib
+  h=hashlib.sha256()
+  with p.open('rb') as f:
+   for block in iter(lambda:f.read(1<<20),b''):h.update(block)
+  STANDARD_SHA[key]=h.hexdigest()
+ if STANDARD_SHA[key]!=str(known['sha256']).lower():return None
+ return mid,str(known.get('version') or '')
 def archives():
  MODS.mkdir(exist_ok=True)
  rows=[]
  for p in sorted(MODS.iterdir()):
   if p.is_file() and not p.is_symlink() and p.suffix.lower() in ('.ygomod','.zip'):
-   s=p.stat();rows.append(dict(name=p.name,size=s.st_size,modified=s.st_mtime_ns//1000000))
+   s=p.stat();row=dict(name=p.name,size=s.st_size,modified=s.st_mtime_ns//1000000)
+   std=standard_mod(p,s)
+   if std:row.update(standard=std[0],version=std[1])
+   rows.append(row)
  return rows
 class StudioServer(ThreadingHTTPServer):
  # On Windows SO_REUSEADDR can let two local servers bind the same endpoint.
