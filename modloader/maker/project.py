@@ -437,6 +437,8 @@ class Maker:
             if rec['_custom']:
                 rec['archetypes'] = [a.get('name', a.get('code')) if isinstance(a, dict) else a for a in rec.get('archetypes') or []]
                 rec['_art'] = (self.ws.project / 'reports/maker-art' / f"{rec['id']}.png").is_file()
+            # The card's own Lua script (cards/scripts/c<id>.lua), or None while its effect is made of blocks.
+            rec['_lua'] = self.card_script(rec.get('id'))
         elif kind == 'packs':
             ids = list(dict.fromkeys(rec.get('common', []) + rec.get('rare', [])))
             w = rec.get('rarity_weights', {})
@@ -527,6 +529,11 @@ class Maker:
             if not str(form.get('name', '')).strip():
                 raise Problem('Give it a name.')
             old = next((r for r in self._own_rows(kind) if str(r.get(idf)) == key), None)
+            # A card's own Lua comes with the card ("_lua": the script, or None for blocks; left out: unchanged).
+            lua = form.get('_lua', ...) if kind == 'cards' else ...
+            if lua is not ...:
+                lua = self.clean_script(lua)
+            self._lua_pending = {int(key): lua} if lua is not ... and key.isdigit() else {}
             if kind == 'cards' and old is None:
                 if not is_custom(key):
                     raise Problem('New cards come from the card import.')
@@ -541,12 +548,19 @@ class Maker:
                 rec['id'] = int(key)
                 merged = dict(old)
                 merged.update(rec)
+                # A field the form emptied (all blocks removed, no materials left) is gone, not kept from before.
+                for k, v in form.items():
+                    if not k.startswith('_') and k not in rec and (v is None or v in ('', [], {})):
+                        merged.pop(k, None)
                 rec = merged
                 if is_custom(key):
                     rec = custom_card(rec)
                     names = {v.casefold(): c for c, v in self.ws.set_names.items()}
                     rec['data']['setcodes'] = [names[str(a).casefold()] for a in rec.get('archetypes', []) if str(a).casefold() in names]
-            errors = self.check_record(kind, rec)
+            try:
+                errors = self.check_record(kind, rec)
+            finally:
+                pending, self._lua_pending = self._lua_pending, {}
             if errors:
                 raise Problem('\n'.join(errors))
             if kind == 'cards':
@@ -556,6 +570,8 @@ class Maker:
                 else:
                     data['add'].append(rec)
                 n.save(self.ws.project / 'cards/cards.json', data)
+                if lua is not ...:
+                    self.save_card_script(key, lua)
                 self.ws.refresh()
                 if is_custom(key):
                     self.render_card_art(rec)
@@ -587,6 +603,8 @@ class Maker:
     def delete(self, kind, key):
         with self.lock:
             self._need()
+            if kind == 'cards' and str(key).isdigit():
+                self.save_card_script(key, None)
             if kind in KIND_WS:
                 return self.ws.delete(KIND_WS[kind], key)
             k = schema.KINDS[kind]
@@ -840,6 +858,139 @@ class Maker:
         cards = [dict(id=i, name=c['name'], type=c.get('type', ''), level=c.get('level', 0)) for i, c in self.ws.cards.items() if i != rec['id']]
         return self._card_engine({'cmd': 'preview', 'card': rec, 'cards': cards})
 
+    # ---- a card's own Lua script (cards/scripts/c<id>.lua) ---------------------------------------------------------
+    MAX_SCRIPT = 256 * 1024
+    LUA_EXAMPLE = """-- {name}
+-- An EDOPro card script: the whole effect of this card is this one file.
+-- Example: when this card is Normal Summoned, you can draw 1 card.
+local s,id=GetID()
+function s.initial_effect(c)
+	local e1=Effect.CreateEffect(c)
+	-- Its name on the Activate button: the first Effect name below the script.
+	e1:SetDescription(aux.Stringid(id,0))
+	e1:SetCategory(CATEGORY_DRAW)
+	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+	e1:SetCode(EVENT_SUMMON_SUCCESS)
+	e1:SetTarget(s.target)
+	e1:SetOperation(s.operation)
+	c:RegisterEffect(e1)
+end
+function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
+	if chk==0 then return Duel.IsPlayerCanDraw(tp,1) end
+	Duel.SetOperationInfo(0,CATEGORY_DRAW,nil,0,tp,1)
+end
+function s.operation(e,tp,eg,ep,ev,re,r,rp)
+	Duel.Draw(tp,1,REASON_EFFECT)
+end
+"""
+
+    def _script_path(self, cid):
+        if not self.ws.project or not str(cid or '').isdigit():
+            return None
+        return self.ws.project / 'cards/scripts' / f'c{int(cid)}.lua'
+
+    def card_script(self, cid):
+        """The card's own Lua script, or None."""
+        p = self._script_path(cid)
+        if p and p.is_file():
+            text = p.read_text(encoding='utf-8-sig', errors='replace')
+            return text if text.strip() else None
+        return None
+
+    def clean_script(self, text):
+        if text is None:
+            return None
+        if not isinstance(text, str):
+            raise Problem('The Lua script must be text.')
+        text = text.replace('\r\n', '\n').replace('\r', '\n')
+        if len(text.encode('utf-8')) > self.MAX_SCRIPT:
+            raise Problem(f'The Lua script is too long (at most {self.MAX_SCRIPT // 1024} KB).')
+        return text if text.strip() else None
+
+    def save_card_script(self, cid, text):
+        p = self._script_path(cid)
+        if not p:
+            return
+        if text:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text if text.endswith('\n') else text + '\n', encoding='utf-8', newline='\n')
+        else:
+            p.unlink(missing_ok=True)
+
+    def card_lua(self, form):
+        """The start of a card's own Lua: the script the game makes from its blocks (it does exactly what they did),
+        or an example when it has none. Also the card text the blocks wrote, which the card keeps."""
+        name = str(form.get('name') or 'My card').replace('\n', ' ')
+        has_blocks = any(isinstance(b, dict) and b.get('k') for e in form.get('effects') or [] if isinstance(e, dict)
+                         for lane in e.values() if isinstance(lane, list) for b in lane)
+        if not has_blocks and not form.get('synchro') and not form.get('xyz'):
+            return dict(script=self.LUA_EXAMPLE.format(name=name), text='', problem=None, from_blocks=False)
+        self._need()
+        rec = custom_card({**form, 'id': int(form.get('id') or 0) or CUSTOM_LO})
+        cards = [dict(id=i, name=c['name'], type=c.get('type', ''), level=c.get('level', 0)) for i, c in self.ws.cards.items() if i != rec['id']]
+        res = self._card_engine({'cmd': 'script', 'card': rec, 'cards': cards})
+        if res.get('problem') or not res.get('script'):
+            return dict(script=None, text='', problem=res.get('problem') or 'the blocks make no script', from_blocks=True)
+        body = res['script']
+        lines = body.split('\n')
+        if lines and lines[0].startswith('--'):
+            lines = lines[1:]
+        body = '\n'.join(lines)
+        body = body.replace('function s.initial_effect(c) Randomizer.BuildReal(c,s,id) end',
+                            'function s.initial_effect(c)\n\tRandomizer.BuildReal(c,s,id)\n\t-- Your own effects go here.\nend')
+        head = (f'-- {name}\n'
+                '-- Made from the Mod Maker blocks: this script does what the blocks did, and you can change it.\n'
+                '-- s.rand lists the effects the way the game\'s block helper (randomizer.lua) reads them: each effect has\n'
+                '-- conds (timings and conditions), costs, acts (actions), limits and others; each block is\n'
+                '-- {k="<block key>", <its settings>}. Add effects of your own in s.initial_effect.\n')
+        return dict(script=head + body.lstrip('\n'), text=res.get('text') or '', problem=None, from_blocks=True)
+
+    SCRIPT_FOLDERS = ('official', 'pre-errata', 'unofficial', 'pre-release', 'goat', 'custom')
+
+    def official_script(self, cid):
+        """A real card's EDOPro script from the game folder (to start a card's own Lua from), or None."""
+        if not str(cid).isdigit():
+            raise Problem('Choose a card.')
+        cid = int(cid)
+        name = f'c{cid}.lua'
+        found = n.script_path(self.game, cid)
+        roots = [self.game / 'third_party/CardScripts', self.game / 'card-scripts']
+        for root in ([] if found else roots):
+            for folder in self.SCRIPT_FOLDERS + ('',):
+                p = root / folder / name
+                if p.is_file():
+                    found = p
+                    break
+            if found:
+                break
+        if not found:
+            return None
+        return found.read_text(encoding='utf-8-sig', errors='replace')
+
+    def card_test(self, form):
+        """What the Maker's test duel needs: the card as the game reads it and its script (its own Lua, or the one the
+        game makes from its blocks)."""
+        self._need()
+        rec = custom_card({**form, 'id': int(form.get('id') or 0) or CUSTOM_LO})
+        lua = self.clean_script(form.get('_lua'))
+        problem = None
+        script = lua
+        if not lua:
+            if rec.get('effects') or rec.get('synchro') or rec.get('xyz'):
+                cards = [dict(id=i, name=c['name'], type=c.get('type', ''), level=c.get('level', 0)) for i, c in self.ws.cards.items() if i != rec['id']]
+                res = self._card_engine({'cmd': 'script', 'card': rec, 'cards': cards})
+                problem, script = res.get('problem'), res.get('script')
+                if not rec.get('desc'):
+                    rec['desc'] = res.get('text') or ''
+            elif rec.get('type') not in ('Normal Monster', 'Token'):
+                problem = 'it has no effect yet'
+        strings = [str(x)[:256] for x in (form.get('strings') or [])][:16]
+        card = {k: rec.get(k) for k in ('id', 'name', 'desc', 'type', 'race', 'attribute', 'level', 'atk', 'defense', 'data')}
+        card['strings'] = strings + [''] * (16 - len(strings))
+        web = self.game / 'android/web'
+        ready = all((web / f).is_file() for f in ('duel.js', 'mod-test-duel.js', 'content.json', 'engine-data.json', 'scripts.json'))
+        return dict(card=card, script=script, problem=problem, engine=ready)
+
     def render_card_art(self, rec, text=None):
         """The whole card picture from the uploaded artwork (reports/maker-art/<id>.png), with the current name and text."""
         src = self.ws.project / 'reports/maker-art' / f"{rec['id']}.png"
@@ -915,7 +1066,8 @@ class Maker:
             out.append(f'{name}: a Fusion Monster needs at least 2 Fusion Materials.')
         blocks = any(isinstance(b, dict) and b.get('k') for e in r.get('effects') or [] if isinstance(e, dict)
                      for lane in e.values() if isinstance(lane, list) for b in lane)
-        own_lua = self.ws.project and r.get('id') and (self.ws.project / 'cards/scripts' / f"c{r['id']}.lua").is_file()
+        pending = getattr(self, '_lua_pending', {})
+        own_lua = bool(pending[int(r['id'])]) if r.get('id') and int(r['id']) in pending else bool(self.card_script(r.get('id')))
         # Without blocks or its own Lua the card has no script, and the duel engine stops on it.
         if kind in ('Effect Monster', 'Spell Card', 'Trap Card') and not blocks and not own_lua and not r.get('ritual_for'):
             out.append(f'{name}: it has no effect yet. Add one under Effects'
@@ -926,6 +1078,8 @@ class Maker:
             out.append(f'{name}: {extra}.')
         if out:
             return out
+        if own_lua and not str(r.get('desc') or '').strip():
+            out.append(f'{name}: a card with its own Lua script needs its card text (tab Card): the game writes text only for blocks.')
         if r.get('effects') or r.get('materials') or r.get('ritual_for') or r.get('synchro') or r.get('xyz'):
             res = self.card_preview(r)
             if res.get('problem'):

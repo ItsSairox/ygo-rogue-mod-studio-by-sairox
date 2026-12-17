@@ -5,6 +5,7 @@ import { get, post, upload, cardImage } from './api.js';
 import { state } from './state.js';
 import { pickCards, card } from './pickers.js';
 import { W, WIDE } from './form.js';
+import { usesLua, switchToLua, switchToBlocks, luaEditor, blockTests } from './card-lua.js';
 
 for (const t of ['card_basics', 'card_effects', 'materials', 'checks', 'archetypes', 'card_art', 'synchro', 'xyz']) WIDE.add(t);
 
@@ -301,7 +302,24 @@ function pickBlock(B, cat, slot, type) {
   });
 }
 
+// The effect: blocks (no code) or the card's own Lua script, never both (the game runs the script when there is one).
 W.card_effects = (f, rec, ctx) => {
+  const wrap = h('div', { class: 'card-effect-mode' });
+  const draw = () => {
+    if (rec.type === 'Normal Monster' && !usesLua(rec)) { wrap.replaceChildren(blockEffects(f, rec, ctx)); return; }
+    const lua = usesLua(rec);
+    const choose = async next => { if (next === lua) return; if (await (next ? switchToLua(rec, ctx) : switchToBlocks(rec, ctx))) ctx.redraw ? ctx.redraw() : draw(); };
+    wrap.replaceChildren(
+      h('div', { class: 'segmented', role: 'radiogroup', 'aria-label': 'How the effect is made' },
+        h('button', { type: 'button', role: 'radio', 'aria-checked': String(!lua), class: lua ? '' : 'on', onclick: () => choose(false) }, 'Blocks (no code)'),
+        h('button', { type: 'button', role: 'radio', 'aria-checked': String(lua), class: lua ? 'on' : '', onclick: () => choose(true) }, 'Own Lua script')),
+      lua ? luaEditor(rec, ctx) : [blockEffects(f, rec, ctx), blockTests(rec)]);
+  };
+  draw();
+  return wrap;
+};
+
+function blockEffects(f, rec, ctx) {
   const wrap = h('div', { class: 'card-effects' });
   const preview = h('div', { class: 'card-preview' }, h('p', { class: 'muted' }, 'The card text appears here.'));
   const refresh = debounce(async () => {
@@ -336,4 +354,4 @@ W.card_effects = (f, rec, ctx) => {
     refresh();
   }).catch(e => wrap.replaceChildren(h('p', { class: 'error-text' }, e.message)));
   return wrap;
-};
+}

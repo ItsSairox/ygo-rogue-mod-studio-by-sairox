@@ -164,6 +164,7 @@ def custom_cards(m, made):
     made['ritual_spell'] = m.save('cards', sp)
     check('Test Ritual' in m.card_preview(sp)['text'], 'a Ritual Spell names its Ritual Monster')
     synchro_xyz(m, made)
+    own_lua(m, made)
     bad = m.get('cards', made['card'])
     bad['effects'] = [{'kind': 'activated', 'acts': [{'k': 'no_such_block'}]}]
     expect_problem(lambda: m.save('cards', bad), 'unknown', 'an effect with a block the game does not know is refused')
@@ -175,6 +176,48 @@ def custom_cards(m, made):
     expect_problem(lambda: m.save('cards', bad), 'level', 'a Level above 12 is refused')
     problems = [p['text'] for p in m.validate() if 'Test' in p['text']]
     check(not problems, 'the new cards pass the checks' + (': ' + '; '.join(problems) if problems else ''))
+
+
+def own_lua(m, made):
+    """A card's own Lua script instead of blocks (cards/scripts/c<id>.lua, saved with the card as "_lua")."""
+    c = m.blank('cards')
+    check(c.get('_lua', ...) is None, 'a new card has no Lua script')
+    c.update(name='Test Lua', type='Effect Monster', race='Spellcaster', attribute='DARK', level=4, atk=1600, defense=1200,
+             effects=[{'kind': 'activated', 'conds': [{'k': 'summoned'}], 'costs': [], 'acts': [{'k': 'draw', 'n': 1}], 'limits': [], 'others': []}])
+    r = m.card_lua(c)
+    check(not r['problem'] and 'Randomizer.BuildReal(c,s,id)' in r['script'] and 'draw 1 card' in r['text'],
+          'the blocks become the Lua script the game makes from them, with their text')
+    ex = m.card_lua({**c, 'effects': []})
+    check('function s.initial_effect(c)' in ex['script'] and not ex['from_blocks'], 'a card without blocks starts from an example script')
+    made['lua_card'] = key = m.save('cards', c)
+    path = m.ws.project / 'cards/scripts' / f'c{key}.lua'
+    f = m.get('cards', key)
+    f.update(_lua=r['script'], effects=[], desc='')
+    expect_problem(lambda: m.save('cards', f), 'card text', 'a Lua card without card text is refused')
+    check(not path.exists(), 'a refused save writes no script')
+    f['desc'] = r['text']
+    f['strings'] = ['Draw']
+    m.save('cards', f)
+    g = m.get('cards', key)
+    check(path.is_file() and g['_lua'].rstrip() == r['script'].rstrip() and not g.get('effects') and g.get('strings') == ['Draw'],
+          'the script is saved as cards/scripts/c<id>.lua, the blocks are gone, the effect names are kept')
+    test = m.card_test(g)
+    check(test['script'] == g['_lua'] and test['card']['data']['code'] == int(key) and len(test['card']['strings']) == 16 and not test['problem'],
+          'the test duel gets the card and its own script')
+    blocks = m.card_test(m.get('cards', made['card']))
+    check(not blocks['problem'] and 'Randomizer' in (blocks['script'] or ''), 'a card made of blocks is tested with the script the game makes')
+    check('initial_effect' in (m.official_script(55144522) or ''), 'a real card\'s EDOPro script is found in the game folder (Pot of Greed)')
+    expect_problem(lambda: m.save('cards', {**m.get('cards', key), '_lua': 'x' * (m.MAX_SCRIPT + 1)}), 'too long', 'a huge script is refused')
+    g['_lua'] = None
+    expect_problem(lambda: m.save('cards', g), 'no effect yet', 'back to blocks without blocks: the card has no effect')
+    g['effects'] = c['effects']
+    m.save('cards', g)
+    check(not path.exists() and m.get('cards', key)['_lua'] is None, 'back to blocks deletes the script')
+    g = m.get('cards', key)
+    g['_lua'] = r['script']
+    m.save('cards', g)
+    m.delete('cards', key)
+    check(not path.exists(), 'deleting the card deletes its script')
 
 
 def synchro_xyz(m, made):
@@ -326,6 +369,13 @@ def server_check(game):
     check(req('/api/schema', {'X-Maker-Token': token, 'Host': 'evil.example:80'})[0] == 403, 'the API refuses another host name')
     check(req('/../../VERSION')[0] == 404 and req('/%2e%2e/maker/project.py')[0] == 404, 'files outside the page are not served')
     check(req('/api/projects', {'X-Maker-Token': token})[0] == 200, 'the project list loads')
+    # The test duel runs the game's own duel engine in the page: its web build is served read-only under /game/.
+    status, _ = req('/game/duel.js')
+    check(status == 200, 'the game\'s duel engine is served for the test duel')
+    check(req('/game/../VERSION')[0] == 404 and req('/game/%2e%2e/campaign.py')[0] == 404 and req('/game/index.html')[0] == 404,
+          'only the game\'s web scripts and data are served, nothing outside android/web')
+    with urllib.request.urlopen(base + '/', timeout=20) as r:
+        check("'wasm-unsafe-eval'" in (r.headers.get('Content-Security-Policy') or ''), 'the page may run the engine (WebAssembly)')
     # A mod file above the 64 MB of ordinary requests (old mods carried every card picture): streamed, imported.
     import os
     big = Path(tempfile.mkdtemp()) / 'big.ygomod'

@@ -5,6 +5,9 @@ game's randomizer.py and mod_hooks.py (the same code that builds a mod's block c
   {"cmd": "catalog"}                       every block a card effect can use, with its parameters
   {"cmd": "preview", "card": {...}, "cards": [{"id", "name", "type", "level"}...]}
                                            the card text the game writes from the blocks, and what would stop the card
+  {"cmd": "script", "card": {...}, "cards": [...]}
+                                           as preview, plus the Lua script the game makes from the blocks (the start
+                                           of a card's own Lua in the Maker's "Lua script" mode)
 """
 import io, json, os, re, sys, traceback, types
 from contextlib import redirect_stdout
@@ -99,7 +102,7 @@ def catalog(r, h):
                 spell_slots=h.SPELL_SLOTS, trap_slots=h.TRAP_SLOTS)
 
 
-def preview(r, h, card, cards):
+def preview(r, h, card, cards, want_script=False):
     by_id = {int(c['id']): c for c in cards}
     by_id[int(card['id'])] = card
     game = types.SimpleNamespace(BY_ID=by_id, BY_NAME={c['name']: c for c in by_id.values()})
@@ -113,18 +116,18 @@ def preview(r, h, card, cards):
             spec[key] = card[key]
     import studio_cards
     if not spec['effects'] and not card.get('materials') and not card.get('ritual_for') and not card.get('synchro') and not card.get('xyz'):
-        return dict(text=card.get('desc') or '', problem=None)
+        return dict(text=card.get('desc') or '', problem=None, script=None)
     problem = studio_cards.problem(card) or h.block_problem(spec, r) or h.resolve_boards(spec, game) or h.summon_spec(card, spec, game, r)
     if problem:
-        return dict(text='', problem=problem)
+        return dict(text='', problem=problem, script=None)
     try:
         with redirect_stdout(io.StringIO()):
             script = r._deal_script({k: v for k, v in spec.items() if k != 'ritual_monster'})
             text = card.get('desc') or h.block_card_text(card, spec, r)
             script, text = studio_cards.summon_procedure(card, script, text, r)
     except Exception as e:
-        return dict(text='', problem=f'the game cannot build these blocks ({e.__class__.__name__}: {e})')
-    return dict(text=text, problem=None)
+        return dict(text='', problem=f'the game cannot build these blocks ({e.__class__.__name__}: {e})', script=None)
+    return dict(text=text, problem=None, script=script if want_script else None)
 
 
 def main():
@@ -136,6 +139,8 @@ def main():
             out = catalog(r, h)
         elif req['cmd'] == 'preview':
             out = preview(r, h, req['card'], req.get('cards') or [])
+        elif req['cmd'] == 'script':
+            out = preview(r, h, req['card'], req.get('cards') or [], want_script=True)
         else:
             out = dict(error='unknown command')
     except Exception:

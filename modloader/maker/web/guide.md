@@ -103,6 +103,24 @@ Good to know:
 - Your cards get IDs of their own (201,000,000 and up), so they never clash with real cards.
 - Every Synchro and Xyz Monster made with the Maker is summoned in the real duel engine in our automatic tests.
 
+### Your own Lua script for a card
+
+For effects no block can make, switch **Effects** from *Blocks (no code)* to **Own Lua script**. The whole effect of
+the card is then one EDOPro card script, saved with the card as `cards/scripts/c<id>.lua`.
+
+- A card that has blocks turns them into the Lua script the game makes from them (it does exactly the same), so you
+  can change or add to it. The card keeps the text the blocks wrote.
+- **Start from a real card's script…** copies the EDOPro script of a card with a similar effect from the game folder:
+  the easiest start. **Example script** puts in a small example; **Open a .lua file…** loads one.
+- **Effect names** are the names on the Activate buttons: `aux.Stringid(id,0)` in the script is the first one.
+- The game writes card text only for blocks: write the text of a Lua card yourself (tab **Card**).
+- **Check the script** loads it in the game's own duel engine (right in the page) and lists its errors with their line
+  numbers (click one to jump there) and what the card can do from the hand, the field and the GY.
+- **Test duel…** plays a short duel with the card where you put it (hand, field, GY, banished, Deck), optionally more
+  cards in your hand and monsters or Set cards on the opponent's side. You choose your moves; the CPU, or you, plays
+  the opponent. Script errors show the moment they happen. Cards made of blocks have the same two tests.
+- Players must trust a mod with scripts before they run (see Advanced below).
+
 ## Shop, rewards, progress and looks
 
 - **Shop categories:** groups of relics or cards the shop can offer.
@@ -153,7 +171,7 @@ The game has a wiki (main menu › Wiki). It makes pages for your mod by itself:
 Only for things no form can do. **Advanced** shows the mod's files as text:
 
 - JSON files of the mod (the forms write them; mistakes in them are refused).
-- `cards/scripts/c<id>.lua`: a hand-written EDOPro script for one of your cards (leave its Effects empty).
+- `cards/scripts/c<id>.lua`: a hand-written EDOPro script for one of your cards (easier: **Own Lua script** on the card).
 - `code/lua/*.lua`: duel rules for every duel. `code/python/*.py`: hooks into runs.
 
 Players must trust a mod with code (**Trust...** in the game's mod list) before its code runs. Mods made only with
