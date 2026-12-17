@@ -225,9 +225,9 @@
    "starting_relic": "dragon_blood_fusion",
    "loadout_name": "Red-Eyes",
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_82319a21",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_5c15506a08f9",
     "target": 1,
-    "description": "Win a run with Bastion Misawa"
+    "description": "Win a run with Chazz Princeton"
    }
   },
   {
@@ -2876,9 +2876,9 @@
    "starting_relic": "weighted_coins",
    "loadout_name": "Arcana Force",
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_ca9314f658f5",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_e7039089",
     "target": 1,
-    "description": "Win a run with Zane Truesdale"
+    "description": "Win a run with Aster Phoenix"
    }
   },
   {
@@ -3225,9 +3225,9 @@
    "starting_relic": "machine_duplication",
    "loadout_name": "Vehicroid",
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_5c15506a08f9",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_6173dad0f3b3",
     "target": 1,
-    "description": "Win a run with Chazz Princeton"
+    "description": "Win a run with Jaden Yuki"
    }
   },
   {
@@ -3453,9 +3453,9 @@
    "starting_relic": "demonic_pact",
    "loadout_name": "Archfiend Dice",
    "unlock": {
-    "metric": "clutch_boss",
+    "metric": "tribute_roster",
     "target": 1,
-    "description": "Beat a boss with 500 LP or less remaining before healing"
+    "description": "Win a duel with 6 or 7 Level 5+ monsters in your Main Deck"
    }
   },
   {
@@ -4094,12 +4094,7 @@
    "studio_tiers": [
     1,
     2
-   ],
-   "unlock": {
-    "metric": "wins",
-    "target": 1,
-    "description": "Win a run with any duelist"
-   }
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_5c15506a08f9",
@@ -4186,12 +4181,7 @@
     1,
     2,
     3
-   ],
-   "unlock": {
-    "metric": "wins",
-    "target": 1,
-    "description": "Win a run with any duelist"
-   }
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_ca9314f658f5",
@@ -4235,9 +4225,9 @@
     }
    ],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_5c15506a08f9",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_d85fc651",
     "target": 1,
-    "description": "Win a run with Chazz Princeton"
+    "description": "Win a run with Atticus Rhodes"
    },
    "opponent": {
     "decks": [
@@ -4426,9 +4416,9 @@
    "loadout_name": "Fossil Fusion",
    "loadouts": [],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_b0c23eab",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_18ae710d",
     "target": 1,
-    "description": "Win a run with Alexis Rhodes"
+    "description": "Win a run with Tyranno Hassleberry"
    },
    "opponent": {
     "decks": [
@@ -4735,9 +4725,9 @@
    "loadout_name": "Volcanic",
    "loadouts": [],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_pc_e7039089",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_28e4ccef",
     "target": 1,
-    "description": "Win a run with Aster Phoenix"
+    "description": "Win a run with Sartorius"
    },
    "opponent": {
     "decks": [
@@ -4788,9 +4778,9 @@
    "loadout_name": "Six Elements",
    "loadouts": [],
    "unlock": {
-    "metric": "won_as:gx_expansion_by_sairox_ed95_6173dad0f3b3",
+    "metric": "won_as:gx_expansion_by_sairox_ed95_opp_f6fcf424",
     "target": 1,
-    "description": "Win a run with Jaden Yuki"
+    "description": "Win a run with Syrus Truesdale"
    },
    "opponent": {
     "decks": [
@@ -4904,5 +4894,28 @@
     "description": "Win a duel with 5 or more banished cards"
    }
   }
- ]
+ ],
+ "roster": {
+  "order": [
+   "gx_expansion_by_sairox_ed95_6173dad0f3b3",
+   "gx_expansion_by_sairox_ed95_5c15506a08f9",
+   "gx_expansion_by_sairox_ed95_opp_f6fcf424",
+   "gx_expansion_by_sairox_ed95_opp_d85fc651",
+   "gx_expansion_by_sairox_ed95_opp_82319a21",
+   "gx_expansion_by_sairox_ed95_ca9314f658f5",
+   "gx_expansion_by_sairox_ed95_pc_b0c23eab",
+   "gx_expansion_by_sairox_ed95_pc_e7039089",
+   "gx_expansion_by_sairox_ed95_opp_18ae710d",
+   "gx_expansion_by_sairox_ed95_opp_28e4ccef",
+   "gx_expansion_by_sairox_ed95_pc_fc96aa30",
+   "gx_expansion_by_sairox_ed95_opp_20ca46e2",
+   "gx_expansion_by_sairox_ed95_opp_e4af6664",
+   "gx_expansion_by_sairox_ed95_opp_14dcc44c",
+   "gx_expansion_by_sairox_ed95_opp_25be7d3c",
+   "gx_expansion_by_sairox_ed95_pc_ed9d3d83",
+   "gx_expansion_by_sairox_ed95_opp_0ce8e5da",
+   "gx_expansion_by_sairox_ed95_opp_47bbdfd5",
+   "gx_expansion_by_sairox_ed95_pc_47df15d0"
+  ]
+ }
 }

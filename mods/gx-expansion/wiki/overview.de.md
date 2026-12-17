@@ -13,7 +13,7 @@ Die GX-Ära kommt nach Rogue Duelist: Duel Academy, Elementar-HELDEN, Cyber-Drac
 - Neue Relikte: {{relic:gx_gemstone_gleam}} {{relic:gx_ojama_clan}}
 - Shop- und Duellbelohnungs-Kategorien für 13 GX-Archetypen sowie Synchro- und Xyz-Unterstützung
 
-> Die GX-Duellanten werden nach deinem ersten gewonnenen Run freigeschaltet. Fang mit [Jaden oder Chazz](wiki:duelists) an und folge ihren Linien.
+> [Jaden und Chazz](wiki:duelists) sind von Anfang an spielbar. Gewinne einen Run mit einem von ihnen, um den nächsten Duellanten seiner Linie freizuschalten.
 
 ## Packs öffnen
 

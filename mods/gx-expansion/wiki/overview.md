@@ -13,7 +13,7 @@ The GX era comes to Rogue Duelist: Duel Academy, Elemental HEROes, Cyber Dragons
 - New relics: {{relic:gx_gemstone_gleam}} {{relic:gx_ojama_clan}}
 - Shop and duel reward categories for 13 GX archetypes, and Synchro and Xyz support
 
-> The GX duelists unlock after your first won run. Start with [Jaden or Chazz](wiki:duelists) and follow their lines.
+> [Jaden and Chazz](wiki:duelists) are playable from the start. Win a run with one of them to unlock the next duelist of their line.
 
 ## Opening packs
 
