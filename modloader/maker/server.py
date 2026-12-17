@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'max-age=3600' if cache else 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'")
+        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'")
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(body)
@@ -99,6 +99,8 @@ class Handler(BaseHTTPRequestHandler):
             if not path.startswith('/api/'):
                 if method != 'GET':
                     return self.send(405, {'error': 'Method not allowed'})
+                if path.startswith('/game/'):
+                    return self.game_file(path[6:])
                 return self.static(path)
             # The host header must be ours: stops DNS rebinding from other sites.
             host = (self.headers.get('Host') or '').split(':')[0]
@@ -166,6 +168,8 @@ class Handler(BaseHTTPRequestHandler):
                 return m.installed_mods()
             if p0 == 'card-blocks':
                 return m.card_blocks()
+            if p0 == 'card-lua-official' and len(parts) == 2:
+                return {'text': m.official_script(parts[1])}
             if p0 == 'catalog':
                 return m.catalog()
             if p0 == 'list':
@@ -204,6 +208,10 @@ class Handler(BaseHTTPRequestHandler):
                 return {'ok': True}
             if p0 == 'card-preview':
                 return m.card_preview(a)
+            if p0 == 'card-lua':
+                return m.card_lua(a)
+            if p0 == 'card-test':
+                return m.card_test(a)
             if p0 == 'import-cards':
                 return {'job': m.import_cards(a.get('lines', []), a.get('era'), bool(a.get('images', True)))}
             if p0 == 'export':
@@ -223,6 +231,20 @@ class Handler(BaseHTTPRequestHandler):
             m.delete(parts[1], parts[2])
             return {'ok': True}
         raise Problem('Unknown request.')
+
+    GAME_FILE = ('.js', '.json')
+
+    def game_file(self, rel):
+        """The game's own web build (android/web), read-only: the test duel runs the game's duel engine in the page."""
+        host = (self.headers.get('Host') or '').split(':')[0]
+        if host not in ('127.0.0.1', 'localhost'):
+            return self.send(403, 'Forbidden', 'text/plain')
+        web = (Path(self.server.maker.game) / 'android/web').resolve()
+        f = (web / rel).resolve()
+        if not f.is_relative_to(web) or f.suffix not in self.GAME_FILE or not f.is_file():
+            return self.send(404, 'Not found', 'text/plain')
+        ctype = 'text/javascript; charset=utf-8' if f.suffix == '.js' else 'application/json; charset=utf-8'
+        self.send(200, f.read_bytes(), ctype)
 
     def static(self, path):
         rel = 'index.html' if path in ('/', '') else path.lstrip('/')

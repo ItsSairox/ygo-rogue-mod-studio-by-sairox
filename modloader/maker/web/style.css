@@ -179,3 +179,30 @@ div.small, span.small, p.small { font-size: 13px; }
 .wiki-media-item.cover { outline: 2px solid #c79d43; }
 .wiki-media-item img, .wiki-media-item video { width: 100%; height: 120px; object-fit: cover; border-radius: 4px; background: #000; }
 @media (max-width: 1100px) { .wiki-maker, .wiki-split { grid-template-columns: 1fr; } }
+
+/* A card's effect: blocks or its own Lua script (card-lua.js), and the tests in the game's duel engine (duel-test.js). */
+.segmented { display: inline-flex; border: 1px solid var(--accent); border-radius: var(--radius); overflow: hidden; margin-bottom: 10px; }
+.segmented button { border: none; border-radius: 0; padding: 7px 16px; }
+.segmented button + button { border-left: 1px solid var(--accent); }
+.segmented button.on { background: var(--accent); color: #fff; }
+.lua-editor { width: 100%; }
+textarea.lua-code { tab-size: 4; white-space: pre; overflow: auto; min-height: 320px; line-height: 1.45; background: #fbfcfe; }
+.small-text { font-size: 12px; }
+.lua-test { margin-top: 10px; }
+.lua-test-out:empty { display: none; }
+.lua-result { border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; }
+.lua-result.good { background: var(--ok-bg); } .lua-result.bad { background: #fdecea; color: var(--err); }
+.lua-result ul { margin: 6px 0 0; padding-left: 18px; } .lua-result code { white-space: pre-wrap; cursor: pointer; }
+.lua-can { margin: 4px 0; }
+.effect-names { margin-top: 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+.effect-names label.row code { min-width: 150px; font-size: 13px; } .effect-names input { flex: 1; min-width: 200px; }
+.duel-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.duel-side { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+.duel-side h3 { margin: 0 0 6px; }
+.duel-zone { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 4px 0; }
+.duel-zone > b { width: 92px; font-size: 13px; }
+.duel-card { background: var(--accent-2); border-radius: 6px; padding: 1px 8px; font-size: 13px; }
+.duel-card.own { background: var(--accent); color: #fff; } .duel-card small { opacity: .8; }
+.duel-choices { margin: 10px 0; } .duel-choices button { margin: 2px 0; }
+.duel-log ol { max-height: 260px; overflow: auto; font-size: 13px; margin: 4px 0; padding-left: 22px; }
+@media (max-width: 900px) { .duel-board { grid-template-columns: 1fr; } }
