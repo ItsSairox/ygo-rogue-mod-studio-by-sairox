@@ -1,12 +1,12 @@
 # GX-Duellanten und ihre Freischaltlinien
 
-Jeder GX-Duellant spielt die GX-Ära: In seinen Runs triffst du Gegner aus Duel Monsters und GX. Sie werden nacheinander in zwei Linien freigeschaltet, dazu kommen drei Aufgaben.
+Jeder GX-Duellant spielt die GX-Ära: In seinen Runs triffst du Gegner aus Duel Monsters und GX. Wie Yami Yugi und Seto Kaiba sind Jaden und Chazz von Anfang an spielbar. Jeder beginnt eine Linie: Gewinnst du einen Run mit einem Duellanten, schaltest du den nächsten seiner Linie frei. Drei weitere Duellanten schaltest du mit Aufgaben frei.
 
 ## Linie von Jaden
 
 {{duelist:Jaden Yuki}} {{duelist:Bastion Misawa}} {{duelist:Alexis & Atticus}} {{duelist:Jim & Hassleberry}} {{duelist:Jesse Andersen}} {{duelist:Yubel}}
 
-1. **Jaden Yuki**: gewinne einen Run mit einem beliebigen Duellanten
+1. **Jaden Yuki**: von Anfang an spielbar
 2. **Bastion Misawa**: gewinne einen Run mit Jaden Yuki
 3. **Alexis & Atticus**: gewinne einen Run mit Bastion Misawa
 4. **Jim & Hassleberry**: gewinne einen Run mit Alexis & Atticus
@@ -17,7 +17,7 @@ Jeder GX-Duellant spielt die GX-Ära: In seinen Runs triffst du Gegner aus Duel 
 
 {{duelist:Chazz Princeton}} {{duelist:Zane & Syrus}} {{duelist:Aster & Sartorius}} {{duelist:Axel Brodie}} {{duelist:Adrian Gecko}}
 
-1. **Chazz Princeton**: gewinne einen Run mit einem beliebigen Duellanten
+1. **Chazz Princeton**: von Anfang an spielbar
 2. **Zane & Syrus**: gewinne einen Run mit Chazz Princeton
 3. **Aster & Sartorius**: gewinne einen Run mit Zane & Syrus
 4. **Axel Brodie**: gewinne einen Run mit Aster & Sartorius

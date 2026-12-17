@@ -4146,12 +4146,7 @@
    "studio_tiers": [
     1,
     2
-   ],
-   "unlock": {
-    "metric": "wins",
-    "target": 1,
-    "description": "Win a run with any duelist"
-   }
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_5c15506a08f9",
@@ -4238,12 +4233,7 @@
     1,
     2,
     3
-   ],
-   "unlock": {
-    "metric": "wins",
-    "target": 1,
-    "description": "Win a run with any duelist"
-   }
+   ]
   },
   {
    "key": "gx_expansion_by_sairox_ed95_ca9314f658f5",
