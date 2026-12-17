@@ -125,6 +125,10 @@ jobs:
     if: needs.tested.outputs.run_id == ''
     runs-on: windows-latest
     timeout-minutes: 120
+    env:
+      # The game ships the Studio's servers (modloader/online-servers.json); these tests play offline, and the online
+      # test brings its own fake server (tests/test_online.py).
+      YGO_STUDIO_SHIPPED_SERVERS: 'off'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

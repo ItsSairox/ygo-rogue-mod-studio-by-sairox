@@ -58,7 +58,8 @@ def configured_servers(own=None,default=None):
   except (OSError,ValueError,AttributeError):return None
   return online_servers(own)
  return online_servers(default) if default.is_file() else None
-ONLINE=configured_servers()
+# The release CI's other browser tests run offline (no duel-log question in front of their clicks): YGO_STUDIO_SHIPPED_SERVERS=off.
+ONLINE=configured_servers(default=Path(os.devnull+'.none') if os.environ.get('YGO_STUDIO_SHIPPED_SERVERS')=='off' else None)
 def online_csp(servers):
  origins=list(dict.fromkeys(servers.values()))
  return "connect-src 'self' blob: data: "+' '.join(f"{o} {'wss' if o.startswith('https:') else 'ws'}:{o.split(':',1)[1]}" for o in origins)
