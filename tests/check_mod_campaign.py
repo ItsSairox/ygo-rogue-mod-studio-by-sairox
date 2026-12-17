@@ -345,6 +345,16 @@ def command(name, value=None):
     if isinstance(out.get('result'), dict) and out['result'].get('error'):
         raise ValueError(out['result']['error'])
     return out['result']
+# The Vagabund on the duelist select (Andi 2026-12-17): playable, unlocked from the start, and the window lists only
+# Duel Monsters duelists, not the special ones or the Vagabund.
+check(vag in content.PLAYABLE_IDS, 'the Vagabund cannot be picked on the duelist select')
+check(vag in mod_hooks.ALWAYS_UNLOCKED, 'the Vagabund is locked')
+hosts = command('hosts')
+check(hosts['vagabund'] == vag, f"hosts names {hosts['vagabund']} as the Vagabund")
+ids = [h['id'] for h in hosts['hosts']]
+check(0 in ids and 1 in ids, f'Yami Yugi and Seto Kaiba are not offered: {ids}')
+check(all(era_of(i) == 0 and i != vag for i in ids), f'hosts outside Duel Monsters: {ids}')
+check(not any(content.CHARACTERS[i].get(k) for i in ids for k in ('copycat', 'engine_deck', 'randomized', 'one_character_packs', 'random_packs')), 'a special duelist is offered')
 seen = {}
 for rd in range(duels):
     era = rd // 9

@@ -2,7 +2,7 @@
 
 ![Der Vagabund](media/vagabund.webp)
 
-Starte einen neuen Run, wähle einen Duellanten aus **Duel Monsters** und dann **Era Journey**. Der Vagabund übernimmt seine Packs und Karten und wählt 1 von 3 Relikten.
+Wähle in der Duellanten-Auswahl den **Vagabunden** und drück START RUN. Dann wählst du den Duellanten aus **Duel Monsters**, dem der Vagabund folgt (jeden freigeschalteten, außer den Spezial-Duellanten). Der Vagabund übernimmt seine Packs und Karten und wählt 1 von 3 Relikten.
 
 ![Era Mode](media/06-era-mode-intro.webp)
 

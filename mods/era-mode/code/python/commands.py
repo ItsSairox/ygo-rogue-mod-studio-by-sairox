@@ -2,6 +2,7 @@
 
   offer  -> {"era", "era_name", "host": duelist, "options": [duelist, ...], "stay_packs": [pack, ...]}
             3 random duelists of the next era; each brings one of the era's colour packs (duelist "color_pack")
+  hosts  -> {"vagabund": index, "hosts": [duelist + "unlocked"]}: the Duel Monsters duelists the Vagabund can start with
   choose {"pick": <id> | "keep"} -> {"era", "host", "cards": [ids], "pack": id, "packs": [pack, ...]}
 
 Colour packs (Andi, 2026-12-17): an era's Monster, Spell and Trap boosters, such as GX's Slifer Red, Ra Yellow and
@@ -187,7 +188,25 @@ def choose(run, value):
                 packs=[_pack(p) for p in packs])
 
 
+def hosts():
+    """The duelists the Vagabund can follow at the start (Andi, 2026-12-15: every Duel Monsters duelist but the special
+    ones): {"vagabund": index, "hosts": [duelist + "unlocked"]}. Locked ones are listed too, so the window can show them."""
+    import content
+    import mod_hooks
+    import storage
+    unlocked = set(storage.profile().get('unlocked') or [])
+    out = []
+    for i in content.PLAYABLE_IDS:
+        c = content.CHARACTERS[i]
+        if int(c.get('era') or 0) != 0 or c.get('mod_key') == 'era_vagabund' or any(c.get(k) for k in SPECIAL):
+            continue
+        out.append(dict(_duelist(i), unlocked=i in unlocked))
+    return dict(vagabund=mod_hooks.CHARACTER_KEYS.get('era_vagabund'), hosts=out)
+
+
 def dispatch(name, value, save):
+    if name == 'hosts':
+        return hosts()
     run = _run()
     if name == 'offer':
         return offer(run)

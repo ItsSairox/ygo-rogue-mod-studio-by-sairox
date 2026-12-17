@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Era Mode 0.3.0: the Vagabund is a duelist of their own on the duelist select (as planned on Dec 15). Pick the Vagabund and START RUN: a window lists the Duel Monsters duelists (locked ones greyed out, special ones left out), the Vagabund follows the one you pick, takes their packs and cards and picks 1 of 3 relics. The Era Journey button in the New run window is gone; other duelists start normal, Easy or other mods' runs.
+- Studio: the standard mods the launcher installs and checks against compat.json (Core, GX, Era Relics, Era Mode, and every later standard mod such as 5D's and Zexal) are trusted without asking, also when they were installed untrusted before. Any other mod with code is still asked about in the Mods window.
 - Era Mode 0.3.0: a new era brings its Monster, Spell and Trap packs (GX: Slifer Red, Ra Yellow and Obelisk Blue Duel Academy Boosters). Each of the three new duelists brings one of them besides its starting cards (with its signature cards) and a character pack; staying gives the duelist's signature cards again, one character pack and all three. Mods mark such packs with packs.json "era_color" ("monster", "spell", "trap") or an id ending in "_color_m", "_color_s" or "_color_t".
 
 ## Unreleased

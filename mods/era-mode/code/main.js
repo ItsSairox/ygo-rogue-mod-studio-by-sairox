@@ -1,4 +1,5 @@
-// Era Journey (Era Mode): the duelist choice when a new era begins, and the check at the run's start.
+// Era Journey (Era Mode): the Vagabund on the duelist select starts it (Andi, 2026-12-17: "es gibt den Vagabunden als
+// Charakter"), the duelist choice when a new era begins, and the check at the run's start.
 export default function (api) {
   const cmd = (name, value) => api.command(`mod:${api.mod.id}:${name}`, value);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -66,8 +67,37 @@ export default function (api) {
     const r = run(), e = r?.era_mode;
     if (!e?.invalid || warned === r.started_at) return;
     warned = r.started_at;
-    api.dialog('Era Journey', `<p>The Era Journey starts in the Duel Monsters era, so the Vagabund can only follow a Duel Monsters duelist (not Copycat, Ryou Bakura's random packs or the Dueling Engine). <b>${esc(e.invalid)}</b> cannot start it.</p><p>Start a new run with another duelist and pick Era Journey again.</p>`);
+    api.dialog('Era Journey', `<p>The Era Journey starts in the Duel Monsters era, so the Vagabund can only follow a Duel Monsters duelist (not Copycat, Ryou Bakura's random packs or the Dueling Engine). <b>${esc(e.invalid)}</b> cannot start it.</p><p>Start a new run with the Vagabund and pick another duelist.</p>`);
   }
+
+  // The Vagabund's START RUN: pick the Duel Monsters duelist the Vagabund follows, then a save slot; the run is an Era Journey
+  // (modes/era_start.py makes the Vagabund take over that duelist and gives the Relic Picker: 1 of 3 relics).
+  // Other duelists start normal, Easy or other mods' runs: the Era Journey is not offered there.
+  let vagabund = null;
+  async function hostList() {
+    const got = await cmd('hosts');
+    vagabund = got.vagabund;
+    return got;
+  }
+  function pickHost(start) {
+    return hostList().then(({hosts}) => {
+      const tile = d => `<button type="button" class="era-host" data-era-host="${esc(d.id)}" ${d.unlocked ? '' : 'disabled title="Locked"'} style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;width:118px;${d.unlocked ? '' : 'opacity:.4;filter:grayscale(1)'}">${portrait(d)}<b style="font-size:13px">${esc(d.name)}</b>${d.unlocked ? '' : '<small>Locked</small>'}</button>`;
+      api.dialog('The Vagabund', `<p>The Vagabund travels through the eras. Pick the Duel Monsters duelist the Vagabund follows first: the Vagabund takes their starting packs, cards and character pack, and picks 1 of 3 relics.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:60vh;overflow:auto">${hosts.map(tile).join('')}</div>`);
+      modal()?.querySelectorAll('[data-era-host]').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        if (b.disabled) return;
+        start(Number(b.dataset.eraHost));
+      }));
+    });
+  }
+  const isVagabund = (studioRun) => studioRun.character?.mod_key === 'era_vagabund' || (vagabund != null && studioRun.index === vagabund);
+  (globalThis.studioNewRunHooks ||= []).push(async studioRun => {
+    if (vagabund == null) { try { await hostList(); } catch (e) { console.warn('Era Mode hosts', e); } }
+    if (!isVagabund(studioRun)) { studioRun.hide.add('era-journey'); return false; }
+    await pickHost(host => { studioRun.select(host); studioRun.start('era-journey'); });
+    return true;
+  });
 
   api.on('stop', s => {
     if (s.mod !== api.mod.id && s.timeline !== 'era-journey') return;

@@ -2,7 +2,7 @@
 
 ![The Vagabund](media/vagabund.webp)
 
-Start a new run, pick a **Duel Monsters** duelist and choose **Era Journey**. The Vagabund takes over their packs and cards and picks 1 of 3 relics.
+Pick the **Vagabund** on the duelist select and press START RUN. Then pick the **Duel Monsters** duelist the Vagabund follows (any you have unlocked, not the special ones). The Vagabund takes over their packs and cards and picks 1 of 3 relics.
 
 ![Era Mode](media/06-era-mode-intro.webp)
 

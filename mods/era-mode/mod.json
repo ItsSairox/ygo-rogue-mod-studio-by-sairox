@@ -4,7 +4,7 @@
  "name": "Era Mode",
  "version": "0.3.0",
  "author": "Sairox",
- "description": "Era Journey: the Vagabund travels through the eras of Duel Monsters. Start with a Duel Monsters duelist, and after every 9 duels pick a duelist of the next era or keep your own.",
+ "description": "Era Journey: the Vagabund travels through the eras of Duel Monsters. Pick the Vagabund on the duelist select and the Duel Monsters duelist they follow, and after every 9 duels pick a duelist of the next era or keep your own.",
  "separateSave": true,
  "requires": [
   "core_by_sairox",
@@ -19,6 +19,7 @@
    "version": "0.3.0",
    "date": "2026-12-17",
    "notes": [
+    "The Vagabund is a duelist on the duelist select: pick the Vagabund, then the Duel Monsters duelist they follow; this starts the Era Journey.",
     "A new era brings its Monster, Spell and Trap packs (GX: Slifer Red, Ra Yellow, Obelisk Blue): each of the three new duelists brings one of them, and staying gives one character pack and all three."
    ]
   },
