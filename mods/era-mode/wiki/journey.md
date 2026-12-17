@@ -39,3 +39,7 @@ START RUN asks which kind of run it is:
 - **Era Journey**: rolled from the Duel Monsters era only, with no era relics. Every 9 duels the next era opens by itself, with no bonus and no other duelist to follow: you are the Vagabund. A hard mode.
 
 The normal Daily and the Era Daily each have their own start.
+
+## Decks per era
+
+Duelists from older eras can come back in later eras. A mod can give them a new deck for each era with the cards of that time, for example Zane with a Cyber Dragon Infinity deck in the Zexal era. So old rivals stay a challenge. Mod makers set this up on the **Decks per era** page of the Mod Maker.
