@@ -4894,5 +4894,28 @@
     "description": "Win a duel with 5 or more banished cards"
    }
   }
- ]
+ ],
+ "roster": {
+  "order": [
+   "gx_expansion_by_sairox_ed95_6173dad0f3b3",
+   "gx_expansion_by_sairox_ed95_5c15506a08f9",
+   "gx_expansion_by_sairox_ed95_opp_f6fcf424",
+   "gx_expansion_by_sairox_ed95_opp_d85fc651",
+   "gx_expansion_by_sairox_ed95_opp_82319a21",
+   "gx_expansion_by_sairox_ed95_ca9314f658f5",
+   "gx_expansion_by_sairox_ed95_pc_b0c23eab",
+   "gx_expansion_by_sairox_ed95_pc_e7039089",
+   "gx_expansion_by_sairox_ed95_opp_18ae710d",
+   "gx_expansion_by_sairox_ed95_opp_28e4ccef",
+   "gx_expansion_by_sairox_ed95_pc_fc96aa30",
+   "gx_expansion_by_sairox_ed95_opp_20ca46e2",
+   "gx_expansion_by_sairox_ed95_opp_e4af6664",
+   "gx_expansion_by_sairox_ed95_opp_14dcc44c",
+   "gx_expansion_by_sairox_ed95_opp_25be7d3c",
+   "gx_expansion_by_sairox_ed95_pc_ed9d3d83",
+   "gx_expansion_by_sairox_ed95_opp_0ce8e5da",
+   "gx_expansion_by_sairox_ed95_opp_47bbdfd5",
+   "gx_expansion_by_sairox_ed95_pc_47df15d0"
+  ]
+ }
 }

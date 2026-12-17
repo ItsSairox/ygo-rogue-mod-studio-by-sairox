@@ -1,0 +1,6 @@
+/* Duelist select with one heading per mod (studio-roster.js). The game sizes its roster rows to fit one screen; with
+   headings the roster scrolls instead, and each heading takes a whole row. */
+.character-select-page .roster.studio-roster-grouped{grid-template-rows:none!important;grid-auto-rows:max-content!important;align-content:start!important;overflow-y:auto!important;overscroll-behavior:contain}
+.character-select-page .roster.studio-roster-grouped .portrait{height:auto!important;width:100%!important;aspect-ratio:4/3}
+.studio-roster-heading{grid-column:1/-1;margin:6px 2px 0;padding:2px 4px 3px;font:900 clamp(11px,1.1vw,15px)/1.1 'Arial Black',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f3e3a8;text-shadow:1px 1px 0 #000;border-bottom:1px solid #f3e3a855}
+.studio-roster-heading:first-child{margin-top:0}
