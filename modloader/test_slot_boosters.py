@@ -1,4 +1,4 @@
-"""Slot boosters: card rarity per slot, foil rolled per copy from the card's rarity."""
+"""Slot boosters: card rarity per slot; the foil of every copy is rolled from its slot only."""
 import random, unittest
 from collections import Counter
 import studio_rules as rules
@@ -39,17 +39,28 @@ class SlotBoosters(unittest.TestCase):
             self.assertEqual(len(set(pulls)), 9)
 
     def test_foils(self):
-        p = make_pack(); seen = {t: Counter() for t in TIERS}
+        # The foil depends on the slot, never on the card: a Common can be a Ghost Rare in the last slot.
+        p = make_pack(); seen = [{t: Counter() for t in TIERS} for _ in range(9)]
         for slot in range(9):
-            for k in range(3000):
+            for k in range(4000):
                 for tier, cid in (('Common', 1), ('Rare', 41), ('Super Rare', 71), ('Ultra Rare', 91)):
-                    f = rules.roll_finish(p, cid, slot, (k + .5) / 3000)
-                    seen[tier][f] += 1
+                    f = rules.roll_finish(p, cid, slot, (k + .5) / 4000)
+                    seen[slot][tier][f] += 1
                     if f == 'ghost': self.assertEqual(slot, 8)
-        self.assertEqual(set(seen['Common']), {'common'})
-        self.assertEqual(set(seen['Rare']), {'rare'})
-        self.assertEqual(set(seen['Super Rare']), {'rare', 'super', 'ultra'})
-        self.assertEqual(set(seen['Ultra Rare']), {'super', 'ultra', 'secret', 'ultimate', 'ghost'})
+        for slot in range(9):
+            self.assertTrue(all(seen[slot][t] == seen[slot]['Common'] for t in TIERS))
+        self.assertIn('ghost', seen[8]['Common']); self.assertIn('ultimate', seen[0]['Common'])
+        for slot, row in enumerate(rules.DEFAULT_SLOT_FOILS):
+            total = sum(v for f, v in row.items() if slot == 8 or f != 'ghost')
+            self.assertAlmostEqual(seen[slot]['Common']['common'] / 4000, row['common'] / total, delta=.002)
+
+    def test_slot_foils_override(self):
+        p = make_pack(slot_foils=[{'rare': 1}] * 8 + [{'ghost': 1}])
+        self.assertEqual({rules.roll_finish(p, 1, s, .5) for s in range(8)}, {'rare'})
+        self.assertEqual(rules.roll_finish(p, 1, 8, .5), 'ghost')
+        self.assertEqual([rules.foil_slot(i, 9) for i in range(9)], list(range(9)))
+        self.assertEqual([rules.foil_slot(i, 5) for i in range(5)], [0, 1, 2, 3, 8])
+        self.assertEqual([rules.foil_slot(i, 12) for i in range(12)], [0, 1, 2, 3, 4, 5, 6, 7, 7, 7, 7, 8])
 
     def test_last_slot_finish(self):
         p = make_pack(last_slot_finish='divine')
@@ -61,14 +72,19 @@ class SlotBoosters(unittest.TestCase):
         self.assertNotIn('divine', {rules.roll_finish(make_pack(), 91, 8, (k + .5) / 500) for k in range(500)})
 
     def test_record_pack(self):
-        p = make_pack(); run = {'pool': list(range(1, 10)) * 30}
-        cards = [1, 2, 3, 4, 5, 41, 42, 71, 91]
+        p = make_pack(slot_foils=[{'common': 1}] * 5 + [{'rare': 1}] * 2 + [{'super': 1}, {'secret': 1}])
+        run = {'pool': list(range(1, 10)) * 30}
+        cards = [91, 71, 41, 2, 3, 1, 42, 4, 5]
         for n in range(30): foils.record_pack(run, n * 9, p, cards)
         finishes = [foils.finish_at(run, i) for i in range(len(run['pool']))]
-        self.assertTrue(all(f == 'common' for i, f in enumerate(finishes) if i % 9 < 5))
-        self.assertTrue(all(f == 'rare' for i, f in enumerate(finishes) if i % 9 in (5, 6)))
-        self.assertTrue(all(f in ('super', 'ultra', 'secret', 'ultimate', 'ghost') for i, f in enumerate(finishes) if i % 9 == 8))
+        self.assertEqual(finishes[:9], ['common'] * 5 + ['rare'] * 2 + ['super', 'secret'])
+        # Classic packs (no slot_weights) roll by slot too.
+        classic = {k: v for k, v in p.items() if k != 'slot_weights'}
+        run2 = {'pool': list(range(1, 10))}; foils.record_pack(run2, 0, classic, cards)
+        self.assertEqual([foils.finish_at(run2, i) for i in range(9)], finishes[:9])
         # Repeatable within a run (same salt), saved through normalize.
+        p = make_pack(); run = {'pool': list(range(1, 10)) * 30}
+        for n in range(30): foils.record_pack(run, n * 9, p, cards)
         again = dict(run); again['pool_foils'] = {}
         for n in range(30): foils.record_pack(again, n * 9, p, cards)
         self.assertEqual(foils.normalize(run), foils.normalize(again))
@@ -83,6 +99,9 @@ class SlotBoosters(unittest.TestCase):
         with self.assertRaises(ValueError): rules.slot_weights([{'Common': 1}] * 8)
         with self.assertRaises(ValueError): rules.slot_weights([{'Secret Rare': 1}] * 9)
         with self.assertRaises(ValueError): rules.foil_weights({'Rare': {'holo': 1}})
+        with self.assertRaises(ValueError): rules.slot_foils([{'common': 1}] * 8)
+        with self.assertRaises(ValueError): rules.slot_foils([{'divine': 1}] * 9)
+        self.assertEqual(len(rules.slot_foils(None)), 9)
         self.assertEqual(len(rules.slot_weights(rules.DEFAULT_SLOTS)), 9)
 
 class PackArtPNG(unittest.TestCase):

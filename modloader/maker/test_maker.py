@@ -76,7 +76,7 @@ def make_everything(m):
     made['packs'] = m.save('packs', p)
     rec = next(r for r in m._own_rows('packs') if r['id'] == made['packs'])
     check(len(rec['common']) == 3 and len(rec['rare']) == 9 and rec['rarities'][str(ids[1])] == ['Rare'], 'booster: cards split into common and rare lists with their rarities')
-    check(rec['slot_weights'] and rec['foil_weights'] and (m.ws.project / rec['image']).is_file(), 'booster: slot and foil odds and the picture are saved')
+    check(rec['slot_weights'] and rec['slot_foils'] and (m.ws.project / rec['image']).is_file(), 'booster: slot and foil odds and the picture are saved')
     # A relic with an effect, an archetype effect and a fusion.
     r = m.blank('relics')
     r.update(name='Test Relic', art=cards[0]['name'], blocks=[{'when': {'k': 'duel_start'}, 'if': [], 'do': [{'k': 'gain_lp', 'n': 500}]}],

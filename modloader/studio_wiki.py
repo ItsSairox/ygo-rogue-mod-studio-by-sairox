@@ -1,4 +1,4 @@
-"""In-game wiki (Studio 0.8, Andi 2026-12-16: "eine anständige ingame wiki" with a booster finder).
+"""In-game wiki (Studio 0.7.3, Andi 2026-12-16: "eine anständige ingame wiki" with a booster finder).
 
 Everything here is read from the game as it runs: the game's own data merged with every active mod (content.py after
 mod_hooks), so the wiki is always the one of the installed mods and works offline. studio-wiki.js adds what only the

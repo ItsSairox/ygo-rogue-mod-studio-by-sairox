@@ -36,12 +36,18 @@ def card_rarity(p,cid):
     if isinstance(labels,str):labels=[labels]
     return rarity_name(labels[0] if labels else None,'Common' if cid in p['common'] else 'Rare')
 
-# Slot boosters (Studio 0.5): each of the nine slots has its own card-rarity weights, and the
-# foil of every pulled copy is rolled from the card's rarity. Card rarity follows strength;
-# the foil is luck. Ghost Rare foils only happen in the last slot.
+# Slot boosters (Studio 0.5): each of the nine slots has its own card-rarity weights. Card rarity follows strength.
+# Foils (Studio 0.7.3, Andi 2026-12-17: "die foil logik zielt nur auf den boosterplatz"): every pulled copy rolls its
+# foil from the weights of its slot ("slot_foils"), whatever the card is, so a weak card can come as a Ghost Rare like
+# in real boosters. This holds for every booster, the game's own Duel Monsters packs included. Ghost Rare foils only
+# happen in the last slot. "foil_weights" (the old per-card-rarity foils) is still accepted but no longer used.
 FINISHES=('common','rare','super','ultra','secret','ultimate','ghost','divine')
 DEFAULT_SLOTS=[{'Common':100}]*5+[{'Common':80,'Rare':20}]*2+[{'Rare':87,'Super Rare':10,'Ultra Rare':3},{'Rare':70,'Super Rare':20,'Ultra Rare':10}]
 DEFAULT_FOILS={'Common':{'common':1},'Rare':{'rare':1},'Super Rare':{'rare':75,'super':20,'ultra':5},'Ultra Rare':{'super':55,'ultra':30,'secret':10,'ultimate':4,'ghost':1}}
+DEFAULT_SLOT_FOILS=[{'common':90,'rare':7,'super':2,'ultra':.8,'secret':.15,'ultimate':.05}]*5+\
+    [{'common':80,'rare':13,'super':4.5,'ultra':1.8,'secret':.5,'ultimate':.2}]*2+\
+    [{'common':60,'rare':25,'super':10,'ultra':4,'secret':.8,'ultimate':.2},
+     {'common':40,'rare':30,'super':18,'ultra':8,'secret':2.5,'ultimate':1,'ghost':.5}]
 
 def slot_weights(raw):
     if not isinstance(raw,list) or len(raw)!=9:raise ValueError('Slot boosters need weights for exactly nine slots.')
@@ -62,11 +68,24 @@ def foil_weights(raw):
         out[r]=dict(row)
     return out
 
+def slot_foils(raw):
+    raw=raw if raw is not None else DEFAULT_SLOT_FOILS
+    if not isinstance(raw,list) or len(raw)!=9:raise ValueError('Foils per slot need weights for exactly nine slots.')
+    out=[]
+    for i,row in enumerate(raw,1):
+        if not isinstance(row,dict) or not row or not set(row)<=set(FINISHES[:7]) or any(type(x) not in (int,float) or not math.isfinite(x) or not 0<=x<=10000 for x in row.values()) or not any(row.values()):raise ValueError(f'Slot {i}: foil weights must be finishes (no Divine) with weights 0 to 10000.')
+        out.append(dict(row))
+    return out
+
+def foil_slot(index,count):
+    """The slot (0 to 8) of card index of a pack of count cards: the last card is always the last slot."""
+    return index if count==9 else 8 if index==count-1 else min(index,7)
+
 def roll_finish(p,cid,slot,unit):
-    """unit is a number in [0,1). Ghost needs the last slot; without it the other weights are used."""
+    """unit is a number in [0,1). The foil depends on the slot only, not on the card. Ghost needs the last slot."""
     # A pack may fix the finish of its last card (e.g. 'divine' in admin packs).
     if slot==8 and p.get('last_slot_finish') in FINISHES:return p['last_slot_finish']
-    row=dict(foil_weights(p.get('foil_weights'))[card_rarity(p,cid)])
+    row=dict(slot_foils(p.get('slot_foils'))[min(max(slot,0),8)])
     if slot!=8:row.pop('ghost',None);row.pop('divine',None)
     if not any(row.values()):return 'common'
     total=sum(row.values());x=unit*total
