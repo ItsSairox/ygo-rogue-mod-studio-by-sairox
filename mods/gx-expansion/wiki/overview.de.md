@@ -6,7 +6,7 @@ Die GX-Ära kommt nach Rogue Duelist: Duel Academy, Elementar-HELDEN, Cyber-Drac
 
 ## Was die Mod hinzufügt
 
-- **1.341 Karten aus der GX-Ära** mit Artwork
+- **1.337 Karten aus der GX-Ära** mit Artwork
 - **49 neue Booster**: 16 Themen-Booster, 16 Misch-Booster, 3 Duel-Academy-Booster und 14 Charakter-Booster
 - **14 spielbare GX-Duellanten**, jeder mit Loadouts und einer Freischalt-Aufgabe
 - **125 Duellanten aus Tag Force 3** als Gegner, eingestuft nach echter Deckstärke. Bosse sind nur Hauptfiguren

@@ -952,10 +952,6 @@
       "Evocatore Gemini",
       "Una volta per turno, durante la End Phase del tuo avversario: puoi pagare 500 LP; Evoca Normalmente/Posiziona 1 mostro Gemello dalla tua mano o Evoca Normalmente 1 Mostro Gemello scoperto che controlli. La prima volta che questa carta sta per essere distrutta in battaglia in ogni turno, invece non viene distrutta."
     ],
-    "19182751": [
-      "Genex Neutronico",
-      "Una volta per turno, durante la End Phase, se questa carta è stata Evocata Normalmente in questo turno: puoi aggiungere 1 mostro Tuner di Tipo Macchina dal tuo Deck alla tua mano."
-    ],
     "19327348": [
       "Dharc l'Ammaliatore Oscuro",
       "SCOPRI: Prendi il controllo di 1 mostro OSCURITÀ controllato dal tuo avversario, fino a quando questa carta resta scoperta sul Terreno."
@@ -1187,10 +1183,6 @@
     "23516703": [
       "Limite di Evocazione",
       "Nessun giocatore può Evocare più di due volte per turno. (Le Evocazioni annullate contano per questo limite. Le carte/effetti annullati che Evocherebbero non contano.)"
-    ],
-    "23571046": [
-      "Porcospino Aculeobulloni",
-      "Se questa carta è nel tuo Cimitero: puoi Evocare Specialmente questa carta, ma bandiscila quando lascia il Terreno. Devi controllare un Tuner per attivare e risolvere questo effetto."
     ],
     "23635815": [
       "Jerry Uomo Fagiolo",
@@ -4156,10 +4148,6 @@
       "Blocco Flint",
       "Una volta per turno: puoi scegliere come bersaglio 1 \"Flint\" nella Zona Magie & Trappole; equipaggialo a questa carta. Durante la tua Main Phase: puoi scegliere come bersaglio 1 \"Flint\" equipaggiato a questa carta e 1 mostro scoperto sul Terreno, eccetto questa carta; equipaggia quel \"Flint\" a quel mostro scelto come bersaglio. Questa carta può essere equipaggiata con 1 solo \"Flint\". Mentre è equipaggiata con \"Flint\", questa carta è immune all'effetto di \"Flint\" e non può essere distrutta in battaglia."
     ],
-    "83903521": [
-      "Bestia del Faraone",
-      "Se questa carta viene mandata al Cimitero per una Synchro Evocazione: puoi scegliere come bersaglio 1 mostro Zombie di Livello 4 o inferiore nel tuo Cimitero; Evoca Specialmente quel bersaglio."
-    ],
     "83965310": [
       "Plasma - EROE del Destino",
       "Non può essere Evocato Normalmente/Posizionato. Deve essere Evocato Specialmente (dalla tua mano) offrendo come Tributo 3 mostri. Annulla gli effetti dei mostri scoperti mentre il tuo avversario li controlla. Una volta per turno: puoi scegliere come bersaglio 1 mostro controllato dal tuo avversario; equipaggia quel bersaglio a questa carta (massimo 1). Guadagna ATK pari alla metà dell'ATK originale del mostro equipaggiato a essa da questo effetto."
@@ -4587,10 +4575,6 @@
     "93895605": [
       "Cattura-Odio",
       "Quando un mostro di Tipo Demone che controlli viene scelto come bersaglio per un attacco: scegli come bersaglio il mostro attaccante dell'avversario e quel mostro che controlli; distruggi entrambi i bersagli e, se lo fai, infliggi al tuo avversario danno pari all'ATK originale del mostro distrutto dell'avversario."
-    ],
-    "93912845": [
-      "Dono della Rinascita",
-      "Scegli un mostro Tuner dal tuo Cimitero ed Evocalo tramite Evocazione Speciale. I suoi effetti sono annullati. Evoca tramite Evocazione Speciale 2 \"Segna-Demone Regalo\" (Tipo Demone/OSCURITÀ/Livello 3/ATK 1500/DEF 1500) sul Terreno del tuo avversario."
     ],
     "94253609": [
       "Risucchio Elementale",

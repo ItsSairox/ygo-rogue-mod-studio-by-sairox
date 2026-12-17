@@ -952,10 +952,6 @@
       "Zwillingsbeschwörer",
       "Einmal pro Spielzug, während der End Phase deines Gegners: Du kannst 500 LP zahlen; beschwöre/setze 1 Zwillingsmonster von deiner Hand als Normalbeschwörung oder beschwöre 1 offenes Zwillingsmonster, das du kontrollierst, als Normalbeschwörung. Das erste Mal, dass diese Karte in jedem Spielzug durch Kampf zerstört würde, wird sie nicht zerstört."
     ],
-    "19182751": [
-      "Genex-Neutron",
-      "Einmal pro Spielzug, während der End Phase, falls diese Karte in diesem Spielzug als Normalbeschwörung beschworen wurde: Du kannst deiner Hand 1 Empfänger-Monster vom Typ Maschine von deinem Deck hinzufügen."
-    ],
     "19327348": [
       "Dharc, der finstere Zauberer",
       "(Diese Karte wird immer als „Verzaubererin“-Karte behandelt.) \nFLIPP: Übernimm die Kontrolle über 1 FINSTERNIS Monster, das dein Gegner kontrolliert, solange diese Karte offen auf dem Spielfeld liegt."
@@ -1187,10 +1183,6 @@
     "23516703": [
       "Beschwörungslimit",
       "Kein Spieler kann mehr als zweimal pro Spielzug beschwören. (Annullierte Beschwörungen zählen zu diesem Limit. Annullierte Karten/Effekte, die beschwören würden, zählen nicht.)"
-    ],
-    "23571046": [
-      "Stachelschrauben-Igel",
-      "Falls sich diese Karte in deinem Friedhof befindet: Du kannst diese Karte als Spezialbeschwörung beschwören, aber verbanne sie, wenn sie das Spielfeld verlässt. Du musst einen Empfänger kontrollieren, um diesen Effekt zu aktivieren und aufzulösen."
     ],
     "23635815": [
       "Jerry, Soldatenbohnenmann",
@@ -4156,10 +4148,6 @@
       "Flint-Schloss",
       "Einmal pro Spielzug: Du kannst 1 „Flint“ in der Zauber- & Fallenzone wählen; rüste diese Karte damit aus. Während deiner Main Phase: Du kannst 1 „Flint“, mit dem diese Karte ausgerüstet ist, und 1 offenes Monster auf dem Spielfeld, außer dieser Karte, wählen; rüste das als Ziel gewählte Monster mit dem „Flint“ aus. Diese Karte kann nur mit 1 „Flint“ ausgerüstet sein. Solange diese Karte mit „Flint“ ausgerüstet ist, bleibt sie vom Effekt von „Flint“ unberührt und kann nicht durch Kampf zerstört werden."
     ],
-    "83903521": [
-      "Ungeheuer des Pharao",
-      "Falls diese Karte für eine Synchrobeschwörung auf den Friedhof gelegt wird: Du kannst 1 Zombie-Monster der Stufe 4 oder niedriger in deinem Friedhof wählen; beschwöre das gewählte Ziel als Spezialbeschwörung."
-    ],
     "83965310": [
       "Schicksals-HELD - Plasma",
       "Kann nicht als Normalbeschwörung beschworen/gesetzt werden. Muss als Spezialbeschwörung (von deiner Hand) beschworen werden, indem du 3 Monster als Tribut anbietest. Annulliere die Effekte aller offenen Monster, solange dein Gegner sie kontrolliert. Einmal pro Spielzug: Du kannst 1 Monster wählen, das dein Gegner kontrolliert; rüste diese Karte mit dem gewählten Ziel aus (max. 1). Diese Karte erhält ATK in Höhe der Hälfte der Grund-ATK des Monsters, mit dem sie durch diesen Effekt ausgerüstet ist."
@@ -4587,10 +4575,6 @@
     "93895605": [
       "Hassbursche",
       "Wenn ein Monster vom Typ Unterweltler, das du kontrollierst, als Ziel für einen Angriff gewählt wird: Wähle das angreifende Monster deines Gegners und das Monster, das du kontrollierst; zerstöre beide Ziele und falls du dies tust, füge deinem Gegner Schaden in Höhe der Grund-ATK des zerstörten Monsters deines Gegners zu."
-    ],
-    "93912845": [
-      "Geschenk der Auferstehung",
-      "Wähle 1 Empfänger-Monster in deinem Friedhof und beschwöre es als Spezialbeschwörung. Seine Effekte werden annulliert. Beschwöre 2 „Geschenkunterweltler-Spielmarken“ (Typ Unterweltler/FINSTERNIS/Stufe 3/ATK 1500/DEF 1500) als Spezialbeschwörung auf die Spielfeldseite deines Gegners."
     ],
     "94253609": [
       "Elementar-Absorber",
