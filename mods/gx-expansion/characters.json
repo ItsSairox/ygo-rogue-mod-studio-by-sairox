@@ -263,21 +263,19 @@
    "opponent": {
     "decks": [
      "gx_expansion_by_sairox_ed95_e67e25c01528",
-     "gx_expansion_by_sairox_ed95_f16bf82f88d1",
-     "gx_expansion_by_sairox_ed95_f16bf82f88d1"
+     "gx_expansion_by_sairox_ed95_c9dd226f2cef",
+     "gx_expansion_by_sairox_ed95_c9dd226f2cef"
     ],
     "deck_alternatives": [
      [
       "gx_expansion_by_sairox_ed95_e67e25c01528"
      ],
      [
-      "gx_expansion_by_sairox_ed95_f16bf82f88d1",
       "gx_expansion_by_sairox_ed95_c9dd226f2cef",
       "gx_expansion_by_sairox_ed95_0ac4d778a3d8",
       "gx_expansion_by_sairox_ed95_fc058911af9a"
      ],
      [
-      "gx_expansion_by_sairox_ed95_f16bf82f88d1",
       "gx_expansion_by_sairox_ed95_c9dd226f2cef",
       "gx_expansion_by_sairox_ed95_0ac4d778a3d8",
       "gx_expansion_by_sairox_ed95_fc058911af9a"
@@ -384,13 +382,11 @@
      [
       "gx_expansion_by_sairox_ed95_d03a37fa0b49",
       "gx_expansion_by_sairox_ed95_ddef78e936bb",
-      "gx_expansion_by_sairox_ed95_e75c75867f56",
       "gx_expansion_by_sairox_ed95_79f883855ab7"
      ],
      [
       "gx_expansion_by_sairox_ed95_d03a37fa0b49",
       "gx_expansion_by_sairox_ed95_ddef78e936bb",
-      "gx_expansion_by_sairox_ed95_e75c75867f56",
       "gx_expansion_by_sairox_ed95_79f883855ab7"
      ]
     ]
@@ -556,18 +552,15 @@
     "deck_alternatives": [
      [
       "gx_expansion_by_sairox_ed95_5aaa99da9dab",
-      "gx_expansion_by_sairox_ed95_6dcccf1a0a10",
-      "gx_expansion_by_sairox_ed95_cf4b57b16316"
+      "gx_expansion_by_sairox_ed95_6dcccf1a0a10"
      ],
      [
       "gx_expansion_by_sairox_ed95_5aaa99da9dab",
-      "gx_expansion_by_sairox_ed95_6dcccf1a0a10",
-      "gx_expansion_by_sairox_ed95_cf4b57b16316"
+      "gx_expansion_by_sairox_ed95_6dcccf1a0a10"
      ],
      [
       "gx_expansion_by_sairox_ed95_5aaa99da9dab",
-      "gx_expansion_by_sairox_ed95_6dcccf1a0a10",
-      "gx_expansion_by_sairox_ed95_cf4b57b16316"
+      "gx_expansion_by_sairox_ed95_6dcccf1a0a10"
      ]
     ]
    },
@@ -587,20 +580,18 @@
    "opponent": {
     "decks": [
      "gx_expansion_by_sairox_ed95_01b2e6fb6694",
-     "gx_expansion_by_sairox_ed95_41583cd8bd82",
-     "gx_expansion_by_sairox_ed95_41583cd8bd82"
+     "gx_expansion_by_sairox_ed95_e8abdf61df96",
+     "gx_expansion_by_sairox_ed95_e8abdf61df96"
     ],
     "deck_alternatives": [
      [
       "gx_expansion_by_sairox_ed95_01b2e6fb6694"
      ],
      [
-      "gx_expansion_by_sairox_ed95_41583cd8bd82",
       "gx_expansion_by_sairox_ed95_e8abdf61df96",
       "gx_expansion_by_sairox_ed95_4256181a393a"
      ],
      [
-      "gx_expansion_by_sairox_ed95_41583cd8bd82",
       "gx_expansion_by_sairox_ed95_e8abdf61df96",
       "gx_expansion_by_sairox_ed95_4256181a393a"
      ]
@@ -1006,25 +997,22 @@
    "pack": "gx_expansion_by_sairox_ed95_91345c1bd7d4",
    "opponent": {
     "decks": [
-     "gx_expansion_by_sairox_ed95_efd247aafc5a",
-     "gx_expansion_by_sairox_ed95_efd247aafc5a",
-     "gx_expansion_by_sairox_ed95_efd247aafc5a"
+     "gx_expansion_by_sairox_ed95_a233bd97fed1",
+     "gx_expansion_by_sairox_ed95_a233bd97fed1",
+     "gx_expansion_by_sairox_ed95_a233bd97fed1"
     ],
     "deck_alternatives": [
      [
-      "gx_expansion_by_sairox_ed95_efd247aafc5a",
       "gx_expansion_by_sairox_ed95_a233bd97fed1",
       "gx_expansion_by_sairox_ed95_cb8e89151976",
       "gx_expansion_by_sairox_ed95_7428fbef6061"
      ],
      [
-      "gx_expansion_by_sairox_ed95_efd247aafc5a",
       "gx_expansion_by_sairox_ed95_a233bd97fed1",
       "gx_expansion_by_sairox_ed95_cb8e89151976",
       "gx_expansion_by_sairox_ed95_7428fbef6061"
      ],
      [
-      "gx_expansion_by_sairox_ed95_efd247aafc5a",
       "gx_expansion_by_sairox_ed95_a233bd97fed1",
       "gx_expansion_by_sairox_ed95_cb8e89151976",
       "gx_expansion_by_sairox_ed95_7428fbef6061"
@@ -1255,7 +1243,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_e5f3fd06e21f",
      "gx_expansion_by_sairox_ed95_e5f3fd06e21f",
-     "gx_expansion_by_sairox_ed95_3ff6ffb1b75d"
+     "gx_expansion_by_sairox_ed95_b63fd9a9c0ce"
     ],
     "deck_alternatives": [
      [
@@ -1265,7 +1253,6 @@
       "gx_expansion_by_sairox_ed95_e5f3fd06e21f"
      ],
      [
-      "gx_expansion_by_sairox_ed95_3ff6ffb1b75d",
       "gx_expansion_by_sairox_ed95_b63fd9a9c0ce"
      ]
     ]
@@ -1705,19 +1692,16 @@
      [
       "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
       "gx_expansion_by_sairox_ed95_d2d958e13ad6",
-      "gx_expansion_by_sairox_ed95_eef06c91525f",
       "gx_expansion_by_sairox_ed95_ec04271b6911"
      ],
      [
       "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
       "gx_expansion_by_sairox_ed95_d2d958e13ad6",
-      "gx_expansion_by_sairox_ed95_eef06c91525f",
       "gx_expansion_by_sairox_ed95_ec04271b6911"
      ],
      [
       "gx_expansion_by_sairox_ed95_2fa267b2f6e7",
       "gx_expansion_by_sairox_ed95_d2d958e13ad6",
-      "gx_expansion_by_sairox_ed95_eef06c91525f",
       "gx_expansion_by_sairox_ed95_ec04271b6911"
      ]
     ]
@@ -2295,23 +2279,20 @@
    "pack": "gx_expansion_by_sairox_ed95_d0ae819110c2",
    "opponent": {
     "decks": [
-     "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
-     "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
-     "gx_expansion_by_sairox_ed95_5ecd3e97adfe"
+     "gx_expansion_by_sairox_ed95_31ecc72489c9",
+     "gx_expansion_by_sairox_ed95_31ecc72489c9",
+     "gx_expansion_by_sairox_ed95_31ecc72489c9"
     ],
     "deck_alternatives": [
      [
-      "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
       "gx_expansion_by_sairox_ed95_31ecc72489c9",
       "gx_expansion_by_sairox_ed95_34f8dfa37d44"
      ],
      [
-      "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
       "gx_expansion_by_sairox_ed95_31ecc72489c9",
       "gx_expansion_by_sairox_ed95_34f8dfa37d44"
      ],
      [
-      "gx_expansion_by_sairox_ed95_5ecd3e97adfe",
       "gx_expansion_by_sairox_ed95_31ecc72489c9",
       "gx_expansion_by_sairox_ed95_34f8dfa37d44"
      ]
@@ -2334,7 +2315,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_a42310493162",
      "gx_expansion_by_sairox_ed95_a42310493162",
-     "gx_expansion_by_sairox_ed95_81a340defe0e"
+     "gx_expansion_by_sairox_ed95_ce7f900abfe9"
     ],
     "deck_alternatives": [
      [
@@ -2346,7 +2327,6 @@
       "gx_expansion_by_sairox_ed95_7f33c9d5ede3"
      ],
      [
-      "gx_expansion_by_sairox_ed95_81a340defe0e",
       "gx_expansion_by_sairox_ed95_ce7f900abfe9"
      ]
     ]
@@ -2706,23 +2686,20 @@
    "pack": "gx_expansion_by_sairox_ed95_9c5dcadda062",
    "opponent": {
     "decks": [
-     "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
-     "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
-     "gx_expansion_by_sairox_ed95_0f1d35ef4bd2"
+     "gx_expansion_by_sairox_ed95_ff64628ed47e",
+     "gx_expansion_by_sairox_ed95_ff64628ed47e",
+     "gx_expansion_by_sairox_ed95_ff64628ed47e"
     ],
     "deck_alternatives": [
      [
-      "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
       "gx_expansion_by_sairox_ed95_ff64628ed47e",
       "gx_expansion_by_sairox_ed95_b0b51d2745d1"
      ],
      [
-      "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
       "gx_expansion_by_sairox_ed95_ff64628ed47e",
       "gx_expansion_by_sairox_ed95_b0b51d2745d1"
      ],
      [
-      "gx_expansion_by_sairox_ed95_0f1d35ef4bd2",
       "gx_expansion_by_sairox_ed95_ff64628ed47e",
       "gx_expansion_by_sairox_ed95_b0b51d2745d1"
      ]
@@ -4852,7 +4829,7 @@
     "decks": [
      "gx_expansion_by_sairox_ed95_b18f74411522",
      "gx_expansion_by_sairox_ed95_2f2e43365801",
-     "gx_expansion_by_sairox_ed95_f8d552ac14e6"
+     "gx_expansion_by_sairox_ed95_3612d0ed11ff"
     ],
     "deck_alternatives": [
      [
@@ -4866,9 +4843,7 @@
       "gx_expansion_by_sairox_ed95_4b4a3fded0a2"
      ],
      [
-      "gx_expansion_by_sairox_ed95_f8d552ac14e6",
       "gx_expansion_by_sairox_ed95_3612d0ed11ff",
-      "gx_expansion_by_sairox_ed95_b1e3acfe7202",
       "gx_expansion_by_sairox_ed95_ca002a16ce46"
      ]
     ]
