@@ -1,11 +1,12 @@
 // Main menu (Andi, 2026-12-17, option A of the menu proposal): the four ways to play as big cards side by side
 // (Continue, New Run, Online, Free Duels), everything else as a row of small tiles under them, all on one screen
 // instead of a carousel of up to 12 cards. studio_menu_patch.py wires it into renderTitle, studio-menu.css draws it.
-// The Online page (Tag, Draft, Ultimate Collector) keeps the game's carousel.
 export const STUDIO_PLAY=['continue','characters','online','sandbox'];
 
-export function studioMenuSplit(menu){
- const play=STUDIO_PLAY.map(key=>menu.find(m=>m[4]===key)).filter(Boolean);
+// The Online page (Andi, 2026-12-17: "der online modus der noch das alte menü hat"): its ways to play (Tag, Draft,
+// Ultimate Collector and any a mod adds) are the big cards, "Main Menu" is a tile.
+export function studioMenuSplit(menu,page='main'){
+ const play=page==='online'?menu.filter(m=>m[4]!=='main-menu'):STUDIO_PLAY.map(key=>menu.find(m=>m[4]===key)).filter(Boolean);
  return {play,tiles:menu.filter(m=>!play.includes(m))};
 }
 
