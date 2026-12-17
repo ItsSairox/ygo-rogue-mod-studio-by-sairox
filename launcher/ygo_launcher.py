@@ -8,9 +8,9 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 `subprocess.run([sys.executable, ...])` calls therefore keep working inside the exe.
 """
 from pathlib import Path
-import os, queue, runpy, subprocess, sys, threading, time
+import os, queue, re, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.4.0'
+LAUNCHER_VERSION = '1.5.0'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -76,6 +76,32 @@ def remembered_root():
 def remember_root(root):
     import profiles
     profiles.write_config(CONFIG, game_root=str(root))  # keeps the profiles
+
+
+def alpha_on():
+    """The "Alpha versions" switch (channel.py): one for the whole launcher, since every profile on "Newest" plays the
+    same game folder and so the same Mod Studio."""
+    import profiles
+    return bool(profiles.read_config(CONFIG).get('alpha'))
+
+
+def channel_compat(up, alpha, out=print):
+    """(compat.json, label) of the player's release channel. A local source (YGO_STUDIO_SOURCE) is read as before."""
+    import json
+    repo, source = os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), os.environ.get('YGO_STUDIO_SOURCE')
+    if source:
+        compat_url, _ = up.source_urls(repo, source)
+        return json.loads(up._get(compat_url, 1024 * 1024)), 'local'
+    import channel
+    return channel.fetch_compat(repo, alpha, up._get, out=out)
+
+
+def run_updater(up, root, compat, out=print):
+    """The Studio updater with the channel's compat.json; an older updater without that argument reads its own."""
+    import inspect
+    kw = {'compat': compat} if compat and 'compat' in inspect.signature(up.run).parameters else {}
+    return up.run(root, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO),
+                  out=out, **kw)
 
 
 def game_root():
@@ -241,6 +267,7 @@ def install_extras(root, up, compat, game, out=print, progress=None):
 
 
 # ---- GUI -------------------------------------------------------------------------------------------------------------
+BANNER_HEIGHT = 130
 BG, PANEL, CARD, TEXT, MUTED, GOLD, ACCENT = '#14161c', '#1b1e27', '#222634', '#e8e2d0', '#9aa0b4', '#f0c96b', '#c0392b'
 
 
@@ -328,8 +355,15 @@ class LauncherApp:
         edit = ttk.Button(vrow, text='Edit', width=5, command=self.edit_profiles)
         edit.grid(row=0, column=2, padx=(6, 0))
         self.buttons['profiles'] = edit
+        self.alpha = tk.BooleanVar(value=alpha_on())
+        self.channel_label = None
+        alpha = tk.Checkbutton(left, text='Alpha versions (early, less tested)', variable=self.alpha, command=self.toggle_alpha,
+                               bg=PANEL, fg=TEXT, activebackground=PANEL, activeforeground=GOLD, selectcolor=CARD,
+                               highlightthickness=0, borderwidth=0, font=('Segoe UI', 9), anchor='w')
+        alpha.grid(row=8, column=0, padx=16, pady=(8, 0), sticky='w')
+        self.buttons['alpha'] = alpha
         small = tk.Frame(left, bg=PANEL)
-        small.grid(row=8, column=0, padx=16, pady=12, sticky='ew')
+        small.grid(row=9, column=0, padx=16, pady=12, sticky='ew')
         for i, (key, text, cmd) in enumerate([('maker', 'Mod Maker', self.maker), ('studio', 'Old editor', self.studio), ('mods', 'Mods folder', self.open_mods),
                                               ('update', 'Check updates', self.check_updates), ('log', 'Show log', self.toggle_log),
                                               ('discord', 'Discord', self.discord)]):
@@ -337,18 +371,23 @@ class LauncherApp:
             b = ttk.Button(small, text=text, command=cmd)
             b.grid(row=i // 2, column=i % 2, sticky='ew', padx=4, pady=4)
             self.buttons[key] = b
-        left.rowconfigure(9, weight=1)
+        left.rowconfigure(10, weight=1)
         self.show_profiles()
 
         right = tk.Frame(self.win, bg=BG)
         right.grid(row=0, column=1, sticky='nsew')
         right.columnconfigure(0, weight=1)
-        right.rowconfigure(1, weight=1)
+        right.rowconfigure(2, weight=1)
+        # The banner (messages.py): shown only while a message of today exists.
+        self.banner = tk.Canvas(right, height=BANNER_HEIGHT, bg=BG, highlightthickness=0, borderwidth=0, cursor='arrow')
+        self.banner_items, self.banner_i, self.banner_job = [], 0, None
+        self.banner.bind('<Configure>', lambda e: self.draw_banner())
+        self.banner.bind('<Button-1>', self.banner_click)
         self.right_title = tk.StringVar(value='Patch notes')
-        tk.Label(right, textvariable=self.right_title, bg=BG, fg=TEXT, font=('Segoe UI', 14, 'bold')).grid(row=0, column=0, padx=22, pady=(20, 8), sticky='w')
+        tk.Label(right, textvariable=self.right_title, bg=BG, fg=TEXT, font=('Segoe UI', 14, 'bold')).grid(row=1, column=0, padx=22, pady=(20, 8), sticky='w')
         self.notes = self._text(right, font=('Segoe UI', 10))
         self.text = self._text(right, font=('Consolas', 9))     # the log
-        self.notes.master.grid(row=1, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
+        self.notes.master.grid(row=2, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
         n = self.notes
         n.tag_configure('h1', font=('Segoe UI', 15, 'bold'), foreground=GOLD, spacing1=14, spacing3=2)
         n.tag_configure('date', font=('Segoe UI', 9), foreground=MUTED, spacing3=8)
@@ -361,7 +400,7 @@ class LauncherApp:
         self.win.protocol('WM_DELETE_WINDOW', self.close)
         self.win.after(100, self.pump)
         self.load_logo()
-        threading.Thread(target=self.load_news, daemon=True).start()
+        threading.Thread(target=self.load_news, args=(self.alpha.get(),), daemon=True).start()
         if self.root_dir is None:
             self.events.put(('status', 'No game found - click "Install game" to download it.'))
             self.buttons['play']['text'] = 'Install game'
@@ -405,17 +444,105 @@ class LauncherApp:
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'YGO-Rogue-Launcher'}), timeout=30) as r:
             return r.read(limit)
 
-    def load_news(self):
+    def load_news(self, alpha=False):
         import news
         repo = os.environ.get('YGO_STUDIO_REPO', 'ItsSairox/ygo-rogue-mod-studio-by-sairox')
         source = os.environ.get('YGO_STUDIO_SOURCE')
-        releases = news.load(self.root_dir, repo, source, self._get, out=self.log)[:6]
+        tries = []
+        if not source:
+            import channel
+            tries = channel.news_urls(repo, alpha, out=self.log)
+        releases = news.load(self.root_dir, repo, source, self._get, out=self.log, tries=tries)[:6]
         media = {}
         for r in releases[:2]:   # pictures of the two newest releases
             for b in r.get('blocks', []):
                 if isinstance(b, dict) and b.get('media'):
                     media[(r['version'], b['media'])] = news.media(self.root_dir, repo, source, self._get, r['version'], b['media'])
         self.events.put(('news', (releases, media)))
+        try:
+            import messages
+            items = [(m, messages.picture(self.root_dir, repo, source, self._get, m.get('image')) if m.get('image') else None)
+                     for m in messages.load(self.root_dir, repo, source, self._get, out=self.log)]
+        except Exception as e:
+            self.log(f'Messages: {e}')
+            items = []
+        self.events.put(('banner', items))
+
+    # ---- banner (Andi, 2026-12-17: news and greetings "so n banner") ----
+    def show_banner(self, items):
+        self.banner_items, self.banner_i = list(items), 0
+        if self.banner_job:
+            self.win.after_cancel(self.banner_job)
+            self.banner_job = None
+        if not items:
+            self.banner.grid_remove()
+            return
+        self.banner.grid(row=0, column=0, sticky='ew', padx=(22, 16), pady=(18, 0))
+        self.draw_banner()
+        if len(items) > 1:
+            self.banner_job = self.win.after(8000, self.next_banner)
+
+    def next_banner(self):
+        self.banner_i = (self.banner_i + 1) % len(self.banner_items)
+        self.draw_banner()
+        self.banner_job = self.win.after(8000, self.next_banner)
+
+    def banner_picture(self, message, path, width, height):
+        """The banner's background: the message's picture cut to the banner, else a gradient of its colour."""
+        from PIL import Image, ImageDraw, ImageOps
+        if path:
+            try:
+                im = ImageOps.fit(Image.open(path).convert('RGB'), (width, height), Image.Resampling.LANCZOS)
+                shade = Image.new('L', (width, 1))
+                shade.putdata([int(150 * max(0.0, 1 - x / (width * 0.75))) for x in range(width)])
+                return Image.composite(Image.new('RGB', (width, height), (10, 10, 14)), im, shade.resize((width, height)))
+            except Exception:
+                pass
+        color = str(message.get('color') or '')
+        rgb = tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)) if re.fullmatch(r'#[0-9a-fA-F]{6}', color) else (120, 30, 28)
+        dark = tuple(c // 3 for c in rgb)
+        im = Image.new('RGB', (width, height))
+        draw = ImageDraw.Draw(im)
+        for x in range(width):
+            t = x / max(1, width - 1)
+            draw.line([(x, 0), (x, height)], fill=tuple(int(a + (b - a) * t) for a, b in zip(rgb, dark)))
+        draw.line([(0, height - 3), (width, height - 3)], fill=(240, 201, 107), width=3)
+        return im
+
+    def draw_banner(self):
+        c = self.banner
+        c.delete('all')
+        if not self.banner_items:
+            return
+        width, height = max(200, c.winfo_width()), BANNER_HEIGHT
+        message, path = self.banner_items[self.banner_i % len(self.banner_items)]
+        try:
+            from PIL import ImageTk
+            photo = ImageTk.PhotoImage(self.banner_picture(message, path, width, height))
+            self.banner_photo = photo
+            c.create_image(0, 0, image=photo, anchor='nw')
+        except Exception:
+            c.create_rectangle(0, 0, width, height, fill=ACCENT, width=0)
+        x = 24
+        title, text = message.get('title') or '', message.get('text') or ''
+        for dx, fill in ((2, '#000000'), (0, GOLD)):
+            c.create_text(x + dx, 22 + dx, text=title, anchor='nw', fill=fill, font=('Segoe UI', 18, 'bold'))
+        for dx, fill in ((1, '#000000'), (0, '#ffffff')):
+            c.create_text(x + dx, 62 + dx, text=text, anchor='nw', fill=fill, font=('Segoe UI', 10), width=width - 2 * x)
+        if len(self.banner_items) > 1:   # dots: which message of how many
+            for i in range(len(self.banner_items)):
+                cx = width - 20 - 14 * (len(self.banner_items) - 1 - i)
+                c.create_oval(cx - 4, height - 16, cx + 4, height - 8, width=0,
+                              fill=GOLD if i == self.banner_i % len(self.banner_items) else '#5b6070')
+        c.configure(cursor='hand2' if message.get('link') else 'arrow')
+
+    def banner_click(self, _event=None):
+        if not self.banner_items:
+            return
+        link = str(self.banner_items[self.banner_i % len(self.banner_items)][0].get('link') or '')
+        if link.startswith('https://'):
+            import webbrowser
+            webbrowser.open(link)
 
     def _note(self, text, tag):
         self.notes['state'] = 'normal'
@@ -491,7 +618,7 @@ class LauncherApp:
             self.buttons['log']['text'] = 'Show log'
         else:
             self.notes.master.grid_remove()
-            self.text.master.grid(row=1, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
+            self.text.master.grid(row=2, column=0, sticky='nsew', padx=(22, 16), pady=(0, 18))
             self.right_title.set('Log')
             self.buttons['log']['text'] = 'Patch notes'
 
@@ -562,6 +689,8 @@ class LauncherApp:
                 self.step.set(f'{round(fraction * 100)}%' + (f'  {text}' if text else ''))
             elif kind == 'news':
                 self.show_news(*value)
+            elif kind == 'banner':
+                self.show_banner(value)
             elif kind == 'versions':
                 self.compat, self.newest, self.games = value
                 self.show_profiles()
@@ -571,7 +700,7 @@ class LauncherApp:
                     self.show_profiles()
             elif kind == 'busy':
                 self.busy = value
-                for key in ('play', 'maker', 'studio', 'update', 'profiles'):
+                for key in ('play', 'maker', 'studio', 'update', 'profiles', 'alpha'):
                     self.buttons[key]['state'] = 'disabled' if value else 'normal'
                 self.version_box['state'] = 'disabled' if value else 'readonly'
                 if not value:
@@ -657,7 +786,8 @@ class LauncherApp:
         modded = gu.studio_supports(self.root_dir, game)
         self.events.put(('mode', modded))
         if modded:
-            self.events.put(('status', f'Game {game} - Mod Studio {load_updater(self.root_dir).installed_studio(self.root_dir)}. Ready to play.'))
+            alpha = ' (ALPHA)' if (self.channel_label or '').startswith('alpha') else ''
+            self.events.put(('status', f'Game {game} - Mod Studio {load_updater(self.root_dir).installed_studio(self.root_dir)}{alpha}. Ready to play.'))
         else:
             self.log(f'BASE GAME MODE: there is no Mod Studio for game {game} yet. Play starts the game without mods.')
             self.events.put(('status', f'Game {game} - BASE GAME MODE (no mods): no Mod Studio for this version yet'))
@@ -666,18 +796,19 @@ class LauncherApp:
         if self.root_dir is None:
             self.offer_install()
             return
+        alpha = bool(self.alpha.get())
 
         def work():
             self.set_progress(0, 'Checking for updates')
             self.events.put(('status', 'Checking for updates ...'))
             up = load_updater(self.root_dir)
             game = up.game_version(self.root_dir)
-            compat_url, asset_url = up.source_urls(os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO),
-                                                   os.environ.get('YGO_STUDIO_SOURCE'))
+            _, asset_url = up.source_urls(os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO),
+                                          os.environ.get('YGO_STUDIO_SOURCE'))
             try:
-                import json
-                compat = json.loads(up._get(compat_url, 1024 * 1024))
-            except up.UpdateError as e:
+                compat, self.channel_label = channel_compat(up, alpha, out=self.log)
+                self.log(f'Release channel: {self.channel_label}')
+            except Exception as e:
                 self.log(str(e))
                 self.show_mode(game)
                 self.log('Offline: no update check.')
@@ -696,8 +827,7 @@ class LauncherApp:
             self.set_progress(0.6, 'Mod Studio')
             up = load_updater(self.root_dir)
             try:
-                up.run(self.root_dir, source=os.environ.get('YGO_STUDIO_SOURCE'),
-                       repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), out=self.log)
+                run_updater(up, self.root_dir, compat, out=self.log)
             except up.UpdateError as e:
                 self.log(str(e))
             import game_update as gu, versions
@@ -708,6 +838,25 @@ class LauncherApp:
             self.set_progress(1, 'Up to date')
             self.show_mode(game)
         self.background(work)
+
+    def toggle_alpha(self):
+        """Andi, 2026-12-17: alpha releases (GitHub "Pre-release") only for players who switch them on."""
+        import profiles, tkinter.messagebox as mb
+        on = bool(self.alpha.get())
+        if on and not mb.askyesno('Alpha versions',
+                                  'Alpha versions are new releases that are still being tested. They come right away, '
+                                  'but may have bugs.\n\nYour save stays the same one. To be safe, use Export save in the '
+                                  'game options first.\n\nSwitching alpha versions off later brings back the newest full '
+                                  'release.\n\nSwitch alpha versions on?', parent=self.win):
+            self.alpha.set(False)
+            return
+        profiles.write_config(CONFIG, alpha=on)
+        self.log('Alpha versions on.' if on else 'Alpha versions off: back to the newest full release.')
+        threading.Thread(target=self.load_news, args=(self.alpha.get(),), daemon=True).start()
+        if self.root_dir is not None and not self.busy and not self.playing:
+            self.check_updates()
+        else:
+            self.log('The switch applies at the next "Check updates".')
 
     def spawn(self, script, *args, root=None, env=None):
         root = Path(root or self.root_dir)
@@ -1012,14 +1161,18 @@ def setup_cli(argv):
     gu.prepare_build(target)
     up = load_updater(target)
     try:
-        up.run(target, source=os.environ.get('YGO_STUDIO_SOURCE'), repo=os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO))
+        compat, label = channel_compat(up, alpha_on())
+        print(f'Release channel: {label}')
+    except Exception as e:
+        print(e)
+        compat = None
+    try:
+        run_updater(up, target, compat, out=print)
     except up.UpdateError as e:
         print(e)
-    if gu.studio_supports(target, version):
-        import json
-        compat_url, _ = up.source_urls(os.environ.get('YGO_STUDIO_REPO', up.DEFAULT_REPO), os.environ.get('YGO_STUDIO_SOURCE'))
+    if compat and gu.studio_supports(target, version):
         try:
-            install_extras(target, up, json.loads(up._get(compat_url, 1024 * 1024)), version)
+            install_extras(target, up, compat, version)
         except up.UpdateError as e:
             print(e)
     if not gu.studio_supports(target, version):
