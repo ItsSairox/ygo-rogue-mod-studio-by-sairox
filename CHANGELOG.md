@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- GX Expansion 1.2.0: booster rarities follow a card's strength, not its printed rarity. Staples were Common in many packs (Monster Reborn, Brain Control, Sakuretsu Armor, Gold Sarcophagus: 13 to 41 % per pack), while weak fusions such as Elemental HERO Flame Wingman, Tempest or Bladedge were Ultra Rare (0.6 %). Now: strength = Master Duel rarity (Normal Monsters at most Rare), the more NPC duelists play a card the rarer it is (Mystical Space Typhoon, Mirror Force, Monster Reborn: Ultra Rare and drawn least), and every booster has at least 30 % Commons and at most 12 % Ultra Rares. `tools/booster_rarity.py` applies the rule to any packs.json, also the 5D's and Zexal drafts.
+
 ## Mod Studio 0.7.2 (YGO-Rogue 0.2.64)
 
 - The Mod Studio for game version 0.2.64 (Turkish, menu and deck editor fixes, Damage Step relic blocks). Everything of 0.7.1 works the same; all Studio patches apply unchanged to the new game files.
