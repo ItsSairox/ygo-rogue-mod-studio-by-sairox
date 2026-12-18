@@ -13,8 +13,8 @@ REPO = Path(__file__).resolve().parents[1]
 MODS = REPO / 'mods'
 DIST = REPO / 'dist/mods'
 # Built in this order: Era Mode reads the era mods.
-PLAIN = ('core', 'gx-expansion', 'era-relics')
-ERA_MODS = ('gx-expansion',)
+PLAIN = ('core', 'gx-expansion', '5ds-expansion', 'zexal-expansion', 'era-relics')
+ERA_MODS = ('gx-expansion', '5ds-expansion', 'zexal-expansion')
 
 
 def write_zip(out, files):

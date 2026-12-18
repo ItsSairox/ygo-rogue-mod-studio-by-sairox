@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "id": "fiveds_expansion_by_sairox",
+ "name": "5D's Expansion",
+ "version": "1.0.0",
+ "game": "0.2.55",
+ "requires": [
+  "core_by_sairox",
+  "era_relics_by_sairox",
+  "gx_expansion_by_sairox_ed954222255b"
+ ],
+ "loadAfter": [
+  "core_by_sairox",
+  "era_relics_by_sairox",
+  "gx_expansion_by_sairox_ed954222255b"
+ ],
+ "separateSave": true,
+ "defaultEra": 2,
+ "author": "Sairox",
+ "description": "Adding 5D's Era Cards, Characters, Opponents, Decks, etc. to the Game",
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-18",
+   "notes": [
+    "First release: 1492 cards, 60 boosters, 106 duelists (21 playable), unlocked in two lines."
+   ]
+  }
+ ]
+}
