@@ -2,14 +2,23 @@
  "format": 1,
  "id": "era_relics_by_sairox",
  "name": "Era Relics",
- "version": "1.1.0",
+ "version": "1.2.0",
  "author": "Sairox",
- "description": "Relics that open later eras in standard runs: one Era Gate per era (its opponents, packs and cards), one era at a time and in order, and Time Traveler. Gates of eras that are not installed never appear. Turn the mod off to keep every run to its duelist's era and the earlier ones.",
+ "description": "Relics that open later eras in standard runs: one Era Gate per era (its opponents, packs and cards), one era at a time and in order, and Time Traveler. Gates of eras that are not installed never appear. Turn the mod off to keep every run to its duelist's era and the earlier ones. Also Synchro relics (5D's) and Xyz relics (ZEXAL), offered in runs where their era is open.",
  "loadAfter": [
   "core_by_sairox",
   "gx_expansion_by_sairox_ed954222255b"
  ],
  "changelog": [
+  {
+   "version": "1.2.0",
+   "date": "2026-12-18",
+   "notes": [
+    "Level Modulator (Level +/- 1 or 2) and Tuning Fork (a monster becomes a Tuner) fuse into Synchro Resonance: also Synchro Summon with materials from your field and GY, banished.",
+    "Level Resonance (your monsters take one monster's Level) and Overlay Anchor (Standby Phase: attach a monster from your GY to an Xyz Monster) fuse into Overlay Network: any Level for all, and material from either GY.",
+    "These relics appear only with a 5D's or ZEXAL mod installed, and only in runs where their era is open."
+   ]
+  },
   {
    "version": "1.1.0",
    "date": "2026-12-16",

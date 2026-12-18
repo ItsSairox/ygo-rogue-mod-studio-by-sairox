@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Era Relics 1.2.0: Synchro and Xyz relics (Andi, 2026-12-18). 5D's: Level Modulator, Tuning Fork and their fusion Synchro Resonance (Synchro Summon by banishing materials from the field and GY). ZEXAL: Level Resonance, Overlay Anchor and their fusion Overlay Network. Offered only in runs where their era is open (relics.json "era", `studio_rules.relic_allowed`).
+- Mods: new relics.json `studio_effects` kinds `level_shift`, `grant_tuner`, `banish_synchro`, `level_match`, `level_any`, `standby_attach`, `standby_attach_any` (studio_rules.py). Played in the duel engine by tests/relic_duels.mjs.
+
 ## Mod Studio 0.7.4 (YGO-Rogue 0.2.64) and Launcher 1.5.0
 
 - New: Tag Daily (Andi, 2026-12-17: "selbes system wie im singleplayer nur diesmal eben auf zwei spieler angewandt"). When both players of a Tag run pick the Vagabund's Daily Run, each seat gets its own rolled start (relic, 3 signature cards, 4 boosters), and every team gets the same two starts that day. One Vagabund Daily seat alone also gets its seat's start but is no Tag Daily. Era Mode 0.4.2; the Studio calls mods' `on_tag_start(session, variants)` once both seats' runs exist.
