@@ -53,7 +53,7 @@
     "0.2.64": {
       "studio": "0.7.5",
       "asset": "YGO-Rogue-Mod-Studio-0.7.5.zip",
-      "sha256": "247a7780320b8e747b9cde382e4e840b6c7267120f058cbdb79da20aadcf3543",
+      "sha256": "9a81c0553b8b8d411dd6b0a1a7c675ebcb5a0890d2e43e2734ad23aeb67f03b9",
       "mods": [
         {
           "id": "core_by_sairox",
@@ -84,8 +84,8 @@
           "name": "ZEXAL Expansion",
           "version": "1.0.0",
           "asset": "zexal_expansion_by_sairox.ygomod",
-          "sha256": "b7690d4313943b28825987357db0317980d7a623bc93ddd670a4d066998e4ac5",
-          "size": 30287483
+          "sha256": "185d0e351731141bf8109a586fa21a71ff6784559b717060e471a47f75cfc780",
+          "size": 30341812
         },
         {
           "id": "era_relics_by_sairox",
@@ -100,8 +100,8 @@
           "name": "Era Mode",
           "version": "0.4.2",
           "asset": "era_mode_by_sairox.ygomod",
-          "sha256": "1ea98abb7b79f3a987cffa9545565e9d327aeab2fd58f60d7405a9dbc1395f43",
-          "size": 812606
+          "sha256": "db69e2f827de524bd7cca86b50fe9167c1b4387b415016521cc15972c56a21d6",
+          "size": 813740
         }
       ]
     }
