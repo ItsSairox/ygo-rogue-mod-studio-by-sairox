@@ -369,6 +369,7 @@ for cid, rows in studio_rules.era_decks().items():
 check(last_era < 2 or {content.CHARACTERS[c]['name'] for c in studio_rules.era_decks()} >= {'Yami Yugi'},
       f"the era test mod's decks per era are missing: {studio_rules.era_decks()}")
 seen = {}
+seen_categories = set()
 for rd in range(duels):
     era = rd // 9
     r['round'] = rd; r['stage'] = 'shop'
@@ -417,6 +418,12 @@ for rd in range(duels):
         for i in r['routes']:
             seen.setdefault(era, set()).add(i)
             check(era_of(i) <= era, f'duel {rd + 1} (era {era}) offers {content.CHARACTERS[i]["name"]} of the later era {era_of(i)}')
+        # SHOP BOOST categories belong to an era (Andi 2026-12-18: "an ihrer era oder geringer").
+        for rw in (r.get('route_rewards') or {}).values():
+            if isinstance(rw, dict) and rw.get('key'):
+                check(studio_rules.category_era(rw['key']) <= era, f"duel {rd + 1} (era {era}) offers the SHOP BOOST {rw['key']} of era {studio_rules.category_era(rw['key'])}")
+                seen_categories.add((era, rw['key']))
+check(any(studio_rules.category_era(k) > 0 for e, k in seen_categories), f'no later-era SHOP BOOST ever offered: {sorted(seen_categories)}')
 for e, ids in seen.items():
     check(any(era_of(i) == e for i in ids), f'era {e} never offers a duelist of its own era')
 # The era relics of standard runs are never offered in an Era Journey.

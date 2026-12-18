@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: SHOP BOOST categories are bound to their era (Andi, 2026-12-18: "an die era binden ... an ihrer era oder geringer"). The Era Journey offered GX's Elemental HERO boost in the Duel Monsters era, because only standard runs checked the categories. A category's era is now the era most of its cards first came out in, and a route offers it only once that era (or a later one) is open, in standard runs and in the Era Journey alike. Locked ones are swapped for another open category (studio_rules.category_era, era_routes).
 - Fix: in the deck editors and the draft a selected foil card showed its name lettering 3px above the printed name (Sylvan Waterslide). There the game keeps a selected picture in place, but the foil layer was lifted as in the shop; it now stays with the picture.
 
 ## Unreleased (after 0.7.5)

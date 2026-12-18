@@ -440,16 +440,19 @@ def era_shop(run,items,rng):
             if options:item['id']=rng.choice(options);present.add(item['id'])
 
 def era_routes(run,rng):
-    """campaign.routes: the opponents' guaranteed packs of locked eras are swapped too."""
-    if not _standard(run):return
+    """campaign.routes: the opponents' guaranteed packs of locked eras are swapped too (standard runs; Era Mode swaps
+    its own), and so are SHOP BOOST categories of locked eras (standard runs and the Era Journey)."""
+    if not (_standard(run) or _journey_era(run) is not None):return
     from content import PACK_BY_ID
     rewards=[r for r in (run.get('route_rewards') or {}).values() if isinstance(r,dict)]
-    for reward in rewards:
-        if reward.get('pack') in PACK_BY_ID and not era_open(run,pack_era(reward['pack']),'era_gate'):
-            options=_era_packs(run,set())
-            if options:reward['pack']=rng.choice(options)
-    # A SHOP BOOST category whose cards all come from locked eras (Andi 2026-12-16: "Cloudian" in a Yami Yugi run)
-    # becomes another category with cards of the run's open eras.
+    if _standard(run):
+        for reward in rewards:
+            if reward.get('pack') in PACK_BY_ID and not era_open(run,pack_era(reward['pack']),'era_gate'):
+                options=_era_packs(run,set())
+                if options:reward['pack']=rng.choice(options)
+    # A SHOP BOOST category belongs to an era (Andi 2026-12-18: "an die era binden ... an ihrer era oder geringer"):
+    # one of a later era than the run has open (Andi 2026-12-16: "Cloudian" in a Yami Yugi run; 2026-12-18: "Elemental
+    # HERO cards" in the Era Journey's first era) becomes another category of the run's open eras.
     used={r.get('key') for r in rewards}
     for reward in rewards:
         if reward.get('key') and not category_open(run,reward['key']):
@@ -462,12 +465,25 @@ def era_routes(run,rng):
                 reward['key']=new
                 reward['label']=shop_rewards.LABELS.get(new,new+' monsters')
 
-def category_open(run,key):
-    """Whether a shop category has a card of an era open in this run."""
+_CATEGORY_ERAS={}
+
+def category_era(key):
+    """A shop category's era: the era most of its cards first came out in (ties: the older one). Mods' categories
+    (GX "Elemental HERO cards") belong to their era even if a card or two of them was printed earlier; the game's own
+    belong to Duel Monsters."""
+    if key in _CATEGORY_ERAS:return _CATEGORY_ERAS[key]
     import shop_rewards
+    from collections import Counter
     try:cards=shop_rewards.category_cards(key)
-    except Exception:return True
-    return not cards or any(era_open(run,e,'era_gate') for c in cards for e in card_eras(c))
+    except Exception:cards=[]
+    firsts=Counter(min(card_eras(c)) for c in cards)
+    era=min(firsts,key=lambda e:(-firsts[e],e)) if firsts else 0
+    _CATEGORY_ERAS[key]=era
+    return era
+
+def category_open(run,key):
+    """Whether a shop category's era is open in this run (its own era or an earlier one)."""
+    return era_open(run,category_era(key),'era_gate')
 
 def relic_allowed(run,key):
     """Era relics: parts in standard runs only, for a later era, in order; the fused ones only by fusing."""

@@ -53,39 +53,39 @@
     "0.2.64": {
       "studio": "0.7.5",
       "asset": "YGO-Rogue-Mod-Studio-0.7.5.zip",
-      "sha256": "9e923176854dfa562c247cf8ebcab0708b0b15dc10b4e64d5d73afaf40c9930c",
+      "sha256": "9fd5fdfa166f859c4ca198fb3e26db354f5aa5dfc30d2ad1a1f2bf1311627a11",
       "mods": [
         {
           "id": "core_by_sairox",
           "name": "Sairox Core",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "asset": "core_by_sairox.ygomod",
-          "sha256": "c8fc85c2e6a5a51bdcf5d3a96faf75ad7a2499b06a1fa1b3034dd94c8bb61c03",
-          "size": 67617
+          "sha256": "bac21b88e5d3cfe58a3a6eab13d051ce3213847b75ea99fb7f389aeecaa72317",
+          "size": 219169
         },
         {
           "id": "gx_expansion_by_sairox_ed954222255b",
           "name": "GX Expansion",
-          "version": "1.2.0",
+          "version": "1.2.1",
           "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-          "sha256": "30d1e51e595b53a7edd14e8de05109fbd6042afd485966d1329fa3ec570ae16e",
-          "size": 52479370
+          "sha256": "3291e7d204767a2d4295168c8be3a755c1d259c03264ae550599abb69c1bfbb8",
+          "size": 52479547
         },
         {
           "id": "fiveds_expansion_by_sairox",
           "name": "5D's Expansion",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "asset": "fiveds_expansion_by_sairox.ygomod",
-          "sha256": "c321aff4c2c8411e84d2fa93248267f4bcfbe3926748f3dfd6ca9a8995cc179b",
-          "size": 36101782
+          "sha256": "f1cc288f35c85556c91154dd6de768479600efcd0b67460517de310335d1a23c",
+          "size": 35139311
         },
         {
           "id": "zexal_expansion_by_sairox",
           "name": "ZEXAL Expansion",
-          "version": "1.0.0",
+          "version": "1.1.0",
           "asset": "zexal_expansion_by_sairox.ygomod",
-          "sha256": "185d0e351731141bf8109a586fa21a71ff6784559b717060e471a47f75cfc780",
-          "size": 30341812
+          "sha256": "698da2b04a878c5b401c4a6834e7592610a1bb3f1d912c26e890f64faa542319",
+          "size": 35299589
         },
         {
           "id": "era_relics_by_sairox",
