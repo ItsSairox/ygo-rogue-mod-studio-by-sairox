@@ -1,0 +1,7 @@
+{
+ "tracks": [
+  {"id": "dark-emperors-overture", "title": "The Dark Emperor's Overture", "game": "Sairox", "file": "assets/music/dark-emperors-overture.m4a"}
+ ],
+ "bosses": {"zexal_expansion_by_sairox_sairox": "dark-emperors-overture"},
+ "opponents": {"zexal_expansion_by_sairox_sairox": "dark-emperors-overture"}
+}

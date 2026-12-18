@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (after 0.7.5)
+
+- Sairox boss (ZEXAL Expansion 1.1.0, Andi 2026-12-18): new portrait, his own boss theme "The Dark Emperor's Overture" (music.json `bosses`/`opponents`), and the curse Emperor's Seal (bosses.json): every relic is negated in each duel against him, and Protection Charm or Royal Guard cannot lift it. In Tag runs he fights both players alone, 2 against 1: when the admin panel sends him as the next boss he is the round's only boss, both players lock in on him, his one deck faces both of theirs, and he cannot be rerolled.
+- Sairox Core 1.0.1: the admin booster is now "Divine Ascension" with its own pack art.
+- Mods: characters.json `studio_solo_boss: true` (a boss that fights a Tag team alone) and the curse `emperor_seal` for bosses.json (studio_boss.py; never drawn at random).
+
 ## Unreleased
 
 - New standard mods: 5D's Expansion 1.0.0 (era 2) and ZEXAL Expansion 1.0.0 (era 3). 5D's: 1,492 cards (with the 92 Synchro and Tuner cards that left GX), 60 boosters, 106 duelists, 21 playable in two unlock lines (Yusei → Leo → Luna → Akiza → Crow → Bruno → Z-one; Jack → Carly → Misty → Kalin → Team Ragnarok → Aporia) plus 8 challenge duelists. ZEXAL: 1,511 cards, 55 duelists, 22 playable (Yuma → Tori → Bronk → Cathy → Shark → Rio → Alito → Girag; Kite → Hart → Orbital 7 → Quattro → Trey → Quinton → Vetrix → Dr. Faker) plus 6 challenge duelists. Era Mode's timeline now runs through GX, 5D's and ZEXAL. ZEXAL also has Sairox (Plant Synchro deck) as a boss who never appears on his own, only through the admin panel's "next boss" (`studio_tiers: []`). Built by /mnt/project-files/era-expansions/build_expansion.py.

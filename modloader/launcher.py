@@ -13,6 +13,7 @@ import studio_collection_patch as collection_patch
 import studio_wiki_patch as wiki_patch
 import studio_roster_patch as roster_patch
 import studio_menu_patch as menu_patch
+import studio_boss_patch as boss_patch
 # The launcher's version choice (1.3.0) starts an older installed version on its own address, so its browser saves stay
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
@@ -286,6 +287,7 @@ def patch_campaign_bundle(raw):
  collection_patch.bundle(files,replace_once)
  wiki_patch.bundle(files,replace_once)
  roster_patch.bundle(files,replace_once)
+ boss_patch.bundle(files,replace_once)
  # Studio 0.7 online (Andi, 2026-12-16): the admin panel's run manipulators in Tag runs (studio_admin.py).
  files['mod_hooks.py']=replace_once(files['mod_hooks.py'],'packs=content.PACKS, modCoinRules=coin_rules,',"packs=content.PACKS, adminPacks=getattr(content,'ADMIN_PACKS',[]), modCoinRules=coin_rules,")
  files['studio_admin.py']=Path(__file__).with_name('studio_admin.py').read_text(encoding='utf8')
@@ -450,7 +452,7 @@ def online_transform(name,source):
 def transform(name,source):
  global CURRENT_FILE
  CURRENT_FILE=name
- try:return online_transform(name,menu_patch.transform(name,roster_patch.transform(name,wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once),replace_once),replace_once))
+ try:return online_transform(name,boss_patch.transform(name,menu_patch.transform(name,roster_patch.transform(name,wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once),replace_once),replace_once),replace_once))
  finally:CURRENT_FILE=''
 
 def online_page(html,servers):
@@ -505,7 +507,7 @@ def patch_report(web=None):
   return PATCH_MISSES
  finally:PATCH_MISSES=None;CURRENT_FILE=''
 
-TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js','localized-cards.js','card-inspection.js')+foil_patch.FILES+collection_patch.FILES
+TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js','localized-cards.js','card-inspection.js')+foil_patch.FILES+collection_patch.FILES+tuple(f for f in boss_patch.FILES if f not in foil_patch.FILES+collection_patch.FILES)
 
 STANDARD_SHA={}
 def standard_mod(p,s):
