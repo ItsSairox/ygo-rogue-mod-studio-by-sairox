@@ -5,6 +5,9 @@ Two character fields a mod can give a boss (characters.json "add"):
 studio_solo_boss  true: in a Tag run this boss fights both players alone, 2 against 1. When it is one of the round's
                   bosses (the admin panel's "next boss" puts it there) the round offers only this boss, both seats lock
                   in on it, and the duel has the two players against its one deck. It cannot be rerolled away.
+                  Sent by the admin panel with "Ich spiele selbst" (next-boss live), the duel is marked
+                  studio_live_boss: the host's game lets the admin's own game (a spectator holding the room's boss key,
+                  the servers' boss-hub.mjs) answer the boss side's prompts; the CPU answers while it is not connected.
 
 The curse "emperor_seal" (Emperor's Seal) negates every relic of the player for the whole duel, benefits and drawbacks,
 like Relic Seal at Challenge Level 2+. Protection Charm and Royal Guard cannot lift it (they are relics, sealed too).
@@ -53,6 +56,11 @@ def trim_duel(tag):
     tag.duel['teams'][1] = tag.duel['teams'][1][:1]
     tag.duel['names'][1] = tag.duel['names'][1][:1]
     tag.duel['studio_solo_boss'] = True
+    # The admin panel's "Ich spiele selbst" (studio_admin.boss): the host's game lets the admin's game answer for it.
+    store = tag.shared.get('studio_admin') if isinstance(tag.shared.get('studio_admin'), dict) else {}
+    if store.get('live-boss') == tag.players[0].get('opponent'):
+        store.pop('live-boss')
+        tag.duel['studio_live_boss'] = True
 
 
 def check_reroll(old):
