@@ -1090,6 +1090,35 @@
    ]
   },
   {
+   "name": "Sairox",
+   "key": "zexal_expansion_by_sairox_sairox",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_sairox.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_b34f9bf7176b",
+   "loadouts": [],
+   "studio_tiers": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_sairox_deck",
+     "zexal_expansion_by_sairox_sairox_deck",
+     "zexal_expansion_by_sairox_sairox_deck"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_sairox_deck"
+     ],
+     [
+      "zexal_expansion_by_sairox_sairox_deck"
+     ],
+     [
+      "zexal_expansion_by_sairox_sairox_deck"
+     ]
+    ]
+   }
+  },
+  {
    "name": "Yuma Tsukumo",
    "key": "zexal_expansion_by_sairox_pc_d5e3105e",
    "era": 3,
