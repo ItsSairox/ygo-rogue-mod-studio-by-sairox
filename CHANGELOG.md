@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: foil lettering left out the first letters of some names ("Exploder Dragon" showed "Ex" in plain black and the rest in foil). The box's faint shading joined those letters to the box border, and they were removed together with it. Only clearly visible letter pixels connect letters now, and border lines are removed before that; capitals that touch the top of the name band are kept too.
+
 ## Mod Studio 0.7.4 (YGO-Rogue 0.2.64) and Launcher 1.5.0
 
 - New: Tag Daily (Andi, 2026-12-17: "selbes system wie im singleplayer nur diesmal eben auf zwei spieler angewandt"). When both players of a Tag run pick the Vagabund's Daily Run, each seat gets its own rolled start (relic, 3 signature cards, 4 boosters), and every team gets the same two starts that day. One Vagabund Daily seat alone also gets its seat's start but is no Tag Daily. Era Mode 0.4.2; the Studio calls mods' `on_tag_start(session, variants)` once both seats' runs exist.
