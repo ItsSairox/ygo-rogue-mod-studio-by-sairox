@@ -1,9 +1,9 @@
 # Changelog
 
-## Launcher (next release)
+## Mod Studio 0.7.7 (YGO-Rogue 0.2.64) and Launcher 1.5.1
 
 - Fix: the game build crashed with "Node is required to verify shared solo/tag CPU policy." on PCs without Node.js (Andi's friend, 2026-12-18). On Windows the launcher now downloads the official portable Node.js (latest LTS, checked against nodejs.org's SHA-256 list) once into %LOCALAPPDATA%\YGO-Rogue-Launcher\node and uses it for the build. Node on PATH is used as before.
-- Fix: an error in a Studio script run by the launcher exe (like the game build) now shows its traceback in the launcher's log instead of an "Unhandled exception in script" window that hid the real cause.
+- Fix: an error in a Studio script run by the launcher exe (like the game build) now shows its traceback in the launcher's log instead of an "Unhandled exception in script" window that hid the real cause. A failed build ends the Studio with one clear line.
 
 ## Mod Studio 0.7.6 (YGO-Rogue 0.2.64)
 

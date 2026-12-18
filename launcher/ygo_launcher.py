@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, re, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.5.0'
+LAUNCHER_VERSION = '1.5.1'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
