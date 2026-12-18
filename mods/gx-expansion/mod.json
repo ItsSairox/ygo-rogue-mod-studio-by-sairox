@@ -2,7 +2,7 @@
  "format": 1,
  "id": "gx_expansion_by_sairox_ed954222255b",
  "name": "GX Expansion",
- "version": "1.2.0",
+ "version": "1.2.1",
  "game": "0.2.55",
  "requires": [
   "core_by_sairox"
@@ -15,6 +15,13 @@
  "author": "Sairox",
  "description": "Adding GX Era Cards, Characters, Opponents, Decks, etc. to the Game",
  "changelog": [
+  {
+   "version": "1.2.1",
+   "date": "2026-12-18",
+   "notes": [
+    "Every booster picture shows: packs.json names each pack picture exactly as its file is called."
+   ]
+  },
   {
    "version": "1.2.0",
    "date": "2026-12-17",
