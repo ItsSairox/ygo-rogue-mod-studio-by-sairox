@@ -4,6 +4,7 @@
 
 - Era Relics 1.2.0: Synchro and Xyz relics (Andi, 2026-12-18). 5D's: Level Modulator, Tuning Fork and their fusion Synchro Resonance (Synchro Summon by banishing materials from the field and GY). ZEXAL: Level Resonance, Overlay Anchor and their fusion Overlay Network. Offered only in runs where their era is open (relics.json "era", `studio_rules.relic_allowed`).
 - Mods: new relics.json `studio_effects` kinds `level_shift`, `grant_tuner`, `banish_synchro`, `level_match`, `level_any`, `standby_attach`, `standby_attach_any` (studio_rules.py). Played in the duel engine by tests/relic_duels.mjs.
+- Fix: foil lettering left out the first letters of some names ("Exploder Dragon" showed "Ex" in plain black and the rest in foil). The box's faint shading joined those letters to the box border, and they were removed together with it. Only clearly visible letter pixels connect letters now, and border lines are removed before that; capitals that touch the top of the name band are kept too.
 
 ## Mod Studio 0.7.4 (YGO-Rogue 0.2.64) and Launcher 1.5.0
 
