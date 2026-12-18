@@ -59,6 +59,11 @@ jobs:
           echo "No green tested run of ${{ github.sha }}; the full Windows test runs."
   build:
     runs-on: windows-latest
+    env:
+      # Andi, 2026-12-17: signed with the Certum open source certificate (SimplySign) so Smart App Control lets the
+      # launcher run. Switched on by the repository secrets CERTUM_USERNAME and CERTUM_TOTP_SECRET; without them the
+      # exe is built unsigned as before.
+      SIGN: ${{ secrets.CERTUM_USERNAME != '' && secrets.CERTUM_TOTP_SECRET != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,8 +75,32 @@ jobs:
         run: |
           python launcher/test_game_update.py
           python launcher/test_extras.py
+          python launcher/test_start_pyw.py
+      - name: Certum login
+        id: certum
+        if: env.SIGN == 'true'
+        uses: jay0lee/certum-cloud-code-sign@a3324503499c49090869856eeeecfe95fb613d87  # v1, pinned: it gets the secrets
+        with:
+          username: ${{ secrets.CERTUM_USERNAME }}
+          totp_secret: ${{ secrets.CERTUM_TOTP_SECRET }}
+      - name: Sign Python's and Pillow's DLLs (the exe unpacks them)
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: ./tools/sign_windows.ps1 -Python
       - name: Build launcher exe
         run: python launcher/build_exe.py
+      - name: Sign launcher exe
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: |
+          ./tools/sign_windows.ps1 dist/YGO-Rogue-Launcher.exe
+          # piped, so PowerShell waits for the windowed exe and gets its exit code
+          $out = & dist/YGO-Rogue-Launcher.exe tools/check_signed_bundle.py 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE) { throw 'the exe or a DLL in it is not signed' }
+      - name: Certum logout
+        if: always() && env.SIGN == 'true'
+        uses: jay0lee/certum-cloud-code-sign/teardown@a3324503499c49090869856eeeecfe95fb613d87
       - name: Smoke test (interpreter mode)
         shell: pwsh
         run: |
@@ -90,6 +119,14 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           python -c "import json; built=json.load(open('dist/mods/mods.json')); listed=json.load(open('compat.json'))['games']['0.2.64']['mods']; assert built==listed, (built,listed); print('standard mods match compat.json:', [m['asset'] for m in built])"
           if ($LASTEXITCODE) { exit 1 }
+      # Andi, 2026-12-17: alpha releases. Every release carries its own compat.json (with this exe as the launcher
+      # update) and news.json; the launcher reads the newest full release's, or with "Alpha versions" on the newest
+      # release's, pre-releases included (launcher/channel.py). Untick "Pre-release" on GitHub to make an alpha full.
+      - name: Release channel files
+        run: python tools/release_channel.py --tag "${{ github.event.release.tag_name || github.ref_name }}" --exe dist/YGO-Rogue-Launcher.exe --out dist/channel
+      # Andi, 2026-12-17: Smart App Control blocks the unsigned exe; the .pyw starts the same launcher with python.org Python
+      - name: Launcher without the exe
+        run: Copy-Item launcher/YGO-Rogue-Launcher.pyw dist/
       - uses: actions/upload-artifact@v4
         with:
           name: release
@@ -125,6 +162,10 @@ jobs:
     if: needs.tested.outputs.run_id == ''
     runs-on: windows-latest
     timeout-minutes: 120
+    env:
+      # The game ships the Studio's servers (modloader/online-servers.json); these tests play offline, and the online
+      # test brings its own fake server (tests/test_online.py).
+      YGO_STUDIO_SHIPPED_SERVERS: 'off'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -219,6 +260,8 @@ jobs:
         run: |
           python tests/test_online.py --game "$env:GAME_DIR" --browser --python "$env:LAUNCHER"
           if ($LASTEXITCODE -ne 0) { throw 'online test failed' }
+          node tests/test_daily_board.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Daily leaderboard test failed' }
       - name: Foils stand still in Performance Mode
         shell: pwsh
         run: |
@@ -303,7 +346,10 @@ jobs:
         with:
           files: |
             dist/YGO-Rogue-Launcher.exe
+            dist/YGO-Rogue-Launcher.pyw
             dist/YGO-Rogue-Mod-Studio-*.zip
+            dist/channel/compat.json
+            dist/channel/news.json
             dist/mods/*.ygomod
             dist/news/*.png
             dist/news/*.gif

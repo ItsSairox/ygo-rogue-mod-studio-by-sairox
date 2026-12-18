@@ -21,12 +21,20 @@ def cache_dir(root):
     return Path(root) / 'mods/.launcher/news' if root else None
 
 
-def load(root, repo, source, get, out=print):
-    """[release] newest first. get(url, limit) -> bytes. Falls back to the cache."""
+def load(root, repo, source, get, out=print, tries=None):
+    """[release] newest first. get(url, limit) -> bytes. tries: news.json URLs to try first (the release channel's,
+    channel.news_urls). Falls back to the cache."""
     url, _ = urls(repo, source)
     cache = cache_dir(root)
     try:
-        data = json.loads(get(url, 1024 * 1024))
+        data = None
+        for candidate in dict.fromkeys(([] if source else list(tries or [])) + [url]):
+            try:
+                data = json.loads(get(candidate, 1024 * 1024))
+                break
+            except Exception:
+                if candidate == url:
+                    raise
         if cache:
             cache.mkdir(parents=True, exist_ok=True)
             (cache / 'news.json').write_text(json.dumps(data), encoding='utf8')
@@ -37,7 +45,8 @@ def load(root, repo, source, get, out=print):
             out(f'No patch notes: {e}')
             return []
     releases = [r for r in data.get('releases', []) if isinstance(r, dict) and r.get('version')]
-    return sorted(releases, key=lambda r: tuple(int(p) for p in re.findall(r'\d+', r['version'])), reverse=True)
+    from channel import version_key   # "0.8.0-alpha.2" after "0.8.0-alpha.1", before "0.8.0"
+    return sorted(releases, key=lambda r: version_key(r['version']), reverse=True)
 
 
 def media(root, repo, source, get, version, name):

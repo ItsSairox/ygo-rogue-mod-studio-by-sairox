@@ -17,7 +17,7 @@ import studio_menu_patch as menu_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.7.3"
+STUDIO_VERSION="0.7.4"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -25,7 +25,10 @@ GAME_PATH=f"/studio-game-{STUDIO_VERSION}.html"
 # Studio 0.7 online (Andi, 2026-12-16): the game goes online only with the Studio's own servers, named in
 # <game folder>/mods/.launcher/online.json as {"rooms": "https://…", "replays": "https://…", "stats": "https://…"}.
 # Without that file (or with a bad one) everything stays offline as before. Thronior's servers are never used.
+# Studio 0.7.4 (Andi, 2026-12-17): the Studio ships Andi's servers in modloader/online-servers.json and uses them when
+# there is no online.json. {"offline": true} in online.json keeps a game offline; other addresses in it win.
 ONLINE_FILE=MODS/'.launcher'/'online.json'
+DEFAULT_ONLINE_FILE=Path(__file__).with_name('online-servers.json')
 THRONIOR_HOSTS=('hadow--un--esktop.workers.dev',)
 def online_servers(path=None):
  """The three server addresses from online.json ({rooms, replays, stats}, https origins), or None = offline."""
@@ -47,7 +50,16 @@ def online_servers(path=None):
   if any(host==t or host.endswith('.'+t) for t in THRONIOR_HOSTS):return None
   out[key]='https://'+host
  return out
-ONLINE=online_servers()
+def configured_servers(own=None,default=None):
+ own=Path(own or ONLINE_FILE);default=Path(default or DEFAULT_ONLINE_FILE)
+ if own.is_file():
+  try:
+   if json.loads(own.read_text(encoding='utf-8-sig')).get('offline') is True:return None
+  except (OSError,ValueError,AttributeError):return None
+  return online_servers(own)
+ return online_servers(default) if default.is_file() else None
+# The release CI's other browser tests run offline (no duel-log question in front of their clicks): YGO_STUDIO_SHIPPED_SERVERS=off.
+ONLINE=configured_servers(default=Path(os.devnull+'.none') if os.environ.get('YGO_STUDIO_SHIPPED_SERVERS')=='off' else None)
 def online_csp(servers):
  origins=list(dict.fromkeys(servers.values()))
  return "connect-src 'self' blob: data: "+' '.join(f"{o} {'wss' if o.startswith('https:') else 'ws'}:{o.split(':',1)[1]}" for o in origins)
@@ -285,6 +297,9 @@ def patch_campaign_bundle(raw):
   src=replace_once(src,old,old+"\n  __import__('studio_admin').after_duel(self,host,winner)")
   # A booster bought in Tag may use up the queued rarity/foil: the buyer's run hands it back to the team.
   src=replace_once(src,"   for key in ('gold','lp','artifacts','shop','fusion_events','greed_relic_taken','relic_locks'):self.shared[key]","   for key in ('gold','lp','artifacts','shop','fusion_events','greed_relic_taken','relic_locks','studio_admin'):self.shared[key]")
+  # Studio 0.7.4: mods see a new Tag run once both seats' runs exist, before the team's coins and relics are worked out
+  # (hooks.py on_tag_start; Era Mode: the Vagabund's Tag Daily, Andi 2026-12-17).
+  src=replace_once(src,"  # The team starts with the host's coins","  __import__('mod_hooks').run('tag_start',session=self,variants=list(variants))\n\n  # The team starts with the host's coins")
   files['tag_campaign.py']=src
  src=files['campaign_expansion.py']
  old="  elif item['kind']=='pack':obtained=random_cards.open_pack(run,rng) if item['id']==random_cards.RANDOM_PACK else open_pack(item['id'],rng)\n"
@@ -424,6 +439,11 @@ def online_transform(name,source):
   # Admin packs (Core Mod god boosters, "admin_only") are not in content.packs; the admin panel can still put one in a
   # Tag shop (studio_admin.py), so the shop and the pack opening find its name and picture in content.adminPacks.
   source=replace_once(source,"const packInfo=id=>content.packs.find(p=>p.id===id)||","const packInfo=id=>content.packs.find(p=>p.id===id)||(content.adminPacks||[]).find(p=>p.id===id)||")
+  # Studio 0.7.4: every answer of the campaign reaches studio-online.js (the Daily leaderboard: the Vagabund's Daily, Era
+  # Daily and Tag Daily send their best result; Tag: the host's own view of the run).
+  source=replace_once(source,"if(!lesson&&!sandbox)noteModCommand(statsRequest.action,statsRequest.value,modRunBefore,state);","if(!lesson&&!sandbox)noteModCommand(statsRequest.action,statsRequest.value,modRunBefore,state);if(!lesson&&!sandbox)try{globalThis.studioRunUpdate?.(statsRequest.action,String(statsRequest.action).startsWith('tag-')?result?.result?.run:state?.run,runLength)}catch(error){console.warn('Run update',error)}")
+  # The title screen says which menu page it shows (studio-stats.js puts the info panel on the main page only).
+  source=replace_once(source,'<div class="title"><a class="discord-link"','<div class="title" data-menu-page="${menuPage}"><a class="discord-link"')
   source=replace_once(source,"packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,RANDOM_PACK]}:content","packContent=packs.some(p=>p.id===RANDOM_PACK.id)?{...content,packs:[...content.packs,...(content.adminPacks||[]),RANDOM_PACK]}:content.adminPacks?.length?{...content,packs:[...content.packs,...content.adminPacks]}:content")
  return source
 
@@ -550,6 +570,9 @@ class Handler(SimpleHTTPRequestHandler):
   if u.path=='/studio-online.js':
    if not ONLINE:self.send_error(404);return
    self.reply(online_script(ONLINE).encode(),'text/javascript; charset=utf-8');return
+  if u.path=='/studio-stats.js':
+   if not ONLINE:self.send_error(404);return
+   self.reply(Path(__file__).with_name('studio-stats.js').read_bytes(),'text/javascript; charset=utf-8');return
   if u.path=='/__ygomod/core':
    data=core_media(parse_qs(u.query).get('path',[''])[0])
    if data is None:self.send_error(404);return

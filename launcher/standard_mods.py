@@ -35,7 +35,8 @@ def save_state(root, state):
 
 
 def version_key(text):
-    return tuple(int(p) for p in re.findall(r'\d+', str(text or '')))
+    from channel import version_key as key   # alphas such as "1.2.0-alpha.1" sort before "1.2.0"
+    return key(text)
 
 
 def sha256_file(path):

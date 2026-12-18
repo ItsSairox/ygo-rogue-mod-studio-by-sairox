@@ -116,10 +116,14 @@ def main(argv=None):
             page.evaluate('(()=>{const m=document.querySelector("#modal");if(m?.open)m.close()})()')
             daily = page.evaluate(f'''(async()=>{{const t=window.shadowTest;
                 await t.command("new",{{character:{vag},level:0,variant:0,slot:2,replace:true,mode:"era-journey"}});
-                const r=t.state().run;return {{character:r.character,variant_name:r.variant_name,vagabund:r.vagabund,era:r.era_mode,pool:r.pool.length,relic:r.starting_relic}}}})()''')
+                const r=t.state().run;const f=r.starting_pack_finishes||[];
+                const nofoil=r.packs.reduce((n,p,i)=>n+p.filter(id=>!f[i]?.[String(id)]).length,0);
+                return {{character:r.character,variant_name:r.variant_name,vagabund:r.vagabund,era:r.era_mode,pool:r.pool.length,relic:r.starting_relic,nofoil}}}})()''')
             print('[daily]', json.dumps(daily)[:600], flush=True)
             assert daily['character'] == vag and daily['era'].get('rolled') == 'daily' and len(daily['vagabund']['signatures']) == 3, daily
             assert len(daily['vagabund']['packs']) == 4 and daily['variant_name'].startswith('Daily Run'), daily
+            # The rolled packs have their foils, so the pack opening can turn them over (Andi, 2026-12-17: they stayed face-down).
+            assert daily['nofoil'] == 0, f"{daily['nofoil']} rolled starting-pack cards have no foil"
             page.evaluate('(()=>{const m=document.querySelector("#modal");if(m?.open)m.close();window.shadowTest.go("draft")})()')
             page.wait_for_timeout(2000)
             page.screenshot(path=str(a.shots / 'era-6-daily.png'))
