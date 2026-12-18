@@ -2,7 +2,7 @@
  "format": 1,
  "id": "fiveds_expansion_by_sairox",
  "name": "5D's Expansion",
- "version": "1.0.0",
+ "version": "1.0.1",
  "game": "0.2.55",
  "requires": [
   "core_by_sairox",
@@ -19,6 +19,13 @@
  "author": "Sairox",
  "description": "Adding 5D's Era Cards, Characters, Opponents, Decks, etc. to the Game",
  "changelog": [
+  {
+   "version": "1.0.1",
+   "date": "2026-12-18",
+   "notes": [
+    "Every booster picture shows again: pack pictures are 600 px JPEG like in the GX mod (some PNG ones and the mix and color boosters did not show)."
+   ]
+  },
   {
    "version": "1.0.0",
    "date": "2026-12-18",

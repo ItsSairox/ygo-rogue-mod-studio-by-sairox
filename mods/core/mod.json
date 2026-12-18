@@ -2,11 +2,18 @@
  "format": 1,
  "id": "core_by_sairox",
  "name": "Sairox Core",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": "Sairox",
  "description": "Shared base of Sairox's mods. The other Sairox mods need it; it adds nothing to a normal run.",
  "wiki_hidden": true,
  "changelog": [
+  {
+   "version": "1.0.1",
+   "date": "2026-12-18",
+   "notes": [
+    "The admin booster is now Divine Ascension, with its own pack art."
+   ]
+  },
   {
    "version": "1.0.0",
    "date": "2026-12-16",
