@@ -5,6 +5,9 @@
  const startPath='/studio-start.html',gamePath='/studio-game-'+version+'.html';
  const report=document.getElementById('studio-launch-report'),button=document.getElementById('studio-launch');
  const lines=['Studio '+version,'Origin: '+location.origin];
+ // The launcher's server stops when the game window closes (launcher.py WindowWatch): an open stream while the page lives.
+ // A page frozen to save memory says so first, so its discard does not stop the server.
+ try{const page=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join(''),state=s=>navigator.sendBeacon('/__ygomod/frozen?page='+page+'&state='+s);new EventSource('/__ygomod/alive?page='+page);document.addEventListener('freeze',()=>state(1));document.addEventListener('resume',()=>state(0));}catch{}
  const show=(msg)=>{lines.push(msg);if(report)report.textContent=lines.join('\n');else{const el=document.getElementById('loading-status');if(el)el.textContent=msg;}};
  const fail=(err)=>{show('Launch blocked: '+(err?.message||err));if(!report){const p=document.createElement('p');p.textContent='Return to the verified launcher: ';const a=document.createElement('a');a.href=startPath;a.textContent='Open Mod Studio launch check';p.append(a);document.querySelector('.loading')?.append(p);}};
  async function status(){const r=await fetch('/studio-status.json',{cache:'no-store'});if(!r.ok||r.headers.get('X-YGO-Studio')!==version)throw Error('Wrong server version. Close the old launcher and run Start-Modded-YGO.bat from the updated game folder.');const data=await r.json();if(data.studio!==version||data.foil_protocol!==2)throw Error('Wrong campaign adapter version');return data;}

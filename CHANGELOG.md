@@ -1,5 +1,9 @@
 # Changelog
 
+## Next update
+
+- New: closing the game window stops the game server (Andi, 2026-12-18: "aktuell mach ich das fenster zu und dann muss ich im launcher das spiel noch stoppen"). The launcher's button goes back to Play by itself, and Start-Modded-YGO.bat ends. The game page keeps a connection to the server open; when the last game page is gone for 10 seconds (time for F5 and the start page to the game) the server ends. A window the browser puts to sleep to save memory does not stop it. Only the modded game; the base game mode still stops with Stop game.
+
 ## Mod Studio 0.7.4 (YGO-Rogue 0.2.64) and Launcher 1.5.0
 
 - New: Tag Daily (Andi, 2026-12-17: "selbes system wie im singleplayer nur diesmal eben auf zwei spieler angewandt"). When both players of a Tag run pick the Vagabund's Daily Run, each seat gets its own rolled start (relic, 3 signature cards, 4 boosters), and every team gets the same two starts that day. One Vagabund Daily seat alone also gets its seat's start but is no Tag Daily. Era Mode 0.4.2; the Studio calls mods' `on_tag_start(session, variants)` once both seats' runs exist.

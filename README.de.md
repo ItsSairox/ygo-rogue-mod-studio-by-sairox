@@ -24,7 +24,7 @@ Ein Spiel-Update fasst `mods/`, `mod-projects/`, `modloader/` und Spielstände n
 **Banner.** Ab Launcher 1.5.0 zeigt der Launcher über den Patch Notes ein Banner mit Neuigkeiten oder Grüßen. Es kommt aus `news/messages.json` auf `main` und braucht kein Release: Titel, Text, optional Zeitraum (`from`/`until`), Bild aus `news/`, Farbe und Link.
 
 **Alpha-Versionen.** Ab Launcher 1.5.0 gibt es im Launcher den Schalter **Alpha versions**. Wer ihn anmacht, bekommt neue Releases sofort, auch solche, die auf GitHub noch als „Pre-release“ markiert sind und noch getestet werden. Wer ihn auslässt, bekommt nur Vollversionen. Der Spielstand bleibt derselbe; vor dem Umschalten lohnt sich trotzdem **Export save** in den Spieloptionen.
-3. `Start-Mod-Editor.bat` zum Bearbeiten, `Start-Modded-YGO.bat` zum Spielen. Das Launcher-Fenster beim Spielen offen lassen.
+3. `Start-Mod-Editor.bat` zum Bearbeiten, `Start-Modded-YGO.bat` zum Spielen. Das Launcher-Fenster beim Spielen offen lassen; wenn du das Spielfenster schließt, stoppt der Spielserver von selbst.
 
 ## Aktualisieren
 Nach einem Spiel- oder Studio-Update einfach `Update-Mod-Studio.bat` erneut starten. Wird die Spielversion noch nicht unterstützt, sagt der Updater das und lässt das Studio unverändert. Alte Studio-Dateien landen in `studio-backups/`. `mod-projects/`, `mods/` und Spielstände werden nie angefasst.

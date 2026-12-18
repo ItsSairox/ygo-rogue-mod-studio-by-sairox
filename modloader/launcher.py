@@ -2,7 +2,7 @@
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
-import argparse, json, os, sys, webbrowser, threading, subprocess, zipfile, shutil, socket, secrets, http.client
+import argparse, json, os, sys, webbrowser, threading, subprocess, zipfile, shutil, socket, secrets, http.client, time, select
 from html import escape
 ROOT=Path(__file__).resolve().parents[1]
 WEB=ROOT/'android/web'
@@ -536,6 +536,37 @@ def archives():
    if std:row.update(standard=std[0],version=std[1])
    rows.append(row)
  return rows
+# The server stops when the game window closes (Andi, 2026-12-18: "aktuell mach ich das fenster zu und dann muss ich im
+# launcher das spiel noch stoppen"). Every game page holds a stream open (GET /__ygomod/alive?page=<id>, studio-start.js).
+# Once no page has it open, the server waits WINDOW_GRACE seconds for a new page (start page -> game page, F5) and then
+# ends. A stream is no timer, so a minimized window (where the browser slows timers to once a minute) keeps it up.
+# Browsers freeze a page before they discard it to save memory (Edge's sleeping tabs, Chrome's Memory Saver), and the
+# page reports that (POST /__ygomod/frozen?page=<id>&state=1, the page's freeze event; state=0 on resume). A page that
+# goes while frozen keeps the server running, so the game reloads fine when the player comes back to the window.
+# --no-browser (tests) keeps the server up as before.
+WINDOW_GRACE=float(os.environ.get('YGO_WINDOW_GRACE') or 10)
+class WindowWatch:
+ def __init__(self):
+  self.lock=threading.Lock();self.open={};self.frozen=set();self.seen=False;self.last=None;self.empty_since=None
+  self.stopping=threading.Event()
+ def opened(self,page):
+  with self.lock:self.open[page]=self.open.get(page,0)+1;self.seen=True;self.empty_since=None;self.frozen.discard(page)
+ def closed(self,page):
+  with self.lock:
+   n=self.open.get(page,0)-1
+   if n>0:self.open[page]=n;return
+   self.open.pop(page,None);self.last=page
+   if not self.open:self.empty_since=time.monotonic()
+ def freeze(self,page,frozen):
+  with self.lock:(self.frozen.add if frozen else self.frozen.discard)(page)
+ def all_closed(self,now=None,grace=None):
+  """True once every game page is gone for grace seconds and the last one was not frozen (closed, not discarded)."""
+  now=time.monotonic() if now is None else now;grace=WINDOW_GRACE if grace is None else grace
+  with self.lock:
+   return self.seen and not self.open and self.empty_since is not None and self.last not in self.frozen and now-self.empty_since>=grace
+def page_id(query):
+ page=parse_qs(query).get('page',[''])[0]
+ return page if 0<len(page)<=64 and page.isalnum() else None
 class StudioServer(ThreadingHTTPServer):
  # On Windows SO_REUSEADDR can let two local servers bind the same endpoint.
  # Require exclusive ownership there. Keep the existing origin for browser saves.
@@ -544,6 +575,7 @@ class StudioServer(ThreadingHTTPServer):
  request_queue_size=128
  def __init__(self,*args,**kwargs):
   self.launch_id=secrets.token_hex(8)
+  self.windows=WindowWatch()
   super().__init__(*args,**kwargs)
  def server_bind(self):
   if os.name=='nt':self.socket.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
@@ -565,6 +597,8 @@ class Handler(SimpleHTTPRequestHandler):
   if self.headers.get('Host') not in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}'):
    self.send_error(403);return
   u=urlsplit(self.path)
+  if u.path=='/__ygomod/alive':
+   self.alive(page_id(u.query));return
   if u.path in ('/__ygomod/status',STATUS_PATH):
    self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.64','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/studio-online.js':
@@ -622,6 +656,30 @@ class Handler(SimpleHTTPRequestHandler):
    except Exception as e:self.send_error(500,str(e))
    return
   super().do_GET()
+ def alive(self,page):
+  """Holds the game window's stream open (WindowWatch) until the page goes or the server stops."""
+  if not page:self.send_error(400);return
+  watch=self.server.windows
+  self.send_response(200);self.send_header('Content-Type','text/event-stream');self.end_headers()
+  watch.opened(page)
+  try:
+   self.wfile.write(b'retry: 2000\n\n');self.wfile.flush()
+   while not watch.stopping.is_set():
+    # A closed window closes the connection: the socket turns readable with no data (seen at once, not at the next ping).
+    if select.select([self.connection],[],[],5)[0] and not self.connection.recv(1024):break
+    self.wfile.write(b': alive\n\n');self.wfile.flush()
+  except OSError:pass
+  finally:
+   watch.closed(page);self.close_connection=True
+ def do_POST(self):
+  if self.headers.get('Host') not in (f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}'):
+   self.send_error(403);return
+  u=urlsplit(self.path);page=page_id(u.query)
+  if u.path!='/__ygomod/frozen' or not page:self.send_error(404);return
+  n=int(self.headers.get('Content-Length') or 0)
+  if 0<n<=4096:self.rfile.read(n)
+  self.server.windows.freeze(page,parse_qs(u.query).get('state',['1'])[0]!='0')
+  self.send_response(204);self.end_headers()
  def send_error(self,code,message=None,explain=None):
   # A browser that still shows a generic 404 is not seeing this adapter's error page.
   if code!=404:return super().send_error(code,message,explain)
@@ -713,13 +771,16 @@ def main():
    url=f'http://127.0.0.1:{PORT}{START_PATH}?launch={server.launch_id}'
    print('HTTP self-test: PASS (start, status, game, JavaScript, CSS, campaign)',flush=True)
    print('Launch ID:',server.launch_id,flush=True)
-   print('Modded game:',url,'(keep this window open; Ctrl+C to stop)',flush=True)
+   print('Modded game:',url,'(the server stops when the game window closes; Ctrl+C stops it now)',flush=True)
    print('Game root:',ROOT,'\nServer check:',f'http://127.0.0.1:{PORT}{STATUS_PATH}',flush=True)
    if not a.no_browser:
     # A window of its own instead of a browser tab, in the browser that has the saves (app_window.py).
     import app_window
     if not app_window.open_game(url,out=lambda t:print(t,flush=True)):print('Browser did not open automatically. Open the Modded game URL above.',flush=True)
-   while worker.is_alive():worker.join(0.5)
+   while worker.is_alive():
+    worker.join(0.5)
+    if not a.no_browser and server.windows.all_closed():
+     print('Game window closed: the game server stops.',flush=True);break
   except KeyboardInterrupt:pass
-  finally:server.shutdown();worker.join()
+  finally:server.windows.stopping.set();server.shutdown();worker.join()
 if __name__=='__main__':main()
