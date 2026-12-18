@@ -927,6 +927,8 @@ class LauncherApp:
             root, env = self.profile_root(chosen)
             self.set_progress(0.5, 'Card databases')
             gu.prepare_build(root, out=self.log)  # a ZIP download of the game lacks the EDOPro submodules
+            if env:
+                env['PATH'] = os.environ.get('PATH', '')  # prepare_build may have put a downloaded Node on it
             self.set_progress(0.55, 'Card pictures')
             card_images.fetch(root, out=self.log, progress=lambda d, t: self.set_progress(0.55 + 0.3 * d / t, f'Card pictures {d}/{t}'))
             if gu.build_missing(root):
