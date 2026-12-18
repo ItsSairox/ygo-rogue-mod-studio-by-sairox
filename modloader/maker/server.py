@@ -122,15 +122,17 @@ class Handler(BaseHTTPRequestHandler):
             if method == 'POST' and parts[0] == 'import-mod':
                 tmp = self.body_file(m.ws.root)
                 try:
-                    return self.send(200, m.import_mod((query.get('name') or ['mod.ygomod'])[0], tmp))
+                    result = m.import_mod((query.get('name') or ['mod.ygomod'])[0], tmp)
                 finally:
-                    tmp.unlink(missing_ok=True)
+                    tmp.unlink(missing_ok=True)  # before the answer: the page may look at the folder right away
+                return self.send(200, result)
             if method == 'POST' and parts[0] == 'install-mod':
                 tmp = self.body_file(m.ws.game / 'mods')
                 try:
-                    return self.send(200, m.install_mod((query.get('name') or ['mod.ygomod'])[0], tmp))
+                    result = m.install_mod((query.get('name') or ['mod.ygomod'])[0], tmp)
                 finally:
-                    tmp.unlink(missing_ok=True)
+                    tmp.unlink(missing_ok=True)  # before the answer: the page may look at the folder right away
+                return self.send(200, result)
             if method == 'POST' and parts[0] == 'wiki-media':
                 tmp = self.body_file(m.ws.root)
                 try:
