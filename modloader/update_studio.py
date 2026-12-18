@@ -30,7 +30,18 @@ class UpdateError(Exception):
 
 
 def version_key(text):
-    return tuple(int(p) for p in re.findall(r'\d+', text))
+    """Sort key for versions like "0.8.0" and alphas like "0.8.0-alpha.1" (Andi, 2026-12-17): an alpha sorts after
+    the version before it and before its own full release (0.7.3 < 0.8.0-alpha.1 < 0.8.0-alpha.2 < 0.8.0)."""
+    m = re.match(r'\s*v?(\d+(?:\.\d+)*)(?:-([0-9A-Za-z.-]+))?', str(text or ''))
+    if not m:
+        return ((), 1, ())
+    nums = [int(p) for p in m.group(1).split('.')]
+    while len(nums) > 1 and nums[-1] == 0:
+        nums.pop()
+    if not m.group(2):
+        return (tuple(nums), 1, ())
+    pre = tuple((0, int(p), '') if p.isdigit() else (1, 0, p.lower()) for p in m.group(2).split('.'))
+    return (tuple(nums), 0, pre)
 
 
 def game_version(root=ROOT):
@@ -161,16 +172,32 @@ def install(root, z, files, old_files):
     return removed
 
 
-def run(root=ROOT, repo=DEFAULT_REPO, source=None, check=False, force=False, out=print):
+def fetch_compat(repo=DEFAULT_REPO, source=None):
+    """compat.json: from a local source, else the newest full (not pre-release) GitHub release's own compat.json, else
+    the one on the main branch (releases before Launcher 1.5.0 carry none). Alpha releases reach only the launcher's
+    "Alpha versions" switch (launcher/channel.py)."""
+    compat_url, _ = source_urls(repo, source)
+    urls = [compat_url] if source else [f'https://github.com/{repo}/releases/latest/download/compat.json', compat_url]
+    for i, url in enumerate(urls):
+        try:
+            return json.loads(_get(url, 1024 * 1024))
+        except ValueError:
+            if i == len(urls) - 1:
+                raise UpdateError('compat.json is not valid JSON.') from None
+        except UpdateError:
+            if i == len(urls) - 1:
+                raise
+
+
+def run(root=ROOT, repo=DEFAULT_REPO, source=None, check=False, force=False, out=print, compat=None):
+    """compat: the compat.json the launcher already read for the player's release channel; None reads it here."""
     game = game_version(root)
     have = installed_studio(root)
-    compat_url, asset_url = source_urls(repo, source)
+    _, asset_url = source_urls(repo, source)
     out(f'Game version:        {game}')
     out(f'Installed Studio:    {have or "not installed"}')
-    try:
-        compat = json.loads(_get(compat_url, 1024 * 1024))
-    except ValueError:
-        raise UpdateError('compat.json is not valid JSON.') from None
+    if compat is None:
+        compat = fetch_compat(repo, source)
     entry = pick_release(compat, game)
     out(f'Matching Studio:     {entry["studio"]}')
     if have == entry['studio'] and not force:

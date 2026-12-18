@@ -496,6 +496,26 @@ d1 = campaign.new_run(vag, rng, variant=0); d2 = campaign.new_run(vag, rng, vari
 check(d1['guaranteed'] != d2['guaranteed'] or d1['pack_ids'] != d2['pack_ids'], 'the normal and the Era Daily Run are the same')
 r1 = campaign.new_run(vag, rng, variant=3); r2 = campaign.new_run(vag, rng, variant=3)
 check((r1['guaranteed'], r1['pack_ids']) != (r2['guaranteed'], r2['pack_ids']), 'two Random Runs rolled the same')
+# Tag Daily (Andi, 2026-12-17): both seats play the Vagabund's Daily; each seat has its own rolled start, the same for
+# every team that day, and different from the solo Daily. One Vagabund Daily seat alone is no Tag Daily (team False).
+import tag_campaign
+tp = profile()
+start = lambda r: (r['guaranteed'], r['pack_ids'], r['packs'], r['starting_relic'])
+teams = [tag_campaign.TagCampaign([vag, vag], [tp, tp], seed=s, variants=(0, 0)) for s in (1, 2)]
+for t in teams:
+    for seat, run in enumerate(t.players):
+        st = run.get('vagabund') or {}
+        check(st.get('kind') == 'daily' and st.get('tag') and st.get('team') and st.get('seat') == seat, f'Tag Daily seat {seat}: state {st}')
+        check(run['history_mode'] == 'tag' and str(run.get('variant_name', '')).startswith('Tag Daily Run'), f"Tag Daily seat {seat}: {run.get('variant_name')}")
+        rolled(run, f'Tag Daily seat {seat}', 0)
+check(all(start(teams[0].players[i]) == start(teams[1].players[i]) for i in (0, 1)), 'two teams got different Tag Daily starts')
+check(start(teams[0].players[0]) != start(teams[0].players[1]), 'both seats of a Tag Daily got the same start')
+check(start(teams[0].players[0]) != start(d1), 'the Tag Daily start is the solo Daily start')
+check(set(teams[0].shared['artifacts']) >= {teams[0].players[0]['starting_relic'], teams[0].players[1]['starting_relic']} - {'none'}, f"the team's relics {teams[0].shared['artifacts']} miss a Tag Daily starting relic")
+alone = tag_campaign.TagCampaign([vag, 0], [tp, tp], seed=3, variants=(0, 0))
+st = alone.players[0].get('vagabund') or {}
+check(st.get('tag') and not st.get('team') and start(alone.players[0]) == start(teams[0].players[0]), f'one Vagabund Daily seat in Tag: {st}')
+check(not alone.players[1].get('vagabund'), 'the partner who plays another duelist got a Vagabund start')
 direct = campaign.new_run(vag, rng, variant=2, mode='era-journey')
 check((direct.get('era_mode') or {}).get('invalid'), 'the Era Journey loadout started without a duelist to follow')
 backend.run = r

@@ -102,3 +102,9 @@ def on_routes(run, rng):
             options = _shop_packs(era, set())
             if options:
                 reward['pack'] = rng.choice(options)
+
+
+def on_tag_start(session, variants=None):
+    """A new Tag run (Studio 0.7.4): the Vagabund's Tag Daily (vagabund.tag_start)."""
+    from . import vagabund
+    vagabund.tag_start(session)

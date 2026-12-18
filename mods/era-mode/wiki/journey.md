@@ -40,6 +40,10 @@ START RUN asks which kind of run it is:
 
 The normal Daily and the Era Daily each have their own start.
 
+**Tag Daily**: in a Tag run, pick the Vagabund's Daily Run on both seats. Each seat gets its own rolled start, and every team gets the same two starts that day.
+
+**Leaderboards**: with the Mod Studio's online servers, your best Daily, Era Daily and Tag Daily of the day (duels won) and your streaks (days in a row on which you won a Daily; a day without a win ends it), ongoing and all-time, show in the panel on the right of the main menu, with your username. You choose the username once, at the first start; it can't be changed later. In the Online settings (bottom left) you can hide your name from the lists.
+
 ## Decks per era
 
 Duelists from older eras can come back in later eras. A mod can give them a new deck for each era with the cards of that time, for example Zane with a Cyber Dragon Nova deck in the Zexal era. So old rivals stay a challenge. Mod makers set this up on the **Decks per era** page of the Mod Maker.

@@ -7,9 +7,10 @@
 2. Campaign (CPython, the patched campaign): the admin panel's run manipulators in a Tag run: refused values, next boss,
    shop relic/booster/card, the booster's chosen last card in Divine foil, next booster foil, reward card.
 3. Browser (--browser, needs Playwright): the real launcher with online.json pointing at a fake server on 127.0.0.1:
-   duel-log question, username before the first room call (sent as studioUser), the room's names at the top, an
-   announcement with a Core Mod picture, "+s" in the room version, a duel log (and none with custom cards), and
-   no connection to any other host.
+   the username at the first start (fixed: asked to confirm, Taken refused), then the duel-log question; the room call
+   carries the username (studioUser), the room's names at the top, an announcement with a Core Mod picture, "+s" in the
+   room version, a duel log (and none with custom cards), the Daily leaderboard panel on the main menu and a Daily
+   result sent once (Studio 0.7.4), and no connection to any other host.
 
   python tests/test_online.py --game <game root with modloader/> [--browser] [--python <exe or python>]
 """
@@ -33,6 +34,12 @@ def check(ok, text):
 # ---------------------------------------------------------------- fake server
 class Fake(BaseHTTPRequestHandler):
     calls = []
+    maintenance = {'on': False}
+
+    def do_GET(self):
+        if self.path.split('?')[0] == '/studio/status':
+            return self.answer(200, {'maintenance': Fake.maintenance})
+        return self.answer(404, {'error': 'unknown'})
 
     def log_message(self, *a):
         pass
@@ -63,6 +70,14 @@ class Fake(BaseHTTPRequestHandler):
             if body.get('name') == 'Taken':
                 return self.answer(409, {'error': 'Dieser Name ist schon vergeben.'})
             return self.answer(200, {'id': 'a' * 32, 'token': 'b' * 64, 'name': body.get('name')})
+        if path == '/studio/name/me':
+            return self.answer(200, {'name': 'Tester'})
+        if path == '/studio/daily/submit':
+            return self.answer(200, {'ok': True, 'best': body.get('wins'), 'improved': True})
+        if path == '/studio/board':
+            return self.answer(200, {'date': time.strftime('%Y-%m-%d', time.gmtime()), 'boards': {'daily': [{'names': ['Sairox'], 'wins': 9, 'done': True}, {'names': ['Tester'], 'wins': 3, 'done': False}], 'era': [], 'tag': [{'names': ['Tester', 'Partner'], 'wins': 2, 'done': False}]},
+                                     'streaks': {'solo': [{'name': 'Sairox', 'best': 4, 'current': 4}], 'tag': []}, 'status': {'maintenance': Fake.maintenance, 'online': 3, 'rooms': 2},
+                                     **({'me': {'name': 'Tester', 'visible': True, 'boards': {'daily': {'rank': 2, 'wins': 3, 'done': False}}, 'streaks': {}}} if body.get('user') else {})})
         if path == '/studio/room/names':
             return self.answer(200, {'players': [{'name': 'Tester', 'seat': 0, 'me': True}, {'name': 'Partner', 'seat': 1, 'me': False}]})
         if path == '/v2/create':
@@ -106,6 +121,17 @@ def launcher_checks(game):
             check(l.online_servers(f) is None, f'bad online.json stays offline: {json.dumps(bad)[:90]}')
         f.write_text('{broken')
         check(l.online_servers(f) is None, 'broken online.json stays offline')
+        own, default = Path(td) / 'own.json', Path(td) / 'default.json'
+        default.write_text(json.dumps(good))
+        check(l.configured_servers(own, default) == servers, 'no online.json: the shipped servers are used')
+        own.write_text('{"offline": true}')
+        check(l.configured_servers(own, default) is None, 'online.json {"offline": true}: offline')
+        other = {k: v.replace('example', 'other') for k, v in good.items()}
+        own.write_text(json.dumps(other))
+        check(l.configured_servers(own, default) == l.online_servers(own), 'an own online.json wins over the shipped servers')
+        check(l.configured_servers(own, Path(td) / 'none.json') == l.online_servers(own) and l.configured_servers(Path(td) / 'x.json', Path(td) / 'none.json') is None, 'nothing configured: offline')
+    if l.DEFAULT_ONLINE_FILE.is_file():
+        check(l.online_servers(l.DEFAULT_ONLINE_FILE) is not None, f'the shipped servers are valid ({l.DEFAULT_ONLINE_FILE.name})')
     web = l.WEB
     original_build = (web / 'official-build.js').read_text(encoding='utf8')
     for mode, online in (('offline', None), ('online', {'rooms': 'https://ygomod-rooms.example.workers.dev', 'replays': 'https://ygomod-replays.example.workers.dev', 'stats': 'https://ygomod-stats.example.workers.dev'})):
@@ -294,18 +320,50 @@ def browser_checks(game, python):
                     if button.count() and button.first.is_visible():
                         button.first.click()
                 page.wait_for_timeout(1000)
-            # The duel-log question comes once, nothing pre-ticked.
-            page.wait_for_selector('text=Help improve the CPU?', timeout=30000)
-            page.click('text=Yes, send duel logs')
-            check(page.evaluate('()=>studioOnline.consent()') == 'yes', 'browser: duel-log question answered')
-            # The first room call asks for a username and carries it.
-            page.evaluate(f'()=>{{window.created=fetch("{origin}/v2/create",{{method:"POST",headers:{{"Content-Type":"text/plain"}},body:JSON.stringify({{version:"0.2.63"}})}}).then(r=>r.json())}}')
-            page.wait_for_selector('text=Choose your username', timeout=15000)
+            # Studio 0.7.4: the username comes first, made with the save; it is fixed, so Save asks to confirm it. No Cancel.
+            page.wait_for_selector('text=Choose your username', timeout=30000)
+            check(page.locator('.studio-online-box button', has_text='Cancel').count() == 0, 'browser: the first-start username has no Cancel')
             page.fill('.studio-online-box input[type=text]', 'Taken')
+            page.click('.studio-online-box button.primary')
+            page.wait_for_selector('text=cannot be changed later. Press Save again', timeout=5000)
+            check(not [1 for p, _ in Fake.calls if p == '/studio/name/claim'], 'browser: the name is not claimed before it is confirmed')
             page.click('.studio-online-box button.primary')
             page.wait_for_selector('text=Dieser Name ist schon vergeben.', timeout=10000)
             page.fill('.studio-online-box input[type=text]', 'Tester')
             page.click('.studio-online-box button.primary')
+            page.click('.studio-online-box button.primary')
+            page.wait_for_function('()=>studioOnline.user()?.name==="Tester"', timeout=10000)
+            # Then the duel-log question, once, nothing pre-ticked.
+            page.wait_for_selector('text=Help improve the CPU?', timeout=30000)
+            page.click('text=Yes, send duel logs')
+            check(page.evaluate('()=>studioOnline.consent()') == 'yes', 'browser: duel-log question answered')
+            # The settings name the fixed username and have no way to change it.
+            page.evaluate('()=>studioOnline.openSettings()')
+            page.wait_for_selector('text=Your username is fixed', timeout=5000)
+            check(page.locator('.studio-online-box button', has_text='Change username').count() == 0, 'browser: no "Change username" in the settings')
+            page.click('.studio-online-box button.primary')
+            # The info panel on the main menu: today's Daily board, the player's own line and the server status.
+            # The username comes before the game has loaded: finish loading like a player, up to the title screen.
+            for _ in range(180):
+                if page.evaluate('()=>!!document.querySelector(".title")'):
+                    break
+                for label in ('Start modded', 'Start sooner'):
+                    button = page.get_by_text(label, exact=True)
+                    if button.count() and button.first.is_visible():
+                        button.first.click()
+                page.wait_for_timeout(1000)
+            page.evaluate('()=>{const m=document.querySelector("#modal");if(m?.open)m.close();window.shadowTest?.go?.("title")}')
+            page.wait_for_selector('.title[data-menu-page="main"] .studio-stats li', timeout=30000)
+            panel = page.evaluate('()=>document.querySelector(".studio-stats").textContent')
+            check('Sairox' in panel and 'You: #2' in panel and 'Server: online' in panel, f'browser: the Daily panel on the main menu ({panel[:160]!r})')
+            # A Daily run sends its best result once (a worse or equal one is not sent again).
+            daily = "{vagabund:{kind:'daily',date:new Date().toISOString().slice(0,10),journey:false},round:%d,loop:0,stage:'shop'}"
+            before = len([1 for p, _ in Fake.calls if p == '/studio/daily/submit'])
+            page.evaluate('async()=>{await studioOnline.submitDaily(' + daily % 4 + ',()=>9);await studioOnline.submitDaily(' + daily % 4 + ',()=>9);await studioOnline.submitDaily(' + daily % 2 + ',()=>9)}')
+            sent = [b for p, b in Fake.calls if p == '/studio/daily/submit'][before:]
+            check(len(sent) == 1 and sent[0]['board'] == 'daily' and sent[0]['wins'] == 4 and sent[0]['user'] == {'id': 'a' * 32, 'token': 'b' * 64}, f'browser: the Daily result is sent once ({sent})')
+            # The first room call carries the username (already chosen: no question).
+            page.evaluate(f'()=>{{window.created=fetch("{origin}/v2/create",{{method:"POST",headers:{{"Content-Type":"text/plain"}},body:JSON.stringify({{version:"0.2.63"}})}}).then(r=>r.json())}}')
             created = page.evaluate('()=>window.created')
             check(created.get('code') == 'ABCDE', f'browser: room created {created}')
             create = [b for p, b in Fake.calls if p == '/v2/create']
@@ -333,6 +391,14 @@ def browser_checks(game, python):
             check(ok, f'browser: duel log sent ({result}, {logs[-1]["meta"] if logs else None})')
             result = page.evaluate('async()=>studioOnline.sendDuelLog(' + engine.replace('[46986414]', '[180000001]') % '12' + ')')
             check(result == 'custom' and len([1 for p, _ in Fake.calls if p == '/v1/duel-logs']) == len(logs), f'browser: no duel log with custom cards ({result})')
+            # Maintenance from the admin panel: a bar at the bottom while it is on.
+            Fake.maintenance = {'on': True, 'message': 'Update läuft, gleich wieder da', 'since': 1}
+            on = page.evaluate('()=>studioOnline.checkMaintenance()')
+            bar = page.inner_text('.studio-maintenance') if on else ''
+            Fake.maintenance = {'on': False}
+            off = page.evaluate('()=>studioOnline.checkMaintenance()')
+            check(on is True and 'Update läuft, gleich wieder da' in bar and off is False and page.locator('.studio-maintenance').count() == 0,
+                  f'browser: maintenance bar shown and removed ({on}, {bar!r}, {off})')
             # No other host: the page policy blocks it.
             refused = page.evaluate('async()=>{try{await fetch("https://example.com/");return false}catch{return true}}')
             check(refused, 'browser: other hosts are blocked')

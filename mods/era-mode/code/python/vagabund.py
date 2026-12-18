@@ -12,6 +12,11 @@ The Daily Run rolls from the date (UTC): everyone gets the same start on the sam
 Daily and the Era Daily each their own. Locked packs, cards and relics count for it too, so the start is the same for
 everyone. The Random Run rolls anew each time, from what the player has unlocked.
 
+Tag Daily (Andi, 2026-12-17: "selbes system wie im singleplayer nur diesmal eben auf zwei spieler angewandt"): in a
+Tag run every seat that plays the Vagabund's Daily gets the rolled start of its seat (seat 1 and seat 2 each have their
+own, the same for every team that day). When both seats play it, the run is a Tag Daily for the leaderboard
+(run['vagabund']['team']). tag_start is called by the Studio once both seats' runs exist (hooks.py on_tag_start).
+
 Loadouts (characters.json): 0 Daily Run, 2 Era Journey (the duelist the Vagabund follows, modes/era_start.py), 3 Random
 Run; variant 1 is the game's alternate, which mod duelists do not have."""
 import contextlib
@@ -41,9 +46,9 @@ def kind(run):
     return (run.get('vagabund') or {}).get('kind')
 
 
-def start_kind(run):
+def start_kind(run, tag=False):
     """The rolled loadout a new run was started with (run.json starts roll_start for loadouts 1 and 3 only)."""
-    if not isinstance(run, dict) or run.get('history_mode') == 'tag' or index() is None or run.get('character') != index():
+    if not isinstance(run, dict) or (run.get('history_mode') == 'tag' and not tag) or index() is None or run.get('character') != index():
         return None
     return KINDS.get(int(run.get('variant') or 0))
 
@@ -76,6 +81,8 @@ def today():
 def rng_for(run, era):
     """Daily: the same numbers for everyone that day (normal and Era Journey apart, one per era); Random: new ones."""
     state = run.get('vagabund') or {}
+    if state.get('kind') == 'daily' and state.get('tag'):
+        return random.Random(f"vagabund-tag-daily:{state.get('date')}:{state.get('seat')}:{'era' if state.get('journey') else 'normal'}:{era}")
     if state.get('kind') == 'daily':
         return random.Random(f"vagabund-daily:{state.get('date')}:{'era' if state.get('journey') else 'normal'}:{era}")
     return random.Random()
@@ -258,19 +265,33 @@ def _swap_relic(run, relic, rng):
         g.ensure_bounty(run, rng)
 
 
+def _start_foils(run, sigs, pack_ids, opened):
+    """The Mod Studio's foils (studio_foils.py) of the rolled packs: new_run gave the foils of the packs it opened, so
+    the pack opening found no foil for the rolled cards and stayed face-down (Andi, 2026-12-17)."""
+    try:
+        import studio_foils, card_rarity, campaign_expansion
+    except ImportError:
+        return
+    # The same pack table and Ultra Rares as new_run (campaign_expansion.new_run calls start_packs too).
+    studio_foils.start_packs(run, sigs, pack_ids, opened, campaign_expansion.PACK_BY_ID, card_rarity.ULTRA)
+
+
 def _drop(run, spot):
     run['pool'].pop(spot)
     run['selected'] = [i - (i > spot) for i in run.get('selected', []) if i != spot]
 
 
-def roll_start(run):
-    """run_start (rules/vagabund_start.py): the rolled start of the Daily or Random Run."""
-    k = start_kind(run)
+def roll_start(run, tag=None):
+    """run_start (rules/vagabund_start.py): the rolled start of the Daily or Random Run. `tag` {seat, team}: the
+    Tag Daily start of that seat (tag_start)."""
+    k = start_kind(run, tag=bool(tag))
     if not k:
         return
     state = dict(kind=k, journey=journey(run))
     if k == 'daily':
         state['date'] = today()
+    if tag:
+        state.update(tag=True, seat=int(tag['seat']), team=bool(tag.get('team')))
     run['vagabund'] = state
     # Andi, 2026-12-17: the normal Daily Run belongs to the era of the duelist played (the Vagabund: Duel Monsters); the
     # normal Random Run counts as the newest era, so every era is open and the Era Gates are never offered.
@@ -298,10 +319,25 @@ def roll_start(run):
     run['packs'] = opened
     run['pack_ids'] = pack_ids
     run['new_cards_from'] = 0
+    _start_foils(run, sigs, pack_ids, opened)
     _swap_relic(run, relic, rng)
-    name = NAMES[k] + (f" {state['date']}" if k == 'daily' else '')
+    name = ('Tag ' if state.get('tag') and state.get('team') else '') + NAMES[k] + (f" {state['date']}" if k == 'daily' else '')
     run['variant_name'] = name + (' (Era Journey)' if state['journey'] else '')
     state.update(signatures=list(sigs), packs=pack_ids, relic=run['starting_relic'])
+
+
+def tag_start(session):
+    """A new Tag run (Studio: tag_campaign on_tag_start, both seats' runs made, the team's shared coins and relics not
+    yet): each seat playing the Vagabund's Daily rolls the Tag Daily start of its seat. new_run already rolled the solo
+    Daily for it; roll_start replaces that start (cards, packs and relic) like it replaces the duelist's own."""
+    vag = index()
+    if vag is None:
+        return
+    daily = [seat for seat, run in enumerate(session.players)
+             if run.get('character') == vag and KINDS.get(int(run.get('variant') or 0)) == 'daily']
+    for seat in daily:
+        with session.scope(seat):
+            roll_start(session.players[seat], tag=dict(seat=seat, team=len(daily) == 2))
 
 
 def era_advance(run):

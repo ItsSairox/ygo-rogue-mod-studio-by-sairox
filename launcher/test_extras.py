@@ -182,5 +182,130 @@ class OldLauncher(unittest.TestCase):
         self.assertIsNone(ygo_launcher.cleanup_old_exe(app))
 
 
+class AlphaChannel(unittest.TestCase):
+    """Andi, 2026-12-17: GitHub pre-releases reach only players with "Alpha versions" on."""
+    REPO = 'o/r'
+
+    def rel(self, tag, pre=False, draft=False, compat=True):
+        base = f'https://github.com/o/r/releases/download/{tag}/'
+        assets = [{'name': 'compat.json', 'browser_download_url': base + 'compat.json'},
+                  {'name': 'news.json', 'browser_download_url': base + 'news.json'}] if compat else []
+        return {'tag_name': tag, 'prerelease': pre, 'draft': draft, 'assets': assets, 'published_at': '2026-12-17'}
+
+    def setUp(self):
+        import channel
+        channel._cache.clear()
+        self.channel = channel
+        self.releases = [self.rel('v0.7.5', pre=True), self.rel('v0.7.6', draft=True), self.rel('v0.7.4'),
+                         self.rel('v0.7.3', compat=False), self.rel('v0.7.10', pre=True, compat=False)]
+
+    def test_pick(self):
+        self.assertEqual(self.channel.pick(self.releases, alpha=False)['tag_name'], 'v0.7.4')
+        self.assertEqual(self.channel.pick(self.releases, alpha=True)['tag_name'], 'v0.7.5')
+        # the alpha made full (Pre-release unticked): everyone gets it
+        self.releases[0]['prerelease'] = False
+        self.assertEqual(self.channel.pick(self.releases, alpha=False)['tag_name'], 'v0.7.5')
+        self.assertIsNone(self.channel.pick([self.rel('v0.7.3', compat=False)], alpha=True))
+
+    def test_alpha_version_scheme(self):
+        """Andi's scheme: 0.8.0-alpha.1, -alpha.2, ... then the same version as the full 0.8.0."""
+        order = ['0.7.3', '0.8.0-alpha.1', '0.8.0-alpha.2', '0.8.0-alpha.10', '0.8.0', '0.8.1-alpha.1', '0.10.0']
+        self.assertEqual(sorted(reversed(order), key=self.channel.version_key), order)
+        self.assertEqual(self.channel.version_key('v0.8'), self.channel.version_key('0.8.0'))
+        rel = [self.rel('v0.8.0-alpha.2', pre=True), self.rel('v0.8.0-alpha.1', pre=True), self.rel('v0.7.3')]
+        self.assertEqual(self.channel.pick(rel, alpha=True)['tag_name'], 'v0.8.0-alpha.2')
+        self.assertEqual(self.channel.pick(rel, alpha=False)['tag_name'], 'v0.7.3')
+        rel.append(self.rel('v0.8.0'))   # the tested alpha comes out as the full 0.8.0: alpha players move on to it
+        self.assertEqual(self.channel.pick(rel, alpha=True)['tag_name'], 'v0.8.0')
+        self.assertEqual(standard_mods.version_key('1.2.0-alpha.1') < standard_mods.version_key('1.2.0'), True)
+
+    def test_fetch_and_fallbacks(self):
+        files = {'https://github.com/o/r/releases/download/v0.7.5/compat.json': {'games': {'0.2.64': {'studio': '0.7.5'}}},
+                 'https://github.com/o/r/releases/download/v0.7.4/compat.json': {'games': {'0.2.64': {'studio': '0.7.4'}}},
+                 'https://raw.githubusercontent.com/o/r/main/compat.json': {'games': {'0.2.64': {'studio': '0.7.3'}}}}
+
+        def get(url, limit):
+            if url not in files:
+                raise OSError('404 ' + url)
+            return json.dumps(files[url]).encode()
+        quiet = lambda *_: None
+        compat, label = self.channel.fetch_compat(self.REPO, True, get, lister=lambda r: self.releases, out=quiet)
+        self.assertEqual((compat['games']['0.2.64']['studio'], label), ('0.7.5', 'alpha v0.7.5'))
+        compat, label = self.channel.fetch_compat(self.REPO, False, get, lister=lambda r: self.releases, out=quiet)
+        self.assertEqual((compat['games']['0.2.64']['studio'], label), ('0.7.4', 'stable v0.7.4'))
+
+        def down(repo):
+            raise OSError('rate limit')
+        self.channel._cache.clear()
+        compat, label = self.channel.fetch_compat(self.REPO, True, get, lister=down, out=quiet)
+        self.assertEqual((compat['games']['0.2.64']['studio'], label), ('0.7.3', 'stable'))  # main as the last resort
+        self.assertEqual(self.channel.news_urls(self.REPO, True, lister=down, out=quiet)[-1],
+                         'https://raw.githubusercontent.com/o/r/main/news/news.json')
+
+    def test_news_tries_channel_first(self):
+        tmp = Path(tempfile.mkdtemp())
+        seen = []
+
+        def get(url, limit):
+            seen.append(url)
+            if 'alpha' in url:
+                return json.dumps({'releases': [{'version': '0.7.5'}]}).encode()
+            raise OSError('no')
+        got = news.load(tmp, self.REPO, None, get, out=lambda *_: None, tries=['https://x/alpha/news.json'])
+        self.assertEqual([r['version'] for r in got], ['0.7.5'])
+        self.assertEqual(seen, ['https://x/alpha/news.json'])
+
+    def test_release_compat(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+        import release_channel
+        out = release_channel.release_compat({'schema': 1, 'games': {}}, 'v0.7.5', b'exe', '1.5.0', 'o/r')
+        self.assertEqual(out['launcher']['version'], '1.5.0')
+        self.assertEqual(out['launcher']['url'], 'https://github.com/o/r/releases/download/v0.7.5/YGO-Rogue-Launcher.exe')
+        self.assertEqual(out['launcher']['sha256'], hashlib.sha256(b'exe').hexdigest())
+        self.assertRegex(release_channel.launcher_version(), r'^\d+\.\d+\.\d+$')
+
+    def test_updater_takes_the_channel_compat(self):
+        import importlib.util, inspect
+        path = Path(__file__).resolve().parents[1] / 'modloader/update_studio.py'
+        spec = importlib.util.spec_from_file_location('update_studio_t', path)
+        up = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(up)
+        self.assertIn('compat', inspect.signature(up.run).parameters)
+        root = Path(tempfile.mkdtemp())
+        (root / 'VERSION').write_text('0.2.64')
+        (root / 'modloader').mkdir()
+        (root / 'modloader/launcher.py').write_text("STUDIO_VERSION = '0.7.5'\n")
+        lines = []
+        up.run(root, compat={'schema': 1, 'games': {'0.2.64': {'studio': '0.7.5', 'asset': 'a.zip', 'sha256': 'x'}}},
+               out=lines.append)
+        self.assertIn('Mod Studio is up to date.', lines)
+
+
+class Banner(unittest.TestCase):
+    """Andi, 2026-12-17: news and greetings as a banner, news/messages.json, no release needed."""
+    def test_active_by_date(self):
+        import datetime, messages
+        data = {'messages': [{'id': 'a', 'title': 'Always'},
+                             {'id': 'x', 'title': 'Xmas', 'from': '2026-12-20', 'until': '2026-12-27'},
+                             {'id': 'bad', 'title': 'Bad date', 'until': 'soon'},
+                             {'id': 'empty'}, 'junk']}
+        ids = lambda d: [m['id'] for m in messages.active(data, datetime.date(*d))]
+        self.assertEqual(ids((2026, 12, 19)), ['a'])
+        self.assertEqual(ids((2026, 12, 20)), ['a', 'x'])
+        self.assertEqual(ids((2026, 12, 27)), ['a', 'x'])
+        self.assertEqual(ids((2026, 12, 28)), ['a'])
+
+    def test_repo_file_and_cache(self):
+        import datetime, messages
+        repo_file = json.loads((Path(__file__).resolve().parents[1] / 'news/messages.json').read_text(encoding='utf8'))
+        self.assertIsInstance(repo_file['messages'], list)
+        tmp = Path(tempfile.mkdtemp())
+        got = messages.load(tmp, 'o/r', None, lambda u, l: json.dumps(repo_file).encode(), today=datetime.date(2026, 12, 24))
+        def offline(u, l):
+            raise OSError('offline')
+        self.assertEqual(messages.load(tmp, 'o/r', None, offline, today=datetime.date(2026, 12, 24)), got)
+        self.assertIsNone(messages.picture(tmp, 'o/r', None, offline, '../evil.png'))
+
+
 if __name__ == '__main__':
     unittest.main()
