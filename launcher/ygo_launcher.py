@@ -48,15 +48,30 @@ def interpreter_mode(argv):
     if args[0] == '-c' and len(args) >= 2:
         sys.argv = ['-c'] + args[2:]
         sys.path.insert(0, os.getcwd())
-        exec(compile(args[1], '<string>', 'exec'), {'__name__': '__main__'})
-        return 0
+        return run_like_python(lambda: exec(compile(args[1], '<string>', 'exec'), {'__name__': '__main__'}))
     if args[0].lower().endswith('.py'):
         script = Path(args[0]).resolve()
         sys.argv = [str(script)] + args[1:]
         sys.path.insert(0, str(script.parent))
-        runpy.run_path(str(script), run_name='__main__')
-        return 0
+        return run_like_python(lambda: runpy.run_path(str(script), run_name='__main__'))
     return None
+
+
+def run_like_python(run):
+    """Runs a Studio script the way python.exe would: an error prints its traceback to stderr (the launcher's log) and
+    gives exit code 1. A windowed exe would show it in an "Unhandled exception in script" window instead, which hides
+    the real cause behind the caller's error (Andi, 2026-12-18: the game build failed and only the outer launcher.py
+    traceback showed up)."""
+    try:
+        run()
+    except SystemExit:
+        raise
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        sys.stderr.flush()
+        return 1
+    return 0
 
 
 CONFIG = APP.with_name('YGO-Rogue-Launcher.json')

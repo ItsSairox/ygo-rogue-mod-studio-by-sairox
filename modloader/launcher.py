@@ -700,7 +700,8 @@ def main():
  missing=[n for n in required if not (WEB/n).is_file()]
  if missing and a.build:
   if not (ROOT/'assets/music/soundtrack.json').is_file():raise SystemExit('Full source assets are missing. Add the original assets/ folder before building.')
-  subprocess.run([sys.executable,'-c',BUILD_WRAPPER,str(ROOT/'tools/build_android.py'),'--sync-only'],cwd=ROOT,check=True)
+  try:subprocess.run([sys.executable,'-c',BUILD_WRAPPER,str(ROOT/'tools/build_android.py'),'--sync-only'],cwd=ROOT,check=True)
+  except subprocess.CalledProcessError as e:raise SystemExit(f'Building the game files failed (tools/build_android.py ended with code {e.returncode}). The lines above say why.') from None
   missing=[n for n in required if not (WEB/n).is_file()]
  print('YGO-Rogue Mod Studio',STUDIO_VERSION,'— native mod adapter. Mods folder:',MODS)
  if missing:
