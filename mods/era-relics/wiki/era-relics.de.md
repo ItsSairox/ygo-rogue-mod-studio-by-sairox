@@ -28,7 +28,7 @@ Nur in Runs, in denen 5D's offen ist (Duellant aus 5D's oder später, oder das T
 
 {{relic:fiveds_tuning_fork}}
 
-**Tuning Fork:** Einmal pro Spielzug: Ein offenes Monster mit Level darf bis zum Ende des Spielzugs bei einer Synchrobeschwörung als Empfänger behandelt werden. Es muss aber nicht, es kann auch weiter als Nicht-Empfänger dienen.
+**Tuning Fork:** Einmal pro Spielzug: Ein offenes Monster mit Level wird bis zum Ende des Spielzugs ein Empfänger.
 
 {{relic:fiveds_synchro_resonance}}
 
