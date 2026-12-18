@@ -5,6 +5,10 @@ visuellen marker fürs material das darunter liegt und auch keinen weg das einzu
   reads them as `overlayCards`, a list of card codes). The duel snapshot, and with it Tag guests, carry them along.
 - mobile.js: an Xyz Monster on the field shows its materials as cards peeking out from under it (up to 3) and a badge
   with their number. Its card panel and its card window list the materials by name and picture; tapping one opens it.
+- mobile.js (detach): when an effect detaches materials, the core asks for them as cards in the Xyz Monster's zone
+  (ocgcore-wasm: location MZONE plus `overlay_sequence`). The game took them for field cards, so the Xyz Monster's zone
+  stood for all of them and only one could be picked (Andi, 2026-12-18: "wenn ich material für einen xyz effekt abhängen
+  soll kann ich nicht wählen welche karte ich ablege"). They are now listed one by one as cards, marked "Xyz Material".
 - mobile.css: the look of both.
 """
 FILES=('engine.js','mobile.js','mobile.css')
@@ -13,9 +17,12 @@ FLAGS='flags:Q.CODE|Q.POSITION|Q.ATTACK|Q.DEFENSE|Q.LEVEL|Q.IS_PUBLIC|Q.COUNTERS
 
 JS=r"""
 // Studio: Xyz Materials on the field (studio_xyz_patch.py).
-const STUDIO_XYZ_WORDS={en:{title:'Xyz Materials',one:'Xyz Material',none:'No materials attached.',open:'Tap a material to read it.'},
- de:{title:'Xyz-Material',one:'Xyz-Material',none:'Kein Material angehängt.',open:'Tippe ein Material an, um es zu lesen.'}};
+const STUDIO_XYZ_WORDS={en:{title:'Xyz Materials',one:'Xyz Material',none:'No materials attached.',open:'Tap a material to read it.',opp:'Opp '},
+ de:{title:'Xyz-Material',one:'Xyz-Material',none:'Kein Material angehängt.',open:'Tippe ein Material an, um es zu lesen.',opp:'Gegn. '}};
 function studioXyzWords(){try{return STUDIO_XYZ_WORDS[currentLanguage()]||STUDIO_XYZ_WORDS.en}catch{return STUDIO_XYZ_WORDS.en}}
+// A card that is attached as Xyz Material (in a selection prompt): not a field card of its own.
+function studioIsMaterialEntry(c){return c?.overlay_sequence!=null}
+function studioMaterialBadge(c){const own=(c?.controller??c?.player)===0,w=studioXyzWords();return `<small class="card-place ${own?'':'enemy'}">${esc((own?'':w.opp)+w.one)}</small>`}
 function studioXyzMaterials(c){return Array.isArray(c?.overlayCards)?c.overlayCards.map(Number).filter(x=>x>0):[]}
 function studioIsXyz(c){return !!(Number(c?.type??engine?.data?.[c?.code]?.type)&0x800000)}
 // Under the card: the materials as cards offset up and to the right, the deepest one furthest out.
@@ -70,6 +77,12 @@ def transform(name,s,r):
             '${genreIcons(c)}${studioXyzSection(previewLocation,c.id)}<div class="card-text">${esc(displayCardText(c.desc))}</div>`}')
         # The card window (inspect).
         s=r(s,'${liveCardDetails(Number(id))}','${liveCardDetails(Number(id))}${studioXyzSection(previewLocation,id)}')
+        # Detaching: the materials are picked one by one from a list, not through the Xyz Monster's zone.
+        s=r(s,'function fieldEntry(c){return [L.MZONE,L.SZONE].includes(c.location)}',
+            'function fieldEntry(c){return [L.MZONE,L.SZONE].includes(c.location)&&!studioIsMaterialEntry(c)}')
+        s=r(s,'const target=selectionEntries(m).find(x=>x.c.controller===player&&x.c.location===loc&&x.c.sequence===seq);',
+            'const target=selectionEntries(m).find(x=>x.c.controller===player&&x.c.location===loc&&x.c.sequence===seq&&!studioIsMaterialEntry(x.c));')
+        s=r(s,'function placeBadge(c){const place=','function placeBadge(c){if(studioIsMaterialEntry(c))return studioMaterialBadge(c);const place=')
         return s+JS
     if name=='mobile.css':
         return s+CSS

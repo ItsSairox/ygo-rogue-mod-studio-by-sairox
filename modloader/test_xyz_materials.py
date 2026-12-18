@@ -20,7 +20,9 @@ let snapshot={players:[{monsters:[xyz,empty,plain,null,null]},{monsters:[{...xyz
 const out={stack:studioXyzStack(xyz),badge:studioXyzBadge(xyz),emptyBadge:studioXyzBadge(empty),plainBadge:studioXyzBadge(plain),
  section:studioXyzSection([0,4,0],1),emptySection:studioXyzSection([0,4,1],1),wrongCode:studioXyzSection([0,4,0],2),
  hiddenFoe:studioXyzSection([1,4,0],1),spellZone:studioXyzSection([0,8,0],1),noLocation:studioXyzSection(null,1)};
-lang='de';out.de=studioXyzSection([0,4,0],1);
+const mat={code:2,controller:0,location:4,sequence:0,position:1,overlay_sequence:1},onField={code:1,controller:0,location:4,sequence:0,position:1};
+out.isMat=studioIsMaterialEntry(mat);out.isField=studioIsMaterialEntry(onField);out.matBadge=studioMaterialBadge(mat);out.foeBadge=studioMaterialBadge({...mat,controller:1});
+lang='de';out.de=studioXyzSection([0,4,0],1);out.deBadge=studioMaterialBadge(mat);
 console.log(JSON.stringify(out));
 """
 
@@ -34,7 +36,7 @@ def main():
     assert 'Q.OWNER|Q.OVERLAY_CARD}' in patched['engine.js']
     assert '.studio-xyz-layer' in patched['mobile.css']
     m = patched['mobile.js']
-    for part in ('studioXyzStack(c)', 'studioXyzBadge(c)', 'studioXyzSection(previewLocation,c.id)', 'studioXyzSection(previewLocation,id)'):
+    for part in ('[L.MZONE,L.SZONE].includes(c.location)&&!studioIsMaterialEntry(c)', 'x.c.sequence===seq&&!studioIsMaterialEntry(x.c)', 'if(studioIsMaterialEntry(c))return studioMaterialBadge(c);', 'studioXyzStack(c)', 'studioXyzBadge(c)', 'studioXyzSection(previewLocation,c.id)', 'studioXyzSection(previewLocation,id)'):
         assert part in m, part
     with tempfile.TemporaryDirectory() as td:
         for n in ('mobile.js', 'engine.js'):
@@ -54,6 +56,11 @@ def main():
     for k in ('wrongCode', 'hiddenFoe', 'spellZone', 'noLocation'):
         assert out[k] == '', (k, out[k])
     assert 'Xyz-Material (2)' in out['de'], out['de']
+    # Detaching: a material in a selection prompt is not a field card, and its badge says what it is.
+    assert out['isMat'] is True and out['isField'] is False, out
+    assert '>Xyz Material</small>' in out['matBadge'] and 'enemy' not in out['matBadge'], out['matBadge']
+    assert 'enemy' in out['foeBadge'] and 'Opp Xyz Material' in out['foeBadge'], out['foeBadge']
+    assert '>Xyz-Material</small>' in out['deBadge'], out['deBadge']
     print('Xyz Materials: OK')
 
 
