@@ -1,6 +1,31 @@
 {
  "releases": [
   {
+   "version": "0.7.6",
+   "date": "2026-12-18",
+   "title": "The Sairox boss, Xyz Materials on the field and fixes",
+   "blocks": [
+    {
+     "h": "Sairox"
+    },
+    {
+     "p": "A secret boss with his own portrait, theme and the curse Emperor's Seal, which negates every relic in the duel. He only appears when the admin sends him, and the admin can even play him live against a Tag team."
+    },
+    {
+     "h": "Xyz Materials"
+    },
+    {
+     "p": "An Xyz Monster's materials now show under it on the field with a counter, and when you detach one you choose which material goes."
+    },
+    {
+     "h": "Fixes"
+    },
+    {
+     "p": "All 5D's, ZEXAL and GX booster pictures show. Shop boosts are bound to their era, so the Era Journey no longer offers Elemental HEROes in the Duel Monsters era. Card stats name Tuners, Synchro and Xyz Monsters. Foil lettering sits right on more Traps and on selected cards in the deck editor and draft."
+    }
+   ]
+  },
+  {
    "version": "0.7.5",
    "date": "2026-12-18",
    "title": "5D's and ZEXAL are here",
