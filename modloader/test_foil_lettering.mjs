@@ -39,4 +39,13 @@ assert.ok(covered(m,248,251,11,29)>.9,'letter before the attribute inked');
  const m=letteringMask(band(W,H,[196,105,59],null,(x,y)=>y<30&&x>=10&&x<=250&&x%8<3?[15,10,8]:null),W,H);
  assert.ok(covered(m,10,253,0,30)>.3,'letters touching the top inked');
 }
+// Trap frame: white letters on magenta with lots of darker mottling. The letters are inked, the mottling is not
+// (the mottling outnumbers the letters, which used to gild the mottling instead).
+{
+ const mott=(x,y)=>((x*7+y*13)%11<5)&&!(y>=11&&y<29&&x>=10&&x<=250&&x%8<3);
+ const m=letteringMask(band(W,H,[184,65,125],null,(x,y)=>letters(250)(x,y)?[250,250,250]:mott(x,y)?[80,20,50]:null),W,H);
+ assert.ok(covered(m,10,253,11,29)>.3,'trap: white letters inked');
+ let bad=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(mott(x,y)&&m[y*W+x]>40)bad++;
+ assert.equal(bad,0,'trap: mottling not inked');
+}
 console.log('PASS foil lettering');

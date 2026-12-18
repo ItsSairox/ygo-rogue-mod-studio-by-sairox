@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: on many foil Traps (and other cards with a mottled name box) the gold or silver lettering covered the box's dark mottling instead of the white letters, or only some letters. The letters are now found by their strong contrast to the box, and the cut-off follows the letters' own contrast, so the box texture stays out.
 - Fix: in the deck editors and the draft a selected foil card showed its name lettering 3px above the printed name (Sylvan Waterslide). There the game keeps a selected picture in place, but the foil layer was lifted as in the shop; it now stays with the picture.
 
 ## Unreleased (after 0.7.5)

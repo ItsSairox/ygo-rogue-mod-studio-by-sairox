@@ -44,15 +44,21 @@ export function letteringMask(data,w,h){
  for(const y of [Math.round(h*.12),Math.round(h*.88)-1])for(let x=0;x<lw;x++)edge.push(lum[y*w+x]);
  for(let y=0;y<h;y++)for(let x=0;x<lw;x++)left.push(lum[y*w+x]);
  edge.sort((a,b)=>a-b);const bg=edge[edge.length>>1];
- let dark=0,light=0;for(const v of left){if(v<bg-.2)dark++;else if(v>bg+.2)light++}
+ // Printed letters contrast strongly with the box; its texture and shading only a little. So the side is chosen by
+ // strong contrast only (a Trap's dark mottling outnumbered its white letters and was gilded instead), and the
+ // threshold follows the letters' own contrast, so texture stays out.
+ const side=t=>{let dark=0,light=0;for(const v of left){if(v<bg-t)dark++;else if(v>bg+t)light++}return [dark,light]};
+ let [dark,light]=side(.35);if(dark+light<w*.5)[dark,light]=side(.2);
  const sign=light>dark?1:-1;
- const alpha=new Float32Array(n);
- for(let i=0;i<n;i++){const d=(lum[i]-bg)*sign;alpha[i]=Math.min(1,Math.max(0,(d-.1)/.18))}
+ const ds=[];for(const v of left){const d=(v-bg)*sign;if(d>0)ds.push(d)}
+ ds.sort((a,b)=>a-b);const peak=ds.length?ds[Math.floor(ds.length*.98)]||ds[ds.length-1]:0;
+ const alpha=new Float32Array(n);if(peak<.15)return new Uint8ClampedArray(n);
+ for(let i=0;i<n;i++){const d=(lum[i]-bg)*sign;alpha[i]=Math.min(1,Math.max(0,(d-.4*peak)/(.3*peak)))}
  // Letter cores (clearly contrasting pixels). Faint pixels (antialiasing, the box's shading) are not used to connect
  // blobs: through them the first letters of a name could join the box border and were dropped with it ("Exploder
  // Dragon" lost its "Ex"). Border lines are removed first: rows that are ink over most of the band, and at the left end columns that are
  // (the right end is cut at the attribute anyway; clearing columns there would split the disc into letter-sized pieces).
- const core=new Uint8Array(n);for(let i=0;i<n;i++)core[i]=alpha[i]>.35?1:0;
+ const core=new Uint8Array(n);for(let i=0;i<n;i++)core[i]=alpha[i]>.5?1:0;
  for(let x=0;x<w*.15;x++){let c=0;for(let y=0;y<h;y++)c+=core[y*w+x];if(c>h*.8)for(let y=0;y<h;y++)core[y*w+x]=0}
  for(let y=0;y<h;y++){let c=0;for(let x=0;x<w;x++)c+=core[y*w+x];if(c>w*.85)for(let x=0;x<w;x++)core[y*w+x]=0}
  // Connected blobs; drop blobs that span the band's height, are thin border pieces or are the attribute disc.
