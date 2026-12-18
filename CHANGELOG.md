@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: in the deck editors and the draft a selected foil card showed its name lettering 3px above the printed name (Sylvan Waterslide). There the game keeps a selected picture in place, but the foil layer was lifted as in the shop; it now stays with the picture.
+
 ## Unreleased (after 0.7.5)
 
 - Fix: 5D's and ZEXAL booster pictures that did not show (Andi, 2026-12-18). Their pack pictures are now 600 px JPEG under the name packs.json gives, like the GX mod's. 5D's Expansion 1.0.1. The GX mod's pack pictures are named exactly as well (GX Expansion 1.2.1).

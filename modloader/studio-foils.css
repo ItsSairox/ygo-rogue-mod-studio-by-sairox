@@ -148,6 +148,10 @@
    redraws the printed name, sat 3px below it and the name looked shifted or doubled. */
 .cardbtn>.studio-foil-layer,.shop-product .product-art>.studio-foil-layer{transition:translate .16s}
 .cardbtn.selected>.studio-foil-layer,.shop-product.chosen .product-art>.studio-foil-layer{translate:0 -3px}
+/* The deck editors and the draft keep a selected picture in place (the game's :is(.draft-scroll,.tag-deck-scroll,
+   .collector-deck-editor) .cardbtn>img{translate:none}), so the foil stays there too; lifted alone it showed the
+   lettering 3px above the printed name (Sylvan Waterslide in the deck editor). */
+:is(.draft-scroll,.tag-deck-scroll,.collector-deck-editor) .cardbtn>.studio-foil-layer{translate:none}
 /* The deck editors keep a chosen card's picture in place (the game's translate:none there), so its foil stays too: the
    lettering sat 3px above the printed name on Deck cards (Andi, 2026-12-17). */
 :is(.draft-scroll,.tag-deck-scroll,.collector-deck-editor) .cardbtn.selected>.studio-foil-layer{translate:none}
