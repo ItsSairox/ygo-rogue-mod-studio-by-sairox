@@ -1,0 +1,32 @@
+{
+ "format": 1,
+ "id": "zexal_expansion_by_sairox",
+ "name": "ZEXAL Expansion",
+ "version": "1.0.0",
+ "game": "0.2.55",
+ "requires": [
+  "core_by_sairox",
+  "era_relics_by_sairox",
+  "gx_expansion_by_sairox_ed954222255b",
+  "fiveds_expansion_by_sairox"
+ ],
+ "loadAfter": [
+  "core_by_sairox",
+  "era_relics_by_sairox",
+  "gx_expansion_by_sairox_ed954222255b",
+  "fiveds_expansion_by_sairox"
+ ],
+ "separateSave": true,
+ "defaultEra": 3,
+ "author": "Sairox",
+ "description": "Adding ZEXAL Era Cards, Characters, Opponents, Decks, etc. to the Game",
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-18",
+   "notes": [
+    "First release: 1511 cards, 59 boosters, 55 duelists (22 playable), unlocked in two lines."
+   ]
+  }
+ ]
+}

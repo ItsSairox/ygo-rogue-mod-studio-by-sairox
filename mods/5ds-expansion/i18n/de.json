@@ -1,0 +1,372 @@
+{
+ "cards": {
+  "487395": [
+   "Geist des Wassers",
+   "Dieser uralte Geist spukt in den eiszeitlichen Monolithen der Antarktis. Er hat die Kraft, in die Poren jedes Wesens zu sickern und es bis auf die Knochen durchzufrieren."
+  ],
+  "5052212": [
+   "Angriffsbefehle empfangen",
+   "Entferne 1 Empfänger-Monster in deinem Friedhof aus dem Spiel. Ein offenes Monster deiner Wahl, das du kontrollierst, erhält ATK in Höhe der ATK des entfernten Monsters."
+  ],
+  "5309481": [
+   "Auferstandener König Ha Des",
+   "„Seuchenverbreitender Zombie“ + 1 oder mehr Nicht-Empfänger-Monster vom Typ Zombie\nAnnulliere die Effekte von Effektmonstern, die durch Kampf mit Monstern vom Typ Zombie zerstört werden, die du kontrollierst."
+  ],
+  "6021033": [
+   "Verdammniskaiser-Drache",
+   "„Seuchenverbreitender Zombie“ + 1 oder mehr Nicht-Empfänger-Monster vom Typ Zombie\nWenn diese Karte als Spezialbeschwörung beschworen wird: Du kannst 1 Monster vom Typ Zombie im Friedhof deines Gegners wählen; beschwöre das gewählte Ziel als Spezialbeschwörung in offener Angriffsposition auf deine Spielfeldseite, aber zerstöre es, wenn diese Karte das Spielfeld verlässt."
+  ],
+  "7391448": [
+   "Goyowächter",
+   "1 ERDE Empfänger + 1+ Nicht-Empfänger-Monster\nWenn diese Karte ein Monster eines Gegners durch Kampf zerstört und auf den Friedhof legt: Du kannst das Monster als Spezialbeschwörung auf deine Spielfeldseite in die Verteidigungsposition beschwören."
+  ],
+  "7817703": [
+   "Morphtronisches Triebwerk",
+   "Rüste nur ein „Morphtronisch“-Monster der Stufe 3 mit dieser Karte aus. Seine ATK werden zum Doppelten seiner Grund-ATK. Während deiner zweiten Standby Phase nach der Aktivierung dieser Karte, zerstöre diese Karte und du erhältst Schaden in Höhe der Grund-ATK des ausgerüsteten Monsters."
+  ],
+  "18013090": [
+   "Nitrokrieger",
+   "„Nitrosynchron“ + 1 oder mehr Nicht-Empfänger-Monster\nEinmal während jedes deiner Spielzüge, falls du eine Zauberkarte aktivierst, erhält diese Karte während des nächsten Angriffs in diesem Spielzug, an dem diese Karte beteiligt ist, nur während der Schadensberechnung 1000 ATK. Falls diese angreifende Karte ein Monster deines Gegners durch Kampf zerstört, nach der Schadensberechnung: Du kannst 1 Monster in offener Verteidigungsposition wählen, das dein Gegner kontrolliert; ändere das gewählte Ziel in die Angriffsposition, dann kann diese Karte das Monster sofort noch ein zweites Mal angreifen."
+  ],
+  "19204398": [
+   "Verbündeter der Gerechtigkeit Lichtstarrer",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nDiese Karte erhält 200 ATK für jedes LICHT Monster im Friedhof deines Gegners."
+  ],
+  "19505896": [
+   "Nesseln",
+   "Falls diese offene Karte zerstört werden würde, kannst du stattdessen 1 offenes Monster vom Typ Pflanze zerstören, das du kontrollierst."
+  ],
+  "19974580": [
+   "Eisenketten-Drache",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nDu kannst alle „Eisenketten“-Monster in deinem Friedhof aus dem Spiel entfernen, um diese Karte bis zur End Phase 200 ATK für jede entfernte Karte erhalten zu lassen. Wenn diese Karte deinem Gegner Kampfschaden zufügt, lege die obersten 3 Karten vom Deck deines Gegners auf den Friedhof."
+  ],
+  "20450925": [
+   "Hanewata",
+   "(Schnelleffekt): Du kannst diese Karte abwerfen; du erhältst in diesem Spielzug keinen Effektschaden."
+  ],
+  "21454943": [
+   "Psi-Befehlshaber",
+   "Wenn ein Monster vom Typ Psi kämpft, das du kontrollierst, kannst du während des Damage Steps Life Points in Vielfachen von 100 (max. 500) zahlen, um das Monster, gegen das es kämpft, bis zur End Phase so viele ATK und DEF verlieren zu lassen."
+  ],
+  "21615956": [
+   "Flamvell-Wache",
+   "Ein Flamvell-Wächter, der mit der Kraft seiner Gedanken über das Feuer gebieten kann. Seine heiße Magmabarriere schützt seine Truppen vor allen Eindringlingen."
+  ],
+  "22837504": [
+   "Nebeltal-Soldat",
+   "Am Ende des Damage Steps, falls diese Karte gegen ein Monster eines Gegners gekämpft hat, das nicht zerstört wurde: Gib das Monster des Gegners auf die Hand zurück. Du musst diese offene Karte kontrollieren, um diesen Effekt zu aktivieren und aufzulösen."
+  ],
+  "23093604": [
+   "X-Säbel-Pashuul",
+   "Diese Karte kann nicht durch Kampf zerstört werden. Während jeder Standby Phase deines Gegners: Du erhältst 1000 Schaden. Du musst diese Karte in offener Verteidigungsposition kontrollieren, um diesen Effekt zu aktivieren und aufzulösen."
+  ],
+  "23693634": [
+   "Kolossaler Kämpfer",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nDiese Karte erhält 100 ATK für jedes Monster vom Typ Krieger in allen Friedhöfen. Wenn diese Karte durch Kampf zerstört und auf den Friedhof gelegt wird: Du kannst 1 Monster vom Typ Krieger im Friedhof eines beliebigen Spielers wählen; beschwöre das gewählte Ziel als Spezialbeschwörung."
+  ],
+  "23842445": [
+   "Nitroeinheit",
+   "Du kannst nur ein Monster auf der Spielfeldseite deines Gegners mit dieser Karte ausrüsten. Wenn ein Monster das ausgerüstete Monster als Ergebnis eines Kampfes zerstört und es auf den Friedhof legt, füge den Life Points deines Gegners Schaden in Höhe der ATK des ausgerüsteten Monsters zu."
+  ],
+  "24545464": [
+   "Synchro-Ablenker",
+   "Aktiviere diese Karte nur, wenn ein offenes Synchromonster, das du kontrollierst, als Ziel eines Angriffs gewählt wird. Annulliere den Angriff und zerstöre 1 Monster, das dein Gegner kontrolliert."
+  ],
+  "25132288": [
+   "Licht End-Drache",
+   "1 Empfänger- + 1 oder mehr LICHT Nicht-Empfänger-Monster\nBei der Angriffsdeklarierung, falls diese Karte gegen ein anderes Monster kämpft: Du kannst diese Karte (dauerhaft) 500 ATK und DEF verlieren lassen und das Monster, gegen das diese Karte kämpft, verliert bis zur End Phase 1500 ATK und DEF."
+  ],
+  "26157485": [
+   "Eisenketten-Sprenger",
+   "Einmal pro Spielzug kannst du 1 „Eisenketten“-Monster, das du kontrollierst, auf den Friedhof legen, um deinem Gegner 800 Schaden zuzufügen."
+  ],
+  "26593852": [
+   "Verbündeter der Gerechtigkeit Catastor",
+   "1 Empfänger + 1+ Nicht-Empfänger-Monster\nAm Beginn des Damage Steps, falls diese Karte gegen ein offenes Nicht-FINSTERNIS Monster kämpft: Zerstöre das Monster."
+  ],
+  "27315304": [
+   "Nebelraupe",
+   "1 Empfänger + 2+ Nicht-Empfänger-Monster\nFalls diese Karte als Synchrobeschwörung beschworen wird: Wähle bis zu 3 Karten, die dein Gegner kontrolliert; gib die gewählten Ziele auf die Hand zurück."
+  ],
+  "28124263": [
+   "Morphtronische Kamera",
+   "●Solange in Angriffsposition: Wenn diese Karte durch Kampf zerstört wird, kannst du 1 „Morphtronisch“-Monster der Stufe 4 oder niedriger als Spezialbeschwörung von deiner Hand oder deinem Friedhof beschwören, außer „Morphtronische Kamera“.\n●Solange in Verteidigungsposition: „Morphtronisch“-Monster auf dem Spielfeld können nicht als Ziel für Effekte gewählt werden."
+  ],
+  "28284902": [
+   "Morphtronischer Überwacher",
+   "Wenn ein „Morphtronisch“-Monster beschworen wird, kannst du es in die offene Verteidigungsposition ändern."
+  ],
+  "29947751": [
+   "Morphtronischer Magnet",
+   "●Solange in Angriffsposition: Falls dein Gegner ein offenes Monster kontrolliert, kann diese Karte nur sein Monster mit den höchsten ATK angreifen.\n●Solange in Verteidigungsposition: Dein Gegner kann kein anderes Monster angreifen."
+  ],
+  "30123142": [
+   "Synchroschlag",
+   "Ein als Synchrobeschwörung beschworenes Monster deiner Wahl erhält bis zur End Phase 500 ATK für jedes Synchromaterialmonster, das benutzt wurde, um es zu beschwören."
+  ],
+  "32441317": [
+   "Desynchro",
+   "Wähle 1 Synchromonster auf dem Spielfeld; lege das gewählte Ziel ins Extra Deck zurück, dann, falls alle Monster, die für die Synchrobeschwörung des Monsters verwendet wurden, in deinem Friedhof liegen, kannst du sie alle als Spezialbeschwörung beschwören."
+  ],
+  "33420078": [
+   "Seuchenverbreitender Zombie",
+   "Falls sich diese Karte in deinem Friedhof befindet: Du kannst 1 Karte von deiner Hand auf das Deck legen; beschwöre diese Karte als Spezialbeschwörung, aber verbanne sie, wenn sie das Spielfeld verlässt."
+  ],
+  "35537860": [
+   "Synchro-Druckwelle",
+   "Falls du ein Synchromonster kontrollierst: Wähle 1 Monster, das dein Gegner kontrolliert; zerstöre das gewählte Ziel."
+  ],
+  "36750412": [
+   "Magnadrache",
+   "Falls diese Karte deinem Gegner Kampfschaden zufügt: Sie erhält 200 ATK."
+  ],
+  "43385557": [
+   "Magischer Android",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nWährend jeder deiner End Phasen: Du erhältst 600 LP für jedes Monster vom Typ Psi, das du derzeit kontrollierst."
+  ],
+  "44424095": [
+   "Morphtronischer Beschleuniger",
+   "Lege 1 „Morphtronisch“-Monster von deiner Hand in dein Deck zurück. Zerstöre 1 Karte auf dem Spielfeld und ziehe 1 Karte."
+  ],
+  "44508094": [
+   "Sternenstaubdrache",
+   "1 Empfänger + 1+ Nicht-Empfänger-Monster\nWenn eine Karte oder ein Effekt aktiviert wird, die oder der eine oder mehr Karten auf dem Spielfeld zerstören würde (Schnelleffekt): Du kannst diese Karte als Tribut anbieten; annulliere die Aktivierung und falls du dies tust, zerstöre sie. Während der End Phase, falls dieser Effekt in diesem Spielzug aktiviert (und nicht annulliert) wurde: Du kannst diese Karte als Spezialbeschwörung von deinem Friedhof beschwören."
+  ],
+  "45379225": [
+   "Psi-Lebenstrancer",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nEinmal pro Spielzug kannst du 1 Monster vom Typ Psi in deinem Friedhof aus dem Spiel entfernen, um 1200 Life Points zu erhalten."
+  ],
+  "45500495": [
+   "Königin der Dornen",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster vom Typ Pflanze\nJeder Spieler muss für jedes Monster, das er als Normal- oder Spezialbeschwörung von seiner Hand beschwört, 1000 LP zahlen, außer für Monster vom Typ Pflanze."
+  ],
+  "45586855": [
+   "Verbündeter der Gerechtigkeit Zyklonerzeuger",
+   "Einmal pro Spielzug kannst du 1 Karte von deiner Hand abwerfen, um eine Anzahl Zauber-/Fallenkarten gleich der Anzahl der offenen Empfänger-Monster auf dem Spielfeld vom Spielfeld auf die Hand zurückzugeben."
+  ],
+  "46195773": [
+   "Turbokrieger",
+   "„Turbosynchron“ + 1 oder mehr Nicht-Empfänger-Monster\nWenn diese Karte einen Angriff gegen ein Synchromonster der Stufe 6 oder höher deklariert: Halbiere bis zum Ende des Damage Steps die ATK des Angriffsziels. Diese Karte kann nicht als Ziel für die Effekte von Monstern der Stufe 6 oder niedriger gewählt werden."
+  ],
+  "46609443": [
+   "Chaos End-Meister",
+   "Wenn diese Karte ein Monster deines Gegners durch Kampf zerstört und auf den Friedhof legt, kannst du 1 Monster der Stufe 5 oder höher mit 1600 oder weniger ATK als Spezialbeschwörung von deinem Deck beschwören."
+  ],
+  "47217354": [
+   "Sagenhafter Rabe",
+   "Einmal pro Spielzug: Du kannst eine beliebige Anzahl Karten abwerfen und falls du dies tust, erhält diese Karte bis zum Ende dieses Spielzugs 1 Stufe und 400 ATK für jede abgeworfene Karte."
+  ],
+  "47421985": [
+   "Hydro-Genex",
+   "„Genex-Überwacher“ + 1 oder mehr WASSER Nicht-Empfänger-Monster\nWenn diese Karte ein Monster deines Gegners durch Kampf zerstört und auf den Friedhof legt, erhältst du Life Points in Höhe der ATK des zerstörten Monsters."
+  ],
+  "50321796": [
+   "Brionac, Drache der Eisbarriere",
+   "1 Empfänger + 1+ Nicht-Empfänger-Monster\nDu kannst eine beliebige Anzahl Karten auf den Friedhof abwerfen und dann dieselbe Anzahl Karten wählen, die dein Gegner kontrolliert; gib die Karten auf die Hand zurück. Du kannst diesen Effekt von „Brionac, Drache der Eisbarriere“ nur einmal pro Spielzug verwenden."
+  ],
+  "52430902": [
+   "Psispringer",
+   "Einmal pro Spielzug: Du kannst 1000 LP zahlen und dann 1 offenes Monster, das dein Gegner kontrolliert, und 1 Monster vom Typ Psi, das du kontrollierst, außer „Psispringer“, wählen; vertausche die Kontrolle über die beiden gewählten Ziele und falls du dies tust, können ihre Kampfpositionen in diesem Spielzug nicht geändert werden."
+  ],
+  "53152590": [
+   "Eisenketten-Spule",
+   "Einmal pro Spielzug kannst du 1 „Eisenketten“-Monster wählen, das du kontrollierst, um es 300 ATK und DEF erhalten zu lassen, solange diese Karte offen auf dem Spielfeld liegt."
+  ],
+  "53274132": [
+   "Eisenketten-Mechaniker",
+   "Wenn diese Karte ein Monster durch Kampf zerstört und auf den Friedhof legt, füge deinem Gegner 300 Schaden zu. Einmal pro Spielzug kannst du 1 „Eisenketten“-Monster der Stufe 4 oder niedriger als Spezialbeschwörung von deinem Friedhof beschwören, außer „Eisenketten-Mechaniker“. Diese Karte kann in dem Spielzug, in dem du diesen Effekt aktivierst, nicht angreifen."
+  ],
+  "53714009": [
+   "Flamvell-Uruquizas",
+   "1 Empfänger + 1+ Nicht-Empfänger-Monster\nFalls diese Karte ein Monster in Verteidigungsposition angreift, füge durchschlagenden Kampfschaden zu. Falls diese Karte deinem Gegner Kampfschaden zufügt: Sie erhält 300 ATK."
+  ],
+  "54326448": [
+   "Flamvell-Bogenschütze",
+   "Einmal pro Spielzug kannst du 1 offenes Monster vom Typ Pyro, das du kontrollierst, als Tribut anbieten, um alle „Flamvell“-Monster auf dem Spielfeld bis zur End Phase 800 ATK erhalten zu lassen."
+  ],
+  "55119278": [
+   "Morphtronisches Radio",
+   "●Solange in Angriffsposition: „Morphtronisch“-Monster, die du kontrollierst, erhalten 800 ATK.\n●Solange in Verteidigungsposition: „Morphtronisch“-Monster, die du kontrollierst, erhalten 1000 DEF."
+  ],
+  "59575539": [
+   "Krebons",
+   "Wenn diese Karte als Ziel für einen Angriff gewählt wird: Du kannst 800 LP zahlen; annulliere den Angriff."
+  ],
+  "60187739": [
+   "Turbobooster",
+   "Falls du in diesem Spielzug ein Monster als Normalbeschwörung beschworen hast, kannst du diese Karte als Spezialbeschwörung von deiner Hand beschwören. Du kannst diese Karte als Tribut anbieten, um 1 Monster zu zerstören, das dein Gegner kontrolliert, das in diesem Spielzug mit einem deiner Monster gekämpft hat."
+  ],
+  "60410769": [
+   "Juttekämpfer",
+   "Einmal pro Spielzug kannst du 1 Monster in offener Angriffsposition, das dein Gegner kontrolliert, in die offene Verteidigungsposition ändern."
+  ],
+  "60800381": [
+   "Gerümpelkrieger",
+   "„Gerümpelsynchronisierer“ + 1 oder mehr Nicht-Empfänger-Monster\nFalls diese Karte als Synchrobeschwörung beschworen wird: Sie erhält ATK in Höhe der Summe der ATK aller Monster der Stufe 2 oder niedriger, die du derzeit kontrollierst."
+  ],
+  "61032879": [
+   "Synchronisiertes Gebiet",
+   "Jedes Mal, wenn du ein Synchromonster als Synchrobeschwörung beschwörst, füge deinem Gegner 500 Schaden zu."
+  ],
+  "61632317": [
+   "Unheimlicher Zahnkranz",
+   "Falls diese Karte für die Synchrobeschwörung eines FINSTERNIS Synchromonsters auf den Friedhof gelegt wird, kannst du 1 offene Zauber- oder Fallenkarte zerstören."
+  ],
+  "62154416": [
+   "Frequenzmagier",
+   "Wenn diese Karte als Normalbeschwörung beschworen wird, lege 1 Zauberzählmarke darauf (max. 1). Du kannst 1 Zauberzählmarke von dieser Karte entfernen, um 1 offenes Monster, das du kontrollierst, bis zur End Phase 500 ATK erhalten zu lassen."
+  ],
+  "63977008": [
+   "Gerümpelsynchronisierer",
+   "Wenn diese Karte als Normalbeschwörung beschworen wird: Du kannst 1 Monster der Stufe 2 oder niedriger in deinem Friedhof wählen; beschwöre das gewählte Ziel als Spezialbeschwörung in die Verteidigungsposition, aber annulliere seine Effekte."
+  ],
+  "66331855": [
+   "Morphtronischer Datatron",
+   "●Solange in Angriffsposition: Einmal pro Spielzug kannst du 1 Monster als Tribut anbieten, um deinem Gegner 600 Schaden zuzufügen.\n●Solange in Verteidigungsposition: Einmal pro Spielzug kannst du deinem Gegner 300 Schaden zufügen."
+  ],
+  "66457407": [
+   "Kopierpflanze",
+   "Einmal pro Spielzug: Du kannst 1 anderes Monster vom Typ Pflanze, das eine Stufe hat, auf dem Spielfeld wählen; die Stufe dieser Karte wird bis zum Ende dieses Spielzugs die gleiche wie die derzeitige Stufe des Monsters."
+  ],
+  "67270095": [
+   "Turbosynchron",
+   "Wenn diese Karte einen Angriff deklariert: Du kannst das Angriffsziel in die Verteidigungsposition ändern. Wenn du Kampfschaden erhältst, solange diese Karte angreift: Du kannst 1 Monster, dessen ATK kleiner oder gleich dem Kampfschaden sind, den du erhalten hast, als Spezialbeschwörung von deiner Hand beschwören."
+  ],
+  "68505803": [
+   "Genex-Überwacher",
+   "Der Überwacher ist als Meister aller Kräfte und Elemente eins der wenigen Genex-Monster, die mit ihren Artgenossen kommunizieren können."
+  ],
+  "70423794": [
+   "Morphtronisches Kabel",
+   "Rüste nur ein „Morphtronisch“-Monster mit dieser Karte aus. Jedes Mal, wenn die Kampfposition des ausgerüsteten Monsters geändert wird, zerstöre 1 Zauber- oder Fallenkarte auf dem Spielfeld."
+  ],
+  "70780151": [
+   "Gedankenherrscher-Erzunterweltler",
+   "1 Empfänger + 1+ Nicht-Empfänger-Monster\nFalls diese Karte ein Monster durch Kampf zerstört und auf den Friedhof legt: Du erhältst LP in Höhe der Grund-ATK des Monsters im Friedhof. Wenn eine Zauber-/Fallenkarte aktiviert wird, die 1 Psi-Monster (und keine anderen Karten) als Ziel wählt (Schnelleffekt): Du kannst 1000 LP zahlen; annulliere die Aktivierung und falls du dies tust, zerstöre sie."
+  ],
+  "70902743": [
+   "Rotdrachen-Erzunterweltler",
+   "1 Empfänger + 1+ Nicht-Empfänger-Monster\nNach der Schadensberechnung, falls diese Karte ein Monster eines Gegners in Verteidigungsposition angegriffen hat: Zerstöre alle Monster in Verteidigungsposition, die dein Gegner kontrolliert. Einmal pro Spielzug, während deiner End Phase: Zerstöre alle anderen Monster, die du kontrollierst und die in diesem Spielzug keinen Angriff deklariert haben. Diese Karte muss offen auf dem Spielfeld liegen, um diesen Effekt zu aktivieren und aufzulösen."
+  ],
+  "73580471": [
+   "Schwarzer Rosendrache",
+   "1 Empfänger + 1+ Nicht-Empfänger-Monster\nWenn diese Karte als Synchrobeschwörung beschworen wird: Du kannst alle Karten auf dem Spielfeld zerstören. Einmal pro Spielzug: Du kannst 1 Pflanze-Monster von deinem Friedhof verbannen und dann 1 Monster in Verteidigungsposition wählen, das dein Gegner kontrolliert; ändere das gewählte Ziel in die offene Angriffsposition und falls du dies tust, werden seine ATK bis zum Ende dieses Spielzugs zu 0."
+  ],
+  "74093656": [
+   "Empfängerkrieger",
+   "Die Antenne des Kriegers kann auf jede Energiewelle abgestimmt werden. Er kann Übertragungen über Kilometer hinweg abhören, leidet aber immer unter schlechtem Empfang."
+  ],
+  "74741494": [
+   "Stufeneinstellung",
+   "Reduziere bis zur End Phase die Stufe aller offenen Monster, die du kontrollierst, um 1."
+  ],
+  "78845026": [
+   "Lichtwellenabstimmung",
+   "Wähle 1 LICHT Monster der Stufe 4, das du kontrollierst. Es wird als Empfänger-Monster behandelt, solange es offen auf dem Spielfeld liegt."
+  ],
+  "79814787": [
+   "Der weiße Stein der Legende",
+   "Falls diese Karte auf den Friedhof gelegt wird: Füge deiner Hand 1 „Blauäugiger w. Drache“ von deinem Deck hinzu."
+  ],
+  "80108118": [
+   "X-Säbel Urbellum",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nWenn diese Karte deinem Gegner Kampfschaden zufügt, falls dein Gegner 4 oder mehr Karten in seiner Hand hat, lege 1 zufällige Karte von seiner Hand auf sein Deck."
+  ],
+  "83602069": [
+   "Kamerad Schwertkämpfer von Landstern",
+   "Alle Monster vom Typ Krieger, die du kontrollierst, erhalten 400 ATK."
+  ],
+  "83810690": [
+   "X-Säbel Wayne",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster\nWenn diese Karte als Synchrobeschwörung beschworen wird, kannst du 1 Monster vom Typ Krieger der Stufe 4 oder niedriger als Spezialbeschwörung von deiner Hand beschwören."
+  ],
+  "88643579": [
+   "Finsternis End-Drache",
+   "1 Empfänger- + 1 oder mehr FINSTERNIS Nicht-Empfänger-Monster\nEinmal pro Spielzug: Du kannst 1 Monster wählen, das dein Gegner kontrolliert; diese Karte verliert 500 ATK und DEF und dann legst du das gewählte Ziel auf den Friedhof."
+  ],
+  "90508760": [
+   "X-Säbel Airbellum",
+   "Falls diese Karte deinem Gegner Kampfschaden durch einen direkten Angriff zufügt: Wirf 1 zufällige Karte von der Hand deines Gegners ab."
+  ],
+  "91607976": [
+   "Morphtronische Uhr",
+   "●Solange in Angriffsposition: Diese Karte erhält 500 ATK für jede Morph-Zählmarke darauf.\n●Solange in Verteidigungsposition: Einmal pro Spielzug kannst du 1 Morph-Zählmarke auf diese Karte legen. Du kannst diese Karte als Tribut anbieten, um deinem Gegner 1000 Schaden für jede Morph-Zählmarke darauf zuzufügen."
+  ],
+  "92720564": [
+   "Morphtronische Boomboxen",
+   "●Solange diese Karte in Angriffsposition liegt, kann sie während jeder Battle Phase zweimal angreifen.\n●Einmal pro Spielzug, solange diese Karte in Verteidigungsposition liegt, wenn ein offenes „Morphtronisch“-Monster, das du kontrollierst, als Ziel für einen Angriff gewählt wird: Du kannst den Angriff annullieren."
+  ],
+  "92890308": [
+   "Morphübergang",
+   "Aktiviere diese Karte nur, wenn ein offenes „Morphtronisch“-Monster, das du kontrollierst, angegriffen wird. Annulliere den Angriff und ändere die Kampfposition des gewählten „Morphtronisch“-Monsters."
+  ],
+  "93542102": [
+   "Morphtronisches Celfon",
+   "●Solange in Angriffsposition: Einmal pro Spielzug kannst du einen sechsseitigen Würfel werfen. Zeige so viele oberste Karten von deinem Deck vor wie das Würfelergebnis, beschwöre 1 „Morphtronisch“-Monster der Stufe 4 oder niedriger von ihnen als Spezialbeschwörung und ignoriere dessen Beschwörungsbeschränkungen. Mische den Rest ins Deck.\n●Solange in Verteidigungsposition: Einmal pro Spielzug kannst du einen sechsseitigen Würfel werfen. Sieh dir so viele oberste Karten von deinem Deck an wie das Würfelergebnis und lege sie dann in derselben Reihenfolge zurück."
+  ],
+  "94634433": [
+   "Dringender Empfang",
+   "Während der Battle Phase: Sofort nachdem dieser Effekt aufgelöst wurde, beschwöre 1 Synchromonster mit Monstern, die du kontrollierst, als Synchrobeschwörung."
+  ],
+  "95443805": [
+   "Nebeltal-Schamane",
+   "Einmal pro Spielzug: Du kannst 1 anderes Monster, das du kontrollierst, auf die Hand zurückgeben; diese Karte erhält bis zum Ende dieses Spielzugs 500 ATK."
+  ],
+  "95621257": [
+   "Flamvell-Magier",
+   "Erhält 400 ATK, solange du ein „Verbündeter der Gerechtigkeit“-Monster kontrollierst."
+  ],
+  "96099959": [
+   "X-Säbel-Palomuro",
+   "Wenn ein anderes „Säbel“-Monster, das du kontrollierst, durch Kampf zerstört und auf den Friedhof gelegt wird, kannst du 500 Life Points zahlen, um diese Karte als Spezialbeschwörung vom Friedhof zu beschwören."
+  ],
+  "96182448": [
+   "Nitrosynchron",
+   "Falls diese Karte für die Synchrobeschwörung eines „Nitro“-Synchromonsters auf den Friedhof gelegt wird: Ziehe 1 Karte."
+  ],
+  "96782886": [
+   "Meister der Gedanken",
+   "Du kannst 800 Life Points zahlen und 1 Monster vom Typ Psi außer „Meister der Gedanken“ als Tribut anbieten, um 1 Monster der Stufe 4 oder niedriger vom Typ Psi als Spezialbeschwörung von deinem Deck in die offene Angriffsposition zu beschwören."
+  ],
+  "97021916": [
+   "Finsterer Resonator",
+   "Das erste Mal, dass diese Karte in jedem Spielzug durch Kampf zerstört würde, wird sie nicht zerstört."
+  ],
+  "97204936": [
+   "Gaia-Ritter, die Kraft der Erde",
+   "1 Empfänger- + 1 oder mehr Nicht-Empfänger-Monster"
+  ],
+  "23950192": [
+   "Frostmagier der Eisbarriere",
+   "Solange du ein anderes „Eisbarriere“-Monster kontrollierst, können Monster der Stufe 4 oder höher keinen Angriff deklarieren."
+  ],
+  "30276969": [
+   "Reese die Eisherrin",
+   "Diese Karte kann nicht durch Kampf mit einem Monster der Stufe 4 oder höher zerstört werden."
+  ],
+  "92933195": [
+   "Nebeltal-Windmeister",
+   "Einmal pro Spielzug, falls beide Spieler 5 oder mehr Karten auf der Hand haben, kannst du diesen Effekt aktivieren, um beide Spieler Karten von ihrer Hand auf den Friedhof legen zu lassen, bis sie nur noch 4 Karten haben."
+  ],
+  "19182751": [
+   "Genex-Neutron",
+   "Einmal pro Spielzug, während der End Phase, falls diese Karte in diesem Spielzug als Normalbeschwörung beschworen wurde: Du kannst deiner Hand 1 Empfänger-Monster vom Typ Maschine von deinem Deck hinzufügen."
+  ],
+  "23571046": [
+   "Stachelschrauben-Igel",
+   "Falls sich diese Karte in deinem Friedhof befindet: Du kannst diese Karte als Spezialbeschwörung beschwören, aber verbanne sie, wenn sie das Spielfeld verlässt. Du musst einen Empfänger kontrollieren, um diesen Effekt zu aktivieren und aufzulösen."
+  ],
+  "83903521": [
+   "Ungeheuer des Pharao",
+   "Falls diese Karte für eine Synchrobeschwörung auf den Friedhof gelegt wird: Du kannst 1 Zombie-Monster der Stufe 4 oder niedriger in deinem Friedhof wählen; beschwöre das gewählte Ziel als Spezialbeschwörung."
+  ],
+  "93912845": [
+   "Geschenk der Auferstehung",
+   "Wähle 1 Empfänger-Monster in deinem Friedhof und beschwöre es als Spezialbeschwörung. Seine Effekte werden annulliert. Beschwöre 2 „Geschenkunterweltler-Spielmarken“ (Typ Unterweltler/FINSTERNIS/Stufe 3/ATK 1500/DEF 1500) als Spezialbeschwörung auf die Spielfeldseite deines Gegners."
+  ],
+  "98143165": [
+   "Synchro-Stärkung",
+   "Das ausgerüstete Monster erhält 500 ATK und seine Stufe wird um 1 erhöht."
+  ]
+ }
+}

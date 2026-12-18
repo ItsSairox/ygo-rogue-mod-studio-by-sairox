@@ -1,0 +1,2261 @@
+{
+ "add": [
+  {
+   "name": "Akira Tokaku",
+   "key": "zexal_expansion_by_sairox_opp_f4bb419c",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_f4bb419c.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_b6d527f271ac",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_fa1231444cee",
+     "zexal_expansion_by_sairox_0d66669525f1",
+     "zexal_expansion_by_sairox_40d808c2c69f"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_fa1231444cee"
+     ],
+     [
+      "zexal_expansion_by_sairox_0d66669525f1"
+     ],
+     [
+      "zexal_expansion_by_sairox_40d808c2c69f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Alec Roux",
+   "key": "zexal_expansion_by_sairox_opp_c239059a",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_c239059a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_21bfe4771987",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_bcb0da987d12",
+     "zexal_expansion_by_sairox_9d85dae37c8c",
+     "zexal_expansion_by_sairox_1e0ae79f5c2d"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_bcb0da987d12"
+     ],
+     [
+      "zexal_expansion_by_sairox_9d85dae37c8c"
+     ],
+     [
+      "zexal_expansion_by_sairox_1e0ae79f5c2d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Andrew Green",
+   "key": "zexal_expansion_by_sairox_opp_1fe7df31",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_1fe7df31.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_582d6b737ce8",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_39a3b3e216f6",
+     "zexal_expansion_by_sairox_fb9e5cf5316a",
+     "zexal_expansion_by_sairox_f09cb558f01b"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_39a3b3e216f6"
+     ],
+     [
+      "zexal_expansion_by_sairox_fb9e5cf5316a"
+     ],
+     [
+      "zexal_expansion_by_sairox_f09cb558f01b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Ben Nielsen",
+   "key": "zexal_expansion_by_sairox_opp_c5a1e752",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_c5a1e752.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_15017f678239",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_5e465c96bd11",
+     "zexal_expansion_by_sairox_3fb93f891c1e",
+     "zexal_expansion_by_sairox_3fb93f891c1e"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_5e465c96bd11"
+     ],
+     [
+      "zexal_expansion_by_sairox_3fb93f891c1e",
+      "zexal_expansion_by_sairox_cd0e5539fd3a"
+     ],
+     [
+      "zexal_expansion_by_sairox_3fb93f891c1e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Brian Walker",
+   "key": "zexal_expansion_by_sairox_opp_df87fdd3",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_df87fdd3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_mix_18bc8d66bd",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_0d7631d0ed92",
+     "zexal_expansion_by_sairox_c62438ad1dd2",
+     "zexal_expansion_by_sairox_0d7631d0ed92"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_0d7631d0ed92",
+      "zexal_expansion_by_sairox_92312ef808dd"
+     ],
+     [
+      "zexal_expansion_by_sairox_c62438ad1dd2"
+     ],
+     [
+      "zexal_expansion_by_sairox_0d7631d0ed92"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Brooke Walker",
+   "key": "zexal_expansion_by_sairox_opp_491b2f84",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_491b2f84.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_074a1d1967c3",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_c438c24fb792",
+     "zexal_expansion_by_sairox_39e5fbeb7d98",
+     "zexal_expansion_by_sairox_61bcaba4070c"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_c438c24fb792"
+     ],
+     [
+      "zexal_expansion_by_sairox_39e5fbeb7d98"
+     ],
+     [
+      "zexal_expansion_by_sairox_61bcaba4070c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Cameron Clix",
+   "key": "zexal_expansion_by_sairox_opp_1ad478da",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_1ad478da.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_0b0d9fdf5d28",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_00bd4b28e889",
+     "zexal_expansion_by_sairox_d55554256d8d",
+     "zexal_expansion_by_sairox_957f6b2f2cba"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_00bd4b28e889"
+     ],
+     [
+      "zexal_expansion_by_sairox_d55554256d8d"
+     ],
+     [
+      "zexal_expansion_by_sairox_957f6b2f2cba"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Charlie McCay",
+   "key": "zexal_expansion_by_sairox_opp_58661afe",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_58661afe.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_dce9b944b41b",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_64d15956863e",
+     "zexal_expansion_by_sairox_39607fc45848",
+     "zexal_expansion_by_sairox_39607fc45848"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_64d15956863e"
+     ],
+     [
+      "zexal_expansion_by_sairox_39607fc45848",
+      "zexal_expansion_by_sairox_5ecdd604ae18"
+     ],
+     [
+      "zexal_expansion_by_sairox_39607fc45848"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Christopher Schmidt",
+   "key": "zexal_expansion_by_sairox_opp_eb273e1f",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_eb273e1f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_21bfe4771987",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_f78d302f7bed",
+     "zexal_expansion_by_sairox_ff54f8975d93",
+     "zexal_expansion_by_sairox_5add2b1c8995"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_f78d302f7bed"
+     ],
+     [
+      "zexal_expansion_by_sairox_ff54f8975d93"
+     ],
+     [
+      "zexal_expansion_by_sairox_5add2b1c8995"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Cody Callus",
+   "key": "zexal_expansion_by_sairox_opp_6028b083",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_6028b083.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_074a1d1967c3",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_72737f832253",
+     "zexal_expansion_by_sairox_9fdafa3a20ac",
+     "zexal_expansion_by_sairox_72737f832253"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_72737f832253"
+     ],
+     [
+      "zexal_expansion_by_sairox_9fdafa3a20ac",
+      "zexal_expansion_by_sairox_e28977e7c6db"
+     ],
+     [
+      "zexal_expansion_by_sairox_72737f832253"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Corona Williams",
+   "key": "zexal_expansion_by_sairox_opp_24c6cb2a",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_24c6cb2a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_3c2557636309",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_746e33ef5988",
+     "zexal_expansion_by_sairox_2022c81f2033",
+     "zexal_expansion_by_sairox_e692c88f9baa"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_746e33ef5988"
+     ],
+     [
+      "zexal_expansion_by_sairox_2022c81f2033"
+     ],
+     [
+      "zexal_expansion_by_sairox_e692c88f9baa"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Dextra",
+   "key": "zexal_expansion_by_sairox_opp_f6614525",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_f6614525.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_1a38c1b1ab80",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_18ce1737eca4",
+     "zexal_expansion_by_sairox_14eb104fc3f1",
+     "zexal_expansion_by_sairox_06aa2d91a12d"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_18ce1737eca4"
+     ],
+     [
+      "zexal_expansion_by_sairox_14eb104fc3f1"
+     ],
+     [
+      "zexal_expansion_by_sairox_06aa2d91a12d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Doris Hunter",
+   "key": "zexal_expansion_by_sairox_opp_b55072bc",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_b55072bc.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_15017f678239",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_59614ff901ed",
+     "zexal_expansion_by_sairox_59614ff901ed",
+     "zexal_expansion_by_sairox_1c57a1fe3bc9"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_59614ff901ed",
+      "zexal_expansion_by_sairox_ab9dd696ca46"
+     ],
+     [
+      "zexal_expansion_by_sairox_59614ff901ed"
+     ],
+     [
+      "zexal_expansion_by_sairox_1c57a1fe3bc9"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Fiona Murphy",
+   "key": "zexal_expansion_by_sairox_opp_b22df09b",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_b22df09b.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_65f00f01c7d4",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_e4debbc81bab",
+     "zexal_expansion_by_sairox_817acb63a89a",
+     "zexal_expansion_by_sairox_69a41b68083a"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_e4debbc81bab"
+     ],
+     [
+      "zexal_expansion_by_sairox_817acb63a89a"
+     ],
+     [
+      "zexal_expansion_by_sairox_69a41b68083a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Haru Tsukumo",
+   "key": "zexal_expansion_by_sairox_opp_8c59521c",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_8c59521c.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_582d6b737ce8",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_134f0e1712aa",
+     "zexal_expansion_by_sairox_96d1fe7d04c4",
+     "zexal_expansion_by_sairox_67762435faa3"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_134f0e1712aa"
+     ],
+     [
+      "zexal_expansion_by_sairox_96d1fe7d04c4"
+     ],
+     [
+      "zexal_expansion_by_sairox_67762435faa3"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "James Fontana",
+   "key": "zexal_expansion_by_sairox_opp_aaeebd3a",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_aaeebd3a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_0a60fcad245f",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_79a1ecbb9426",
+     "zexal_expansion_by_sairox_55c94caf64f7",
+     "zexal_expansion_by_sairox_79a1ecbb9426"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_79a1ecbb9426",
+      "zexal_expansion_by_sairox_3447905fcbb7"
+     ],
+     [
+      "zexal_expansion_by_sairox_55c94caf64f7"
+     ],
+     [
+      "zexal_expansion_by_sairox_79a1ecbb9426"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Kari Tsukumo",
+   "key": "zexal_expansion_by_sairox_opp_6d6b3275",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_6d6b3275.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_mix_6cce5d44b4",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_a4a940738946",
+     "zexal_expansion_by_sairox_a74a73950bb6",
+     "zexal_expansion_by_sairox_ac5572ede188"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_a4a940738946"
+     ],
+     [
+      "zexal_expansion_by_sairox_a74a73950bb6"
+     ],
+     [
+      "zexal_expansion_by_sairox_ac5572ede188"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Kaze",
+   "key": "zexal_expansion_by_sairox_opp_4a53671f",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_4a53671f.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_65f00f01c7d4",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_37e74be3addc",
+     "zexal_expansion_by_sairox_37e74be3addc",
+     "zexal_expansion_by_sairox_1241dcc2dd60"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_37e74be3addc"
+     ],
+     [
+      "zexal_expansion_by_sairox_37e74be3addc"
+     ],
+     [
+      "zexal_expansion_by_sairox_1241dcc2dd60",
+      "zexal_expansion_by_sairox_26d5c3d9cdd5"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Kevin Monroe",
+   "key": "zexal_expansion_by_sairox_opp_6f4f80fc",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_6f4f80fc.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_d55762cd0599",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_e2a737d2e5b1",
+     "zexal_expansion_by_sairox_e2a737d2e5b1",
+     "zexal_expansion_by_sairox_2d3281cd1436"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_e2a737d2e5b1",
+      "zexal_expansion_by_sairox_c019906b37b2"
+     ],
+     [
+      "zexal_expansion_by_sairox_e2a737d2e5b1"
+     ],
+     [
+      "zexal_expansion_by_sairox_2d3281cd1436"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Lotus Hanazoe",
+   "key": "zexal_expansion_by_sairox_opp_2445cbe1",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_2445cbe1.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_21bfe4771987",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_edc3302c2a73",
+     "zexal_expansion_by_sairox_599834c1b45f",
+     "zexal_expansion_by_sairox_edc3302c2a73"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_edc3302c2a73",
+      "zexal_expansion_by_sairox_ef91f280dbe8"
+     ],
+     [
+      "zexal_expansion_by_sairox_599834c1b45f"
+     ],
+     [
+      "zexal_expansion_by_sairox_edc3302c2a73"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Maria Bianchi",
+   "key": "zexal_expansion_by_sairox_opp_277cde45",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_277cde45.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_ffcb591fd63a",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_24ba07832155",
+     "zexal_expansion_by_sairox_d5836853e706",
+     "zexal_expansion_by_sairox_dc701b76c827"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_24ba07832155"
+     ],
+     [
+      "zexal_expansion_by_sairox_d5836853e706"
+     ],
+     [
+      "zexal_expansion_by_sairox_dc701b76c827"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Max Daniels",
+   "key": "zexal_expansion_by_sairox_opp_b5198af0",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_b5198af0.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_ffcb591fd63a",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_d41981d38e12",
+     "zexal_expansion_by_sairox_80cc0e53846e",
+     "zexal_expansion_by_sairox_9c9c011d4c34"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_d41981d38e12"
+     ],
+     [
+      "zexal_expansion_by_sairox_80cc0e53846e"
+     ],
+     [
+      "zexal_expansion_by_sairox_9c9c011d4c34"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Nadine Fischer",
+   "key": "zexal_expansion_by_sairox_opp_0995a497",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_0995a497.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_0b0d9fdf5d28",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_70ca9da1786f",
+     "zexal_expansion_by_sairox_e2c1664b3425",
+     "zexal_expansion_by_sairox_f3de50a15ad1"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_70ca9da1786f"
+     ],
+     [
+      "zexal_expansion_by_sairox_e2c1664b3425"
+     ],
+     [
+      "zexal_expansion_by_sairox_f3de50a15ad1"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Nistro",
+   "key": "zexal_expansion_by_sairox_opp_dcb5031a",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_dcb5031a.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_65f00f01c7d4",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_b651acccfe90",
+     "zexal_expansion_by_sairox_cb40c43f3b45",
+     "zexal_expansion_by_sairox_96e084e2595f"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_b651acccfe90"
+     ],
+     [
+      "zexal_expansion_by_sairox_cb40c43f3b45"
+     ],
+     [
+      "zexal_expansion_by_sairox_96e084e2595f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Pip",
+   "key": "zexal_expansion_by_sairox_opp_9b0d5ac3",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_9b0d5ac3.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_dce9b944b41b",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_347ace740998",
+     "zexal_expansion_by_sairox_f769731fd34b",
+     "zexal_expansion_by_sairox_700111a69051"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_347ace740998"
+     ],
+     [
+      "zexal_expansion_by_sairox_f769731fd34b"
+     ],
+     [
+      "zexal_expansion_by_sairox_700111a69051"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rebecca Anderson",
+   "key": "zexal_expansion_by_sairox_opp_a0fdf60c",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_a0fdf60c.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_95de885111c0",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_1f46623bc134",
+     "zexal_expansion_by_sairox_4329fa86d187",
+     "zexal_expansion_by_sairox_f5687458ae60"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_1f46623bc134"
+     ],
+     [
+      "zexal_expansion_by_sairox_4329fa86d187"
+     ],
+     [
+      "zexal_expansion_by_sairox_f5687458ae60"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rita Harker",
+   "key": "zexal_expansion_by_sairox_opp_bbcb5349",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_bbcb5349.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_95de885111c0",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_d2f9e243b6e9",
+     "zexal_expansion_by_sairox_3589193d281e",
+     "zexal_expansion_by_sairox_12de5e3b2052"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_d2f9e243b6e9"
+     ],
+     [
+      "zexal_expansion_by_sairox_3589193d281e"
+     ],
+     [
+      "zexal_expansion_by_sairox_12de5e3b2052"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Scarlett Starling",
+   "key": "zexal_expansion_by_sairox_opp_6124883c",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_6124883c.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_ffcb591fd63a",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_b8550808fc65",
+     "zexal_expansion_by_sairox_8f17d22e347a",
+     "zexal_expansion_by_sairox_c0903e3244d9"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_b8550808fc65"
+     ],
+     [
+      "zexal_expansion_by_sairox_8f17d22e347a"
+     ],
+     [
+      "zexal_expansion_by_sairox_c0903e3244d9"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Sophie Davison",
+   "key": "zexal_expansion_by_sairox_opp_2d5f00ab",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_2d5f00ab.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_d55762cd0599",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_c32d4b80f737",
+     "zexal_expansion_by_sairox_fd68936c0625",
+     "zexal_expansion_by_sairox_fd68936c0625"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_c32d4b80f737",
+      "zexal_expansion_by_sairox_82467c8a1566"
+     ],
+     [
+      "zexal_expansion_by_sairox_fd68936c0625"
+     ],
+     [
+      "zexal_expansion_by_sairox_fd68936c0625"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Striker Crossit",
+   "key": "zexal_expansion_by_sairox_opp_303442b6",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_303442b6.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_d55762cd0599",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_73992ad60dfa",
+     "zexal_expansion_by_sairox_bf08c1aa5dce",
+     "zexal_expansion_by_sairox_73992ad60dfa"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_73992ad60dfa",
+      "zexal_expansion_by_sairox_d85d62c55fab"
+     ],
+     [
+      "zexal_expansion_by_sairox_bf08c1aa5dce"
+     ],
+     [
+      "zexal_expansion_by_sairox_73992ad60dfa"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "The Sparrow",
+   "key": "zexal_expansion_by_sairox_opp_6c971893",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_6c971893.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_7d989f6023c4",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_43e6f5dc3566",
+     "zexal_expansion_by_sairox_24ddc037df3e",
+     "zexal_expansion_by_sairox_43e6f5dc3566"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_43e6f5dc3566",
+      "zexal_expansion_by_sairox_e932b24ff77f"
+     ],
+     [
+      "zexal_expansion_by_sairox_24ddc037df3e"
+     ],
+     [
+      "zexal_expansion_by_sairox_43e6f5dc3566"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Tombo Tillbitty",
+   "key": "zexal_expansion_by_sairox_opp_0d0d5372",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_0d0d5372.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_21bfe4771987",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_d5ba504ec6bf",
+     "zexal_expansion_by_sairox_2059bb13df8b",
+     "zexal_expansion_by_sairox_f35d4a92a20c"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_d5ba504ec6bf"
+     ],
+     [
+      "zexal_expansion_by_sairox_2059bb13df8b"
+     ],
+     [
+      "zexal_expansion_by_sairox_f35d4a92a20c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Vincent Greystoke",
+   "key": "zexal_expansion_by_sairox_opp_2b513d7d",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_opp_2b513d7d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "zexal_expansion_by_sairox_15017f678239",
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_722fdd2209a2",
+     "zexal_expansion_by_sairox_dd753c6cfdbd",
+     "zexal_expansion_by_sairox_fd640ddd6db4"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_722fdd2209a2"
+     ],
+     [
+      "zexal_expansion_by_sairox_dd753c6cfdbd"
+     ],
+     [
+      "zexal_expansion_by_sairox_fd640ddd6db4"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Yuma Tsukumo",
+   "key": "zexal_expansion_by_sairox_pc_d5e3105e",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_d5e3105e.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_7c04ac441456",
+   "cards": [
+    "Goblindbergh",
+    "Kagetokage",
+    "Number 39: Utopia",
+    "Xyz Reborn"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_7c04ac441456",
+    "zexal_expansion_by_sairox_7c04ac441456",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_1a38c1b1ab80"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Yuma Tsukumo",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_36e494473e5e",
+     "zexal_expansion_by_sairox_badb02c1812a",
+     "zexal_expansion_by_sairox_d09e31473214"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_36e494473e5e",
+      "zexal_expansion_by_sairox_836a4c89fcff"
+     ],
+     [
+      "zexal_expansion_by_sairox_badb02c1812a",
+      "zexal_expansion_by_sairox_18c060541db5"
+     ],
+     [
+      "zexal_expansion_by_sairox_d09e31473214",
+      "zexal_expansion_by_sairox_b3858e40ddf8",
+      "zexal_expansion_by_sairox_b5c5fd86c678"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Tori Meadows",
+   "key": "zexal_expansion_by_sairox_pc_d93dd020",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_d93dd020.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_81d17464f9ba",
+   "cards": [
+    "CXyz Dark Fairy Cheer Girl",
+    "Fairy Cheer Girl",
+    "Number 49: Fortune Tune",
+    "Mystical Shine Ball"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_81d17464f9ba",
+    "zexal_expansion_by_sairox_81d17464f9ba",
+    "zexal_expansion_by_sairox_ffcb591fd63a",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Tori Meadows",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_a5b14cfe8b03",
+     "zexal_expansion_by_sairox_637c94f2a6bf",
+     "zexal_expansion_by_sairox_96dae76c076d"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_a5b14cfe8b03"
+     ],
+     [
+      "zexal_expansion_by_sairox_637c94f2a6bf"
+     ],
+     [
+      "zexal_expansion_by_sairox_96dae76c076d",
+      "zexal_expansion_by_sairox_9a43592a9516"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_d5e3105e",
+    "target": 1,
+    "description": "Win a run with Yuma Tsukumo"
+   }
+  },
+  {
+   "name": "Bronk Stone",
+   "key": "zexal_expansion_by_sairox_pc_5111966f",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_5111966f.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_92cdcee3abdb",
+   "cards": [
+    "Geargiaccelerator",
+    "Gearspring Spirit",
+    "Tin Goldfish",
+    "Geargiagear"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_92cdcee3abdb",
+    "zexal_expansion_by_sairox_92cdcee3abdb",
+    "zexal_expansion_by_sairox_074a1d1967c3",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Bronk Stone",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_913e498adf82",
+     "zexal_expansion_by_sairox_241dc19bad8b",
+     "zexal_expansion_by_sairox_b4f8b168a8ea"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_913e498adf82"
+     ],
+     [
+      "zexal_expansion_by_sairox_241dc19bad8b"
+     ],
+     [
+      "zexal_expansion_by_sairox_b4f8b168a8ea"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_d93dd020",
+    "target": 1,
+    "description": "Win a run with Tori Meadows"
+   }
+  },
+  {
+   "name": "Cathy Katherine",
+   "key": "zexal_expansion_by_sairox_pc_03206bc8",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_03206bc8.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_67fe1ce19e38",
+   "cards": [
+    "Giant Rat",
+    "Scapegoat",
+    "Kinka-byo",
+    "Unstable Evolution"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_67fe1ce19e38",
+    "zexal_expansion_by_sairox_67fe1ce19e38",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_ffcb591fd63a"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Cathy Katherine",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_9f506c81266e",
+     "zexal_expansion_by_sairox_556c1caf816d",
+     "zexal_expansion_by_sairox_4ae1137df346"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_9f506c81266e"
+     ],
+     [
+      "zexal_expansion_by_sairox_556c1caf816d"
+     ],
+     [
+      "zexal_expansion_by_sairox_4ae1137df346"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_5111966f",
+    "target": 1,
+    "description": "Win a run with Bronk Stone"
+   }
+  },
+  {
+   "name": "Shark",
+   "key": "zexal_expansion_by_sairox_pc_27765b6f",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_27765b6f.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_e1ab074db2cc",
+   "cards": [
+    "Surface",
+    "Fish Depth Charge",
+    "Big Jaws",
+    "Aqua Jet"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_e1ab074db2cc",
+    "zexal_expansion_by_sairox_e1ab074db2cc",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_95de885111c0"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Shark",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_e57acf524843",
+     "zexal_expansion_by_sairox_bfb50780d81d",
+     "zexal_expansion_by_sairox_74b6a52849a3"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_e57acf524843"
+     ],
+     [
+      "zexal_expansion_by_sairox_bfb50780d81d"
+     ],
+     [
+      "zexal_expansion_by_sairox_74b6a52849a3",
+      "zexal_expansion_by_sairox_de676bc47800"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_03206bc8",
+    "target": 1,
+    "description": "Win a run with Cathy Katherine"
+   }
+  },
+  {
+   "name": "Rio Kastle",
+   "key": "zexal_expansion_by_sairox_pc_e5532370",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_e5532370.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_ed42482786c2",
+   "cards": [
+    "Blizzard Thunderbird",
+    "Blizzard Falcon",
+    "Guard Penguin",
+    "Mother Grizzly"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_ed42482786c2",
+    "zexal_expansion_by_sairox_ed42482786c2",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_ffcb591fd63a"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Rio Kastle",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_61374206acbe",
+     "zexal_expansion_by_sairox_17fcff69bb52",
+     "zexal_expansion_by_sairox_a3e8d8524543"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_61374206acbe"
+     ],
+     [
+      "zexal_expansion_by_sairox_17fcff69bb52"
+     ],
+     [
+      "zexal_expansion_by_sairox_a3e8d8524543",
+      "zexal_expansion_by_sairox_1584e8313e24"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_27765b6f",
+    "target": 1,
+    "description": "Win a run with Shark"
+   }
+  },
+  {
+   "name": "Alito",
+   "key": "zexal_expansion_by_sairox_pc_c7440ffd",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_c7440ffd.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_2cc4781869b0",
+   "cards": [
+    "Battlin' Boxer Headgeared",
+    "Battlin' Boxer Veil",
+    "Battlin' Boxer Counterpunch",
+    "Battlin' Boxer Glassjaw"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_2cc4781869b0",
+    "zexal_expansion_by_sairox_2cc4781869b0",
+    "zexal_expansion_by_sairox_582d6b737ce8",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Alito",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_862ac7e6a4e9",
+     "zexal_expansion_by_sairox_36be86f9ad18",
+     "zexal_expansion_by_sairox_c5b95271d04d"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_862ac7e6a4e9"
+     ],
+     [
+      "zexal_expansion_by_sairox_36be86f9ad18"
+     ],
+     [
+      "zexal_expansion_by_sairox_c5b95271d04d"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_e5532370",
+    "target": 1,
+    "description": "Win a run with Rio Kastle"
+   }
+  },
+  {
+   "name": "Girag",
+   "key": "zexal_expansion_by_sairox_pc_28df70ab",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_28df70ab.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_b34f9bf7176b",
+   "cards": [
+    "Mystic Tomato",
+    "Pot of Benevolence",
+    "Good Goblin Housekeeping",
+    "Traptrix Myrmeleo"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_b34f9bf7176b",
+    "zexal_expansion_by_sairox_b34f9bf7176b",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_21bfe4771987"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Girag",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_391d3545eb8b",
+     "zexal_expansion_by_sairox_395bc1a6e9a8",
+     "zexal_expansion_by_sairox_8d71081fbc63"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_391d3545eb8b"
+     ],
+     [
+      "zexal_expansion_by_sairox_395bc1a6e9a8"
+     ],
+     [
+      "zexal_expansion_by_sairox_8d71081fbc63"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_c7440ffd",
+    "target": 1,
+    "description": "Win a run with Alito"
+   }
+  },
+  {
+   "name": "Kite Tenjo",
+   "key": "zexal_expansion_by_sairox_pc_6da9bd5a",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_6da9bd5a.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_606a450e8262",
+   "cards": [
+    "Photon Lizard",
+    "Photon Sanctuary",
+    "Photon Trident",
+    "Galaxy Knight"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_606a450e8262",
+    "zexal_expansion_by_sairox_606a450e8262",
+    "zexal_expansion_by_sairox_7d989f6023c4",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Kite Tenjo",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_4bc6f0b543f9",
+     "zexal_expansion_by_sairox_a574147c48d6",
+     "zexal_expansion_by_sairox_d9f3cbc79755"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_4bc6f0b543f9"
+     ],
+     [
+      "zexal_expansion_by_sairox_a574147c48d6"
+     ],
+     [
+      "zexal_expansion_by_sairox_d9f3cbc79755",
+      "zexal_expansion_by_sairox_1a21725424a2"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Hart Tenjo",
+   "key": "zexal_expansion_by_sairox_pc_6ae98ad1",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_6ae98ad1.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_fa00a6b347c0",
+   "cards": [
+    "Emergency Teleport",
+    "Pandaborg",
+    "Psychokinesis",
+    "Hushed Psychic Cleric"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_fa00a6b347c0",
+    "zexal_expansion_by_sairox_fa00a6b347c0",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_15017f678239"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Hart Tenjo",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_4394f41c3a93",
+     "zexal_expansion_by_sairox_b705f30c8a21",
+     "zexal_expansion_by_sairox_aace888b7dd5"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_4394f41c3a93"
+     ],
+     [
+      "zexal_expansion_by_sairox_b705f30c8a21"
+     ],
+     [
+      "zexal_expansion_by_sairox_aace888b7dd5"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_6da9bd5a",
+    "target": 1,
+    "description": "Win a run with Kite Tenjo"
+   }
+  },
+  {
+   "name": "Orbital 7",
+   "key": "zexal_expansion_by_sairox_pc_59615703",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_59615703.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_0f72fc10e918",
+   "cards": [
+    "Shreddder",
+    "Super Defense Robot Lio",
+    "Super Defense Robot Monki",
+    "Super Defense Robot Elephan"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_0f72fc10e918",
+    "zexal_expansion_by_sairox_0f72fc10e918",
+    "zexal_expansion_by_sairox_074a1d1967c3",
+    "zexal_expansion_by_sairox_mix_ca17ba12c4"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Orbital 7",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_ee5a28b25a4c",
+     "zexal_expansion_by_sairox_ce79b789446a",
+     "zexal_expansion_by_sairox_98d929ee4e97"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_ee5a28b25a4c"
+     ],
+     [
+      "zexal_expansion_by_sairox_ce79b789446a"
+     ],
+     [
+      "zexal_expansion_by_sairox_98d929ee4e97"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_6ae98ad1",
+    "target": 1,
+    "description": "Win a run with Hart Tenjo"
+   }
+  },
+  {
+   "name": "Quattro",
+   "key": "zexal_expansion_by_sairox_pc_ede4e319",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_ede4e319.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_3b091b580376",
+   "cards": [
+    "Gimmick Puppet Gear Changer",
+    "Gimmick Puppet Scissor Arms",
+    "Rank-Up-Magic Argent Chaos Force",
+    "Gimmick Puppet Dreary Doll"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_3b091b580376",
+    "zexal_expansion_by_sairox_3b091b580376",
+    "zexal_expansion_by_sairox_5a81947a826f",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Quattro",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_9a5e4d954f5c",
+     "zexal_expansion_by_sairox_ad927bb481ff",
+     "zexal_expansion_by_sairox_0c391601873a"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_9a5e4d954f5c"
+     ],
+     [
+      "zexal_expansion_by_sairox_ad927bb481ff"
+     ],
+     [
+      "zexal_expansion_by_sairox_0c391601873a"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_59615703",
+    "target": 1,
+    "description": "Win a run with Orbital 7"
+   }
+  },
+  {
+   "name": "Trey",
+   "key": "zexal_expansion_by_sairox_pc_2c882b84",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_2c882b84.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_587bdbaeb6fb",
+   "cards": [
+    "Chronomaly Crystal Bones",
+    "Chronomaly Crystal Skull",
+    "Chronomaly Golden Jet",
+    "Chronomaly Gordian Knot"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_587bdbaeb6fb",
+    "zexal_expansion_by_sairox_587bdbaeb6fb",
+    "zexal_expansion_by_sairox_15017f678239",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Trey",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_85a07cd4b98c",
+     "zexal_expansion_by_sairox_754c06dc32d1",
+     "zexal_expansion_by_sairox_2e6594a7c768"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_85a07cd4b98c"
+     ],
+     [
+      "zexal_expansion_by_sairox_754c06dc32d1"
+     ],
+     [
+      "zexal_expansion_by_sairox_2e6594a7c768"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_ede4e319",
+    "target": 1,
+    "description": "Win a run with Quattro"
+   }
+  },
+  {
+   "name": "Quinton",
+   "key": "zexal_expansion_by_sairox_pc_b3cfa744",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_b3cfa744.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_6599f674df56",
+   "cards": [
+    "Deep-Space Cruiser IX",
+    "Duck Fighter",
+    "Mecha Phantom Beast Hamstrat",
+    "Mecha Phantom Beast Stealthray"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_6599f674df56",
+    "zexal_expansion_by_sairox_6599f674df56",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_074a1d1967c3"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Quinton",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_467290528604",
+     "zexal_expansion_by_sairox_aaf5f1f12015",
+     "zexal_expansion_by_sairox_b153210a3d26"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_467290528604"
+     ],
+     [
+      "zexal_expansion_by_sairox_aaf5f1f12015"
+     ],
+     [
+      "zexal_expansion_by_sairox_b153210a3d26"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_2c882b84",
+    "target": 1,
+    "description": "Win a run with Trey"
+   }
+  },
+  {
+   "name": "Vetrix",
+   "key": "zexal_expansion_by_sairox_pc_d6987985",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_d6987985.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_0fc7e890d1c5",
+   "cards": [
+    "Heraldic Beast Aberconway",
+    "Heraldic Beast Amphisbaena",
+    "Heraldic Beast Eale",
+    "Heraldic Beast Leo"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_0fc7e890d1c5",
+    "zexal_expansion_by_sairox_0fc7e890d1c5",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_5a81947a826f"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Vetrix",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_78e12a5f11b9",
+     "zexal_expansion_by_sairox_339e2df5fe33",
+     "zexal_expansion_by_sairox_babd4cd23c8c"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_78e12a5f11b9"
+     ],
+     [
+      "zexal_expansion_by_sairox_339e2df5fe33"
+     ],
+     [
+      "zexal_expansion_by_sairox_babd4cd23c8c"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_b3cfa744",
+    "target": 1,
+    "description": "Win a run with Quinton"
+   }
+  },
+  {
+   "name": "Dr. Faker",
+   "key": "zexal_expansion_by_sairox_pc_a04a4017",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_a04a4017.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_b636c89cd9c9",
+   "cards": [
+    "Garbage Lord",
+    "Garbage Ogre",
+    "Interplanetarypurplythorny Beast",
+    "Interplanetarypurplythorny Dragon"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_b636c89cd9c9",
+    "zexal_expansion_by_sairox_b636c89cd9c9",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_5a81947a826f"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Dr. Faker",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_085b5c5644bd",
+     "zexal_expansion_by_sairox_d226696c7b5d",
+     "zexal_expansion_by_sairox_622088e51c0f"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_085b5c5644bd"
+     ],
+     [
+      "zexal_expansion_by_sairox_d226696c7b5d"
+     ],
+     [
+      "zexal_expansion_by_sairox_622088e51c0f"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:zexal_expansion_by_sairox_pc_d6987985",
+    "target": 1,
+    "description": "Win a run with Vetrix"
+   }
+  },
+  {
+   "name": "Caswell Francis",
+   "key": "zexal_expansion_by_sairox_pc_93d2419b",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_93d2419b.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_2c447d8f113e",
+   "cards": [
+    "Crashbug X",
+    "Crashbug Y",
+    "Crashbug Z",
+    "Tour Guide From the Underworld"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_2c447d8f113e",
+    "zexal_expansion_by_sairox_2c447d8f113e",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_582d6b737ce8"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Caswell Francis",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_6476343d2e63",
+     "zexal_expansion_by_sairox_55dda577a5b2",
+     "zexal_expansion_by_sairox_6c710ce595cb"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_6476343d2e63"
+     ],
+     [
+      "zexal_expansion_by_sairox_55dda577a5b2"
+     ],
+     [
+      "zexal_expansion_by_sairox_6c710ce595cb"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "clutch_boss",
+    "target": 1,
+    "description": "Beat a boss with 500 LP or less remaining before healing"
+   }
+  },
+  {
+   "name": "Flip Turner",
+   "key": "zexal_expansion_by_sairox_pc_ae88307f",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_ae88307f.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_c6e32ce67173",
+   "cards": [
+    "Ghostrick Mansion",
+    "Ghostrick-Go-Round",
+    "Ghostrick Jackfrost",
+    "Ghostrick Stein"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_c6e32ce67173",
+    "zexal_expansion_by_sairox_c6e32ce67173",
+    "zexal_expansion_by_sairox_0a60fcad245f",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Flip Turner",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_28bfebb1a0e4",
+     "zexal_expansion_by_sairox_bb8e6703bdae",
+     "zexal_expansion_by_sairox_35ab660e9c33"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_28bfebb1a0e4"
+     ],
+     [
+      "zexal_expansion_by_sairox_bb8e6703bdae"
+     ],
+     [
+      "zexal_expansion_by_sairox_35ab660e9c33"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "tribute_roster",
+    "target": 1,
+    "description": "Tribute Summon with many different duelists"
+   }
+  },
+  {
+   "name": "Vector",
+   "key": "zexal_expansion_by_sairox_pc_a57e06f4",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_a57e06f4.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_d7f7cc00b6bd",
+   "cards": [
+    "Gorgonic Gargoyle",
+    "Umbral Horror Ghost",
+    "Umbral Horror Ghoul",
+    "Umbral Horror Unform"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_d7f7cc00b6bd",
+    "zexal_expansion_by_sairox_d7f7cc00b6bd",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_582d6b737ce8"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Vector",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_582843ab1fd6",
+     "zexal_expansion_by_sairox_e0854317b93e",
+     "zexal_expansion_by_sairox_5c2a3cf5ac8a"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_582843ab1fd6"
+     ],
+     [
+      "zexal_expansion_by_sairox_e0854317b93e"
+     ],
+     [
+      "zexal_expansion_by_sairox_5c2a3cf5ac8a"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "relic_variety",
+    "target": 1,
+    "description": "Win a run with many different relics"
+   }
+  },
+  {
+   "name": "Dumon",
+   "key": "zexal_expansion_by_sairox_pc_e3aa93f8",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_e3aa93f8.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_293a78677290",
+   "cards": [
+    "Hecatrice",
+    "Star Seraph Sage",
+    "Star Seraph Scout",
+    "Star Seraph Sword"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_293a78677290",
+    "zexal_expansion_by_sairox_293a78677290",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_15017f678239"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Dumon",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_e54473edf8a8",
+     "zexal_expansion_by_sairox_636d2b252790",
+     "zexal_expansion_by_sairox_130797aa6d9c"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_e54473edf8a8"
+     ],
+     [
+      "zexal_expansion_by_sairox_636d2b252790"
+     ],
+     [
+      "zexal_expansion_by_sairox_130797aa6d9c"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "five_banished",
+    "target": 1,
+    "description": "Banish five cards in one duel"
+   }
+  },
+  {
+   "name": "Mizar",
+   "key": "zexal_expansion_by_sairox_pc_76724dea",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_76724dea.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_1e883cd96d07",
+   "cards": [
+    "Masked Dragon",
+    "Parsec, the Interstellar Dragon",
+    "Tachyon Transmigration",
+    "Heliosphere Dragon"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_1e883cd96d07",
+    "zexal_expansion_by_sairox_1e883cd96d07",
+    "zexal_expansion_by_sairox_d8ccae5448bc",
+    "zexal_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Mizar",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_7800b61b25d6",
+     "zexal_expansion_by_sairox_89be08cef808",
+     "zexal_expansion_by_sairox_7f9124244e27"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_7800b61b25d6"
+     ],
+     [
+      "zexal_expansion_by_sairox_89be08cef808"
+     ],
+     [
+      "zexal_expansion_by_sairox_7f9124244e27"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "clutch_boss",
+    "target": 1,
+    "description": "Beat a boss with 500 LP or less remaining before healing"
+   }
+  },
+  {
+   "name": "Number 96",
+   "key": "zexal_expansion_by_sairox_pc_00872727",
+   "era": 3,
+   "sprite": "mods/zexal_expansion_by_sairox/characters/zexal_expansion_by_sairox_pc_00872727.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "zexal_expansion_by_sairox_af5975063ef4",
+   "cards": [
+    "Giant Germ",
+    "Malicevorous Fork",
+    "Malicevorous Knife",
+    "Malicevorous Spoon"
+   ],
+   "starting_packs": [
+    "zexal_expansion_by_sairox_af5975063ef4",
+    "zexal_expansion_by_sairox_af5975063ef4",
+    "zexal_expansion_by_sairox_color_m",
+    "zexal_expansion_by_sairox_582d6b737ce8"
+   ],
+   "starting_relic": "zexal_overlay_anchor",
+   "loadout_name": "Number 96",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "zexal_expansion_by_sairox_ac98db12e15e",
+     "zexal_expansion_by_sairox_3b04976d0573",
+     "zexal_expansion_by_sairox_185d221e9720"
+    ],
+    "deck_alternatives": [
+     [
+      "zexal_expansion_by_sairox_ac98db12e15e"
+     ],
+     [
+      "zexal_expansion_by_sairox_3b04976d0573"
+     ],
+     [
+      "zexal_expansion_by_sairox_185d221e9720"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "tribute_roster",
+    "target": 1,
+    "description": "Tribute Summon with many different duelists"
+   }
+  }
+ ],
+ "roster": {
+  "order": [
+   "zexal_expansion_by_sairox_pc_d5e3105e",
+   "zexal_expansion_by_sairox_pc_6da9bd5a",
+   "zexal_expansion_by_sairox_pc_d93dd020",
+   "zexal_expansion_by_sairox_pc_6ae98ad1",
+   "zexal_expansion_by_sairox_pc_5111966f",
+   "zexal_expansion_by_sairox_pc_59615703",
+   "zexal_expansion_by_sairox_pc_03206bc8",
+   "zexal_expansion_by_sairox_pc_ede4e319",
+   "zexal_expansion_by_sairox_pc_27765b6f",
+   "zexal_expansion_by_sairox_pc_2c882b84",
+   "zexal_expansion_by_sairox_pc_e5532370",
+   "zexal_expansion_by_sairox_pc_b3cfa744",
+   "zexal_expansion_by_sairox_pc_c7440ffd",
+   "zexal_expansion_by_sairox_pc_d6987985",
+   "zexal_expansion_by_sairox_pc_28df70ab",
+   "zexal_expansion_by_sairox_pc_a04a4017",
+   "zexal_expansion_by_sairox_pc_93d2419b",
+   "zexal_expansion_by_sairox_pc_ae88307f",
+   "zexal_expansion_by_sairox_pc_a57e06f4",
+   "zexal_expansion_by_sairox_pc_e3aa93f8",
+   "zexal_expansion_by_sairox_pc_76724dea",
+   "zexal_expansion_by_sairox_pc_00872727"
+  ]
+ }
+}

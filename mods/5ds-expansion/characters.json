@@ -1,0 +1,4058 @@
+{
+ "add": [
+  {
+   "name": "Alice",
+   "key": "fiveds_expansion_by_sairox_opp_35318264",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_35318264.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9ee4caac0923",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_3b5decdd799f",
+     "fiveds_expansion_by_sairox_3b5decdd799f",
+     "fiveds_expansion_by_sairox_5eaff01e4566"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_3b5decdd799f",
+      "fiveds_expansion_by_sairox_9d2c4fc5bf5b",
+      "fiveds_expansion_by_sairox_64303705ddc4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_3b5decdd799f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5eaff01e4566"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Anca",
+   "key": "fiveds_expansion_by_sairox_opp_6c798461",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_6c798461.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_c92e0b0e89c1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_d53f8c33a875",
+     "fiveds_expansion_by_sairox_9c10654e4a3a",
+     "fiveds_expansion_by_sairox_9c10654e4a3a"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_d53f8c33a875",
+      "fiveds_expansion_by_sairox_5316a9bd8adb",
+      "fiveds_expansion_by_sairox_980835b81114"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9c10654e4a3a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9c10654e4a3a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Andre",
+   "key": "fiveds_expansion_by_sairox_opp_9aa7a90b",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_9aa7a90b.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_9f33bc3cf1a9",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_dea82a32b494",
+     "fiveds_expansion_by_sairox_86d5cf309c1c",
+     "fiveds_expansion_by_sairox_86d5cf309c1c"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_dea82a32b494",
+      "fiveds_expansion_by_sairox_3e0089306657"
+     ],
+     [
+      "fiveds_expansion_by_sairox_86d5cf309c1c",
+      "fiveds_expansion_by_sairox_f931417d4dd5"
+     ],
+     [
+      "fiveds_expansion_by_sairox_86d5cf309c1c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Andrea",
+   "key": "fiveds_expansion_by_sairox_opp_cc042292",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_cc042292.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_178c5bfcde79",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_07a552944e85",
+     "fiveds_expansion_by_sairox_1cb0d0ec21bd",
+     "fiveds_expansion_by_sairox_66a67b048c6b"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_07a552944e85"
+     ],
+     [
+      "fiveds_expansion_by_sairox_1cb0d0ec21bd",
+      "fiveds_expansion_by_sairox_b5f3dabac070",
+      "fiveds_expansion_by_sairox_07a552944e85"
+     ],
+     [
+      "fiveds_expansion_by_sairox_66a67b048c6b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Bawnji",
+   "key": "fiveds_expansion_by_sairox_opp_075966d1",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_075966d1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_24fcda0a4c70",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_c7f37b8aa474",
+     "fiveds_expansion_by_sairox_c7f37b8aa474",
+     "fiveds_expansion_by_sairox_c7f37b8aa474"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_c7f37b8aa474",
+      "fiveds_expansion_by_sairox_2376facce9c3",
+      "fiveds_expansion_by_sairox_f9bd75a411d2",
+      "fiveds_expansion_by_sairox_d36b42477204"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c7f37b8aa474"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c7f37b8aa474"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Bivin",
+   "key": "fiveds_expansion_by_sairox_opp_5c6e1ebb",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_5c6e1ebb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_97656d98bf37",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_72065b3c0042",
+     "fiveds_expansion_by_sairox_72065b3c0042",
+     "fiveds_expansion_by_sairox_72065b3c0042"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_72065b3c0042",
+      "fiveds_expansion_by_sairox_6db27799ab4f",
+      "fiveds_expansion_by_sairox_f51f46a36873",
+      "fiveds_expansion_by_sairox_b7c2727d1a18"
+     ],
+     [
+      "fiveds_expansion_by_sairox_72065b3c0042"
+     ],
+     [
+      "fiveds_expansion_by_sairox_72065b3c0042"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Breo",
+   "key": "fiveds_expansion_by_sairox_opp_4e3cf0d1",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_4e3cf0d1.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_84b7917cb544",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_2f8cbddc9085",
+     "fiveds_expansion_by_sairox_9586cfeae7e0",
+     "fiveds_expansion_by_sairox_9586cfeae7e0"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_2f8cbddc9085"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9586cfeae7e0",
+      "fiveds_expansion_by_sairox_af97356b7b19",
+      "fiveds_expansion_by_sairox_1f981fd6afd8",
+      "fiveds_expansion_by_sairox_2f8cbddc9085"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9586cfeae7e0"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Bright",
+   "key": "fiveds_expansion_by_sairox_opp_8d870702",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_8d870702.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_24fcda0a4c70",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_e5db706cd349",
+     "fiveds_expansion_by_sairox_e5db706cd349",
+     "fiveds_expansion_by_sairox_e5db706cd349"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_e5db706cd349",
+      "fiveds_expansion_by_sairox_06ca9d496847",
+      "fiveds_expansion_by_sairox_08b58dca1524",
+      "fiveds_expansion_by_sairox_90a10f045089"
+     ],
+     [
+      "fiveds_expansion_by_sairox_e5db706cd349"
+     ],
+     [
+      "fiveds_expansion_by_sairox_e5db706cd349"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Cali",
+   "key": "fiveds_expansion_by_sairox_opp_f8be2a4c",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_f8be2a4c.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_mix_fe317eb3d7",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_c4fe16ae067e",
+     "fiveds_expansion_by_sairox_418f91c7bcec",
+     "fiveds_expansion_by_sairox_418f91c7bcec"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_c4fe16ae067e",
+      "fiveds_expansion_by_sairox_53ca46ee8db4",
+      "fiveds_expansion_by_sairox_a908de5c55e6"
+     ],
+     [
+      "fiveds_expansion_by_sairox_418f91c7bcec"
+     ],
+     [
+      "fiveds_expansion_by_sairox_418f91c7bcec"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Celia",
+   "key": "fiveds_expansion_by_sairox_opp_851cad6a",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_851cad6a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9dd927e76732",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_0a9ede071833",
+     "fiveds_expansion_by_sairox_ef5986313e4d",
+     "fiveds_expansion_by_sairox_ef5986313e4d"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_0a9ede071833",
+      "fiveds_expansion_by_sairox_63ea47f82e35",
+      "fiveds_expansion_by_sairox_1a6f2f9f1c06"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ef5986313e4d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ef5986313e4d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Cherry",
+   "key": "fiveds_expansion_by_sairox_opp_d6eee905",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_d6eee905.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_933c5e96df66",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_e7fb7722b242",
+     "fiveds_expansion_by_sairox_386686cfbacc",
+     "fiveds_expansion_by_sairox_386686cfbacc"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_e7fb7722b242",
+      "fiveds_expansion_by_sairox_d2e0a115b725",
+      "fiveds_expansion_by_sairox_1c6b297091d1"
+     ],
+     [
+      "fiveds_expansion_by_sairox_386686cfbacc"
+     ],
+     [
+      "fiveds_expansion_by_sairox_386686cfbacc"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Daisy",
+   "key": "fiveds_expansion_by_sairox_opp_71695ec5",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_71695ec5.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_6761414f8b35",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_069fd8c857ab",
+     "fiveds_expansion_by_sairox_e84ff6c9715a",
+     "fiveds_expansion_by_sairox_e84ff6c9715a"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_069fd8c857ab",
+      "fiveds_expansion_by_sairox_f99d3ce6ee44"
+     ],
+     [
+      "fiveds_expansion_by_sairox_e84ff6c9715a",
+      "fiveds_expansion_by_sairox_c9354e88953d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_e84ff6c9715a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Dean",
+   "key": "fiveds_expansion_by_sairox_opp_0e21b200",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_0e21b200.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_4e0709ae75f3",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_3aa0b573dc84",
+     "fiveds_expansion_by_sairox_3aa0b573dc84",
+     "fiveds_expansion_by_sairox_71a774f0d1ca"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_3aa0b573dc84"
+     ],
+     [
+      "fiveds_expansion_by_sairox_3aa0b573dc84"
+     ],
+     [
+      "fiveds_expansion_by_sairox_71a774f0d1ca",
+      "fiveds_expansion_by_sairox_a9a918c040cb",
+      "fiveds_expansion_by_sairox_ed35911e1a3f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Devack",
+   "key": "fiveds_expansion_by_sairox_opp_53059607",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_53059607.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_9f33bc3cf1a9",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_1a07f236da78",
+     "fiveds_expansion_by_sairox_112fea246005",
+     "fiveds_expansion_by_sairox_bdf5200d0a78"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_1a07f236da78"
+     ],
+     [
+      "fiveds_expansion_by_sairox_112fea246005",
+      "fiveds_expansion_by_sairox_0b5de7469584",
+      "fiveds_expansion_by_sairox_1a07f236da78"
+     ],
+     [
+      "fiveds_expansion_by_sairox_bdf5200d0a78"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Diablo SA",
+   "key": "fiveds_expansion_by_sairox_opp_bcf7e938",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_bcf7e938.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_304ad520c8ac",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_2aa980e87223",
+     "fiveds_expansion_by_sairox_3da0211cdada",
+     "fiveds_expansion_by_sairox_3da0211cdada"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_2aa980e87223"
+     ],
+     [
+      "fiveds_expansion_by_sairox_3da0211cdada",
+      "fiveds_expansion_by_sairox_2aa980e87223"
+     ],
+     [
+      "fiveds_expansion_by_sairox_3da0211cdada"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Diablo YA",
+   "key": "fiveds_expansion_by_sairox_opp_8194be1d",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_8194be1d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_304ad520c8ac",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_cd586ce5afd9",
+     "fiveds_expansion_by_sairox_cd586ce5afd9",
+     "fiveds_expansion_by_sairox_cd586ce5afd9"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_cd586ce5afd9"
+     ],
+     [
+      "fiveds_expansion_by_sairox_cd586ce5afd9"
+     ],
+     [
+      "fiveds_expansion_by_sairox_cd586ce5afd9"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Disa",
+   "key": "fiveds_expansion_by_sairox_opp_d32513b1",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_d32513b1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_mix_fe317eb3d7",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_13cb9e6d6ec9",
+     "fiveds_expansion_by_sairox_13cb9e6d6ec9",
+     "fiveds_expansion_by_sairox_18dbc98c6b37"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_13cb9e6d6ec9",
+      "fiveds_expansion_by_sairox_2f19919e46bd"
+     ],
+     [
+      "fiveds_expansion_by_sairox_13cb9e6d6ec9"
+     ],
+     [
+      "fiveds_expansion_by_sairox_18dbc98c6b37",
+      "fiveds_expansion_by_sairox_1b3e6a83aac3"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Duelua",
+   "key": "fiveds_expansion_by_sairox_opp_52b4973a",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_52b4973a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_24fcda0a4c70",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_1303d53a47f4",
+     "fiveds_expansion_by_sairox_ffad134c8ba0",
+     "fiveds_expansion_by_sairox_ffad134c8ba0"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_1303d53a47f4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ffad134c8ba0"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ffad134c8ba0"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Dueluka",
+   "key": "fiveds_expansion_by_sairox_opp_43be0df1",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_43be0df1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_8e140a767e7b",
+     "fiveds_expansion_by_sairox_8e140a767e7b",
+     "fiveds_expansion_by_sairox_aa08c4dec908"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_8e140a767e7b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_8e140a767e7b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_aa08c4dec908"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Edith",
+   "key": "fiveds_expansion_by_sairox_opp_09040737",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_09040737.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_aa5c817aad2b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_df08fe210432",
+     "fiveds_expansion_by_sairox_35868c534413",
+     "fiveds_expansion_by_sairox_f6e5835a88df"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_df08fe210432"
+     ],
+     [
+      "fiveds_expansion_by_sairox_35868c534413",
+      "fiveds_expansion_by_sairox_8bc2c3cb8655"
+     ],
+     [
+      "fiveds_expansion_by_sairox_f6e5835a88df"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Emma",
+   "key": "fiveds_expansion_by_sairox_opp_409ae789",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_409ae789.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_304ad520c8ac",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_47f6f877f49f",
+     "fiveds_expansion_by_sairox_b12e7cefadf2",
+     "fiveds_expansion_by_sairox_641b2bcdb611"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_47f6f877f49f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b12e7cefadf2",
+      "fiveds_expansion_by_sairox_d6c27931d24f",
+      "fiveds_expansion_by_sairox_47f6f877f49f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_641b2bcdb611"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Enzo",
+   "key": "fiveds_expansion_by_sairox_opp_7aa2d078",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_7aa2d078.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_aa5c817aad2b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_c5c3b8569a30",
+     "fiveds_expansion_by_sairox_c5c3b8569a30",
+     "fiveds_expansion_by_sairox_c5c3b8569a30"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_c5c3b8569a30",
+      "fiveds_expansion_by_sairox_4898badbfbc9",
+      "fiveds_expansion_by_sairox_726528d65da8",
+      "fiveds_expansion_by_sairox_05058d837752"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c5c3b8569a30"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c5c3b8569a30"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Georg",
+   "key": "fiveds_expansion_by_sairox_opp_5beb5e2e",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_5beb5e2e.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_1fb0c8b8ab3b",
+     "fiveds_expansion_by_sairox_a2c1fb520d69",
+     "fiveds_expansion_by_sairox_f922251e4f4f"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_1fb0c8b8ab3b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a2c1fb520d69",
+      "fiveds_expansion_by_sairox_4b2d0410c45d",
+      "fiveds_expansion_by_sairox_1fb0c8b8ab3b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_f922251e4f4f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Ghost",
+   "key": "fiveds_expansion_by_sairox_opp_bf44c985",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_bf44c985.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_304ad520c8ac",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_ac026f2f3d0d",
+     "fiveds_expansion_by_sairox_ac026f2f3d0d",
+     "fiveds_expansion_by_sairox_d52746323b48"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_ac026f2f3d0d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ac026f2f3d0d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d52746323b48"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Gillian",
+   "key": "fiveds_expansion_by_sairox_opp_ee0061f8",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_ee0061f8.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_2a53affd61f1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_68aa434bcda1",
+     "fiveds_expansion_by_sairox_a2dd802d9846",
+     "fiveds_expansion_by_sairox_a2dd802d9846"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_68aa434bcda1",
+      "fiveds_expansion_by_sairox_79872c265a7b",
+      "fiveds_expansion_by_sairox_d04ed93e86c7"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a2dd802d9846"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a2dd802d9846"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Giry",
+   "key": "fiveds_expansion_by_sairox_opp_f42cc840",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_f42cc840.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_mix_31f1f700d8",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_03dd2ecea327",
+     "fiveds_expansion_by_sairox_03dd2ecea327",
+     "fiveds_expansion_by_sairox_03dd2ecea327"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_03dd2ecea327",
+      "fiveds_expansion_by_sairox_ba346b07eda2",
+      "fiveds_expansion_by_sairox_f62a92ab0af5",
+      "fiveds_expansion_by_sairox_c513f777b1d1"
+     ],
+     [
+      "fiveds_expansion_by_sairox_03dd2ecea327"
+     ],
+     [
+      "fiveds_expansion_by_sairox_03dd2ecea327"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Greiger",
+   "key": "fiveds_expansion_by_sairox_opp_bf53213a",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_bf53213a.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_178c5bfcde79",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_6db4b59771c4",
+     "fiveds_expansion_by_sairox_e7386cf2f2d7",
+     "fiveds_expansion_by_sairox_4f971a3ec8e5"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_6db4b59771c4",
+      "fiveds_expansion_by_sairox_2875728849aa",
+      "fiveds_expansion_by_sairox_f40d19d6c642",
+      "fiveds_expansion_by_sairox_780fb24c89a8",
+      "fiveds_expansion_by_sairox_47127b6db695"
+     ],
+     [
+      "fiveds_expansion_by_sairox_e7386cf2f2d7"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4f971a3ec8e5",
+      "fiveds_expansion_by_sairox_148397604201"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Hana",
+   "key": "fiveds_expansion_by_sairox_opp_abc5608c",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_abc5608c.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_178c5bfcde79",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_db928e7247f3",
+     "fiveds_expansion_by_sairox_1194f6fbd8b1",
+     "fiveds_expansion_by_sairox_def5ee322064"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_db928e7247f3"
+     ],
+     [
+      "fiveds_expansion_by_sairox_1194f6fbd8b1",
+      "fiveds_expansion_by_sairox_db23425d442f",
+      "fiveds_expansion_by_sairox_db928e7247f3"
+     ],
+     [
+      "fiveds_expansion_by_sairox_def5ee322064"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Hayden",
+   "key": "fiveds_expansion_by_sairox_opp_f1d0ea72",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_f1d0ea72.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_c92e0b0e89c1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_7ba4ba9803fd",
+     "fiveds_expansion_by_sairox_7018982ffad2",
+     "fiveds_expansion_by_sairox_7018982ffad2"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_7ba4ba9803fd",
+      "fiveds_expansion_by_sairox_3232734248c6"
+     ],
+     [
+      "fiveds_expansion_by_sairox_7018982ffad2",
+      "fiveds_expansion_by_sairox_cd4cf309b345"
+     ],
+     [
+      "fiveds_expansion_by_sairox_7018982ffad2"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Hose",
+   "key": "fiveds_expansion_by_sairox_opp_63d5a89f",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_63d5a89f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_9175eadedbed",
+     "fiveds_expansion_by_sairox_18d3de7c143e",
+     "fiveds_expansion_by_sairox_18d3de7c143e"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_9175eadedbed"
+     ],
+     [
+      "fiveds_expansion_by_sairox_18d3de7c143e",
+      "fiveds_expansion_by_sairox_08c92ffb8c52",
+      "fiveds_expansion_by_sairox_7e53cb37a0ad",
+      "fiveds_expansion_by_sairox_9175eadedbed"
+     ],
+     [
+      "fiveds_expansion_by_sairox_18d3de7c143e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Ida",
+   "key": "fiveds_expansion_by_sairox_opp_7b5f4e4d",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_7b5f4e4d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_24fcda0a4c70",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_d6e943007d31",
+     "fiveds_expansion_by_sairox_d6e943007d31",
+     "fiveds_expansion_by_sairox_d6e943007d31"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_d6e943007d31",
+      "fiveds_expansion_by_sairox_c06f039e77d3",
+      "fiveds_expansion_by_sairox_854cd577c427",
+      "fiveds_expansion_by_sairox_52344151bf9d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d6e943007d31"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d6e943007d31"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Ivan",
+   "key": "fiveds_expansion_by_sairox_opp_5a0c48c1",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_5a0c48c1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_c92e0b0e89c1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b1d6ba5d3438",
+     "fiveds_expansion_by_sairox_a0a525d875a7",
+     "fiveds_expansion_by_sairox_c582940cac08"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b1d6ba5d3438"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a0a525d875a7",
+      "fiveds_expansion_by_sairox_60375e72a7c7"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c582940cac08"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Jaime",
+   "key": "fiveds_expansion_by_sairox_opp_19968f2e",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_19968f2e.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9ee4caac0923",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_869ca111265d",
+     "fiveds_expansion_by_sairox_712560090266",
+     "fiveds_expansion_by_sairox_712560090266"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_869ca111265d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_712560090266",
+      "fiveds_expansion_by_sairox_9a553dfe3cc3",
+      "fiveds_expansion_by_sairox_b7d13b1c5c81"
+     ],
+     [
+      "fiveds_expansion_by_sairox_712560090266"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Jean",
+   "key": "fiveds_expansion_by_sairox_opp_f7ed376b",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_f7ed376b.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_9f33bc3cf1a9",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_66061613dae4",
+     "fiveds_expansion_by_sairox_5a67d73ea48b",
+     "fiveds_expansion_by_sairox_5a67d73ea48b"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_66061613dae4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5a67d73ea48b",
+      "fiveds_expansion_by_sairox_2459c63e136d",
+      "fiveds_expansion_by_sairox_1f815cf01261"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5a67d73ea48b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Jewels",
+   "key": "fiveds_expansion_by_sairox_opp_4d2c6cd0",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_4d2c6cd0.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_6761414f8b35",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b93a75a53363",
+     "fiveds_expansion_by_sairox_b93a75a53363",
+     "fiveds_expansion_by_sairox_b93a75a53363"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b93a75a53363",
+      "fiveds_expansion_by_sairox_88e503e9bf54",
+      "fiveds_expansion_by_sairox_d2624b819e61",
+      "fiveds_expansion_by_sairox_b2202d734556"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b93a75a53363"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b93a75a53363"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Jinbei Tanigawa",
+   "key": "fiveds_expansion_by_sairox_opp_0030a887",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_0030a887.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_9f33bc3cf1a9",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_7e12cef110a1",
+     "fiveds_expansion_by_sairox_27e0bec84490",
+     "fiveds_expansion_by_sairox_27e0bec84490"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_7e12cef110a1",
+      "fiveds_expansion_by_sairox_37994a628272",
+      "fiveds_expansion_by_sairox_a0c28680ad2b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_27e0bec84490"
+     ],
+     [
+      "fiveds_expansion_by_sairox_27e0bec84490"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Jumbo",
+   "key": "fiveds_expansion_by_sairox_opp_4e8bf112",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_4e8bf112.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_2a53affd61f1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b398d73f376c",
+     "fiveds_expansion_by_sairox_4916d009ae5b",
+     "fiveds_expansion_by_sairox_4916d009ae5b"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b398d73f376c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4916d009ae5b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4916d009ae5b"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Kaia",
+   "key": "fiveds_expansion_by_sairox_opp_df62fe3b",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_df62fe3b.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_8b1e0d8f38e0",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_48cb45f2ac70",
+     "fiveds_expansion_by_sairox_7011e604bbe5",
+     "fiveds_expansion_by_sairox_6bb2beaee884"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_48cb45f2ac70",
+      "fiveds_expansion_by_sairox_c6e0155b9381"
+     ],
+     [
+      "fiveds_expansion_by_sairox_7011e604bbe5"
+     ],
+     [
+      "fiveds_expansion_by_sairox_6bb2beaee884"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Kami",
+   "key": "fiveds_expansion_by_sairox_opp_4a90a971",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_4a90a971.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_97656d98bf37",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_59f2040c17f2",
+     "fiveds_expansion_by_sairox_59f2040c17f2",
+     "fiveds_expansion_by_sairox_59f2040c17f2"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_59f2040c17f2",
+      "fiveds_expansion_by_sairox_446fa72fb987",
+      "fiveds_expansion_by_sairox_9d18e46a08c2",
+      "fiveds_expansion_by_sairox_b0a2514ad0ef"
+     ],
+     [
+      "fiveds_expansion_by_sairox_59f2040c17f2"
+     ],
+     [
+      "fiveds_expansion_by_sairox_59f2040c17f2"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "KENYoU",
+   "key": "fiveds_expansion_by_sairox_opp_dce8d8a0",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_dce8d8a0.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9dd927e76732",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_17b5c43a290c",
+     "fiveds_expansion_by_sairox_17b5c43a290c",
+     "fiveds_expansion_by_sairox_17b5c43a290c"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_17b5c43a290c",
+      "fiveds_expansion_by_sairox_b2b229d25259",
+      "fiveds_expansion_by_sairox_7c8ab90d6d13",
+      "fiveds_expansion_by_sairox_c4ac05dfa39f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_17b5c43a290c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_17b5c43a290c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "King Jyaku",
+   "key": "fiveds_expansion_by_sairox_opp_56a58468",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_56a58468.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_6761414f8b35",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_348416c66569",
+     "fiveds_expansion_by_sairox_348416c66569",
+     "fiveds_expansion_by_sairox_348416c66569"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_348416c66569",
+      "fiveds_expansion_by_sairox_586e098a1bf7"
+     ],
+     [
+      "fiveds_expansion_by_sairox_348416c66569"
+     ],
+     [
+      "fiveds_expansion_by_sairox_348416c66569"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Lara",
+   "key": "fiveds_expansion_by_sairox_opp_da55b559",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_da55b559.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_78b75bcac61d",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_2e88b135f5b5",
+     "fiveds_expansion_by_sairox_2e88b135f5b5",
+     "fiveds_expansion_by_sairox_0905d806f52d"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_2e88b135f5b5",
+      "fiveds_expansion_by_sairox_96609bc36ef3",
+      "fiveds_expansion_by_sairox_49c9621f4aeb"
+     ],
+     [
+      "fiveds_expansion_by_sairox_2e88b135f5b5"
+     ],
+     [
+      "fiveds_expansion_by_sairox_0905d806f52d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Lazar",
+   "key": "fiveds_expansion_by_sairox_opp_ce5626a7",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_ce5626a7.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b7d21ddae04a",
+     "fiveds_expansion_by_sairox_d064c691328c",
+     "fiveds_expansion_by_sairox_d064c691328c"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b7d21ddae04a",
+      "fiveds_expansion_by_sairox_dadf92e2deab",
+      "fiveds_expansion_by_sairox_013ea1b77b07"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d064c691328c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d064c691328c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Lily",
+   "key": "fiveds_expansion_by_sairox_opp_89a254a7",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_89a254a7.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_24fcda0a4c70",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_4e5d857a4577",
+     "fiveds_expansion_by_sairox_9fd89cb12606",
+     "fiveds_expansion_by_sairox_9fd89cb12606"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_4e5d857a4577",
+      "fiveds_expansion_by_sairox_850a0e4457d5",
+      "fiveds_expansion_by_sairox_f5ddfdf7ca57"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9fd89cb12606"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9fd89cb12606"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Lioside",
+   "key": "fiveds_expansion_by_sairox_opp_cf2ea4f5",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_cf2ea4f5.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_304ad520c8ac",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_5d2f82152dcc",
+     "fiveds_expansion_by_sairox_9edd0be3d7b4",
+     "fiveds_expansion_by_sairox_9edd0be3d7b4"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_5d2f82152dcc",
+      "fiveds_expansion_by_sairox_a5059fe6fc40"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9edd0be3d7b4",
+      "fiveds_expansion_by_sairox_e8be14900d90"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9edd0be3d7b4"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Maci",
+   "key": "fiveds_expansion_by_sairox_opp_0fcd67b2",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_0fcd67b2.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_mix_46060fca4f",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_7b49ee3d2dcb",
+     "fiveds_expansion_by_sairox_d0eb25f8e584",
+     "fiveds_expansion_by_sairox_d0eb25f8e584"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_7b49ee3d2dcb"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d0eb25f8e584",
+      "fiveds_expansion_by_sairox_1b1699b2c8c3",
+      "fiveds_expansion_by_sairox_14b59dc35538"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d0eb25f8e584"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Maggie",
+   "key": "fiveds_expansion_by_sairox_opp_56f0c496",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_56f0c496.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_71c9d8f84834",
+     "fiveds_expansion_by_sairox_6a7d4908d8d7",
+     "fiveds_expansion_by_sairox_6a7d4908d8d7"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_71c9d8f84834",
+      "fiveds_expansion_by_sairox_ced53013a8be",
+      "fiveds_expansion_by_sairox_9dc8e4f1ff17"
+     ],
+     [
+      "fiveds_expansion_by_sairox_6a7d4908d8d7"
+     ],
+     [
+      "fiveds_expansion_by_sairox_6a7d4908d8d7"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Maia",
+   "key": "fiveds_expansion_by_sairox_opp_2804f8e4",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_2804f8e4.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_mix_d870f5e5a1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_6337f2428a5c",
+     "fiveds_expansion_by_sairox_4bd5c9058adb",
+     "fiveds_expansion_by_sairox_4bd5c9058adb"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_6337f2428a5c",
+      "fiveds_expansion_by_sairox_91a6723e2138",
+      "fiveds_expansion_by_sairox_6404a9801477"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4bd5c9058adb"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4bd5c9058adb"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Maki",
+   "key": "fiveds_expansion_by_sairox_opp_c60667c0",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_c60667c0.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_97656d98bf37",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_48121efb9cf6",
+     "fiveds_expansion_by_sairox_5c9ecabe93b3",
+     "fiveds_expansion_by_sairox_5c9ecabe93b3"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_48121efb9cf6",
+      "fiveds_expansion_by_sairox_b23028d018cb"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5c9ecabe93b3",
+      "fiveds_expansion_by_sairox_5820b65228fd"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5c9ecabe93b3"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Masha",
+   "key": "fiveds_expansion_by_sairox_opp_5522a470",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_5522a470.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_6761414f8b35",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_6c5bef54f394",
+     "fiveds_expansion_by_sairox_d859ba1c4b0c",
+     "fiveds_expansion_by_sairox_d859ba1c4b0c"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_6c5bef54f394",
+      "fiveds_expansion_by_sairox_0f48662b4c26"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d859ba1c4b0c",
+      "fiveds_expansion_by_sairox_0d43f1bf4690"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d859ba1c4b0c"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Mathew",
+   "key": "fiveds_expansion_by_sairox_opp_d03948f3",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_d03948f3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_4e0709ae75f3",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_6f3fddb393e9",
+     "fiveds_expansion_by_sairox_4131d29976b8",
+     "fiveds_expansion_by_sairox_4131d29976b8"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_6f3fddb393e9",
+      "fiveds_expansion_by_sairox_c9122c14bfdc"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4131d29976b8",
+      "fiveds_expansion_by_sairox_e64e2e529c8a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4131d29976b8"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Michael",
+   "key": "fiveds_expansion_by_sairox_opp_f8c38b21",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_f8c38b21.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9ee4caac0923",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_296ac0833f60",
+     "fiveds_expansion_by_sairox_ac179bf7a272",
+     "fiveds_expansion_by_sairox_ac179bf7a272"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_296ac0833f60",
+      "fiveds_expansion_by_sairox_8749673ce3d8",
+      "fiveds_expansion_by_sairox_a4005bd3d0b2"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ac179bf7a272"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ac179bf7a272"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Mimicry",
+   "key": "fiveds_expansion_by_sairox_opp_5d3ef4b3",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_5d3ef4b3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_8b1e0d8f38e0",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_f6f4c3168cea",
+     "fiveds_expansion_by_sairox_cb7a77145bc3",
+     "fiveds_expansion_by_sairox_e0f9a589d2fa"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_f6f4c3168cea",
+      "fiveds_expansion_by_sairox_8d422879a6a3",
+      "fiveds_expansion_by_sairox_4d395e17ca21",
+      "fiveds_expansion_by_sairox_53c3a15eb4a7",
+      "fiveds_expansion_by_sairox_59a45eeae5c4",
+      "fiveds_expansion_by_sairox_137839149464",
+      "fiveds_expansion_by_sairox_fd8a14914b19",
+      "fiveds_expansion_by_sairox_7a1363c6ac95",
+      "fiveds_expansion_by_sairox_2b8bbf0ada7f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_cb7a77145bc3",
+      "fiveds_expansion_by_sairox_55f170f56cef"
+     ],
+     [
+      "fiveds_expansion_by_sairox_e0f9a589d2fa",
+      "fiveds_expansion_by_sairox_76718b17ce69",
+      "fiveds_expansion_by_sairox_593008ef2038"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Mint",
+   "key": "fiveds_expansion_by_sairox_opp_aaa70f58",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_aaa70f58.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_178c5bfcde79",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_6f888efdb451",
+     "fiveds_expansion_by_sairox_3a657b932726",
+     "fiveds_expansion_by_sairox_c2a710a1c391"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_6f888efdb451"
+     ],
+     [
+      "fiveds_expansion_by_sairox_3a657b932726",
+      "fiveds_expansion_by_sairox_b3fb618a6077"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c2a710a1c391"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Moses",
+   "key": "fiveds_expansion_by_sairox_opp_a3bdecc3",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_a3bdecc3.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9ee4caac0923",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_4769c1676644",
+     "fiveds_expansion_by_sairox_9b6f289917bb",
+     "fiveds_expansion_by_sairox_9b6f289917bb"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_4769c1676644"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9b6f289917bb",
+      "fiveds_expansion_by_sairox_2242ded41ec3",
+      "fiveds_expansion_by_sairox_2f07c6b5aea0",
+      "fiveds_expansion_by_sairox_4769c1676644"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9b6f289917bb"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2
+   ]
+  },
+  {
+   "name": "Nadia",
+   "key": "fiveds_expansion_by_sairox_opp_bbd3e35f",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_bbd3e35f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_aa5c817aad2b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_eb22267bf762",
+     "fiveds_expansion_by_sairox_eb22267bf762",
+     "fiveds_expansion_by_sairox_83698f66b072"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_eb22267bf762"
+     ],
+     [
+      "fiveds_expansion_by_sairox_eb22267bf762"
+     ],
+     [
+      "fiveds_expansion_by_sairox_83698f66b072",
+      "fiveds_expansion_by_sairox_aab98c610547",
+      "fiveds_expansion_by_sairox_1428838b82aa"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Nadine",
+   "key": "fiveds_expansion_by_sairox_opp_da501f16",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_da501f16.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_78b75bcac61d",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_7df851cb7b23",
+     "fiveds_expansion_by_sairox_51821a6e9ee8",
+     "fiveds_expansion_by_sairox_d84c138736ca"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_7df851cb7b23"
+     ],
+     [
+      "fiveds_expansion_by_sairox_51821a6e9ee8",
+      "fiveds_expansion_by_sairox_4649a9a4201f",
+      "fiveds_expansion_by_sairox_7df851cb7b23"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d84c138736ca"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Nanosa",
+   "key": "fiveds_expansion_by_sairox_opp_9346be26",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_9346be26.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_78b75bcac61d",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_a23af9f29b7c",
+     "fiveds_expansion_by_sairox_a23af9f29b7c",
+     "fiveds_expansion_by_sairox_cafcd8ddd223"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_a23af9f29b7c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a23af9f29b7c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_cafcd8ddd223"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Naomi",
+   "key": "fiveds_expansion_by_sairox_opp_9c4d365d",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_9c4d365d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_070c4a89ecd7",
+     "fiveds_expansion_by_sairox_070c4a89ecd7",
+     "fiveds_expansion_by_sairox_8758d1349d02"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_070c4a89ecd7"
+     ],
+     [
+      "fiveds_expansion_by_sairox_070c4a89ecd7"
+     ],
+     [
+      "fiveds_expansion_by_sairox_8758d1349d02",
+      "fiveds_expansion_by_sairox_18757c08136d",
+      "fiveds_expansion_by_sairox_974bbadbaa04",
+      "fiveds_expansion_by_sairox_070c4a89ecd7"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Nataly",
+   "key": "fiveds_expansion_by_sairox_opp_a2fef367",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_a2fef367.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_4e0709ae75f3",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_02521ca073c6",
+     "fiveds_expansion_by_sairox_02521ca073c6",
+     "fiveds_expansion_by_sairox_02521ca073c6"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_02521ca073c6",
+      "fiveds_expansion_by_sairox_cc94c941135a",
+      "fiveds_expansion_by_sairox_ac93eb85ab51",
+      "fiveds_expansion_by_sairox_4f2121761cb2"
+     ],
+     [
+      "fiveds_expansion_by_sairox_02521ca073c6"
+     ],
+     [
+      "fiveds_expansion_by_sairox_02521ca073c6"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Nathan",
+   "key": "fiveds_expansion_by_sairox_opp_7c6cf589",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_7c6cf589.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9f33bc3cf1a9",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_963ebb29103b",
+     "fiveds_expansion_by_sairox_1e253c17089b",
+     "fiveds_expansion_by_sairox_c5047dcd3525"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_963ebb29103b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_1e253c17089b",
+      "fiveds_expansion_by_sairox_631927e220dc",
+      "fiveds_expansion_by_sairox_963ebb29103b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c5047dcd3525"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Odelia",
+   "key": "fiveds_expansion_by_sairox_opp_137c33a2",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_137c33a2.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_synchro_dawn",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_87360655151f",
+     "fiveds_expansion_by_sairox_b51381c8cb7e",
+     "fiveds_expansion_by_sairox_4e98f32a3b2e"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_87360655151f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b51381c8cb7e",
+      "fiveds_expansion_by_sairox_636c0fcc2a1b",
+      "fiveds_expansion_by_sairox_87360655151f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_4e98f32a3b2e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Olivia",
+   "key": "fiveds_expansion_by_sairox_opp_e69c004c",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_e69c004c.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_97656d98bf37",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_2c106d1e2c7e",
+     "fiveds_expansion_by_sairox_495fcb13ad8e",
+     "fiveds_expansion_by_sairox_495fcb13ad8e"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_2c106d1e2c7e"
+     ],
+     [
+      "fiveds_expansion_by_sairox_495fcb13ad8e",
+      "fiveds_expansion_by_sairox_4c5143955770",
+      "fiveds_expansion_by_sairox_997231da7c3a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_495fcb13ad8e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Pearl",
+   "key": "fiveds_expansion_by_sairox_opp_7927d99f",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_7927d99f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_304ad520c8ac",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_8c5fe3889811",
+     "fiveds_expansion_by_sairox_deaca7eb4939",
+     "fiveds_expansion_by_sairox_560244c2eb1d"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_8c5fe3889811"
+     ],
+     [
+      "fiveds_expansion_by_sairox_deaca7eb4939",
+      "fiveds_expansion_by_sairox_fc06e1adf086",
+      "fiveds_expansion_by_sairox_8c5fe3889811"
+     ],
+     [
+      "fiveds_expansion_by_sairox_560244c2eb1d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rally Dawson",
+   "key": "fiveds_expansion_by_sairox_opp_a6e87b49",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_a6e87b49.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_mix_46060fca4f",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_517a44ecdff8",
+     "fiveds_expansion_by_sairox_ddb835b5110a",
+     "fiveds_expansion_by_sairox_5b07c2c81677"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_517a44ecdff8",
+      "fiveds_expansion_by_sairox_1fa3948ec7d3"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ddb835b5110a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5b07c2c81677"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rayna",
+   "key": "fiveds_expansion_by_sairox_opp_4bd1ccae",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_4bd1ccae.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_aa2408864ea8",
+     "fiveds_expansion_by_sairox_9ae6fad94e44",
+     "fiveds_expansion_by_sairox_9ae6fad94e44"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_aa2408864ea8",
+      "fiveds_expansion_by_sairox_82a69c4a94b8",
+      "fiveds_expansion_by_sairox_e6b570945f66"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9ae6fad94e44"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9ae6fad94e44"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Rei",
+   "key": "fiveds_expansion_by_sairox_opp_834ba4c1",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_834ba4c1.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_c92e0b0e89c1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_26c2d742ed17",
+     "fiveds_expansion_by_sairox_070fc3877d1f",
+     "fiveds_expansion_by_sairox_070fc3877d1f"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_26c2d742ed17",
+      "fiveds_expansion_by_sairox_33aa5ac39b7f",
+      "fiveds_expansion_by_sairox_b4d6c222614c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_070fc3877d1f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_070fc3877d1f"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Reyna",
+   "key": "fiveds_expansion_by_sairox_opp_8a0a3c5f",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_8a0a3c5f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_78b75bcac61d",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_e22e2ab3bfdc",
+     "fiveds_expansion_by_sairox_b386494c0738",
+     "fiveds_expansion_by_sairox_6e582d3c991d"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_e22e2ab3bfdc"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b386494c0738",
+      "fiveds_expansion_by_sairox_fb008460e8c7",
+      "fiveds_expansion_by_sairox_e22e2ab3bfdc"
+     ],
+     [
+      "fiveds_expansion_by_sairox_6e582d3c991d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Rie",
+   "key": "fiveds_expansion_by_sairox_opp_108236aa",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_108236aa.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_c92e0b0e89c1",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_477515b0b481",
+     "fiveds_expansion_by_sairox_477515b0b481",
+     "fiveds_expansion_by_sairox_da5afd449d62"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_477515b0b481",
+      "fiveds_expansion_by_sairox_19d0be69ecbe",
+      "fiveds_expansion_by_sairox_b020982c4354"
+     ],
+     [
+      "fiveds_expansion_by_sairox_477515b0b481"
+     ],
+     [
+      "fiveds_expansion_by_sairox_da5afd449d62"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    3
+   ]
+  },
+  {
+   "name": "Rio",
+   "key": "fiveds_expansion_by_sairox_opp_d14a8f4a",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_d14a8f4a.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_a0dc827879d1",
+     "fiveds_expansion_by_sairox_d2a0e271d358",
+     "fiveds_expansion_by_sairox_d2a0e271d358"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_a0dc827879d1",
+      "fiveds_expansion_by_sairox_97a8a7d6b413",
+      "fiveds_expansion_by_sairox_1f0d33ee018f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d2a0e271d358"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d2a0e271d358"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Ryusei",
+   "key": "fiveds_expansion_by_sairox_opp_61fe41f4",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_61fe41f4.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_8b1e0d8f38e0",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_32840d8bbecf",
+     "fiveds_expansion_by_sairox_32840d8bbecf",
+     "fiveds_expansion_by_sairox_7c919220a3b5"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_32840d8bbecf"
+     ],
+     [
+      "fiveds_expansion_by_sairox_32840d8bbecf"
+     ],
+     [
+      "fiveds_expansion_by_sairox_7c919220a3b5",
+      "fiveds_expansion_by_sairox_32840d8bbecf"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    3
+   ]
+  },
+  {
+   "name": "Sara",
+   "key": "fiveds_expansion_by_sairox_opp_5d569dfc",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_5d569dfc.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_9f33bc3cf1a9",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_4b107dea4e60",
+     "fiveds_expansion_by_sairox_453ad50b21d9",
+     "fiveds_expansion_by_sairox_822902c3f014"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_4b107dea4e60"
+     ],
+     [
+      "fiveds_expansion_by_sairox_453ad50b21d9",
+      "fiveds_expansion_by_sairox_e3bff029fb9a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_822902c3f014"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Simon",
+   "key": "fiveds_expansion_by_sairox_opp_d7460b8d",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_d7460b8d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_97656d98bf37",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_43967e525d21",
+     "fiveds_expansion_by_sairox_43967e525d21",
+     "fiveds_expansion_by_sairox_43967e525d21"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_43967e525d21",
+      "fiveds_expansion_by_sairox_a76e21e4a1b0",
+      "fiveds_expansion_by_sairox_2e2cfe53ebf4",
+      "fiveds_expansion_by_sairox_a919a681118c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_43967e525d21"
+     ],
+     [
+      "fiveds_expansion_by_sairox_43967e525d21"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Syun",
+   "key": "fiveds_expansion_by_sairox_opp_4fbbd387",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_4fbbd387.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_6761414f8b35",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_fe67484aaed8",
+     "fiveds_expansion_by_sairox_fe67484aaed8",
+     "fiveds_expansion_by_sairox_fe67484aaed8"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_fe67484aaed8",
+      "fiveds_expansion_by_sairox_325677d64f90",
+      "fiveds_expansion_by_sairox_2d5420d229b4",
+      "fiveds_expansion_by_sairox_aa80f731ef85"
+     ],
+     [
+      "fiveds_expansion_by_sairox_fe67484aaed8"
+     ],
+     [
+      "fiveds_expansion_by_sairox_fe67484aaed8"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Taku",
+   "key": "fiveds_expansion_by_sairox_opp_1f7304f6",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_1f7304f6.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_178c5bfcde79",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_30aefdeb682b",
+     "fiveds_expansion_by_sairox_b36c50dabf2e",
+     "fiveds_expansion_by_sairox_b36c50dabf2e"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_30aefdeb682b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b36c50dabf2e",
+      "fiveds_expansion_by_sairox_01f55721fa19",
+      "fiveds_expansion_by_sairox_d1cce005c779"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b36c50dabf2e"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Taro Yamashita",
+   "key": "fiveds_expansion_by_sairox_opp_4d5c0e40",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_4d5c0e40.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_78b75bcac61d",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b75ea3928243",
+     "fiveds_expansion_by_sairox_c87cb5b71212",
+     "fiveds_expansion_by_sairox_c87cb5b71212"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b75ea3928243",
+      "fiveds_expansion_by_sairox_329429caa397",
+      "fiveds_expansion_by_sairox_97b39fa1c715"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c87cb5b71212"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c87cb5b71212"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Tasha",
+   "key": "fiveds_expansion_by_sairox_opp_7fd24674",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_7fd24674.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_4e0709ae75f3",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_47263766ffcd",
+     "fiveds_expansion_by_sairox_47263766ffcd",
+     "fiveds_expansion_by_sairox_7399c1ab996e"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_47263766ffcd"
+     ],
+     [
+      "fiveds_expansion_by_sairox_47263766ffcd"
+     ],
+     [
+      "fiveds_expansion_by_sairox_7399c1ab996e",
+      "fiveds_expansion_by_sairox_e8a3bd18eba1",
+      "fiveds_expansion_by_sairox_2be1277bd50d"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Terence",
+   "key": "fiveds_expansion_by_sairox_opp_b7feaf36",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_b7feaf36.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_8b1e0d8f38e0",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_92bd5a6f1b4e",
+     "fiveds_expansion_by_sairox_f86e8a45c05a",
+     "fiveds_expansion_by_sairox_f86e8a45c05a"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_92bd5a6f1b4e",
+      "fiveds_expansion_by_sairox_3c520a1c381a",
+      "fiveds_expansion_by_sairox_b9ff7fb802f0"
+     ],
+     [
+      "fiveds_expansion_by_sairox_f86e8a45c05a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_f86e8a45c05a"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Wade",
+   "key": "fiveds_expansion_by_sairox_opp_147f77c9",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_147f77c9.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_24fcda0a4c70",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_fb57f2bb539e",
+     "fiveds_expansion_by_sairox_289c058a73c7",
+     "fiveds_expansion_by_sairox_a148dc56b0d9"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_fb57f2bb539e"
+     ],
+     [
+      "fiveds_expansion_by_sairox_289c058a73c7",
+      "fiveds_expansion_by_sairox_c22600391c63"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a148dc56b0d9"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Walter",
+   "key": "fiveds_expansion_by_sairox_opp_7a126968",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_7a126968.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_4e0709ae75f3",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_db5e4bcd50bf",
+     "fiveds_expansion_by_sairox_c01faea08b9f",
+     "fiveds_expansion_by_sairox_68364d206b6a"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_db5e4bcd50bf"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c01faea08b9f",
+      "fiveds_expansion_by_sairox_db5e4bcd50bf"
+     ],
+     [
+      "fiveds_expansion_by_sairox_68364d206b6a",
+      "fiveds_expansion_by_sairox_6a8c2b5cf837"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Wisteria",
+   "key": "fiveds_expansion_by_sairox_opp_52940ccb",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_52940ccb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_97656d98bf37",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_5bafb0ab6bc5",
+     "fiveds_expansion_by_sairox_5bafb0ab6bc5",
+     "fiveds_expansion_by_sairox_5bafb0ab6bc5"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_5bafb0ab6bc5",
+      "fiveds_expansion_by_sairox_fa465956c19b",
+      "fiveds_expansion_by_sairox_102f1aa0b750",
+      "fiveds_expansion_by_sairox_9fb2c99d771c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5bafb0ab6bc5"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5bafb0ab6bc5"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Yoshizo Hayashi",
+   "key": "fiveds_expansion_by_sairox_opp_f279bd81",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_f279bd81.png",
+   "playable": false,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_78b75bcac61d",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_02f76198afed",
+     "fiveds_expansion_by_sairox_c8ce1dea7e38",
+     "fiveds_expansion_by_sairox_c8ce1dea7e38"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_02f76198afed",
+      "fiveds_expansion_by_sairox_56786ea79024",
+      "fiveds_expansion_by_sairox_74ae51b3117e"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c8ce1dea7e38"
+     ],
+     [
+      "fiveds_expansion_by_sairox_c8ce1dea7e38"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Yuma",
+   "key": "fiveds_expansion_by_sairox_opp_8d8c2b0d",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_8d8c2b0d.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_8b1e0d8f38e0",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b1d0cc53a2ed",
+     "fiveds_expansion_by_sairox_b1d0cc53a2ed",
+     "fiveds_expansion_by_sairox_0caceca18bfe"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b1d0cc53a2ed"
+     ],
+     [
+      "fiveds_expansion_by_sairox_b1d0cc53a2ed"
+     ],
+     [
+      "fiveds_expansion_by_sairox_0caceca18bfe",
+      "fiveds_expansion_by_sairox_b68fead7aa54",
+      "fiveds_expansion_by_sairox_8bbd07985f00"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Yumi",
+   "key": "fiveds_expansion_by_sairox_opp_e698a87f",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_e698a87f.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_34b9d9160f0b",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_f1c7a35ea6a4",
+     "fiveds_expansion_by_sairox_f1c7a35ea6a4",
+     "fiveds_expansion_by_sairox_f1c7a35ea6a4"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_f1c7a35ea6a4",
+      "fiveds_expansion_by_sairox_798295a459a2",
+      "fiveds_expansion_by_sairox_2e2fffba93ba",
+      "fiveds_expansion_by_sairox_73b01d440ea4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_f1c7a35ea6a4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_f1c7a35ea6a4"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1
+   ]
+  },
+  {
+   "name": "Zanny",
+   "key": "fiveds_expansion_by_sairox_opp_2d6bd2eb",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_opp_2d6bd2eb.png",
+   "playable": false,
+   "boss_allowed": false,
+   "pack": "fiveds_expansion_by_sairox_24fcda0a4c70",
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_bee1b7e0cd76",
+     "fiveds_expansion_by_sairox_34b6193e74d4",
+     "fiveds_expansion_by_sairox_adb0568f37e3"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_bee1b7e0cd76",
+      "fiveds_expansion_by_sairox_7a59fcc2ea70"
+     ],
+     [
+      "fiveds_expansion_by_sairox_34b6193e74d4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_adb0568f37e3"
+     ]
+    ]
+   },
+   "loadouts": [],
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Yusei Fudo",
+   "key": "fiveds_expansion_by_sairox_pc_980eb123",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_980eb123.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_c080030abf23",
+   "cards": [
+    "Junk Synchron",
+    "Tuning",
+    "Quickdraw Synchron",
+    "Debris Dragon"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_c080030abf23",
+    "fiveds_expansion_by_sairox_c080030abf23",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_8b1e0d8f38e0"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Yusei Fudo",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_952a47d97ead",
+     "fiveds_expansion_by_sairox_2409ab5f4c8d",
+     "fiveds_expansion_by_sairox_48557772a4a8"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_952a47d97ead"
+     ],
+     [
+      "fiveds_expansion_by_sairox_2409ab5f4c8d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_48557772a4a8",
+      "fiveds_expansion_by_sairox_13ede518c2b1"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Leo",
+   "key": "fiveds_expansion_by_sairox_pc_cfaf50ac",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_cfaf50ac.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_4a20cc8837e1",
+   "cards": [
+    "Ancient Fairy Dragon",
+    "Wattdragonfly",
+    "Power Tool Dragon",
+    "Wattgiraffe"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_4a20cc8837e1",
+    "fiveds_expansion_by_sairox_4a20cc8837e1",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_24fcda0a4c70"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Leo",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_dddca188472c",
+     "fiveds_expansion_by_sairox_349d8fcd8c3b",
+     "fiveds_expansion_by_sairox_1a94f7160997"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_dddca188472c",
+      "fiveds_expansion_by_sairox_0fc25fab65da"
+     ],
+     [
+      "fiveds_expansion_by_sairox_349d8fcd8c3b",
+      "fiveds_expansion_by_sairox_508288dfb36e"
+     ],
+     [
+      "fiveds_expansion_by_sairox_1a94f7160997",
+      "fiveds_expansion_by_sairox_542cceee4770",
+      "fiveds_expansion_by_sairox_cb0ffa498014",
+      "fiveds_expansion_by_sairox_ed9e9138dd07"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_980eb123",
+    "target": 1,
+    "description": "Win a run with Yusei Fudo"
+   }
+  },
+  {
+   "name": "Luna",
+   "key": "fiveds_expansion_by_sairox_pc_baaf10f1",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_baaf10f1.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_76305dd453e3",
+   "cards": [
+    "Ancient Fairy Dragon",
+    "Ancient Sacred Wyvern",
+    "Power Tool Dragon",
+    "Messenger of Peace"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_76305dd453e3",
+    "fiveds_expansion_by_sairox_76305dd453e3",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_c92e0b0e89c1"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Luna",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_f1503e785f59",
+     "fiveds_expansion_by_sairox_d54204c0a031",
+     "fiveds_expansion_by_sairox_86d4229d623c"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_f1503e785f59",
+      "fiveds_expansion_by_sairox_f212564eaf9b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d54204c0a031",
+      "fiveds_expansion_by_sairox_39798bf3166d"
+     ],
+     [
+      "fiveds_expansion_by_sairox_86d4229d623c",
+      "fiveds_expansion_by_sairox_875d3ad33036",
+      "fiveds_expansion_by_sairox_7800c1c8f121",
+      "fiveds_expansion_by_sairox_35cb06f3e735"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_cfaf50ac",
+    "target": 1,
+    "description": "Win a run with Leo"
+   }
+  },
+  {
+   "name": "Akiza Izinski",
+   "key": "fiveds_expansion_by_sairox_pc_7e5b8c90",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_7e5b8c90.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_6ab12abea2cf",
+   "cards": [
+    "Thought Ruler Archfiend",
+    "Magical Android",
+    "Black Rose Dragon",
+    "Splendid Rose"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_6ab12abea2cf",
+    "fiveds_expansion_by_sairox_6ab12abea2cf",
+    "fiveds_expansion_by_sairox_9dd927e76732",
+    "fiveds_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Akiza Izinski",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_be890bb03cbf",
+     "fiveds_expansion_by_sairox_5933de5c3877",
+     "fiveds_expansion_by_sairox_2a25b6135d2a"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_be890bb03cbf",
+      "fiveds_expansion_by_sairox_ced512137bc4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5933de5c3877",
+      "fiveds_expansion_by_sairox_71c6abbb0473"
+     ],
+     [
+      "fiveds_expansion_by_sairox_2a25b6135d2a",
+      "fiveds_expansion_by_sairox_bfe3c7a0a9b6",
+      "fiveds_expansion_by_sairox_af9d57eaa7ee",
+      "fiveds_expansion_by_sairox_86c91239c56b"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_baaf10f1",
+    "target": 1,
+    "description": "Win a run with Luna"
+   }
+  },
+  {
+   "name": "Crow Hogan",
+   "key": "fiveds_expansion_by_sairox_pc_b6bb226f",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_b6bb226f.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_d65d8bcf2ce6",
+   "cards": [
+    "Blackwing - Shura the Blue Flame",
+    "Blackwing Armor Master",
+    "Blackwing Armed Wing",
+    "Blackwing - Blizzard the Far North"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_d65d8bcf2ce6",
+    "fiveds_expansion_by_sairox_d65d8bcf2ce6",
+    "fiveds_expansion_by_sairox_2a53affd61f1",
+    "fiveds_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Crow Hogan",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_5b4d6e9fcbf9",
+     "fiveds_expansion_by_sairox_940d445ad966",
+     "fiveds_expansion_by_sairox_9bcf6db24565"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_5b4d6e9fcbf9"
+     ],
+     [
+      "fiveds_expansion_by_sairox_940d445ad966"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9bcf6db24565",
+      "fiveds_expansion_by_sairox_82311eb79627"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_7e5b8c90",
+    "target": 1,
+    "description": "Win a run with Akiza Izinski"
+   }
+  },
+  {
+   "name": "Bruno",
+   "key": "fiveds_expansion_by_sairox_pc_8ed1a4fb",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_8ed1a4fb.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_50270c9251fd",
+   "cards": [
+    "T.G. Rush Rhino",
+    "TGX300",
+    "T.G. Warwolf",
+    "T.G. Striker"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_50270c9251fd",
+    "fiveds_expansion_by_sairox_50270c9251fd",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_304ad520c8ac"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Bruno",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_3f1d42ffbc95",
+     "fiveds_expansion_by_sairox_dcfb70b270f0",
+     "fiveds_expansion_by_sairox_cc65a22c2232"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_3f1d42ffbc95",
+      "fiveds_expansion_by_sairox_ab5a04d2d022"
+     ],
+     [
+      "fiveds_expansion_by_sairox_dcfb70b270f0",
+      "fiveds_expansion_by_sairox_474eae0a68d0"
+     ],
+     [
+      "fiveds_expansion_by_sairox_cc65a22c2232",
+      "fiveds_expansion_by_sairox_b2545f1c3164",
+      "fiveds_expansion_by_sairox_8f6530b68733",
+      "fiveds_expansion_by_sairox_aca56086270b"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_b6bb226f",
+    "target": 1,
+    "description": "Win a run with Crow Hogan"
+   }
+  },
+  {
+   "name": "Z-one",
+   "key": "fiveds_expansion_by_sairox_pc_1358ff80",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_1358ff80.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_3ad3c0a13d83",
+   "cards": [
+    "Poison of the Old Man",
+    "Just Desserts",
+    "Secret Barrel",
+    "Magic Cylinder"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_3ad3c0a13d83",
+    "fiveds_expansion_by_sairox_3ad3c0a13d83",
+    "fiveds_expansion_by_sairox_84b7917cb544",
+    "fiveds_expansion_by_sairox_aa5c817aad2b"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Z-one",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_55b2b890561e",
+     "fiveds_expansion_by_sairox_1bbd24952e7a",
+     "fiveds_expansion_by_sairox_900a4c287283"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_55b2b890561e"
+     ],
+     [
+      "fiveds_expansion_by_sairox_1bbd24952e7a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_900a4c287283",
+      "fiveds_expansion_by_sairox_2a0b06c09e4e"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_8ed1a4fb",
+    "target": 1,
+    "description": "Win a run with Bruno"
+   }
+  },
+  {
+   "name": "Jack Atlas",
+   "key": "fiveds_expansion_by_sairox_pc_15ff9e09",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_15ff9e09.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_ed0135f65036",
+   "cards": [
+    "Red Dragon Archfiend",
+    "Vice Dragon",
+    "Chaos King Archfiend",
+    "Dread Dragon"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_ed0135f65036",
+    "fiveds_expansion_by_sairox_ed0135f65036",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_933c5e96df66"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Jack Atlas",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_0999781e252e",
+     "fiveds_expansion_by_sairox_d014bc4bf555",
+     "fiveds_expansion_by_sairox_102160071415"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_0999781e252e"
+     ],
+     [
+      "fiveds_expansion_by_sairox_d014bc4bf555"
+     ],
+     [
+      "fiveds_expansion_by_sairox_102160071415",
+      "fiveds_expansion_by_sairox_cc53c12f344e"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Carly Carmine",
+   "key": "fiveds_expansion_by_sairox_pc_4af03690",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_4af03690.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_b8bffc2bb7fa",
+   "cards": [
+    "Fortune Lady Light",
+    "Fortune Lady Dark",
+    "Fortune Lady Water",
+    "Future Visions"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_b8bffc2bb7fa",
+    "fiveds_expansion_by_sairox_b8bffc2bb7fa",
+    "fiveds_expansion_by_sairox_34b9d9160f0b",
+    "fiveds_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Carly Carmine",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_1e6583f2537f",
+     "fiveds_expansion_by_sairox_96f4231231e0",
+     "fiveds_expansion_by_sairox_a09d74ce3b0a"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_1e6583f2537f",
+      "fiveds_expansion_by_sairox_b909f4bc57c9"
+     ],
+     [
+      "fiveds_expansion_by_sairox_96f4231231e0",
+      "fiveds_expansion_by_sairox_0b4d36467e5f"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a09d74ce3b0a",
+      "fiveds_expansion_by_sairox_2401f698676f",
+      "fiveds_expansion_by_sairox_8f7732960a74",
+      "fiveds_expansion_by_sairox_ab0ae4b42196"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_15ff9e09",
+    "target": 1,
+    "description": "Win a run with Jack Atlas"
+   }
+  },
+  {
+   "name": "Misty Tredwell",
+   "key": "fiveds_expansion_by_sairox_pc_a75853e6",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_a75853e6.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_ffd166a880e3",
+   "cards": [
+    "Offering to the Snake Deity",
+    "Gagagigo",
+    "A Legendary Ocean",
+    "Reptilianne Naga"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_ffd166a880e3",
+    "fiveds_expansion_by_sairox_ffd166a880e3",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_9ee4caac0923"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Misty Tredwell",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_f9cc85d89d7b",
+     "fiveds_expansion_by_sairox_68e3c4a71ab3",
+     "fiveds_expansion_by_sairox_11539f98411d"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_f9cc85d89d7b",
+      "fiveds_expansion_by_sairox_103ea9d83f01"
+     ],
+     [
+      "fiveds_expansion_by_sairox_68e3c4a71ab3",
+      "fiveds_expansion_by_sairox_4b023bcc40af"
+     ],
+     [
+      "fiveds_expansion_by_sairox_11539f98411d",
+      "fiveds_expansion_by_sairox_11913689beca",
+      "fiveds_expansion_by_sairox_84544ad5eca7",
+      "fiveds_expansion_by_sairox_c844fee96efa"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_4af03690",
+    "target": 1,
+    "description": "Win a run with Carly Carmine"
+   }
+  },
+  {
+   "name": "Kalin Kessler",
+   "key": "fiveds_expansion_by_sairox_pc_cbc7fd61",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_cbc7fd61.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_16b1eba2c9d5",
+   "cards": [
+    "Infernity Archfiend",
+    "Infernity Necromancer",
+    "Infernity Beetle",
+    "Infernity Inferno"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_16b1eba2c9d5",
+    "fiveds_expansion_by_sairox_16b1eba2c9d5",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_78b75bcac61d"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Kalin Kessler",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b98a861f7d12",
+     "fiveds_expansion_by_sairox_cf7b2894b676",
+     "fiveds_expansion_by_sairox_9b57224226cf"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b98a861f7d12",
+      "fiveds_expansion_by_sairox_417806a51b5a",
+      "fiveds_expansion_by_sairox_5384106bb273",
+      "fiveds_expansion_by_sairox_b9727a97c641"
+     ],
+     [
+      "fiveds_expansion_by_sairox_cf7b2894b676",
+      "fiveds_expansion_by_sairox_233eb311ae61",
+      "fiveds_expansion_by_sairox_8fea6d03cb03",
+      "fiveds_expansion_by_sairox_03a10b80a7f6"
+     ],
+     [
+      "fiveds_expansion_by_sairox_9b57224226cf",
+      "fiveds_expansion_by_sairox_0831e52a2eb3",
+      "fiveds_expansion_by_sairox_22e8396090c9",
+      "fiveds_expansion_by_sairox_c9e40c1629cb"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_a75853e6",
+    "target": 1,
+    "description": "Win a run with Misty Tredwell"
+   }
+  },
+  {
+   "name": "Team Ragnarok",
+   "key": "fiveds_expansion_by_sairox_pc_ee456e5b",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_ee456e5b.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_50e5000a4f7b",
+   "cards": [
+    "Vanadis of the Nordic Ascendant",
+    "Tanngnjostr of the Nordic Beasts",
+    "Tanngrisnir of the Nordic Beasts",
+    "Gleipnir, the Fetters of Fenrir"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_50e5000a4f7b",
+    "fiveds_expansion_by_sairox_50e5000a4f7b",
+    "fiveds_expansion_by_sairox_84b7917cb544",
+    "fiveds_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Team Ragnarok",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_9469d16eaefb",
+     "fiveds_expansion_by_sairox_ad33652cd57c",
+     "fiveds_expansion_by_sairox_31ff319f7a81"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_9469d16eaefb",
+      "fiveds_expansion_by_sairox_f6dbda387b16",
+      "fiveds_expansion_by_sairox_0879879bacc4",
+      "fiveds_expansion_by_sairox_615dcac9d86a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ad33652cd57c",
+      "fiveds_expansion_by_sairox_892fc0177931",
+      "fiveds_expansion_by_sairox_f7a89863c57d",
+      "fiveds_expansion_by_sairox_a164c81c3c2c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_31ff319f7a81",
+      "fiveds_expansion_by_sairox_0a5f390a5ebb",
+      "fiveds_expansion_by_sairox_2259e668c1f7",
+      "fiveds_expansion_by_sairox_38b8284c5fab"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_cbc7fd61",
+    "target": 1,
+    "description": "Win a run with Kalin Kessler"
+   }
+  },
+  {
+   "name": "Aporia",
+   "key": "fiveds_expansion_by_sairox_pc_c04d3a3a",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_c04d3a3a.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_1d4614dd48d2",
+   "cards": [
+    "Meklord Army of Granel",
+    "Meklord Army of Skiel",
+    "Meklord Army of Wisel",
+    "Fortissimo the Mobile Fortress"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_1d4614dd48d2",
+    "fiveds_expansion_by_sairox_1d4614dd48d2",
+    "fiveds_expansion_by_sairox_304ad520c8ac",
+    "fiveds_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Aporia",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_06154014d8de",
+     "fiveds_expansion_by_sairox_fba6295b7f1c",
+     "fiveds_expansion_by_sairox_8b9f6e39ca69"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_06154014d8de"
+     ],
+     [
+      "fiveds_expansion_by_sairox_fba6295b7f1c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_8b9f6e39ca69",
+      "fiveds_expansion_by_sairox_cad2b00382a0"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "won_as:fiveds_expansion_by_sairox_pc_ee456e5b",
+    "target": 1,
+    "description": "Win a run with Team Ragnarok"
+   }
+  },
+  {
+   "name": "Tetsu Trudge",
+   "key": "fiveds_expansion_by_sairox_pc_d2d9b3b0",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_d2d9b3b0.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_a3a3981502d5",
+   "cards": [
+    "Stygian Street Patrol",
+    "Torapart",
+    "Stygian Security",
+    "X-Saber Urbellum"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_a3a3981502d5",
+    "fiveds_expansion_by_sairox_a3a3981502d5",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_84b7917cb544"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Tetsu Trudge",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_49093a5c698e",
+     "fiveds_expansion_by_sairox_0507f1017a0a",
+     "fiveds_expansion_by_sairox_ae4470e20014"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_49093a5c698e"
+     ],
+     [
+      "fiveds_expansion_by_sairox_0507f1017a0a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_ae4470e20014",
+      "fiveds_expansion_by_sairox_11caea5685a1"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "clutch_boss",
+    "target": 1,
+    "description": "Beat a boss with 500 LP or less remaining before healing"
+   }
+  },
+  {
+   "name": "Mina Simington",
+   "key": "fiveds_expansion_by_sairox_pc_c9d3fc1c",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_c9d3fc1c.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_aee1b6e1da4b",
+   "cards": [
+    "Nova Summoner",
+    "Chaos Sorcerer",
+    "Archlord Kristya",
+    "Caius the Shadow Monarch"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_aee1b6e1da4b",
+    "fiveds_expansion_by_sairox_aee1b6e1da4b",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_34b9d9160f0b"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Mina Simington",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_3713eb929452",
+     "fiveds_expansion_by_sairox_342aeb157a66",
+     "fiveds_expansion_by_sairox_34034e192528"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_3713eb929452"
+     ],
+     [
+      "fiveds_expansion_by_sairox_342aeb157a66"
+     ],
+     [
+      "fiveds_expansion_by_sairox_34034e192528",
+      "fiveds_expansion_by_sairox_5009bf4a4f41"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "tribute_roster",
+    "target": 1,
+    "description": "Tribute Summon with many different duelists"
+   }
+  },
+  {
+   "name": "Sherry LeBlanc",
+   "key": "fiveds_expansion_by_sairox_pc_31f4064f",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_31f4064f.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_a28ab933ff94",
+   "cards": [
+    "Sorciere de Fleur",
+    "Violet Witch",
+    "Necro Fleur",
+    "Blizzard Princess"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_a28ab933ff94",
+    "fiveds_expansion_by_sairox_a28ab933ff94",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_84b7917cb544"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Sherry LeBlanc",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_6404f906850b",
+     "fiveds_expansion_by_sairox_7177b8fd1834",
+     "fiveds_expansion_by_sairox_5a0af308f936"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_6404f906850b"
+     ],
+     [
+      "fiveds_expansion_by_sairox_7177b8fd1834"
+     ],
+     [
+      "fiveds_expansion_by_sairox_5a0af308f936",
+      "fiveds_expansion_by_sairox_6f7db6d1d0d5",
+      "fiveds_expansion_by_sairox_22c1adcd2b3a"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "relic_variety",
+    "target": 1,
+    "description": "Win a run with many different relics"
+   }
+  },
+  {
+   "name": "Primo",
+   "key": "fiveds_expansion_by_sairox_pc_3c5e8197",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_3c5e8197.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_9eb89b2b339d",
+   "cards": [
+    "Meklord Army of Wisel",
+    "Mystic Tomato",
+    "Meklord Fortress",
+    "Genex Ally Crusher"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_9eb89b2b339d",
+    "fiveds_expansion_by_sairox_9eb89b2b339d",
+    "fiveds_expansion_by_sairox_304ad520c8ac",
+    "fiveds_expansion_by_sairox_color_m"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Primo",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_609e741c3d4a",
+     "fiveds_expansion_by_sairox_341b2daf78c9",
+     "fiveds_expansion_by_sairox_e18fd155e533"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_609e741c3d4a"
+     ],
+     [
+      "fiveds_expansion_by_sairox_341b2daf78c9"
+     ],
+     [
+      "fiveds_expansion_by_sairox_e18fd155e533",
+      "fiveds_expansion_by_sairox_9480036e6ed1"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "five_banished",
+    "target": 1,
+    "description": "Banish five cards in one duel"
+   }
+  },
+  {
+   "name": "Lester",
+   "key": "fiveds_expansion_by_sairox_pc_84bdb098",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_84bdb098.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_034916aa0794",
+   "cards": [
+    "Summon Cloud",
+    "Meklord Army of Skiel",
+    "Zeradias, Herald of Heaven",
+    "Cloudian - Acid Cloud"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_034916aa0794",
+    "fiveds_expansion_by_sairox_034916aa0794",
+    "fiveds_expansion_by_sairox_aa5c817aad2b",
+    "fiveds_expansion_by_sairox_24fcda0a4c70"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Lester",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_b1b968aef982",
+     "fiveds_expansion_by_sairox_59fe126476fc",
+     "fiveds_expansion_by_sairox_8f72ddba0f60"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_b1b968aef982"
+     ],
+     [
+      "fiveds_expansion_by_sairox_59fe126476fc"
+     ],
+     [
+      "fiveds_expansion_by_sairox_8f72ddba0f60",
+      "fiveds_expansion_by_sairox_3056eabc761a"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "clutch_boss",
+    "target": 1,
+    "description": "Beat a boss with 500 LP or less remaining before healing"
+   }
+  },
+  {
+   "name": "Jakob",
+   "key": "fiveds_expansion_by_sairox_pc_582c53b8",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_582c53b8.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_2bb98d20ae2d",
+   "cards": [
+    "Berserk Gorilla",
+    "The Forceful Sentry",
+    "Meklord Army of Granel",
+    "Meklord Emperor Granel"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_2bb98d20ae2d",
+    "fiveds_expansion_by_sairox_2bb98d20ae2d",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_304ad520c8ac"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Jakob",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_e861be0cc41c",
+     "fiveds_expansion_by_sairox_24612e476aaf",
+     "fiveds_expansion_by_sairox_8bdbda0c5677"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_e861be0cc41c"
+     ],
+     [
+      "fiveds_expansion_by_sairox_24612e476aaf"
+     ],
+     [
+      "fiveds_expansion_by_sairox_8bdbda0c5677",
+      "fiveds_expansion_by_sairox_4ccc0060d9de"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "tribute_roster",
+    "target": 1,
+    "description": "Tribute Summon with many different duelists"
+   }
+  },
+  {
+   "name": "Rex Goodwin",
+   "key": "fiveds_expansion_by_sairox_pc_7d71b497",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_7d71b497.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_938b6c69c1cf",
+   "cards": [
+    "Mausoleum of the Emperor",
+    "Oracle of the Sun",
+    "Apocatequil",
+    "Fire Ant Ascator"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_938b6c69c1cf",
+    "fiveds_expansion_by_sairox_938b6c69c1cf",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_aa5c817aad2b"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Rex Goodwin",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_622ca0bd3773",
+     "fiveds_expansion_by_sairox_3b11c49965e4",
+     "fiveds_expansion_by_sairox_359c68142782"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_622ca0bd3773"
+     ],
+     [
+      "fiveds_expansion_by_sairox_3b11c49965e4"
+     ],
+     [
+      "fiveds_expansion_by_sairox_359c68142782",
+      "fiveds_expansion_by_sairox_2c3dc6a85eb0"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "relic_variety",
+    "target": 1,
+    "description": "Win a run with many different relics"
+   }
+  },
+  {
+   "name": "Roman Goodwin",
+   "key": "fiveds_expansion_by_sairox_pc_0474e419",
+   "era": 2,
+   "sprite": "mods/fiveds_expansion_by_sairox/characters/fiveds_expansion_by_sairox_pc_0474e419.png",
+   "playable": true,
+   "boss_allowed": true,
+   "pack": "fiveds_expansion_by_sairox_42eb24a6ba88",
+   "cards": [
+    "Underground Arachnid",
+    "Spider Web",
+    "Spyder Spider",
+    "No Entry!!"
+   ],
+   "starting_packs": [
+    "fiveds_expansion_by_sairox_42eb24a6ba88",
+    "fiveds_expansion_by_sairox_42eb24a6ba88",
+    "fiveds_expansion_by_sairox_color_m",
+    "fiveds_expansion_by_sairox_9ee4caac0923"
+   ],
+   "starting_relic": "fiveds_tuning_fork",
+   "loadout_name": "Roman Goodwin",
+   "loadouts": [],
+   "opponent": {
+    "decks": [
+     "fiveds_expansion_by_sairox_4989d798ffed",
+     "fiveds_expansion_by_sairox_a2c7d40338d0",
+     "fiveds_expansion_by_sairox_1f5fd96f498f"
+    ],
+    "deck_alternatives": [
+     [
+      "fiveds_expansion_by_sairox_4989d798ffed"
+     ],
+     [
+      "fiveds_expansion_by_sairox_a2c7d40338d0"
+     ],
+     [
+      "fiveds_expansion_by_sairox_1f5fd96f498f",
+      "fiveds_expansion_by_sairox_716dbd21f5b1"
+     ]
+    ]
+   },
+   "studio_tiers": [
+    1,
+    2,
+    3
+   ],
+   "unlock": {
+    "metric": "five_banished",
+    "target": 1,
+    "description": "Banish five cards in one duel"
+   }
+  }
+ ],
+ "roster": {
+  "order": [
+   "fiveds_expansion_by_sairox_pc_980eb123",
+   "fiveds_expansion_by_sairox_pc_15ff9e09",
+   "fiveds_expansion_by_sairox_pc_cfaf50ac",
+   "fiveds_expansion_by_sairox_pc_4af03690",
+   "fiveds_expansion_by_sairox_pc_baaf10f1",
+   "fiveds_expansion_by_sairox_pc_a75853e6",
+   "fiveds_expansion_by_sairox_pc_7e5b8c90",
+   "fiveds_expansion_by_sairox_pc_cbc7fd61",
+   "fiveds_expansion_by_sairox_pc_b6bb226f",
+   "fiveds_expansion_by_sairox_pc_ee456e5b",
+   "fiveds_expansion_by_sairox_pc_8ed1a4fb",
+   "fiveds_expansion_by_sairox_pc_c04d3a3a",
+   "fiveds_expansion_by_sairox_pc_1358ff80",
+   "fiveds_expansion_by_sairox_pc_d2d9b3b0",
+   "fiveds_expansion_by_sairox_pc_c9d3fc1c",
+   "fiveds_expansion_by_sairox_pc_31f4064f",
+   "fiveds_expansion_by_sairox_pc_3c5e8197",
+   "fiveds_expansion_by_sairox_pc_84bdb098",
+   "fiveds_expansion_by_sairox_pc_582c53b8",
+   "fiveds_expansion_by_sairox_pc_7d71b497",
+   "fiveds_expansion_by_sairox_pc_0474e419"
+  ]
+ }
+}

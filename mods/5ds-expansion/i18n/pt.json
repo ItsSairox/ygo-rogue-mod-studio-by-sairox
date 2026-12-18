@@ -1,0 +1,332 @@
+{
+ "cards": {
+  "487395": [
+   "Espírito da Água",
+   "''Este espírito antigo da água assombra os monólitos glaciais da Antártica. Ele tem o poder de escoar entre os poros de qualquer substância e resfriá-la até o osso.''\n"
+  ],
+  "5309481": [
+   "Rei Revivido Ha Des",
+   "\"Plaguespreader Zombie\" + 1 ou mais monstros do Tipo Zumbi não-Reguladores\r\nNegue os efeitos de Monstros de Efeito destruídos em batalha com monstros do Tipo Zumbi que você controla.\n"
+  ],
+  "6021033": [
+   "Dragão Imperador da Condenação",
+   "\"Zumbi Espalha-praga\" + 1+ monstros Zumbi não-Reguladores\nQuando este card for Invocado por Invocação-Especial: você pode escolher 1 monstro Zumbi no Cemitério do seu oponente; Invoque o alvo por Invocação-Especial no seu campo em Posição de Ataque, mas destrua-o quando este card deixar o campo."
+  ],
+  "7391448": [
+   "Guardião Goyo",
+   "1 Regulador de TERRA + 1+ monstros não-Reguladores\nQuando este card destruir um monstro do oponente em batalha e enviá-lo para o Cemitério: você pode Invocar esse monstro por Invocação-Especial no seu campo em Posição de Defesa."
+  ],
+  "7817703": [
+   "Motor Morfotronico",
+   "Equipe somente em um monstro \"Morphtronic\" de Nível 3. O ATK dele se torna o dobro do ATK original. Durante a sua 2ª Standby Phase após a ativação desta carta, destrua esta carta e receba dano igual ao ATK original do monstro equipado.\n"
+  ],
+  "18013090": [
+   "Guerreiro Nitro",
+   "\"Nitro Sincron\" + 1 ou mais monstros não-Reguladores\nUma vez durante cada um dos seus turnos, se você ativar um Card de Magia, apenas durante o cálculo de dano, este card ganha 1000 de ATK durante o próximo ataque neste turno envolvendo este card. Se este card atacante destruir um monstro do oponente em batalha, depois do cálculo de dano: você pode escolher 1 monstro com a face para cima em Posição de Defesa que seu oponente controla; coloque o alvo em Posição de Ataque e, depois, este card pode realizar um segundo ataque, em seguida, contra esse monstro."
+  ],
+  "19204398": [
+   "Aliado da Justiça Contemplador de Luz",
+   "1 Tuner + 1 ou mais monstros não-Tuner\r\nEsta carta ganha 200 de ATK para cada monstro LIGHT no Cemitério do seu oponente.\n"
+  ],
+  "19974580": [
+   "Dragão da Corrente de Malha de Ferro",
+   "1 Tuner + 1 ou mais monstros não Tuner\r\nVocê pode remover do jogo todos os monstros \"Iron Chain\" do seu Cemitério para fazer com que esta carta ganhe 200 pontos de ATK para cada monstro removido, até a End Phase. Quando esta carta inflige Dano de Batalha ao seu oponente, envie as 3 cartas do topo do Deck do seu oponente ao Cemitério.\n"
+  ],
+  "20450925": [
+   "Hanewata",
+   "(Efeito Rápido): você pode descartar este card; você não sofre dano de efeito neste turno."
+  ],
+  "21615956": [
+   "Guarda Flamvell",
+   "Um guardião de Flamvell que comanda o fogo com sua força de vontade. Sua ardente barreira de magma protege suas tropas de invasores."
+  ],
+  "22837504": [
+   "Soldado do Vale das Névoas",
+   "No final da Etapa de Dano, se este card batalhou um monstro do oponente que não foi destruído: devolva esse monstro do oponente para a mão. Você deve controlar este card com a face para cima para ativar e resolver este efeito."
+  ],
+  "23093604": [
+   "X-Sabre Pashuul",
+   "Esta carta não pode ser destruída em batalha. Durante cada uma das Standby Phases do seu oponente, se esta carta está virada para cima na Posição de Defesa, você recebe 1000 de dano.\n"
+  ],
+  "23693634": [
+   "Lutador Colossal",
+   "1 Regulador + 1+ monstros não-Reguladores\nGanha 100 de ATK para cada monstro Guerreiro nos Cemitérios. Quando este card for destruído em batalha e enviado para o Cemitério: você pode escolher 1 monstro Guerreiro em qualquer Cemitério; Invoque o alvo por Invocação-Especial."
+  ],
+  "23842445": [
+   "Unidade Nitro",
+   "Você pode equipar este card apenas a um monstro no Campo do seu adversário. Quando um monstro destrói o monstro equipado como resultado de um combate e o envia para o Cemitério, inflija dano aos Life Points do seu adversário igual ao ATK do monstro equipado."
+  ],
+  "25132288": [
+   "Dragão da Luz Final",
+   "1 Tuner + 1 ou mais monstros LUZ não-Tuner\r\nVocê somente pode ativar o efeito desta carta quando você declara um ataque. Se o fizer, esta carta perde permanentemente 500 de ATK e DEF, e o monstro que está batalhando perde 1500 de ATK e DEF até a End Phase.\n"
+  ],
+  "26157485": [
+   "Disparador Corrente de Ferro",
+   "Uma vez por turno, você pode enviar 1 monstro \"Iron Chain\" virado para cima que você controla ao Cemitério para infligir 800 pontos de dano ao seu oponente.\n"
+  ],
+  "26593852": [
+   "Catastor, Aliado da Justiça",
+   "1 Regulador + 1+ monstros não-Reguladores\nNo começo da Etapa de Dano, se este card batalhar um monstro com a face para cima que não seja de TREVAS: destrua esse monstro."
+  ],
+  "27315304": [
+   "Verme da Névoa",
+   "1 Regulador + 2+ monstros não-Reguladores\nSe este card for Invocado por Invocação-Sincro: escolha até 3 cards que seu oponente controla; devolva os alvos para a mão."
+  ],
+  "28124263": [
+   "Câmera Morfotronica",
+   "● Enquanto estiver na Posição de Ataque: Quando esta carta é destruída em batalha, você pode Special Summon 1 monstro \"Morphtronic\" de Nível 4 ou menor da sua mão ou Cemitério, exceto \"Morphtronic Cameran\". ● Enquanto estiver na Posição de Defesa: Monstros \"Morphtronic\" no campo não podem ser alvos de efeitos.\n"
+  ],
+  "28284902": [
+   "Morfotronica Monitora",
+   "Quando um monstro \"Morphtronic\" é Normal, Flip ou Special Summoned, você pode alterar a sua Posição de Batalha, colocando-o virado para cima na Posição de Defesa.\n"
+  ],
+  "29947751": [
+   "Morfotronica do Magnetismo",
+   "● Enquanto em Posição de Ataque: Se o teu oponente controlar um monstro virado para cima, esta carta somente pode selecionar como alvo de ataque o seu monstro com maior ATK . ● Enquanto na Posição de Defesa: O teu oponente não pode selecionar outro monstro como alvo de ataque.\n"
+  ],
+  "32441317": [
+   "Se-Sincro",
+   "Escolha 1 Monstro Sincro no campo; devolva o alvo para o Deck Adicional e, depois, se todos os monstros que foram usados para a Invocação-Sincro desse monstro estiverem no seu Cemitério, você pode Invocar todos eles por Invocação-Especial."
+  ],
+  "33420078": [
+   "Zumbi Espalha-praga",
+   "Se este card estiver no seu Cemitério: você pode colocar 1 card da sua mão no topo do Deck; Invoque este card por Invocação-Especial, mas bana-o quando ele deixar o campo."
+  ],
+  "35537860": [
+   "Onda Explosiva Sincro",
+   "Se você controlar um Monstro Sincro: escolha 1 monstro que seu oponente controla; destrua o alvo."
+  ],
+  "36750412": [
+   "Magna Drago",
+   "Se este card causar dano de batalha ao seu oponente: ele ganha 200 de ATK."
+  ],
+  "43385557": [
+   "Androide Mágico",
+   "1 Regulador + 1 ou mais monstros não-Reguladores\nDurante cada uma das suas Fases Finais: ganhe 600 PV para cada monstros do Tipo Psíquico que você controla atualmente."
+  ],
+  "44424095": [
+   "Acelerador Morfotronico",
+   "Retorne 1 monstro \"Morphtronic\" da sua mão ao Deck. Destrua 1 carta no campo e compre 1 carta.\n"
+  ],
+  "44508094": [
+   "Dragão da Poeira Estelar",
+   "1 Regulador + 1+ monstros não-Reguladores\nQuando um card ou efeito que destruiria um ou mais cards no campo for ativado (Efeito Rápido): você pode oferecer este card como Tributo; negue a ativação e, se isso acontecer, destrua-o. Durante a Fase Final, se este efeito foi ativado neste turno (e não foi negado): você pode Invocar este card por Invocação-Especial do seu Cemitério."
+  ],
+  "45379225": [
+   "Trocavida Psíquico",
+   "1 Regulador + 1 ou mais monstros não-Reguladores\r\nUma vez por turno, você pode banir 1 monstro do Tipo Psíquico do seu Cemitério para ganhar 1200 Pontos de Vida.\n"
+  ],
+  "45500495": [
+   "Rainha dos Espinhos",
+   "1 Regulador + 1 ou mais monstros não-Reguladores do Tipo Planta\nCada duelista deve pagar 1000 PV para cada monstro Invocado por Invocação-Normal ou Especial da mão dele, exceto monstros do Tipo Planta."
+  ],
+  "45586855": [
+   "Aliado da Justiça Criador de Ciclones",
+   "Uma vez por tunro, você pode descartar 1 card da sua mão para devolver Cards de Magia/Armadilha do campo para a mão numa quantidade igual à de monstros Reguladores com a face para cima no campo.\n"
+  ],
+  "46195773": [
+   "Guerreiro Turbo",
+   "\"Turbo Sincron\" + 1 ou mais monstros não-Reguladores\nQuando este card declarar um ataque contra um Monstro Sincro de Nível 6 ou mais: até o final da Etapa de Dano, diminua pela metade o ATK do alvo do ataque. Este card não pode ser escolhido como alvo de efeitos de monstros de Nível 6 ou menos."
+  ],
+  "46609443": [
+   "Mestre do Caos Final",
+   "Quando esta carta destrói um monstro do seu oponente em batalha e envia-o ao Cemitério, você pode Special Summon 1 monstro de Nível 5 ou maior com 1600 de ATK ou menos do seu Deck.\n"
+  ],
+  "47217354": [
+   "Corvo Mitológico",
+   "Uma vez por turno: você pode descartar qualquer número de cards e, se isso acontecer, até o final deste turno, este card ganha 1 Nível e 400 de ATK para cada card descartado."
+  ],
+  "47421985": [
+   "Hidro Genex",
+   "\"Genex Controller\" + 1 ou mais monstros WATER não-Tuner\r\nQuando esta carta destrói um monstro em batalha e envia-o ao Cemitério, ganhe LPs igual ao ATK do monstro destruído.\n"
+  ],
+  "50321796": [
+   "Brionac, o Dragão da Barreira de Gelo",
+   "1 Regulador + 1+ monstros não-Reguladores\nVocê pode descartar qualquer número de cards para o Cemitério e, depois, escolha o mesmo número de cards que seu oponente controla; devolva esses cards para a mão. Você só pode usar este efeito de \"Brionac, o Dragão da Barreira de Gelo\" uma vez por turno."
+  ],
+  "52430902": [
+   "Saltador Psíquico",
+   "Uma vez por turno: você pode pagar 1000 PV e, depois, escolher 1 monstro com a face para cima que seu oponente controla e 1 monstro do Tipo Psíquico que você controla, exceto \"Saltador Psíquico\"; troque o controle desses alvos e, se isso acontecer, suas posições de batalha não podem ser mudadas neste turno."
+  ],
+  "53274132": [
+   "Raparador Corrente de Ferro",
+   "Quando esta carta destrói um monstro em batalha e o envia ao Cemitério, inflija 300 pontos de dano ao seu oponente. Uma vez por turno, você pode Special Summon 1 monstro \"Iron Chain\" de Nível 4 ou menor do seu Cemitério, exceto \"Iron Chain Repairman\". Esta carta não pode atacar no turno que você ativou este efeito.\n"
+  ],
+  "53714009": [
+   "Flamvell Uruquizas",
+   "1 Regulador + 1+ monstros não-Reguladores\nSe este card atacar um monstro em Posição de Defesa, cause dano de batalha perfurante. Se este card causar dano de batalha ao seu oponente: ele ganha 300 de ATK."
+  ],
+  "54326448": [
+   "Flamvell Arqueiro",
+   "Uma vez por turno, você pode Tributar 1 monstro Pyro-Type para fazer com que um monstro \"Flamvell\" virado para cima no campo ganhe 800 de ATK, até a sua End Phase.\n"
+  ],
+  "55119278": [
+   "Morfotronica do Rádio",
+   "● Enquanto estiver na Posição de Ataque: Monstros \"Morphtronic\" que você controla ganham 800 de ATK. ● Enquanto estiver na Posição de Defesa: Monstros \"Morphtronic\" que você controla ganham 1000 de DEF.\n"
+  ],
+  "59575539": [
+   "Krebons",
+   "Quando este card for alvo de um ataque: você pode pagar 800 PV; negue o ataque."
+  ],
+  "60187739": [
+   "Intensificador Turbo",
+   "Se você Normal Summoned um monstro neste turno, você pode Special Summon esta carta da sua mão. Você pode Tributar esta carta para destruir 1 monstro do seu oponente que batalhou com um dos seus monstros neste turno.\n"
+  ],
+  "60800381": [
+   "Guerreiro Sucata",
+   "\"Sucata Sincron\" + 1 ou mais monstros não-Reguladores\nSe este card for Invocado por Invocação-Sincro: ele ganha ATK igual ao ATK total de todos os monstros de Nível 2 ou menos que você controla atualmente."
+  ],
+  "61032879": [
+   "Reinado Sincronizado",
+   "Cada vez que você faz Synchro Summon de um Synchro monster, cause 500 de dano ao seu oponente.\n"
+  ],
+  "61632317": [
+   "Roda dentada sinistra",
+   "Se esta carta é enviada ao Cemitério para um Synchro Summon de um Synchro Monster DARK, você pode destruir 1 Spell ou Trap Card virada para cima no campo.\n"
+  ],
+  "62154416": [
+   "Mago da Frequência",
+   "Quando esta carta é Normal Summoned, coloque 1 Spell Counter nela (máx.1). Você pode remover 1 Spell Counter desta carta para fazer com que 1 monstro virado para cima que você controla ganhe 500 pontos de ATK até a End Phase.\n"
+  ],
+  "63977008": [
+   "Sucata Sincron",
+   "Quando este card for Invocado por Invocação-Normal: você pode escolher 1 monstro de Nível 2 ou menos no seu Cemitério; Invoque o alvo por Invocação-Especial em Posição de Defesa, mas negue seus efeitos."
+  ],
+  "66331855": [
+   "Datatron Morfotronico",
+   "● Enquanto estiver na Posição de Ataque: Uma vez por turno, você pode Tributar 1 monstro para infligir 600 pontos de dano ao seu oponente. ● Enquanto estiver na Posição de Defesa: Uma vez por turno, você pode infligir 300 pontos de dano ao seu oponente.\n"
+  ],
+  "66457407": [
+   "Planta Copiadora",
+   "Uma vez por turno: você pode escolher 1 outro monstro do Tipo Planta no campo que tenha Nível; até o final deste turno, o Nível deste card se torna o Nível atual desse monstro."
+  ],
+  "67270095": [
+   "Turbo Sincron",
+   "Quando este card declarar um ataque: você pode colocar o alvo do ataque em Posição de Defesa. Quando você sofrer dano de batalha enquanto este card estiver atacando: você pode Invocar por Invocação-Especial 1 monstro da sua mão com ATK menor ou igual ao dano de batalha que você sofreu."
+  ],
+  "68505803": [
+   "Controlador Genex",
+   "Como um mestre de todos os poderes e elementos, este é um dos poucos monstros Genex capazes de se comunicar com seus companheiros."
+  ],
+  "70423794": [
+   "Corda Morfotronica",
+   "Equipe somente em um monstro \"Morphtronic\". Cada vez que a Posição de Batalha do monstro equipado é alterada, destrua 1 Spell ou Trap Card no campo.\n"
+  ],
+  "70780151": [
+   "Arquidemônio Senhor dos Pensamentos",
+   "1 Regulador + 1+ monstros não-Reguladores\nSe este card destruir um monstro em batalha e enviá-lo para o Cemitério: ganhe PV igual ao ATK original desse monstro no Cemitério. Quando um Card de Magia/Armadilha for ativado que escolha como alvo 1 monstro Psíquico (e nenhum outro card) (Efeito Rápido): você pode pagar 1000 PV; negue a ativação e, se isso acontecer, destrua-o."
+  ],
+  "70902743": [
+   "Dragão Vermelho Arquidemônio",
+   "1 Regulador + 1+ monstros não-Reguladores\nDepois do cálculo de dano, se este card atacou um monstro do oponente em Posição de Defesa: destrua todos os monstros em Posição de Defesa que seu oponente controla. Uma vez por turno, durante sua Fase Final: destrua todos os outros monstros que você controla que não declararam um ataque neste turno. Este card deve estar com a face para cima no campo para ativar e resolver este efeito."
+  ],
+  "73580471": [
+   "Dragão da Rosa Negra",
+   "1 Regulador + 1+ monstros não-Reguladores\nQuando este card for Invocado por Invocação-Sincro: você pode destruir todos os cards no campo. Uma vez por turno: você pode banir 1 monstro Planta do seu Cemitério e, depois, escolha 1 monstro em Posição de Defesa que seu oponente controla; coloque o alvo com a face para cima em Posição de Ataque e, se isso acontecer, o ATK dele se torna 0 até o final deste turno."
+  ],
+  "74093656": [
+   "Guerreiro da Sintonia",
+   "''A antena deste guerreiro o adapta à qualquer onda de energia. Pode monitorar transmissões à milhas de distância, mas sempre sofre com má recepção.''\n"
+  ],
+  "78845026": [
+   "Sintonização de Ondas Luminosas",
+   "Selecione 1 monstro LIGHT de Nível 4 que você controla. Ele é tratado como um monstro Tuner enquanto estiver virado para cima no campo.\n"
+  ],
+  "79814787": [
+   "A Pedra Branca das Lendas",
+   "Se este card for enviado para o Cemitério: adicione 1 \"Dragão Branco de Olhos Azuis\" do seu Deck à sua mão."
+  ],
+  "80108118": [
+   "X-Sabre Urbellum",
+   "1 Afinador + 1 ou mais monstros não Afinadores\r\nQuando esta carta inflige Dano de Batalha ao seu oponente, se seu oponente tem 4 ou mais cartas na mão, coloque aleatoriamente 1 carta da mão dele no topo do Deck.\n"
+  ],
+  "83602069": [
+   "Companheiro Espadachim de Landstar",
+   "Todos os monstros do Tipo Guerreiro que você controla ganham 400 de ATK."
+  ],
+  "83810690": [
+   "Sabre-X Wayne",
+   "1 Regulador + 1 ou mais monstros não Regulares\r\nQuando este card é Invocado por Invocação-Sincro, você pode Invocar por Invocação-Especial 1 monstro do Tipo Guerreiro de Nível 4 ou menor da sua mão para o seu lado do campo.\n"
+  ],
+  "88643579": [
+   "Dragão da Escuridão Final",
+   "1 Tuner + 1 ou mais monstros DARK não Tuner\r\nUma vez por turno, você pode fazer com que esta carta perca 500 de ATK e DEF, e enviar 1 monstro que o seu oponente controla ao Cemitério.\n"
+  ],
+  "90508760": [
+   "Sabre-X Airbellum",
+   "Se este card causar dano de batalha ao seu oponente com um ataque direto: descarte 1 card aleatório da mão do seu oponente."
+  ],
+  "91607976": [
+   "Morfotronico Cloken",
+   "● Enquanto estiver na Posição de Ataque: Esta carta ganha 500 de ATK para cada Morph Counter nela. ● Enquanto estiver na Posição de Defesa: Uma vez por turno, você pode colocar 1 Morph Counter nesta carta. Você pode Tributar esta carta para infligir 1000 pontos de dano ao seu oponente para cada Morph Counter nela.\n"
+  ],
+  "92720564": [
+   "Boomboxen Morfotronico",
+   "● Enquanto estiver na Posição de Ataque: Esta carta pode atacar duas vezes durante cada Battle Phase. \r\n● Enquanto estiver na Posição de Defesa: Uma vez por turno, quando um monstro \"Morphtronic\" virado para cima que você controla é selecionado como alvo de um ataque, você pode negar o ataque.\n"
+  ],
+  "92890308": [
+   "Morfotransformação",
+   "Ative somente quando um monstro \"Morphtronic\" virado para cima que você controla é selecionado como alvo de um ataque. Negue o ataque, e altere a Posição de Batalha do monstro \"Morphtronic\" selecionado.\n"
+  ],
+  "93542102": [
+   "Celular Morftronico",
+   "● Enquanto estiver na Posição de Ataque: Uma vez por turno, você pode rolar um dado. Revele cartas do topo do seu Deck igual ao número rolado e Special Summon 1 monstro \"Morphtronic\" de Nível 4 ou menor dentre aquelas cartas, ignorando as condições de invocação. Embaralhe as outras cartas no Deck. ● Enquanto estiver na Posição de Defesa: Uma vez por turno, você pode rolar um dado. Olhe as cartas do topo do seu Deck igual ao número rolado, depois disso, retorne-as na mesma ordem.\n"
+  ],
+  "94634433": [
+   "Afinação Urgente",
+   "Durante a Fase de Batalha: imediatamente depois que este efeito resolver, Invoque por Invocação-Sincro 1 Monstro Sincro usando monstros que você controla."
+  ],
+  "95443805": [
+   "Xamã do Vale das Névoas",
+   "Uma vez por turno: você pode devolver 1 outro monstro que você controla para a mão; este card ganha 500 de ATK até o final deste turno."
+  ],
+  "95621257": [
+   "Mago Flamvell",
+   "Ganha 400 de ATK enquanto você controlar um monstro \"Aliado da Justiça\"."
+  ],
+  "96099959": [
+   "X-Sabre Palomuro",
+   "Quando um outro monstro \"Saber\" virado para cima que você controla é destruído em batalha e enviado ao Cemitério, você pode pagar 500 LPs para Special Summon esta carta do seu Cemitério para o seu lado do campo.\n"
+  ],
+  "96182448": [
+   "Nitro Sincron",
+   "Se este card for enviado para o Cemitério para a Invocação-Sincro de um Monstro Sincro \"Nitro\": compre 1 card."
+  ],
+  "96782886": [
+   "Mestre da Mente",
+   "Você pode pagar 800 LPs e Tributar 1 monstro Psychic-Type, exceto \"Mind Master\", para Special Summon 1 monstro Psychic-Type de Nível 4 ou menor do seu Deck virado para cima na Posição de Ataque.\n"
+  ],
+  "97021916": [
+   "Ressonador Negro",
+   "Na primeira vez que este card seria destruído em batalha a cada turno, ele não é destruído."
+  ],
+  "97204936": [
+   "Cavaleiro Gaia, a Força da Terra",
+   "1 Regulador + 1 ou mais monstros não-Reguladores"
+  ],
+  "23950192": [
+   "Criomante da Barreira de Gelo",
+   "Enquanto você controlar outro monstro \"Barreira de Gelo\", os monstros de Nível 4 ou mais não podem declarar ataques."
+  ],
+  "92933195": [
+   "Mestre do Vento do Vale Nebuloso",
+   "Uma vez por turno, se ambos os jogadores possuem 5 ou mais cartas na mão, cada jogador deve enviar cartas da própria mão ao Cemitério até possuirem 4 cartas na mão.\n"
+  ],
+  "19182751": [
+   "Genex Nêutron",
+   "Uma vez por turno, durante a Fase Final, se este card foi Invocado por Invocação-Normal neste turno: você pode adicionar 1 monstro Regulador do Tipo Máquina do seu Deck à sua mão."
+  ],
+  "23571046": [
+   "Ouriço Parafusado",
+   "Se este card estiver no seu Cemitério: você pode Invocar este card por Invocação-Especial, mas bana-o quando ele deixar o campo. Você deve controlar um Regulador para ativar e resolver este efeito."
+  ],
+  "83903521": [
+   "Besta do Faraó",
+   "Se este card for enviado para o Cemitério para uma Invocação-Sincro: você pode escolher 1 monstro Zumbi de Nível 4 ou menos no seu Cemitério; Invoque o alvo por Invocação-Especial."
+  ],
+  "98143165": [
+   "Aumento da Sincronia",
+   "O monstro equipado ganha 500 pontos de ATK, e seu Nível é aumentado em 1.\n"
+  ]
+ }
+}

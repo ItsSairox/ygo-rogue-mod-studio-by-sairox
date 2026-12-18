@@ -1,101 +1,117 @@
 {
- "schema": 1,
- "games": {
-  "0.2.55": {
-   "studio": "0.4.22",
-   "asset": "YGO-Rogue-Mod-Studio-0.4.22.zip",
-   "sha256": "2c5bf02efd17a2ba68fe7f5c3492ebd4f4baf8b5211f049bca5ecaccbd661d35"
-  },
-  "0.2.62": {
-   "studio": "0.5.0",
-   "asset": "YGO-Rogue-Mod-Studio-0.5.0.zip",
-   "sha256": "49933d51a173e3d5b93fc97d661bceecb51ff51b17b9587858601b8f5ed31d0e"
-  },
-  "0.2.63": {
-   "studio": "0.7.1",
-   "asset": "YGO-Rogue-Mod-Studio-0.7.1.zip",
-   "sha256": "24eb41783ab9e4c0c594433ac58f8427a49d5df4af5a0ce184df4e2d6702985b",
-   "mods": [
-    {
-     "id": "core_by_sairox",
-     "name": "Sairox Core",
-     "version": "1.0.0",
-     "asset": "core_by_sairox.ygomod",
-     "sha256": "01b65efdf14034c13045e34294fa4fc6d5b9ad6bc6ba9f2d3dc2df7fe9c199ab",
-     "size": 67368
+  "schema": 1,
+  "games": {
+    "0.2.55": {
+      "studio": "0.4.22",
+      "asset": "YGO-Rogue-Mod-Studio-0.4.22.zip",
+      "sha256": "2c5bf02efd17a2ba68fe7f5c3492ebd4f4baf8b5211f049bca5ecaccbd661d35"
     },
-    {
-     "id": "gx_expansion_by_sairox_ed954222255b",
-     "name": "GX Expansion",
-     "version": "1.1.0",
-     "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-     "sha256": "bd1a2e4f1db92723b6797cb6e16021436d9093442f5de08838a1dc1bbacf73fc",
-     "size": 49425412
+    "0.2.62": {
+      "studio": "0.5.0",
+      "asset": "YGO-Rogue-Mod-Studio-0.5.0.zip",
+      "sha256": "49933d51a173e3d5b93fc97d661bceecb51ff51b17b9587858601b8f5ed31d0e"
     },
-    {
-     "id": "era_relics_by_sairox",
-     "name": "Era Relics",
-     "version": "1.1.0",
-     "asset": "era_relics_by_sairox.ygomod",
-     "sha256": "92263408c2ba672a9a22b5e9dae281a5fef03563dccdd1a988a7b28acef59ae0",
-     "size": 81679
+    "0.2.63": {
+      "studio": "0.7.1",
+      "asset": "YGO-Rogue-Mod-Studio-0.7.1.zip",
+      "sha256": "24eb41783ab9e4c0c594433ac58f8427a49d5df4af5a0ce184df4e2d6702985b",
+      "mods": [
+        {
+          "id": "core_by_sairox",
+          "name": "Sairox Core",
+          "version": "1.0.0",
+          "asset": "core_by_sairox.ygomod",
+          "sha256": "01b65efdf14034c13045e34294fa4fc6d5b9ad6bc6ba9f2d3dc2df7fe9c199ab",
+          "size": 67368
+        },
+        {
+          "id": "gx_expansion_by_sairox_ed954222255b",
+          "name": "GX Expansion",
+          "version": "1.1.0",
+          "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
+          "sha256": "bd1a2e4f1db92723b6797cb6e16021436d9093442f5de08838a1dc1bbacf73fc",
+          "size": 49425412
+        },
+        {
+          "id": "era_relics_by_sairox",
+          "name": "Era Relics",
+          "version": "1.1.0",
+          "asset": "era_relics_by_sairox.ygomod",
+          "sha256": "92263408c2ba672a9a22b5e9dae281a5fef03563dccdd1a988a7b28acef59ae0",
+          "size": 81679
+        },
+        {
+          "id": "era_mode_by_sairox",
+          "name": "Era Mode",
+          "version": "0.2.0",
+          "asset": "era_mode_by_sairox.ygomod",
+          "sha256": "0d6aaf3f9f19dac4ac91a8ac6e050e9237b3b2a872336adf68868a16353055e2",
+          "size": 611091
+        }
+      ]
     },
-    {
-     "id": "era_mode_by_sairox",
-     "name": "Era Mode",
-     "version": "0.2.0",
-     "asset": "era_mode_by_sairox.ygomod",
-     "sha256": "0d6aaf3f9f19dac4ac91a8ac6e050e9237b3b2a872336adf68868a16353055e2",
-     "size": 611091
+    "0.2.64": {
+      "studio": "0.7.5",
+      "asset": "YGO-Rogue-Mod-Studio-0.7.5.zip",
+      "sha256": "247a7780320b8e747b9cde382e4e840b6c7267120f058cbdb79da20aadcf3543",
+      "mods": [
+        {
+          "id": "core_by_sairox",
+          "name": "Sairox Core",
+          "version": "1.0.0",
+          "asset": "core_by_sairox.ygomod",
+          "sha256": "c8fc85c2e6a5a51bdcf5d3a96faf75ad7a2499b06a1fa1b3034dd94c8bb61c03",
+          "size": 67617
+        },
+        {
+          "id": "gx_expansion_by_sairox_ed954222255b",
+          "name": "GX Expansion",
+          "version": "1.2.0",
+          "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
+          "sha256": "30d1e51e595b53a7edd14e8de05109fbd6042afd485966d1329fa3ec570ae16e",
+          "size": 52479370
+        },
+        {
+          "id": "fiveds_expansion_by_sairox",
+          "name": "5D's Expansion",
+          "version": "1.0.0",
+          "asset": "fiveds_expansion_by_sairox.ygomod",
+          "sha256": "c321aff4c2c8411e84d2fa93248267f4bcfbe3926748f3dfd6ca9a8995cc179b",
+          "size": 36101782
+        },
+        {
+          "id": "zexal_expansion_by_sairox",
+          "name": "ZEXAL Expansion",
+          "version": "1.0.0",
+          "asset": "zexal_expansion_by_sairox.ygomod",
+          "sha256": "b7690d4313943b28825987357db0317980d7a623bc93ddd670a4d066998e4ac5",
+          "size": 30287483
+        },
+        {
+          "id": "era_relics_by_sairox",
+          "name": "Era Relics",
+          "version": "1.2.0",
+          "asset": "era_relics_by_sairox.ygomod",
+          "sha256": "ba99e6c75fb4689416dd376a5917c65df34fcdbdf57f8085c6e4e1b7ae207a3f",
+          "size": 1437292
+        },
+        {
+          "id": "era_mode_by_sairox",
+          "name": "Era Mode",
+          "version": "0.4.2",
+          "asset": "era_mode_by_sairox.ygomod",
+          "sha256": "1ea98abb7b79f3a987cffa9545565e9d327aeab2fd58f60d7405a9dbc1395f43",
+          "size": 812606
+        }
+      ]
     }
-   ]
   },
-  "0.2.64": {
-   "studio": "0.7.4",
-   "asset": "YGO-Rogue-Mod-Studio-0.7.4.zip",
-   "sha256": "e0d9cff7c3b53da8142cfcb45047d6da3f5fcf04b45e1448b3f06e659d19ebad",
-   "mods": [
-    {
-     "id": "core_by_sairox",
-     "name": "Sairox Core",
-     "version": "1.0.0",
-     "asset": "core_by_sairox.ygomod",
-     "sha256": "c8fc85c2e6a5a51bdcf5d3a96faf75ad7a2499b06a1fa1b3034dd94c8bb61c03",
-     "size": 67617
-    },
-    {
-     "id": "gx_expansion_by_sairox_ed954222255b",
-     "name": "GX Expansion",
-     "version": "1.2.0",
-     "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-     "sha256": "340a72b1b99b3b696585db7195cdca1971d9099efa8d4baa6c19f1597a6bc1e5",
-     "size": 51726189
-    },
-    {
-     "id": "era_relics_by_sairox",
-     "name": "Era Relics",
-     "version": "1.1.0",
-     "asset": "era_relics_by_sairox.ygomod",
-     "sha256": "d18d7a58dd5584ea845a2762acd3e49929aff16a03f4ece74513f184758ff2b5",
-     "size": 917933
-    },
-    {
-     "id": "era_mode_by_sairox",
-     "name": "Era Mode",
-     "version": "0.4.2",
-     "asset": "era_mode_by_sairox.ygomod",
-     "sha256": "92c0764bf445528429172edfff0b52d75d092ce5f386b21a6341b4d130f17fec",
-     "size": 646587
-    }
-   ]
-  }
- },
- "launcher": {
-  "version": "1.5.0",
-  "studio": "0.7.4",
-  "asset": "YGO-Rogue-Launcher.exe",
-  "url": "https://github.com/ItsSairox/ygo-rogue-mod-studio-by-sairox/releases/download/v0.7.4/YGO-Rogue-Launcher.exe",
-  "sha256": "66d1eab79a2836dfa389a4e81284a2a8679552dd51842652de89534d8a70907f"
- },
- "release": "v0.7.4"
+  "launcher": {
+    "version": "1.5.0",
+    "studio": "0.7.4",
+    "asset": "YGO-Rogue-Launcher.exe",
+    "url": "https://github.com/ItsSairox/ygo-rogue-mod-studio-by-sairox/releases/download/v0.7.4/YGO-Rogue-Launcher.exe",
+    "sha256": "66d1eab79a2836dfa389a4e81284a2a8679552dd51842652de89534d8a70907f"
+  },
+  "release": "v0.7.4"
 }
