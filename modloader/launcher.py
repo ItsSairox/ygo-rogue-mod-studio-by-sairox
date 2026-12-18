@@ -361,7 +361,14 @@ def original_transform(name,source):
   # Studio 0.7: a mod's own Synchro and Xyz Monsters are built from blocks too (studio_cards.py), effect or not.
   source=replace_once(source,"/Fusion/.test(card.type||'')&&card.materials?.length>0||","/Fusion/.test(card.type||'')&&card.materials?.length>0||!!(card.synchro||card.xyz)||")
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
+ if name=='cpu-viewer.js':
+  # Studio 0.7.6: Tuner, Synchro and Xyz in the type line (studioTypeLine, card-inspection.js).
+  source=replace_once(source,"import {displayCardText} from './card-inspection.js';","import {displayCardText,studioTypeLine} from './card-inspection.js';")
+  return replace_once(source,"${typeIcon(c)}${esc(c.type||'')} \u00b7 ","${typeIcon(c)}${esc(studioTypeLine(c))} \u00b7 ")
  if name=='mobile.js':
+  # Studio 0.7.6: Tuner, Synchro and Xyz in the card stats' type line (studioTypeLine, card-inspection.js).
+  source=replace_once(source,"import {cardFacts,displayCardText} from './card-inspection.js';","import {cardFacts,displayCardText,studioTypeLine} from './card-inspection.js';")
+  source=replace_once(source,"${icon('type-'+key)}${esc(c.type)} \u00b7 ","${icon('type-'+key)}${esc(studioTypeLine(c))} \u00b7 ")
   return extra_deck_hint(source).replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")
  if name=='engine.js':
   # MR2 only when an Xyz monster actually participates in the duel (unless explicit rules were supplied).
@@ -405,7 +412,11 @@ def original_transform(name,source):
   return replace_once(source,"flavor:!(type&0x20)&&parts.length===2&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2&&!(type&0x8020c0)}")
  if name=='card-inspection.js':
   # Studio 0.7.3: Synchro and Xyz Monsters are named so in the card window (before: "Effect Monster").
-  return replace_once(source,"if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':","if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':")
+  source=replace_once(source,"if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':","if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':")
+  # Studio 0.7.6: the type line under a card's name (the card stats in the duel, the run and the CPU viewer) is built
+  # from the card's type bits like the card window, so a Tuner says Tuner (Andi 2026-12-18: Debris Dragon read
+  # "Effect Monster · Dragon · WIND"). The card's own type text only knows the GX-era kinds.
+  return source+"\nexport const studioTypeLine=c=>Number(c?.data?.type)&1?[...monsterSubtypes(Number(c.data.type)),cardTypeLabel(c)].join(' \u00b7 '):String(c?.type||'');\n"
  if name=='mod-folder.js':
   # Keep original IndexedDB install/trust and seen logic; adapt the folder I/O to HTTP.
   old='function bridge(){'
@@ -505,7 +516,7 @@ def patch_report(web=None):
   return PATCH_MISSES
  finally:PATCH_MISSES=None;CURRENT_FILE=''
 
-TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js','localized-cards.js','card-inspection.js')+foil_patch.FILES+collection_patch.FILES
+TRANSFORMED=('mod-loader.js','official-build.js','room-admin.js','hub-socket.js','replays.js','mod-folder.js','mod-merge.js','mod-store.js','mobile.js','engine.js','duel.js','pack-opening.js','localized-cards.js','card-inspection.js','cpu-viewer.js')+foil_patch.FILES+collection_patch.FILES
 
 STANDARD_SHA={}
 def standard_mod(p,s):
