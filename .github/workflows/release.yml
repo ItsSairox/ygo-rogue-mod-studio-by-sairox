@@ -141,6 +141,8 @@ jobs:
         run: |
           python -m pip install playwright pillow
           python -m playwright install chromium
+      - name: The game server stops when the game window closes
+        run: python modloader/test_window_close.py
       - name: First start with only the exe (game download, submodules, Studio, build)
         shell: pwsh
         run: |

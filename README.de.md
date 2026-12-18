@@ -18,7 +18,7 @@ Ein Spiel-Update fasst `mods/`, `mod-projects/`, `modloader/` und Spielstände n
 ## Installation ohne Launcher
 1. `Update-Mod-Studio.bat` und `modloader/update_studio.py` (oder das neueste Release-ZIP) in den Spielordner legen.
 2. `Update-Mod-Studio.bat` starten. Es liest die Spielversion, lädt das passende Studio-Release von GitHub, prüft es und installiert es.
-3. `Start-Mod-Editor.bat` zum Bearbeiten, `Start-Modded-YGO.bat` zum Spielen. Das Launcher-Fenster beim Spielen offen lassen.
+3. `Start-Mod-Editor.bat` zum Bearbeiten, `Start-Modded-YGO.bat` zum Spielen. Das Launcher-Fenster beim Spielen offen lassen; wenn du das Spielfenster schließt, stoppt der Spielserver von selbst.
 
 ## Aktualisieren
 Nach einem Spiel- oder Studio-Update einfach `Update-Mod-Studio.bat` erneut starten. Wird die Spielversion noch nicht unterstützt, sagt der Updater das und lässt das Studio unverändert. Alte Studio-Dateien landen in `studio-backups/`. `mod-projects/`, `mods/` und Spielstände werden nie angefasst.

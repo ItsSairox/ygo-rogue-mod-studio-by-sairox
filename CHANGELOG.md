@@ -1,5 +1,9 @@
 # Changelog
 
+## Next update
+
+- New: closing the game window stops the game server (Andi, 2026-12-18: "aktuell mach ich das fenster zu und dann muss ich im launcher das spiel noch stoppen"). The launcher's button goes back to Play by itself, and Start-Modded-YGO.bat ends. The game page keeps a connection to the server open; when the last game page is gone for 10 seconds (time for F5 and the start page to the game) the server ends. A window the browser puts to sleep to save memory does not stop it. Only the modded game; the base game mode still stops with Stop game.
+
 ## Mod Studio 0.7.3 (YGO-Rogue 0.2.64) and Launcher 1.4.0
 
 - Era Mode 0.4.0: the Vagabund has three loadouts (Andi, 2026-12-17): **Daily Run**, **Era Journey** (the run with a Duel Monsters duelist to follow, as before) and **Random Run**. Daily and Random roll the start: 1 random relic (never a fused one), 3 random signature cards from the whole card pool and 4 starting boosters, each rolled on its own; they have no character pack, so that shop slot holds a random pack like the others. The Daily Run rolls from the date (UTC), so everyone gets the same start that day (locked packs, cards and relics count too). START RUN asks for Daily and Random whether it is a normal run or an Era Journey. The normal Daily belongs to the Vagabund's era (Duel Monsters) like any run of that duelist; the normal Random Run counts as the newest era, so every era is open and no Era Gate is offered (a run's own era: run["studio_era"]). The Era Journey is rolled from the Duel Monsters era only, no era relics; every 9 duels the next era opens by itself, with no bonus and no other duelist). The normal and the Era Daily each have their own start.

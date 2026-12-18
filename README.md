@@ -20,7 +20,7 @@ A game update never touches `mods/`, `mod-projects/`, `modloader/` or your saves
 ## Install without the launcher
 1. Download `Update-Mod-Studio.bat` and the `modloader/update_studio.py` file (or the newest release ZIP) into the game folder.
 2. Run `Update-Mod-Studio.bat`. It reads the game version, downloads the matching Studio release from GitHub, checks it and installs it.
-3. Run `Start-Mod-Editor.bat` to edit mods, `Start-Modded-YGO.bat` to play with them. Keep the launcher window open while playing.
+3. Run `Start-Mod-Editor.bat` to edit mods, `Start-Modded-YGO.bat` to play with them. Keep the launcher window open while playing; closing the game window stops the game server.
 
 ## Updating
 Run `Update-Mod-Studio.bat` again after a game or Studio update. If your game version is not supported yet, the updater says so and leaves your Studio as it is. Old Studio files are kept in `studio-backups/`. `mod-projects/`, `mods/` and saves are never touched.
