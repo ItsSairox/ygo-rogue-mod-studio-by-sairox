@@ -1,6 +1,37 @@
 {
  "releases": [
   {
+   "version": "0.7.5",
+   "date": "2026-12-18",
+   "title": "5D's and ZEXAL are here",
+   "blocks": [
+    {
+     "h": "5D's Expansion"
+    },
+    {
+     "p": "1,492 new cards, 60 boosters and 106 duelists from the 5D's era. Yusei Fudo and Jack Atlas are playable from the start, and each opens an unlock line: Yusei, Leo, Luna, Akiza, Crow, Bruno, Z-one and Jack, Carly, Misty, Kalin, Team Ragnarok, Aporia. Eight more duelists unlock with challenges."
+    },
+    {
+     "h": "ZEXAL Expansion"
+    },
+    {
+     "p": "1,511 new cards and 55 duelists from the ZEXAL era. Yuma Tsukumo and Kite Tenjo start two more unlock lines: Yuma, Tori, Bronk, Cathy, Shark, Rio, Alito, Girag and Kite, Hart, Orbital 7, Quattro, Trey, Quinton, Vetrix, Dr. Faker. Six more duelists unlock with challenges."
+    },
+    {
+     "h": "Era Mode and relics"
+    },
+    {
+     "p": "Era Mode now runs through Duel Monsters, GX, 5D's and ZEXAL. New Synchro and Xyz relics: Level Modulator, Tuning Fork, Synchro Resonance, Level Resonance, Overlay Anchor and Overlay Network."
+    },
+    {
+     "h": "Fixes"
+    },
+    {
+     "p": "Foil lettering keeps the first letters of every name. Two GX opponents got their real portraits."
+    }
+   ]
+  },
+  {
    "version": "0.7.4",
    "date": "2026-12-17",
    "title": "Online is back, alpha versions in the launcher and fixes",
