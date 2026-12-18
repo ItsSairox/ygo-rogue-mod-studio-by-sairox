@@ -155,6 +155,91 @@ e:SetTarget(function(e,c) return c:IsFaceup() and c:IsSetCard({code}) end)
 e:SetValue(function(e,c) return {amount}*Duel.GetMatchingGroupCount(function(m) return m:IsFaceup() and m:IsSetCard({code}) and m:IsOriginalType(TYPE_MONSTER) end,c:GetControler(),LOCATION_SZONE,0,nil) end)
 Duel.RegisterEffect(e,0) end'''
 
+# Summon mechanics of the 5D's and ZEXAL eras (Andi, 2026-12-18), the Era Relics mod's Synchro and Xyz relics. Actions
+# are Ignition Effects the relic gives each of your monsters (the game's own way, Living Monolith: on the field, your
+# Main Phase), shared once per turn by the relic; the Standby Phase ones ask at the start of your Standby Phase.
+#   level_shift     (amount: 1-11) a face-up monster's Level goes up or down by up to `amount` until the End Phase
+#   grant_tuner     a face-up monster with a Level becomes a Tuner until the End Phase
+#   banish_synchro  each Synchro Monster in your Extra Deck can also be Synchro Summoned with its own materials taken
+#                   from your field and/or GY, banished (its own procedure, Synchro.Condition with that material group)
+#   level_match     pick a face-up monster with a Level: your other face-up monsters with a Level take its Level
+#   level_any       your face-up monsters with a Level all become the Level you name (1-12)
+#   standby_attach  / standby_attach_any: attach 1 monster from your GY / either GY to a face-up Xyz Monster you control
+# Each relic's own `used` keeps its once per turn: a fusion of two parts has both of them, each once per turn.
+_MONSTERS='Duel.GetMatchingGroup(Card.IsMonster,0,LOCATION_HAND|LOCATION_DECK|LOCATION_EXTRA|LOCATION_GRAVE|LOCATION_REMOVED|LOCATION_MZONE,0,nil)'
+_EACH_START='local given={} local function give() for c in @GROUP@:Iter() do if not given[c] then given[c]=true\n'
+_EACH_END='\nend end end give()\nlocal d=Effect.GlobalEffect() d:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS) d:SetCode(EVENT_PHASE_START|PHASE_DRAW) d:SetOperation(function() give() end) Duel.RegisterEffect(d,0)'
+_UNTIL_END='RESET_EVENT|RESETS_STANDARD|RESET_PHASE|PHASE_END'
+
+def _action(description,category,able,operation):
+    """An Ignition Effect on each of your monsters, once per turn for the relic: `able` (h, tp) says it can be used,
+    `operation` (h, tp) does it."""
+    return ('do local used=-1\n'+_EACH_START.replace('@GROUP@',_MONSTERS)+
+            f' local s=Effect.CreateEffect(c) s:SetDescription({description}) s:SetCategory({category}) s:SetType(EFFECT_TYPE_IGNITION) s:SetProperty(EFFECT_FLAG_UNCOPYABLE) s:SetRange(LOCATION_MZONE)\n'
+            ' s:SetCondition(function(e,tp) local h=e:GetHandler() return h:GetOwner()==tp and used~=Duel.GetTurnCount() end)\n'
+            f' s:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk) local h=e:GetHandler() if chk==0 then return {able} end used=Duel.GetTurnCount() end)\n'
+            f' s:SetOperation(function(e,tp) local h=e:GetHandler() Relic.Flash() {operation} end)\n'
+            ' c:RegisterEffect(s)'+_EACH_END+' end')
+
+def _set_level(card,level):
+    return (f'local x=Effect.CreateEffect({card}) x:SetType(EFFECT_TYPE_SINGLE) x:SetProperty(EFFECT_FLAG_CANNOT_DISABLE) '
+            f'x:SetCode(EFFECT_CHANGE_LEVEL) x:SetValue({level}) x:SetReset({_UNTIL_END}) {card}:RegisterEffect(x)')
+
+_LEVELED='function(m) return m:IsFaceup() and m:HasLevel() end'
+
+def level_shift_lua(amount):
+    n=max(1,min(11,int(amount or 2)))
+    return _action(1111,'CATEGORY_LVCHANGE','h:IsFaceup() and h:HasLevel()',
+        f'if not (h:IsRelateToEffect(e) and h:IsFaceup() and h:HasLevel()) then return end '
+        f'local lv=h:GetLevel() local t={{}} for i=math.max(1,lv-{n}),math.min(12,lv+{n}) do if i~=lv then t[#t+1]=i end end '
+        f'if #t==0 then return end Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_LVRANK) local v=Duel.AnnounceNumber(tp,table.unpack(t)) '+_set_level('h','v'))
+
+def grant_tuner_lua():
+    return _action(1125,'0','h:IsFaceup() and h:HasLevel() and not h:IsType(TYPE_TUNER)',
+        'if not (h:IsRelateToEffect(e) and h:IsFaceup()) then return end '
+        f'local x=Effect.CreateEffect(h) x:SetType(EFFECT_TYPE_SINGLE) x:SetProperty(EFFECT_FLAG_CANNOT_DISABLE) x:SetCode(EFFECT_ADD_TYPE) x:SetValue(TYPE_TUNER) x:SetReset({_UNTIL_END}) h:RegisterEffect(x)')
+
+def level_match_lua():
+    return _action(1111,'CATEGORY_LVCHANGE',f'Duel.GetMatchingGroupCount({_LEVELED},tp,LOCATION_MZONE,0,nil)>=2',
+        f'local g=Duel.GetMatchingGroup({_LEVELED},tp,LOCATION_MZONE,0,nil) if #g<2 then return end '
+        'Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_FACEUP) local ref=g:Select(tp,1,1,nil):GetFirst() local lv=ref:GetLevel() '
+        'for m in g:Iter() do if m~=ref then '+_set_level('m','lv')+' end end')
+
+def level_any_lua():
+    return _action(1111,'CATEGORY_LVCHANGE',f'Duel.IsExistingMatchingCard({_LEVELED},tp,LOCATION_MZONE,0,1,nil)',
+        f'local g=Duel.GetMatchingGroup({_LEVELED},tp,LOCATION_MZONE,0,nil) if #g==0 then return end '
+        'Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_LVRANK) local lv=Duel.AnnounceNumber(tp,1,2,3,4,5,6,7,8,9,10,11,12) '
+        'for m in g:Iter() do '+_set_level('m','lv')+' end')
+
+def standby_attach_lua(either):
+    gy='LOCATION_GRAVE,LOCATION_GRAVE' if either else 'LOCATION_GRAVE,0'
+    xyz='function(m) return m:IsFaceup() and m:IsType(TYPE_XYZ) end'
+    mat='function(m) return m:IsMonster() and not m:IsType(TYPE_TOKEN) end'
+    return f'''do local used=-1
+local e=Effect.GlobalEffect() e:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS) e:SetCode(EVENT_PHASE_START|PHASE_STANDBY)
+e:SetCondition(function() return Duel.GetTurnPlayer()==0 and used~=Duel.GetTurnCount() and Duel.IsExistingMatchingCard({xyz},0,LOCATION_MZONE,0,1,nil) and Duel.IsExistingMatchingCard({mat},0,{gy},1,nil) end)
+e:SetOperation(function() used=Duel.GetTurnCount() Relic.Show() if not Duel.SelectYesNo(0,1126) then return end
+ Duel.Hint(HINT_SELECTMSG,0,HINTMSG_XMATERIAL) local m=Duel.SelectMatchingCard(0,{mat},0,{gy},1,1,nil):GetFirst()
+ Duel.Hint(HINT_SELECTMSG,0,HINTMSG_FACEUP) local x=Duel.SelectMatchingCard(0,{xyz},0,LOCATION_MZONE,0,1,1,nil):GetFirst()
+ if m and x then Relic.Flash() Duel.Overlay(x,m) end end)
+Duel.RegisterEffect(e,0) end'''
+
+def banish_synchro_lua():
+    mats='local function mats(tp) return Duel.GetMatchingGroup(function(m) return m:IsMonster() and (m:IsLocation(LOCATION_GRAVE) or m:IsFaceup()) and m:IsAbleToRemove() end,tp,LOCATION_MZONE|LOCATION_GRAVE,0,nil) end'
+    return ('do '+mats+'\n'+_EACH_START.replace('@GROUP@','Duel.GetMatchingGroup(Card.IsType,0,LOCATION_EXTRA,0,nil,TYPE_SYNCHRO)')+
+            ' local mt=c:GetMetatable() local p=mt and mt.synchro_type==1 and mt.synchro_parameters\n'
+            ' if p then local e=Effect.CreateEffect(c) e:SetDescription(1172) e:SetType(EFFECT_TYPE_FIELD) e:SetCode(EFFECT_SPSUMMON_PROC) e:SetProperty(EFFECT_FLAG_UNCOPYABLE|EFFECT_FLAG_IGNORE_IMMUNE) e:SetRange(LOCATION_EXTRA) e:SetValue(SUMMON_TYPE_SYNCHRO)\n'
+            '  e:SetCondition(function(e,c,smat,mg) if c==nil then return true end local tp=c:GetControler() if c:GetOwner()~=tp then return false end\n'
+            '   local g=mats(tp) if not g:IsExists(Card.IsLocation,1,nil,LOCATION_GRAVE) then return false end return Synchro.Condition(table.unpack(p,1,11))(e,c,smat,g) end)\n'
+            '  e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk,c,smat,mg) return Synchro.Target(table.unpack(p,1,11))(e,tp,eg,ep,ev,re,r,rp,chk,c,smat,mats(tp)) end)\n'
+            '  e:SetOperation(function(e,tp,eg,ep,ev,re,r,rp,c,smat,mg) Relic.Flash() Synchro.Send=2 Synchro.Operation(e,tp,eg,ep,ev,re,r,rp,c,smat,mg) end)\n'
+            '  c:RegisterEffect(e) end'+_EACH_END+' end')
+
+SUMMON_RELIC_EFFECTS={'level_shift':lambda s:level_shift_lua(s.get('amount',2)),'grant_tuner':lambda s:grant_tuner_lua(),
+                      'banish_synchro':lambda s:banish_synchro_lua(),'level_match':lambda s:level_match_lua(),
+                      'level_any':lambda s:level_any_lua(),'standby_attach':lambda s:standby_attach_lua(False),
+                      'standby_attach_any':lambda s:standby_attach_lua(True)}
+
 def relic_effects_lua(specs):
     if not specs:return ''
     if not isinstance(specs,list) or len(specs)>4:raise ValueError('"studio_effects" is a list of up to 4 effects')
@@ -168,6 +253,8 @@ def relic_effects_lua(specs):
             code='0x%x'%int(code,16)
         if kind=='archetype_szone_atk':
             out.append(SZONE_ATK.format(code=code,amount=amount));continue
+        if kind in SUMMON_RELIC_EFFECTS:
+            out.append(SUMMON_RELIC_EFFECTS[kind](spec));continue
         from artifact_effects import effect
         lua=effect(kind,amount,code)
         if not lua:raise ValueError(f'there is no relic effect "{kind}"')
@@ -264,11 +351,16 @@ def installed_eras():
     except Exception:pass
     return eras
 
+# A mod relic's era (relics.json "era", read as the game loads relics): the Synchro and Xyz relics of Era Relics are
+# offered only in runs where their era is open (Andi, 2026-12-18), so a Duel Monsters run without the gates never sees them.
+RELIC_ERAS={}
+
 def era_missing(raw):
     """relics.json "era": a relic for an era no installed mod adds is left out (Era Relics: the 5D's and ZEXAL parts
     appear only with their mods)."""
     try:era=int(raw.get('era')) if isinstance(raw,dict) and raw.get('era') is not None else None
     except (TypeError,ValueError):return False
+    if era:RELIC_ERAS[str(raw.get('key',''))]=era
     return era is not None and not (era in installed_eras() or (era==1 and len(installed_eras())>1))
 
 def era_parts(line):
@@ -380,7 +472,9 @@ def category_open(run,key):
 def relic_allowed(run,key):
     """Era relics: parts in standard runs only, for a later era, in order; the fused ones only by fusing."""
     part=part_of(key)
-    if key not in ERA_RELICS and not part:return True
+    if key not in ERA_RELICS and not part:
+        era=RELIC_ERAS.get(key)
+        return not era or not isinstance(run,dict) or era_open(run,era,'era_gate')
     if not isinstance(run,dict):return False
     if key in ERA_RELICS or not _standard(run):return False
     line,era=part

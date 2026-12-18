@@ -47,6 +47,114 @@
    "tag": "economy",
    "art": "time_traveler.png",
    "description": "Opponents, packs and single cards of every era can appear in this run. Character draft packs of every era can appear in the random booster slots on shop visits and rerolls."
+  },
+  {
+   "key": "fiveds_level_modulator",
+   "name": "Level Modulator",
+   "era": 2,
+   "price": 90,
+   "tag": "other",
+   "art": "fiveds_level_modulator.png",
+   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn.",
+   "studio_effects": [
+    {
+     "kind": "level_shift",
+     "amount": 2
+    }
+   ]
+  },
+  {
+   "key": "fiveds_tuning_fork",
+   "name": "Tuning Fork",
+   "era": 2,
+   "price": 90,
+   "tag": "other",
+   "art": "fiveds_tuning_fork.png",
+   "description": "Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn.",
+   "studio_effects": [
+    {
+     "kind": "grant_tuner",
+     "amount": 0
+    }
+   ]
+  },
+  {
+   "key": "fiveds_synchro_resonance",
+   "name": "Synchro Resonance",
+   "era": 2,
+   "fused_from": [
+    "fiveds_level_modulator",
+    "fiveds_tuning_fork"
+   ],
+   "tag": "other",
+   "art": "fiveds_synchro_resonance.png",
+   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn. Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn. You can also Synchro Summon by banishing the materials from your field and/or GY.",
+   "studio_effects": [
+    {
+     "kind": "level_shift",
+     "amount": 2
+    },
+    {
+     "kind": "grant_tuner",
+     "amount": 0
+    },
+    {
+     "kind": "banish_synchro",
+     "amount": 0
+    }
+   ]
+  },
+  {
+   "key": "zexal_level_resonance",
+   "name": "Level Resonance",
+   "era": 3,
+   "price": 90,
+   "tag": "other",
+   "art": "zexal_level_resonance.png",
+   "description": "Once per turn, during your Main Phase: you can choose 1 face-up monster you control with a Level; every other face-up monster you control with a Level becomes its Level until the end of this turn.",
+   "studio_effects": [
+    {
+     "kind": "level_match",
+     "amount": 0
+    }
+   ]
+  },
+  {
+   "key": "zexal_overlay_anchor",
+   "name": "Overlay Anchor",
+   "era": 3,
+   "price": 90,
+   "tag": "other",
+   "art": "zexal_overlay_anchor.png",
+   "description": "Once per turn, at the start of your Standby Phase: you can attach 1 monster from your GY to a face-up Xyz Monster you control as material.",
+   "studio_effects": [
+    {
+     "kind": "standby_attach",
+     "amount": 0
+    }
+   ]
+  },
+  {
+   "key": "zexal_overlay_network",
+   "name": "Overlay Network",
+   "era": 3,
+   "fused_from": [
+    "zexal_level_resonance",
+    "zexal_overlay_anchor"
+   ],
+   "tag": "other",
+   "art": "zexal_overlay_network.png",
+   "description": "Once per turn, during your Main Phase: you can make every face-up monster you control with a Level the Level you choose (1-12) until the end of this turn. Once per turn, at the start of your Standby Phase: you can attach 1 monster from either GY to a face-up Xyz Monster you control as material.",
+   "studio_effects": [
+    {
+     "kind": "level_any",
+     "amount": 0
+    },
+    {
+     "kind": "standby_attach_any",
+     "amount": 0
+    }
+   ]
   }
  ]
 }

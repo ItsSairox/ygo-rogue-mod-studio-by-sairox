@@ -533,6 +533,9 @@ def profile():
     p['unlocked'] = list(range(5000))
     return p
 storage.profile = profile
+# Relics of every era (relics.json "era"), also without mods that add the 5D's and ZEXAL duelists.
+import studio_rules
+studio_rules.installed_eras = lambda: {0, 1, 2, 3}
 import campaign, passives, mod_hooks
 out = {}
 for key in sorted(mod_hooks.MOD_RELICS):
