@@ -2,6 +2,8 @@
 
 ## Unreleased (after 0.7.5)
 
+- Fix: 5D's and ZEXAL booster pictures that did not show (Andi, 2026-12-18). Their pack pictures are now 600 px JPEG under the name packs.json gives, like the GX mod's. 5D's Expansion 1.0.1.
+
 - Sairox boss (ZEXAL Expansion 1.1.0, Andi 2026-12-18): new portrait, his own boss theme "The Dark Emperor's Overture" (music.json `bosses`/`opponents`), and the curse Emperor's Seal (bosses.json): every relic is negated in each duel against him, and Protection Charm or Royal Guard cannot lift it. In Tag runs he fights both players alone, 2 against 1: when the admin panel sends him as the next boss he is the round's only boss, both players lock in on him, his one deck faces both of theirs, and he cannot be rerolled.
 - Sairox Core 1.0.1: the admin booster is now "Divine Ascension" with its own pack art.
 - Live boss (Andi 2026-12-18): the admin panel's "next boss" now asks who plays the boss, the CPU or the admin. With "Ich spiele selbst" the panel gets a boss key and opens the admin's own game as the boss of that room ("Im Spiel als Boss beitreten"). The admin's game watches the duel from the boss side and answers its prompts; the host takes those answers in place of the CPU's, so the partner and other spectators see nothing new. While the admin is not connected the CPU plays the boss. Only for solo bosses (studio_solo_boss). Needs the servers' boss-hub.mjs (TagHub with the boss key) and admin panel. Studio patches: tag-peer.js, tag-session.js, spectate-ui.js, mobile.js (studio_boss_patch.py); tested by modloader/test_live_boss.py.
