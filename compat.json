@@ -51,9 +51,9 @@
       ]
     },
     "0.2.64": {
-      "studio": "0.7.5",
-      "asset": "YGO-Rogue-Mod-Studio-0.7.5.zip",
-      "sha256": "e7dbeeb95e90f40c29a276b069796c187c07d18d925021257c330a4286afe21d",
+      "studio": "0.7.6",
+      "asset": "YGO-Rogue-Mod-Studio-0.7.6.zip",
+      "sha256": "9c03c7717a02abca815d7ad86ced510ffb6cf8d9341af7b4b60796c194765979",
       "mods": [
         {
           "id": "core_by_sairox",
