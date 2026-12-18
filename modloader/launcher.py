@@ -14,6 +14,7 @@ import studio_wiki_patch as wiki_patch
 import studio_roster_patch as roster_patch
 import studio_menu_patch as menu_patch
 import studio_boss_patch as boss_patch
+import studio_xyz_patch as xyz_patch
 # The launcher's version choice (1.3.0) starts an older installed version on its own address, so its browser saves stay
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
@@ -452,7 +453,7 @@ def online_transform(name,source):
 def transform(name,source):
  global CURRENT_FILE
  CURRENT_FILE=name
- try:return online_transform(name,boss_patch.transform(name,menu_patch.transform(name,roster_patch.transform(name,wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once),replace_once),replace_once),replace_once))
+ try:return online_transform(name,xyz_patch.transform(name,boss_patch.transform(name,menu_patch.transform(name,roster_patch.transform(name,wiki_patch.transform(name,collection_patch.transform(name,foil_patch.transform(name,original_transform(name,source),replace_once),replace_once),replace_once),replace_once),replace_once),replace_once),replace_once))
  finally:CURRENT_FILE=''
 
 def online_page(html,servers):

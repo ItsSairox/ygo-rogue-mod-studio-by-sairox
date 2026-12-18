@@ -1,0 +1,76 @@
+"""Xyz Materials on the field (Andi, 2026-12-18: "die xyz karten beschwören funktioniert, allerdings hab ich keine
+visuellen marker fürs material das darunter liegt und auch keinen weg das einzusehen").
+
+- engine.js: every card query also asks the core for the card's Xyz Materials (OVERLAY_CARD; the ocgcore-wasm wrapper
+  reads them as `overlayCards`, a list of card codes). The duel snapshot, and with it Tag guests, carry them along.
+- mobile.js: an Xyz Monster on the field shows its materials as cards peeking out from under it (up to 3) and a badge
+  with their number. Its card panel and its card window list the materials by name and picture; tapping one opens it.
+- mobile.css: the look of both.
+"""
+FILES=('engine.js','mobile.js','mobile.css')
+
+FLAGS='flags:Q.CODE|Q.POSITION|Q.ATTACK|Q.DEFENSE|Q.LEVEL|Q.IS_PUBLIC|Q.COUNTERS|Q.STATUS|Q.ATTRIBUTE|Q.RACE|Q.EQUIP_CARD|Q.OWNER}'
+
+JS=r"""
+// Studio: Xyz Materials on the field (studio_xyz_patch.py).
+const STUDIO_XYZ_WORDS={en:{title:'Xyz Materials',one:'Xyz Material',none:'No materials attached.',open:'Tap a material to read it.'},
+ de:{title:'Xyz-Material',one:'Xyz-Material',none:'Kein Material angehängt.',open:'Tippe ein Material an, um es zu lesen.'}};
+function studioXyzWords(){try{return STUDIO_XYZ_WORDS[currentLanguage()]||STUDIO_XYZ_WORDS.en}catch{return STUDIO_XYZ_WORDS.en}}
+function studioXyzMaterials(c){return Array.isArray(c?.overlayCards)?c.overlayCards.map(Number).filter(x=>x>0):[]}
+function studioIsXyz(c){return !!(Number(c?.type??engine?.data?.[c?.code]?.type)&0x800000)}
+// Under the card: the materials as cards offset up and to the right, the deepest one furthest out.
+function studioXyzStack(c){
+ const m=studioXyzMaterials(c);if(!m.length)return '';
+ const shown=m.slice(0,3);
+ return shown.map((code,i)=>`<span class="studio-xyz-layer" style="--studio-xyz-i:${shown.length-i};background-image:url(&quot;${esc(image(code))}&quot;)" aria-hidden="true"></span>`).join('');
+}
+function studioXyzBadge(c){
+ const m=studioXyzMaterials(c);if(!m.length&&!studioIsXyz(c))return '';
+ const w=studioXyzWords(),label=`${m.length} ${m.length===1?w.one:w.title}`;
+ return `<span class="studio-xyz-count${m.length?'':' studio-xyz-empty'}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${m.length}</span>`;
+}
+// The card panel and the card window: the materials of the monster in that Monster Zone.
+function studioXyzSection(location,code){
+ if(screen!=='duel'||!snapshot||!location)return '';
+ const [p,loc,seq]=location;if(loc!==L.MZONE)return '';
+ const live=snapshot.players?.[p]?.monsters?.[seq];
+ if(!live||Number(live.code)!==Number(code)||!(p===0||live.position&5))return '';
+ const m=studioXyzMaterials(live);if(!m.length&&!studioIsXyz(live))return '';
+ const w=studioXyzWords(),name=x=>card(x)?.name||engine?.name?.(x)||'';
+ return `<div class="studio-xyz-materials" data-no-i18n><h4>${esc(w.title)} (${m.length})</h4>${m.length?`<div class="studio-xyz-list">${m.map(x=>`<button class="studio-xyz-material" data-inspect="${x}" title="${esc(name(x))}"><img src="${esc(image(x))}" alt="${esc(name(x))}"><span>${esc(name(x))}</span></button>`).join('')}</div><small>${esc(w.open)}</small>`:`<p>${esc(w.none)}</p>`}</div>`;
+}
+"""
+
+CSS=r"""
+/* Studio: Xyz Materials on the field (studio_xyz_patch.py). */
+.zone .studio-xyz-layer{position:absolute;inset:0;background:center/contain no-repeat;pointer-events:none;filter:brightness(.62) drop-shadow(0 1px 2px #000);transform:translate(calc(var(--studio-xyz-i)*5%),calc(var(--studio-xyz-i)*-5%))}
+.zone.defense .studio-xyz-layer{transform:rotate(90deg) scale(.85) translate(calc(var(--studio-xyz-i)*-5%),calc(var(--studio-xyz-i)*-5%))}
+.zone .studio-xyz-count{position:absolute;right:-4px;bottom:24%;z-index:6;min-width:1.5em;height:1.5em;padding:0 .25em;box-sizing:border-box;border-radius:999px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff6c4,#e8b437 45%,#8a5a07);color:#1d1300;border:1px solid #fff3b0;box-shadow:0 0 6px #ffd76acc,0 1px 3px #000;font-weight:bold;font-size:clamp(10px,1.3vw,15px);line-height:1;pointer-events:none}
+.zone .studio-xyz-count.studio-xyz-empty{background:#2a2f3ae6;color:#c9cfdb;border-color:#8a93a6;box-shadow:0 1px 3px #000}
+.studio-xyz-materials h4{margin:4px 0 4px;color:var(--ui-accent,#ffd76a)}
+.studio-xyz-materials p,.studio-xyz-materials small{margin:2px 0;opacity:.8;font-size:.85em}
+.studio-xyz-list{display:flex;flex-wrap:wrap;gap:6px}
+.studio-xyz-material{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;padding:3px;border-radius:5px;background:#0b1d26d9;border:1px solid #e8b43799;color:inherit;cursor:pointer}
+.studio-xyz-material img{width:100%;height:auto;aspect-ratio:59/86;object-fit:contain}
+.studio-xyz-material span{font-size:10px;line-height:1.15;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.inspection .studio-xyz-material{width:calc(33% - 4px);min-width:48px}
+"""
+
+
+def transform(name,s,r):
+    if name=='engine.js':
+        return r(s,FLAGS,FLAGS.replace('|Q.OWNER}','|Q.OWNER|Q.OVERLAY_CARD}'))
+    if name=='mobile.js':
+        # The field: material cards under the monster's picture, the count beside its level marks.
+        s=r(s,'${c?`<img src="${hidden&&!c.watchRevealed?fieldBack(c,player,loc,seq)',
+            '${c?`${mon&&known&&!hidden?studioXyzStack(c):\'\'}<img src="${hidden&&!c.watchRevealed?fieldBack(c,player,loc,seq)')
+        s=r(s,"${known&&mon?levelChangeMarkup(c):''}","${known&&mon?levelChangeMarkup(c):''}${known&&mon&&!hidden?studioXyzBadge(c):''}")
+        # The card panel beside the field, above the card text.
+        s=r(s,'${genreIcons(c)}<div class="card-text">${esc(displayCardText(c.desc))}</div>`}',
+            '${genreIcons(c)}${studioXyzSection(previewLocation,c.id)}<div class="card-text">${esc(displayCardText(c.desc))}</div>`}')
+        # The card window (inspect).
+        s=r(s,'${liveCardDetails(Number(id))}','${liveCardDetails(Number(id))}${studioXyzSection(previewLocation,id)}')
+        return s+JS
+    if name=='mobile.css':
+        return s+CSS
+    return s
