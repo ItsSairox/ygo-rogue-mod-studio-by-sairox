@@ -91,9 +91,10 @@
     }
   },
   "launcher": {
-    "version": "1.4.0",
-    "studio": "0.7.3",
+    "version": "1.5.0",
+    "studio": "0.7.4",
     "asset": "YGO-Rogue-Launcher.exe",
-    "sha256": "05b62631daa1044ef0f3883c99a5b350d2f134b927b192083a1988374aefe2ba"
+    "url": "https://github.com/ItsSairox/ygo-rogue-mod-studio-by-sairox/releases/download/v0.7.4/YGO-Rogue-Launcher.exe",
+    "sha256": "66d1eab79a2836dfa389a4e81284a2a8679552dd51842652de89534d8a70907f"
   }
 }
