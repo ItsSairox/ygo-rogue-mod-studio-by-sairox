@@ -28,7 +28,7 @@ Only in runs where 5D's is open (a 5D's or later duelist, or the 5D's gate). Use
 
 {{relic:fiveds_tuning_fork}}
 
-**Tuning Fork:** once per turn, a face-up monster with a Level becomes a Tuner until the end of the turn.
+**Tuning Fork:** once per turn, a face-up monster with a Level can be treated as a Tuner for a Synchro Summon until the end of the turn. It does not have to be: it can still be a non-Tuner material.
 
 {{relic:fiveds_synchro_resonance}}
 

@@ -159,7 +159,7 @@ Duel.RegisterEffect(e,0) end'''
 # are Ignition Effects the relic gives each of your monsters (the game's own way, Living Monolith: on the field, your
 # Main Phase), shared once per turn by the relic; the Standby Phase ones ask at the start of your Standby Phase.
 #   level_shift     (amount: 1-11) a face-up monster's Level goes up or down by up to `amount` until the End Phase
-#   grant_tuner     a face-up monster with a Level becomes a Tuner until the End Phase
+#   grant_tuner     a face-up monster with a Level can be treated as a Tuner for a Synchro Summon until the End Phase
 #   banish_synchro  each Synchro Monster in your Extra Deck can also be Synchro Summoned with its own materials taken
 #                   from your field and/or GY, banished (its own procedure, Synchro.Condition with that material group)
 #   level_match     pick a face-up monster with a Level: your other face-up monsters with a Level take its Level
@@ -195,9 +195,11 @@ def level_shift_lua(amount):
         f'if #t==0 then return end Duel.Hint(HINT_SELECTMSG,tp,HINTMSG_LVRANK) local v=Duel.AnnounceNumber(tp,table.unpack(t)) '+_set_level('h','v'))
 
 def grant_tuner_lua():
-    return _action(1125,'0','h:IsFaceup() and h:HasLevel() and not h:IsType(TYPE_TUNER)',
+    # Optional (Andi, 2026-12-18): the monster may be the Tuner of a Synchro Summon, or a non-Tuner (Ringowurm's
+    # EFFECT_CAN_BE_TUNER, which the Synchro procedure reads), never has to be one.
+    return _action(1125,'0','h:IsFaceup() and h:HasLevel() and not h:IsType(TYPE_TUNER) and not h:IsHasEffect(EFFECT_CAN_BE_TUNER)',
         'if not (h:IsRelateToEffect(e) and h:IsFaceup()) then return end '
-        f'local x=Effect.CreateEffect(h) x:SetType(EFFECT_TYPE_SINGLE) x:SetProperty(EFFECT_FLAG_CANNOT_DISABLE) x:SetCode(EFFECT_ADD_TYPE) x:SetValue(TYPE_TUNER) x:SetReset({_UNTIL_END}) h:RegisterEffect(x)')
+        f'local x=Effect.CreateEffect(h) x:SetType(EFFECT_TYPE_SINGLE) x:SetProperty(EFFECT_FLAG_CANNOT_DISABLE) x:SetCode(EFFECT_CAN_BE_TUNER) x:SetReset({_UNTIL_END}) h:RegisterEffect(x)')
 
 def level_match_lua():
     return _action(1111,'CATEGORY_LVCHANGE',f'Duel.GetMatchingGroupCount({_LEVELED},tp,LOCATION_MZONE,0,nil)>=2',

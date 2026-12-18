@@ -6,7 +6,7 @@
 //   Gemstone Gleam: Ruby Carbuncle (300 ATK) with 2 Crystal Beasts placed in the Spell & Trap Zone: 700 ATK.
 // Era Relics' Synchro and Xyz relics (Andi, 2026-12-18), each in its own duel with the cards it needs (from the engine's
 // card data, so the test runs without the 5D's and ZEXAL mods):
-//   Level Modulator: a Level 4 monster becomes Level 6.        Tuning Fork: a Level 4 becomes a Tuner; Stardust Dragon
+//   Level Modulator: a Level 4 monster becomes Level 6.        Tuning Fork: a Level 4 may be the Tuner; Stardust Dragon
 //   Synchro Resonance: Stardust Dragon from a Level 5 on the   is Synchro Summoned with it and another Level 4.
 //     field and Junk Synchron in the GY, both banished.        Level Resonance: Level 4 and Level 3 end up the same.
 //   Overlay Network: both become Level 7.                      Overlay Anchor: in the next own Standby Phase a monster
@@ -85,6 +85,13 @@ if(relicLua.fiveds_tuning_fork){
   before=(e.pending?.special_summons||[]).some(c=>c.code===STARDUST);
   if(!activate(e,N4))return;step(e,p=>p.type===M.SELECT_IDLECMD&&p.player===0);summoned=special(e,STARDUST)});
  check('Tuning Fork',r,!before&&summoned&&r.mz.some(c=>c.code===STARDUST),`Stardust Dragon offered before: ${before}, Synchro Summoned with the new Tuner: ${summoned&&r.mz.some(c=>c.code===STARDUST)}`);
+}
+// Optional Tuner: the same monster can also be the non-Tuner, beside a real Tuner (Junk Synchron 3 + Level 5 = 8).
+if(relicLua.fiveds_tuning_fork){
+ let summoned=false;
+ const r=await duel({you:{monsters:[N5,JUNK_SYNCHRON],deck:[STARDUST]},opponent:{}},relicLua.fiveds_tuning_fork,e=>{
+  if(!activate(e,N5))return;step(e,p=>p.type===M.SELECT_IDLECMD&&p.player===0);summoned=special(e,STARDUST)});
+ check('Tuning Fork (as non-Tuner)',r,summoned&&r.mz.some(c=>c.code===STARDUST),`Stardust Dragon with Junk Synchron and the relic's monster as non-Tuner: ${summoned&&r.mz.some(c=>c.code===STARDUST)}`);
 }
 if(relicLua.fiveds_synchro_resonance){
  let summoned=false;

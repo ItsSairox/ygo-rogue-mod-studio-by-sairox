@@ -70,7 +70,7 @@
    "price": 90,
    "tag": "other",
    "art": "fiveds_tuning_fork.png",
-   "description": "Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn.",
+   "description": "Once per turn, during your Main Phase: you can let 1 face-up monster you control with a Level be treated as a Tuner for a Synchro Summon until the end of this turn (it can still be a non-Tuner material).",
    "studio_effects": [
     {
      "kind": "grant_tuner",
@@ -88,7 +88,7 @@
    ],
    "tag": "other",
    "art": "fiveds_synchro_resonance.png",
-   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn. Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn. You can also Synchro Summon by banishing the materials from your field and/or GY.",
+   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn. Once per turn, during your Main Phase: you can let 1 face-up monster you control with a Level be treated as a Tuner for a Synchro Summon until the end of this turn (it can still be a non-Tuner material). You can also Synchro Summon by banishing the materials from your field and/or GY.",
    "studio_effects": [
     {
      "kind": "level_shift",
