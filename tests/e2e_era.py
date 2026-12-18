@@ -63,7 +63,9 @@ def main(argv=None):
             assert start['era'] and start['era']['era'] == 0 and not start['era'].get('invalid'), start
             assert start['shop_pack_character'] == 0, start
             assert len(start['offer']['options']) == 3, start
-            assert start['duels'] == 18, start
+            # 9 duels per era: Duel Monsters, GX and every later era mod installed (5D's, ZEXAL; Studio 0.7.5)
+            later = sum((game / 'mods' / f'{m}.ygomod').is_file() for m in ('fiveds_expansion_by_sairox', 'zexal_expansion_by_sairox'))
+            assert start['duels'] == 9 * (2 + later), start
             page.evaluate('(()=>{const m=document.querySelector("#modal");if(m?.open)m.close();window.shadowTest.go("draft")})()')
             page.wait_for_timeout(2500)
             page.screenshot(path=str(a.shots / 'era-1-start.png'))
