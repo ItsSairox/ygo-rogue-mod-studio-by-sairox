@@ -3,7 +3,8 @@
 The admin panel sends them through the Studio's own rooms server to both seats of a Tag room; the host's engine queues
 them here (TagCampaign.admin) and the run applies each one once, at its moment:
 
-next-boss    the next boss duel is against this character
+next-boss    the next boss duel is against this character; with live (Studio 0.7.6) the admin plays it from their own game
+             (studio_boss.py: a solo boss only; the CPU plays whenever the admin's game is not connected)
 next-pack    the next booster bought contains a card of this rarity and/or with this foil (its last card)
 shop-relic   the next shop offers this relic to buy
 shop-pack    the next shop offers this booster to buy; with "last" its last card (the Divine Rare slot) is exactly this
@@ -51,6 +52,8 @@ def _checked(kind,action,store):
         boss=action.get('boss')
         if type(boss) is not int or not 0<=boss<len(content.CHARACTERS) or not content.CHARACTERS[boss].get('boss_allowed',True):raise ValueError('Unknown boss.')
         store['next-boss']=boss
+        if action.get('live') is True:store['next-boss-live']=True
+        else:store.pop('next-boss-live',None)
     elif kind=='next-pack':
         rarity,foil=action.get('rarity'),action.get('foil')
         if rarity is not None and rarity not in RARITY_NAMES:raise ValueError('Unknown rarity.')
@@ -86,13 +89,15 @@ def _checked(kind,action,store):
 
 def boss(tag,run,excluded):
     """TagCampaign.routes, a boss round, seat 0: this round's boss is the chosen one, with the curses the drawn boss had."""
-    store=pending(tag.shared);chosen=store.pop('next-boss',None)
+    store=pending(tag.shared);chosen=store.pop('next-boss',None);live=store.pop('next-boss-live',False)
     if chosen is None:return
     if chosen in excluded or chosen==run.get('character'):return  # beaten already or a duelist of this team: dropped
     old=run['routes'][0] if run.get('routes') else None
     curses=run.setdefault('route_curses',{})
     moved=curses.pop(str(old),None) if old is not None else None
     run['routes']=[chosen]
+    if live:store['live-boss']=chosen
+    else:store.pop('live-boss',None)
     if moved is not None:curses[str(chosen)]=moved
 
 
