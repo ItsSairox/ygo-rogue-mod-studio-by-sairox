@@ -25,11 +25,12 @@ function studioIsMaterialEntry(c){return c?.overlay_sequence!=null}
 function studioMaterialBadge(c){const own=(c?.controller??c?.player)===0,w=studioXyzWords();return `<small class="card-place ${own?'':'enemy'}">${esc((own?'':w.opp)+w.one)}</small>`}
 function studioXyzMaterials(c){return Array.isArray(c?.overlayCards)?c.overlayCards.map(Number).filter(x=>x>0):[]}
 function studioIsXyz(c){return !!(Number(c?.type??engine?.data?.[c?.code]?.type)&0x800000)}
-// Under the card: the materials as cards offset up and to the right, the deepest one furthest out.
+// Under the card, as YGOPro showed them (Andi's screenshot, 2026-12-18): the materials fanned out to both sides, each
+// tilted a little, the first to the right, the second to the left, the third further right.
 function studioXyzStack(c){
  const m=studioXyzMaterials(c);if(!m.length)return '';
  const shown=m.slice(0,3);
- return shown.map((code,i)=>`<span class="studio-xyz-layer" style="--studio-xyz-i:${shown.length-i};background-image:url(&quot;${esc(image(code))}&quot;)" aria-hidden="true"></span>`).join('');
+ return shown.map((code,i)=>`<span class="studio-xyz-layer" style="--studio-xyz-s:${(shown.length-i)%2?1:-1};--studio-xyz-d:${Math.ceil((shown.length-i)/2)};background-image:url(&quot;${esc(image(code))}&quot;)" aria-hidden="true"></span>`).join('');
 }
 function studioXyzBadge(c){
  const m=studioXyzMaterials(c);if(!m.length&&!studioIsXyz(c))return '';
@@ -50,8 +51,8 @@ function studioXyzSection(location,code){
 
 CSS=r"""
 /* Studio: Xyz Materials on the field (studio_xyz_patch.py). */
-.zone .studio-xyz-layer{position:absolute;inset:0;background:center/contain no-repeat;pointer-events:none;filter:brightness(.62) drop-shadow(0 1px 2px #000);transform:translate(calc(var(--studio-xyz-i)*5%),calc(var(--studio-xyz-i)*-5%))}
-.zone.defense .studio-xyz-layer{transform:rotate(90deg) scale(.85) translate(calc(var(--studio-xyz-i)*-5%),calc(var(--studio-xyz-i)*-5%))}
+.zone .studio-xyz-layer{position:absolute;inset:0;background:center/contain no-repeat;pointer-events:none;filter:brightness(.8) drop-shadow(0 1px 3px #000);transform:translateX(calc(var(--studio-xyz-s)*var(--studio-xyz-d)*9%)) rotate(calc(var(--studio-xyz-s)*var(--studio-xyz-d)*5deg))}
+.zone.defense .studio-xyz-layer{transform:translateY(calc(var(--studio-xyz-s)*var(--studio-xyz-d)*9%)) rotate(calc(90deg + var(--studio-xyz-s)*var(--studio-xyz-d)*5deg)) scale(.85)}
 .zone .studio-xyz-count{position:absolute;right:-4px;bottom:24%;z-index:6;min-width:1.5em;height:1.5em;padding:0 .25em;box-sizing:border-box;border-radius:999px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff6c4,#e8b437 45%,#8a5a07);color:#1d1300;border:1px solid #fff3b0;box-shadow:0 0 6px #ffd76acc,0 1px 3px #000;font-weight:bold;font-size:clamp(10px,1.3vw,15px);line-height:1;pointer-events:none}
 .zone .studio-xyz-count.studio-xyz-empty{background:#2a2f3ae6;color:#c9cfdb;border-color:#8a93a6;box-shadow:0 1px 3px #000}
 .studio-xyz-materials h4{margin:4px 0 4px;color:var(--ui-accent,#ffd76a)}
