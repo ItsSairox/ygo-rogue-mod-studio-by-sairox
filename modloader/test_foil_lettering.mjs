@@ -26,4 +26,17 @@ const m=letteringMask(band(W,H,[196,105,59],null,(x,y)=>y<2?[20,15,10]:disc(x,y)
 assert.equal(covered(m,265,W,0,H),0,'attribute disc not inked');
 assert.equal(covered(m,0,W,0,2),0,'box border not inked');
 assert.ok(covered(m,248,251,11,29)>.9,'letter before the attribute inked');
+// "Exploder Dragon": the first letters sit right next to the box border, joined to it by the box's faint shading.
+// The border goes, the first letters stay.
+{
+ const shade=[130,72,45];
+ const m=letteringMask(band(W,H,[196,105,59],null,(x,y)=>x<3?[20,15,10]:x<10&&y>=11&&y<29?shade:letters(250)(x,y)||(x>=10&&x<13&&y>=11&&y<29)?[15,10,8]:null),W,H);
+ assert.ok(covered(m,10,13,11,29)>.9,'first letter next to the border inked');
+ assert.equal(covered(m,0,3,0,H),0,'box border not inked');
+}
+// A large name whose capitals touch the band's top edge is still inked.
+{
+ const m=letteringMask(band(W,H,[196,105,59],null,(x,y)=>y<30&&x>=10&&x<=250&&x%8<3?[15,10,8]:null),W,H);
+ assert.ok(covered(m,10,253,0,30)>.3,'letters touching the top inked');
+}
 console.log('PASS foil lettering');

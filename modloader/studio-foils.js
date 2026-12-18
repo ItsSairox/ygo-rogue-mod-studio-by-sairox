@@ -48,26 +48,42 @@ export function letteringMask(data,w,h){
  const sign=light>dark?1:-1;
  const alpha=new Float32Array(n);
  for(let i=0;i<n;i++){const d=(lum[i]-bg)*sign;alpha[i]=Math.min(1,Math.max(0,(d-.1)/.18))}
- // Connected blobs of letter pixels; drop blobs that touch the band's top or bottom, fill most of its height or are the
- // attribute disc. Everything from the attribute on is cut off.
+ // Letter cores (clearly contrasting pixels). Faint pixels (antialiasing, the box's shading) are not used to connect
+ // blobs: through them the first letters of a name could join the box border and were dropped with it ("Exploder
+ // Dragon" lost its "Ex"). Border lines are removed first: rows that are ink over most of the band, and at the left end columns that are
+ // (the right end is cut at the attribute anyway; clearing columns there would split the disc into letter-sized pieces).
+ const core=new Uint8Array(n);for(let i=0;i<n;i++)core[i]=alpha[i]>.35?1:0;
+ for(let x=0;x<w*.15;x++){let c=0;for(let y=0;y<h;y++)c+=core[y*w+x];if(c>h*.8)for(let y=0;y<h;y++)core[y*w+x]=0}
+ for(let y=0;y<h;y++){let c=0;for(let x=0;x<w;x++)c+=core[y*w+x];if(c>w*.85)for(let x=0;x<w;x++)core[y*w+x]=0}
+ // Connected blobs; drop blobs that span the band's height, are thin border pieces or are the attribute disc.
+ // Everything from the attribute on is cut off.
  const label=new Int32Array(n).fill(-1),keep=[],stack=[];let cut=w;
  for(let i=0;i<n;i++){
-  if(label[i]>=0||alpha[i]<=.05)continue;
+  if(label[i]>=0||!core[i])continue;
   const id=keep.length;let x0=w,x1=0,y0=h,y1=0,area=0;stack.push(i);label[i]=id;
   while(stack.length){
    const j=stack.pop(),x=j%w,y=(j-x)/w;area++;
    if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
-   for(const k of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1])if(k>=0&&label[k]<0&&alpha[k]>.05){label[k]=id;stack.push(k)}
+   for(const k of [x>0?j-1:-1,x<w-1?j+1:-1,y>0?j-w:-1,y<h-1?j+w:-1])if(k>=0&&label[k]<0&&core[k]){label[k]=id;stack.push(k)}
   }
   const bh=y1-y0+1,bw=x1-x0+1;
   // The attribute's dark disc is a solid blob at the right end; letters are never that full.
   const disc=x0>w*.7&&bh>h*.6&&bw>h*.3&&area>bw*bh*.55;
-  const tall=bh>h*.85||y0===0||y1===h-1||disc;
+  const line=(y0===0||y1===h-1)&&bh<h*.2&&bw>h*.5||(x0===0||x1===w-1)&&bw<h*.2&&bh>h*.5;
+  const tall=bh>h*.85||(y0===0&&y1===h-1)||line||disc;
   keep.push(!tall&&area>=2);
-  if(tall&&x0>w*.7&&x0<cut)cut=x0;
+  if((tall&&!line)&&x0>w*.7&&x0<cut)cut=x0;
  }
+ // Kept letters plus their faint edge pixels (up to 2px around a kept core) for smooth antialiasing.
  const out=new Uint8ClampedArray(n);
- for(let i=0;i<n;i++)if(label[i]>=0&&keep[label[i]]&&i%w<cut)out[i]=Math.round(alpha[i]*255);
+ for(let i=0;i<n;i++){
+  if(!(alpha[i]>.05)||i%w>=cut)continue;
+  const x=i%w,y=(i-x)/w;let ok=false;
+  for(let dy=-2;dy<=2&&!ok;dy++)for(let dx=-2;dx<=2&&!ok;dx++){
+   const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const l=label[yy*w+xx];if(l>=0&&keep[l])ok=true;
+  }
+  if(ok)out[i]=Math.round(alpha[i]*255);
+ }
  return out;
 }
 function paintLettering(img,[r,g,b]){
