@@ -10,7 +10,7 @@ a minimal Python interpreter: `YGO-Rogue-Launcher.exe [-B] [-I] script.py args` 
 from pathlib import Path
 import os, queue, re, runpy, subprocess, sys, threading, time
 
-LAUNCHER_VERSION = '1.5.0'
+LAUNCHER_VERSION = '1.5.1'
 FROZEN = getattr(sys, 'frozen', False)
 APP = Path(sys.executable if FROZEN else __file__).resolve()
 
@@ -48,15 +48,30 @@ def interpreter_mode(argv):
     if args[0] == '-c' and len(args) >= 2:
         sys.argv = ['-c'] + args[2:]
         sys.path.insert(0, os.getcwd())
-        exec(compile(args[1], '<string>', 'exec'), {'__name__': '__main__'})
-        return 0
+        return run_like_python(lambda: exec(compile(args[1], '<string>', 'exec'), {'__name__': '__main__'}))
     if args[0].lower().endswith('.py'):
         script = Path(args[0]).resolve()
         sys.argv = [str(script)] + args[1:]
         sys.path.insert(0, str(script.parent))
-        runpy.run_path(str(script), run_name='__main__')
-        return 0
+        return run_like_python(lambda: runpy.run_path(str(script), run_name='__main__'))
     return None
+
+
+def run_like_python(run):
+    """Runs a Studio script the way python.exe would: an error prints its traceback to stderr (the launcher's log) and
+    gives exit code 1. A windowed exe would show it in an "Unhandled exception in script" window instead, which hides
+    the real cause behind the caller's error (Andi, 2026-12-18: the game build failed and only the outer launcher.py
+    traceback showed up)."""
+    try:
+        run()
+    except SystemExit:
+        raise
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        sys.stderr.flush()
+        return 1
+    return 0
 
 
 CONFIG = APP.with_name('YGO-Rogue-Launcher.json')
@@ -912,6 +927,8 @@ class LauncherApp:
             root, env = self.profile_root(chosen)
             self.set_progress(0.5, 'Card databases')
             gu.prepare_build(root, out=self.log)  # a ZIP download of the game lacks the EDOPro submodules
+            if env:
+                env['PATH'] = os.environ.get('PATH', '')  # prepare_build may have put a downloaded Node on it
             self.set_progress(0.55, 'Card pictures')
             card_images.fetch(root, out=self.log, progress=lambda d, t: self.set_progress(0.55 + 0.3 * d / t, f'Card pictures {d}/{t}'))
             if gu.build_missing(root):

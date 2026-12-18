@@ -76,6 +76,8 @@ jobs:
           python launcher/test_game_update.py
           python launcher/test_extras.py
           python launcher/test_start_pyw.py
+          python launcher/test_interpreter_mode.py
+          python launcher/test_node_runtime.py
       - name: Certum login
         id: certum
         if: env.SIGN == 'true'

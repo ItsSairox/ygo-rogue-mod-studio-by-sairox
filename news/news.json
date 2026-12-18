@@ -1,6 +1,22 @@
 {
  "releases": [
   {
+   "version": "0.7.7",
+   "date": "2026-12-18",
+   "title": "Launcher 1.5.1: the game starts without Node.js installed",
+   "blocks": [
+    {
+     "h": "Launcher 1.5.1"
+    },
+    {
+     "p": "The first start no longer fails on PCs without Node.js. The launcher downloads the official portable Node.js once and uses it to build the game."
+    },
+    {
+     "p": "If a build still goes wrong, the reason now shows in the launcher's log instead of an error window."
+    }
+   ]
+  },
+  {
    "version": "0.7.6",
    "date": "2026-12-18",
    "title": "The Sairox boss, Xyz Materials on the field and fixes",

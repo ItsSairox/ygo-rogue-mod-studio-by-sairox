@@ -278,6 +278,92 @@ def prepare_build(root, out=print):
             f'  If you are still extracting the game ZIP, wait until it has finished and start again.\n'
             f'  Otherwise download the game again and extract all of it into {Path(root)}.')
     ensure_submodules(root, out=out)
+    ensure_node(out=out)
+
+
+# ---- Node.js --------------------------------------------------------------------------------------------------------
+# The game build checks the CPU policy with Node (tools/mobile_bundle.py: "Node is required to verify shared solo/tag CPU
+# policy."). Players without Node got a crash window (Andi's friend, 2026-12-18). On Windows the launcher downloads the
+# official portable Node (latest LTS, checked against nodejs.org's SHASUMS256.txt) once and puts it on PATH.
+NODE_DIST = 'https://nodejs.org/dist'
+MAX_NODE_ZIP = 200 * 1024 * 1024
+
+
+def _windows():
+    return os.name == 'nt'
+
+
+def node_home():
+    base = os.environ.get('LOCALAPPDATA') or str(Path.home() / 'AppData/Local')
+    return Path(base) / 'YGO-Rogue-Launcher' / 'node'
+
+
+def _add_to_path(folder):
+    parts = os.environ.get('PATH', '').split(os.pathsep)
+    if str(folder) not in parts:
+        os.environ['PATH'] = os.pathsep.join([str(folder)] + [p for p in parts if p])
+
+
+def _fetch_text(url, limit=8 * 1024 * 1024):
+    req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read(limit).decode('utf8')
+    except OSError as e:
+        raise GameUpdateError(f'Download failed: {url}\n  {e}') from None
+
+
+def latest_node_lts():
+    """(version, zip name) of the newest LTS release that has a Windows x64 ZIP."""
+    import json
+    for release in json.loads(_fetch_text(f'{NODE_DIST}/index.json')):
+        if release.get('lts') and 'win-x64-zip' in release.get('files', ()):
+            version = release['version']
+            return version, f'node-{version}-win-x64.zip'
+    raise GameUpdateError('nodejs.org lists no LTS release for Windows.')
+
+
+def ensure_node(out=print, home=None):
+    """Makes `node` available to the game build. Returns the folder with node(.exe), or None when Node is on PATH."""
+    if shutil.which('node'):
+        return None
+    home = Path(home or node_home())
+    if (home / 'node.exe').is_file():
+        _add_to_path(home)
+        return home
+    if not _windows():
+        raise GameUpdateError('The game build needs Node.js. Install it from https://nodejs.org (LTS) and start again.')
+    version, name = latest_node_lts()
+    out(f'Node.js is missing (the game build needs it). Downloading Node.js {version} once ...')
+    sums = _fetch_text(f'{NODE_DIST}/{version}/SHASUMS256.txt')
+    expected = next((line.split()[0] for line in sums.splitlines() if line.split()[1:] == [name]), None)
+    if not expected:
+        raise GameUpdateError(f'nodejs.org has no checksum for {name}.')
+    fd, tmp = tempfile.mkstemp(suffix='.zip')
+    os.close(fd)
+    staging = home.with_name(home.name + '.download')
+    try:
+        _download(f'{NODE_DIST}/{version}/{name}', tmp, MAX_NODE_ZIP)
+        import hashlib
+        digest = hashlib.sha256()
+        with open(tmp, 'rb') as f:
+            while chunk := f.read(1 << 20):
+                digest.update(chunk)
+        if digest.hexdigest() != expected:
+            raise GameUpdateError(f'The Node.js download is damaged (checksum mismatch): {name}')
+        shutil.rmtree(staging, ignore_errors=True)
+        extract_into(tmp, staging)
+        if not (staging / 'node.exe').is_file():
+            raise GameUpdateError(f'The Node.js download has no node.exe: {name}')
+        shutil.rmtree(home, ignore_errors=True)
+        home.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(staging, home)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+        shutil.rmtree(staging, ignore_errors=True)
+    out(f'  Node.js {version} installed in {home}')
+    _add_to_path(home)
+    return home
 
 
 # ---- Base game mode -------------------------------------------------------------------------------------------------
