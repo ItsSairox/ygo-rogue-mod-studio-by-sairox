@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix: tokens of mod cards had no name and no picture (Andi, 2026-12-19: "einige kartenbilder fehlen, vor allem für tokens (Beispiel black garden)"). The game only knows tokens its content lists, and the standard mods listed none, so Black Garden's Rose Token and 67 others showed as an empty card. The GX (1.2.2), 5D's (1.0.2) and ZEXAL (1.1.1) mods now add every token their cards make as a "Token" card with EDOPro's engine data; the launcher downloads their pictures like other official cards, and the GX mod carries the anime Load of Darkness Token's picture. `tools/mod_tokens.py` finds them (`--check` reports a mod that lacks one); tests in tools/test_mod_tokens.py. Every other card of the standard mods was checked: all have a picture on YGOPRODeck or in the mod.
+- tools/extra_packs.py leaves tokens out of the mix and color boosters.
+
 ## Mod Studio 0.7.7 (YGO-Rogue 0.2.64) and Launcher 1.5.1
 
 - Fix: the game build crashed with "Node is required to verify shared solo/tag CPU policy." on PCs without Node.js (Andi's friend, 2026-12-18). On Windows the launcher now downloads the official portable Node.js (latest LTS, checked against nodejs.org's SHA-256 list) once into %LOCALAPPDATA%\YGO-Rogue-Launcher\node and uses it for the build. Node on PATH is used as before.
