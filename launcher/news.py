@@ -21,32 +21,61 @@ def cache_dir(root):
     return Path(root) / 'mods/.launcher/news' if root else None
 
 
+def _releases(data):
+    return [r for r in (data or {}).get('releases') or [] if isinstance(r, dict) and r.get('version')]
+
+
+def merge(channel_data, main_data):
+    """The notes to show. A release's news.json is a copy of news/news.json made when the release was built, so notes
+    written or fixed on main afterwards (Andi, 2026-12-19: "der patcher aktualisiert die patchnotes nicht wenn es
+    zwischendurch ein update gab") are only in main's file. Main's text wins for every version up to the channel's
+    newest one; versions above it are not released for this channel yet (or their release is still building or
+    failed) and stay hidden."""
+    from channel import version_key
+    channel, main = _releases(channel_data), _releases(main_data)
+    if not channel:
+        return main
+    if not main:
+        return channel
+    newest = max(version_key(r['version']) for r in channel)
+    merged = {r['version']: r for r in channel}
+    merged.update({r['version']: r for r in main if version_key(r['version']) <= newest})
+    return list(merged.values())
+
+
 def load(root, repo, source, get, out=print, tries=None):
-    """[release] newest first. get(url, limit) -> bytes. tries: news.json URLs to try first (the release channel's,
-    channel.news_urls). Falls back to the cache."""
+    """[release] newest first. get(url, limit) -> bytes. tries: the release channel's news.json URLs
+    (channel.news_urls), read before main's news.json and merged with it (merge). Falls back to the cache."""
     url, _ = urls(repo, source)
     cache = cache_dir(root)
+    channel_data = main_data = None
+    for candidate in ([] if source else [u for u in dict.fromkeys(tries or []) if u != url]):
+        try:
+            channel_data = json.loads(get(candidate, 1024 * 1024))
+            break
+        except Exception:
+            pass
+    error = None
     try:
-        data = None
-        for candidate in dict.fromkeys(([] if source else list(tries or [])) + [url]):
-            try:
-                data = json.loads(get(candidate, 1024 * 1024))
-                break
-            except Exception:
-                if candidate == url:
-                    raise
+        main_data = json.loads(get(url, 1024 * 1024))
+    except Exception as e:
+        error = e
+    if channel_data is not None or main_data is not None:
+        data = {'releases': merge(channel_data, main_data)}
         if cache:
-            cache.mkdir(parents=True, exist_ok=True)
-            (cache / 'news.json').write_text(json.dumps(data), encoding='utf8')
-    except Exception as e:  # offline: the cached notes
+            try:
+                cache.mkdir(parents=True, exist_ok=True)
+                (cache / 'news.json').write_text(json.dumps(data), encoding='utf8')
+            except OSError as e:
+                out(f'Patch notes cache: {e}')
+    else:  # offline: the cached notes
         try:
             data = json.loads((cache / 'news.json').read_text(encoding='utf8'))
         except Exception:
-            out(f'No patch notes: {e}')
+            out(f'No patch notes: {error}')
             return []
-    releases = [r for r in data.get('releases', []) if isinstance(r, dict) and r.get('version')]
     from channel import version_key   # "0.8.0-alpha.2" after "0.8.0-alpha.1", before "0.8.0"
-    return sorted(releases, key=lambda r: version_key(r['version']), reverse=True)
+    return sorted(_releases(data), key=lambda r: version_key(r['version']), reverse=True)
 
 
 def media(root, repo, source, get, version, name):

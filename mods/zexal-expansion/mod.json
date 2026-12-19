@@ -2,7 +2,7 @@
  "format": 1,
  "id": "zexal_expansion_by_sairox",
  "name": "ZEXAL Expansion",
- "version": "1.1.0",
+ "version": "1.1.1",
  "game": "0.2.55",
  "requires": [
   "core_by_sairox",
@@ -21,6 +21,13 @@
  "author": "Sairox",
  "description": "Adding ZEXAL Era Cards, Characters, Opponents, Decks, etc. to the Game",
  "changelog": [
+  {
+   "version": "1.1.1",
+   "date": "2026-12-19",
+   "notes": [
+    "12 tokens now have their name and picture in duels, such as the Mecha Phantom Beast, Photon and Dark Soul Tokens. Before, they showed as an empty card."
+   ]
+  },
   {
    "version": "1.1.0",
    "date": "2026-12-18",
