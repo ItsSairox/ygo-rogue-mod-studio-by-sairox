@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: the admin panel's "Booster schenken" did nothing (Andi, 2026-12-19). The game did not know the gift booster action at all. Now the gift booster waits in the team's next shop for 0 coins, only the player it is for can take it, and opening it puts the chosen cards in their slots with the chosen foils; empty slots are drawn normally (studio_admin.py, room-admin.js run actions). Needs the servers' admin-panel update of the same day.
+
 ## Mod Studio 0.7.7 (YGO-Rogue 0.2.64) and Launcher 1.5.1
 
 - Fix: the game build crashed with "Node is required to verify shared solo/tag CPU policy." on PCs without Node.js (Andi's friend, 2026-12-18). On Windows the launcher now downloads the official portable Node.js (latest LTS, checked against nodejs.org's SHA-256 list) once into %LOCALAPPDATA%\YGO-Rogue-Launcher\node and uses it for the build. Node on PATH is used as before.

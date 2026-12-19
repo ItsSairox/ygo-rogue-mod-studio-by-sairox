@@ -11,13 +11,17 @@ shop-pack    the next shop offers this booster to buy; with "last" its last card
              card in this foil, even if the pack can't normally hold it. Without "last" the last card is drawn normally.
 shop-card    the next shop offers this card to buy
 reward-card  the next duel victory adds this card (to one seat's pool, or both)
+gift-pack    a booster for one player (Andi 2026-12-19: the panel's "Booster schenken" did nothing): it
+             waits in the next shop for 0 coins and only that player can take it; every slot may be a chosen card in a
+             chosen foil, the other slots are drawn normally from the pack
 
-Nothing is gifted for free except the reward card: shop items still cost their normal price.
+Nothing is gifted for free except the reward card and the gift booster: shop items still cost their normal price.
 Pending actions live in the team's shared run data ('studio_admin'), so they survive a save and reach both devices.
 """
 import re
 
-KINDS=('next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card')
+KINDS=('next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card','gift-pack')
+GIFT_SLOTS_MAX=15
 KEY=re.compile(r'^[a-z0-9_-]{1,64}$')
 RARITY_NAMES={'common':'Common','rare':'Rare','super':'Super Rare','super_rare':'Super Rare','super-rare':'Super Rare','ultra':'Ultra Rare','ultra_rare':'Ultra Rare','ultra-rare':'Ultra Rare'}
 
@@ -81,8 +85,22 @@ def _checked(kind,action,store):
         side=action.get('side')
         if side not in (0,1,None):raise ValueError('Seat must be 0 or 1.')
         store.setdefault('reward',[]).append({'code':_card(action.get('code')),'side':side})
+    elif kind=='gift-pack':
+        pack,side,raw=action.get('pack'),action.get('side'),action.get('slots')
+        if not isinstance(pack,str) or pack not in content.PACK_BY_ID:raise ValueError('Unknown booster.')
+        if side not in (0,1):raise ValueError('Seat must be 0 or 1.')
+        if not isinstance(raw,list) or len(raw)>GIFT_SLOTS_MAX:raise ValueError('Too many slots.')
+        slots=[]
+        for x in raw:
+            if x is None:slots.append(None);continue
+            if not isinstance(x,dict):raise ValueError('Unknown slot.')
+            code,foil=x.get('code'),x.get('foil')
+            if code is not None:_card(code)
+            if foil is not None and foil not in _finishes():raise ValueError('Unknown foil.')
+            slots.append(None if code is None and foil is None else {'code':code,'foil':foil})
+        store.setdefault('gift',[]).append({'pack':pack,'side':side,'slots':slots,'id':str(action.get('id') or '')[:40]})
     else:raise ValueError('Unknown room tool action.')
-    for key in ('shop','reward'):
+    for key in ('shop','reward','gift'):
         if key in store:store[key]=store[key][-12:]
     return store
 
@@ -122,6 +140,10 @@ def after_duel(tag,host,winner):
             except Exception:continue
             if item['kind']=='pack':item['opponent_pack']=False
             tag.shared['shop'].append(item)
+    if host.get('stage')=='shop' and isinstance(tag.shared.get('shop'),list) and store.get('gift'):
+        for gift in store.pop('gift'):
+            tag.shared['shop'].append({'kind':'pack','id':gift['pack'],'price':0,'sold':False,'opponent_pack':False,
+                                       'studio_gift':{'side':gift['side'],'slots':gift['slots']}})
     if winner==0 and store.get('reward'):
         for gift in store.pop('reward'):
             seats=(0,1) if gift.get('side') is None else (gift['side'],)
@@ -135,6 +157,11 @@ def pack_cards(run,item,cards):
     """campaign.buy, right after a booster was opened: the admin's last card, or the queued rarity/foil. Remembers the
     last slot's foil for bought() (the foil patch records the pack's finishes in between)."""
     if not isinstance(cards,list) or not cards:return cards
+    gift=item.get('studio_gift') if isinstance(item,dict) else None
+    if isinstance(gift,dict):
+        seat=run.get('tag_seat')
+        if seat is not None and gift.get('side') is not None and seat!=gift['side']:raise ValueError('This gift booster is for your partner.')
+        return _gift_cards(run,gift,cards)
     last=item.get('studio_last') if isinstance(item,dict) else None
     store=pending(run);wish=store.pop('next-pack',None) if 'next-pack' in store else None
     foil=None
@@ -158,10 +185,29 @@ def pack_cards(run,item,cards):
     return cards
 
 
+def _gift_cards(run,gift,cards):
+    """The gift booster: each chosen slot's card replaces the drawn one (or joins the end when the pack is shorter);
+    the chosen foils are applied by bought()."""
+    import campaign
+    cards=list(cards);foils=[]
+    for i,slot in enumerate(gift.get('slots') or []):
+        if not isinstance(slot,dict):continue
+        code=slot.get('code')
+        if code in campaign.BY_ID:
+            if i<len(cards):cards[i]=code
+            else:cards.append(code);i=len(cards)-1
+        elif i>=len(cards):continue
+        if slot.get('foil'):foils.append([i,slot['foil']])
+    if foils:run['_studio_gift_foils']=foils
+    return cards
+
+
 def bought(run,item,start,obtained):
-    """campaign.buy, after the pack's finishes were recorded: the forced foil of the last card."""
+    """campaign.buy, after the pack's finishes were recorded: the forced foil of the last card, or the gift's foils."""
+    import studio_foils
+    for slot,foil in run.pop('_studio_gift_foils',None) or []:
+        if 0<=slot<len(obtained):studio_foils.set_finish(run,start+slot,foil)
     mark=run.pop('_studio_last_foil',None)
     if not mark:return
     slot,foil=mark
-    import studio_foils
     if 0<=slot<len(obtained):studio_foils.set_finish(run,start+slot,foil)
