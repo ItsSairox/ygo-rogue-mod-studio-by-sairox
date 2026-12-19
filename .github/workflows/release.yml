@@ -224,6 +224,13 @@ jobs:
           $mods = Join-Path $env:GAME_DIR 'mods'
           python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --relic-duels --tuner-duels --json campaign.json
           if ($LASTEXITCODE -ne 0) { throw 'mod campaign check failed' }
+      # Andi 2026-12-19 ("umfassendes debugging"): the GX check above has no Tuners; the 5D's and ZEXAL mods have 219.
+      - name: 5D's and ZEXAL against the real campaign (all four eras, every era gate, every Tuner in a Synchro Summon)
+        shell: pwsh
+        run: |
+          $mods = Join-Path $env:GAME_DIR 'mods'
+          python tests/check_mod_campaign.py --game "$env:GAME_DIR" --mod (Join-Path $mods 'core_by_sairox.ygomod') --mod (Join-Path $mods 'gx_expansion_by_sairox_ed954222255b.ygomod') --mod (Join-Path $mods 'fiveds_expansion_by_sairox.ygomod') --mod (Join-Path $mods 'zexal_expansion_by_sairox.ygomod') --mod (Join-Path $mods 'era_relics_by_sairox.ygomod') --relic-duels --tuner-duels
+          if ($LASTEXITCODE -ne 0) { throw "5D's/ZEXAL campaign check failed" }
       - name: Browser (first start, first duel, old browser data, restart) with the exe as Python
         shell: pwsh
         run: |

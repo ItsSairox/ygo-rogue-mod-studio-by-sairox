@@ -20,7 +20,7 @@ def main():
     start=mobile.index('function pile(player,');end=mobile.index('\nconst phases=',start);pile=mobile[start:end]
     # Native board renderer is executed with controlled state; it produces the actual zone and pile DOM.
     script=f'const F={foil};const {{foilLayer,foilButton,foilPicture}}=F;const img={json.dumps(img)};'+'''
-    const engine={pending:null};const M={},R={},B={},L={MZONE:4,SZONE:8};const autoPlaces=()=>false,canDragIntoBattle=()=>false,selectionEntries=()=>[],pickSet=new Set(),legalCardActions=()=>[],card=()=>({name:'Test',atk:1000,defense:800}),cardFrame=()=> 'normal',image=()=>img,fieldBack=()=>img,esc=x=>x||'',statText=x=>x,cardCountersMarkup=()=>'',levelChangeMarkup=()=>'',extraSummonReady=()=>false,backFor=()=>img;
+    const engine={pending:null};const M={},R={},B={},L={MZONE:4,SZONE:8};const autoPlaces=()=>false,canDragIntoBattle=()=>false,selectionEntries=()=>[],pickSet=new Set(),legalCardActions=()=>[],card=()=>({name:'Test',atk:1000,defense:800}),cardFrame=()=> 'normal',image=()=>img,fieldBack=()=>img,esc=x=>x||'',statText=x=>x,cardCountersMarkup=()=>'',levelChangeMarkup=()=>'',extraSummonReady=()=>false,backFor=()=>img,studioXyzStack=()=>'',studioXyzBadge=()=>'',studioMaterialBadge=()=>'',studioIsMaterialEntry=()=>false,studioXyzSection=()=>'';
     const snapshot={players:[{locked:0,grave:[{code:1,position:1,studioFoil:'ultra'}]},{locked:0}]};
     '''+zone+'\n'+pile+'''
     const cardRow=(studioFoil,position=1)=>({code:1,position,attack:1000,defense:800,studioFoil});
@@ -63,7 +63,8 @@ def main():
         baseline=shot();pg.evaluate("document.getElementById('hide-foils').remove()")
         # Studio foils v3: every finish paints on the card and keeps moving (no blank dwell any more).
         phases=[.1,.35,.6,.85];shots={f:(at(f),shot())[1] for f in phases}
-        for cls in ('rare','super','ultra'):
+        # Rare is name lettering only since the foil rework (0.5.x); the synthetic card has no name, so only SR/UR shine.
+        for cls in ('super','ultra'):
             r=box(pg.locator(f'#tiles .studio-foil-{cls}:not(.studio-ink) .studio-foil-surface'))
             base=crop(baseline,r);seen=[diff_fraction(base,crop(shots[f],r)) for f in phases]
             assert max(seen)>.05,(cls,'foil not visible',seen)
@@ -84,7 +85,7 @@ def main():
                 else:outside+=1
         assert inside>100 and outside<15,(inside,outside)
         assert not errors,errors
-        print('PASS compact N/R/SR/UR ribbons; no duel badges; R/SR/UR visible and moving; face-down exclusion; native field, defense, pile and hand contain-fit clipping; pixels outside card:',outside)
+        print('PASS compact N/R/SR/UR ribbons; no duel badges; SR/UR visible and moving; face-down exclusion; native field, defense, pile and hand contain-fit clipping; pixels outside card:',outside)
         if os.environ.get('FOIL_PREVIEW'):
             at(.23)
             shot()

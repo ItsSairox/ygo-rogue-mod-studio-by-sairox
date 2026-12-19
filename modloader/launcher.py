@@ -344,6 +344,24 @@ def extra_deck_hint(source):
  source=replace_once(source,"${cards.length?'':'<p>This pile is empty.</p>'}${riteSpellsMarkup(player,kind)}","${cards.length?'':'<p>This pile is empty.</p>'}${studioExtraHint(player,kind)}${riteSpellsMarkup(player,kind)}")
  return source+EXTRA_HINT_JS
 
+def name_changer_archetypes(source):
+ """Name Changer (Studio 0.7.8, Andi 2026-12-19): the game offers only archetypes its own cards and relics support
+ (data/archetypes.json, name_changer) and never a mod's. The Studio offers every archetype the active mods support:
+ one with monsters that a mod card's text names in quotes ("Blackwing" monster, a "Gem-Knight" card ...), whether it is a mod's own
+ archetype, an EDOPro one or a game one the game left out. Grows with the mods, nothing to keep by hand."""
+ old=(" const codes=[...new Set([...own.map(r=>r[0]),...monsters.keys()])].filter(code=>!have.has(code)&&names.has(code));\n"
+      " return [...list,...codes.map(code=>({setcode:code,name:names.get(code),monsters:monsters.get(code)||0,name_changer:false,mod:true}))];")
+ new=(" const codes=[...new Set([...own.map(r=>r[0]),...monsters.keys()])].filter(code=>!have.has(code)&&names.has(code));\n"
+      " const texts=modCards(mods).added.map(({card})=>String(card.desc||'')).join('\\n'),supported=name=>!!name&&texts.includes('\"'+name+'\"');\n"
+      " const NOT_OFFERED=new Set([0x1003]);\n"
+      " const offer=(code,name,count)=>!NOT_OFFERED.has(Number(code))&&count>0&&supported(name);\n"
+      " const base=list.map(a=>a.name_changer===false&&offer(a.setcode,a.name,Number(a.monsters)||0)?{...a,name_changer:true,studio:true}:a);\n"
+      " const out=[...base,...codes.map(code=>({setcode:code,name:names.get(code),monsters:monsters.get(code)||0,name_changer:offer(code,names.get(code),monsters.get(code)||0),mod:true}))];\n"
+      " // One entry per name in the picker (EDOPro has two \"Number\" codes): the one with more monsters.\n"
+      " const best=new Map();for(const a of out)if(a.name_changer!==false&&(!best.has(a.name)||(best.get(a.name).monsters||0)<(a.monsters||0)))best.set(a.name,a);\n"
+      " return out.map(a=>a.name_changer!==false&&a.studio||a.mod&&a.name_changer?(best.get(a.name)===a?a:{...a,name_changer:false}):a);")
+ return replace_once(source,old,new)
+
 def original_transform(name,source):
  if name=='duel.js':
   # The native AI checks legality/eligibility first; change only the ranking of its activation candidates.
@@ -363,6 +381,7 @@ def original_transform(name,source):
   source=replace_once(source,"'Fusion Monster':0x41,","'Fusion Monster':0x41,'Synchro Monster':0x2001,'XYZ Monster':0x800001,")
   # Studio 0.7: a mod's own Synchro and Xyz Monsters are built from blocks too (studio_cards.py), effect or not.
   source=replace_once(source,"/Fusion/.test(card.type||'')&&card.materials?.length>0||","/Fusion/.test(card.type||'')&&card.materials?.length>0||!!(card.synchro||card.xyz)||")
+  source=name_changer_archetypes(source)
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
  if name=='cpu-viewer.js':
   # Studio 0.7.6: Tuner, Synchro and Xyz in the type line (studioTypeLine, card-inspection.js).
