@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: foil names on real card pictures. Checked on 69 card pictures of the mods and 120 random cards of the base game: Spells and Traps no longer get their whole name box gilded (the box's own colour is now measured as its most common colour), letters are told from the box texture and from the soft glow at the right end of Spell and Trap boxes by their local contrast, and the lettering band ends before the attribute, so the attribute and Spell/Trap icons are no longer gilded and long names keep their last letters.
+
 ## Mod Studio 0.7.7 (YGO-Rogue 0.2.64) and Launcher 1.5.1
 
 - Fix: the game build crashed with "Node is required to verify shared solo/tag CPU policy." on PCs without Node.js (Andi's friend, 2026-12-18). On Windows the launcher now downloads the official portable Node.js (latest LTS, checked against nodejs.org's SHA-256 list) once into %LOCALAPPDATA%\YGO-Rogue-Launcher\node and uses it for the build. Node on PATH is used as before.

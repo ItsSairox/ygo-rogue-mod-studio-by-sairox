@@ -21,7 +21,7 @@ function artFor(layer){
 // (attribute, border lines) are left out. Only when the picture cannot be read (another origin) the filter is used.
 const INK_COLOURS={rare:[219,232,255],ghost:[219,232,255],ultra:[255,204,71],ultimate:[255,204,71],divine:[255,204,71],secret:[255,90,217]};
 // Name band in card fractions; must match .studio-ink[data-ink-mask] .studio-foil-surface::after in studio-foils.css.
-export const INK_BAND={left:.05,right:.89,top:.033,bottom:.108};
+export const INK_BAND={left:.05,right:.838,top:.033,bottom:.108};
 const letterCache=new Map();
 function letteringFor(src,colour){
  const key=colour.join()+'|'+src;
@@ -38,22 +38,35 @@ export function letteringMask(data,w,h){
  // data: RGBA of the band. Returns alpha 0..255 per pixel for the letters only.
  const n=w*h,lum=new Float32Array(n);
  for(let i=0;i<n;i++)lum[i]=(.2126*data[i*4]+.7152*data[i*4+1]+.0722*data[i*4+2])/255;
- // Background = median brightness of two rows just above and below the letters, in the left three quarters
- // (the attribute sits at the right end). Letters are whichever side (darker or lighter) contrasts more.
- const lw=Math.max(1,Math.round(w*.75)),edge=[],left=[];
- for(const y of [Math.round(h*.12),Math.round(h*.88)-1])for(let x=0;x<lw;x++)edge.push(lum[y*w+x]);
- for(let y=0;y<h;y++)for(let x=0;x<lw;x++)left.push(lum[y*w+x]);
- edge.sort((a,b)=>a-b);const bg=edge[edge.length>>1];
+ // Background = the most common brightness in the left three quarters of the band (the attribute sits at the right
+ // end): the name box fills more of the band than its letters, its border or the frame around it. Measured on real
+ // card pictures; two rows above and below the letters hit the box border on many cards and turned the whole box
+ // of Spells and Traps into ink.
+ const lw=Math.max(1,Math.round(w*.75)),left=[],hist=new Float32Array(34);
+ for(let y=0;y<h;y++)for(let x=0;x<lw;x++){const v=lum[y*w+x];left.push(v);const k=Math.min(31,Math.floor(v*32));hist[k+1]+=2;hist[k]+=1;hist[k+2]+=1}
+ let best=1;for(let k=1;k<33;k++)if(hist[k]>hist[best])best=k;
+ const bin=left.filter(v=>Math.abs(Math.min(31,Math.floor(v*32))+1-best)<=1).sort((a,b)=>a-b);
+ const bg=bin.length?bin[bin.length>>1]:.5;
  // Printed letters contrast strongly with the box; its texture and shading only a little. So the side is chosen by
  // strong contrast only (a Trap's dark mottling outnumbered its white letters and was gilded instead), and the
  // threshold follows the letters' own contrast, so texture stays out.
  const side=t=>{let dark=0,light=0;for(const v of left){if(v<bg-t)dark++;else if(v>bg+t)light++}return [dark,light]};
  let [dark,light]=side(.35);if(dark+light<w*.5)[dark,light]=side(.2);
  const sign=light>dark?1:-1;
- const ds=[];for(const v of left){const d=(v-bg)*sign;if(d>0)ds.push(d)}
+ // Contrast of a pixel = the smaller of its contrast to the box colour and (scaled) to its own surroundings. Letter
+ // strokes are thin and have both; the soft glow at the right end of a Spell box or a shadow has only the first.
+ const r=Math.max(3,Math.round(h*.22)),sum=new Float64Array((w+1)*(h+1));
+ for(let y=0;y<h;y++){let row=0;for(let x=0;x<w;x++){row+=lum[y*w+x];sum[(y+1)*(w+1)+x+1]=sum[y*(w+1)+x+1]+row}}
+ const con=new Float32Array(n);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const xa=Math.max(0,x-r),xb=Math.min(w,x+r+1),ya=Math.max(0,y-r),yb=Math.min(h,y+r+1);
+  const local=(sum[yb*(w+1)+xb]-sum[ya*(w+1)+xb]-sum[yb*(w+1)+xa]+sum[ya*(w+1)+xa])/((xb-xa)*(yb-ya));
+  const i=y*w+x;con[i]=Math.min((lum[i]-bg)*sign,(lum[i]-local)*sign*2);
+ }
+ const ds=[];for(let y=0;y<h;y++)for(let x=0;x<lw;x++){const d=con[y*w+x];if(d>0)ds.push(d)}
  ds.sort((a,b)=>a-b);const peak=ds.length?ds[Math.floor(ds.length*.98)]||ds[ds.length-1]:0;
  const alpha=new Float32Array(n);if(peak<.15)return new Uint8ClampedArray(n);
- for(let i=0;i<n;i++){const d=(lum[i]-bg)*sign;alpha[i]=Math.min(1,Math.max(0,(d-.4*peak)/(.3*peak)))}
+ for(let i=0;i<n;i++)alpha[i]=Math.min(1,Math.max(0,(con[i]-.4*peak)/(.3*peak)));
  // Letter cores (clearly contrasting pixels). Faint pixels (antialiasing, the box's shading) are not used to connect
  // blobs: through them the first letters of a name could join the box border and were dropped with it ("Exploder
  // Dragon" lost its "Ex"). Border lines are removed first: rows that are ink over most of the band, and at the left end columns that are
@@ -74,11 +87,13 @@ export function letteringMask(data,w,h){
   }
   const bh=y1-y0+1,bw=x1-x0+1;
   // The attribute's dark disc is a solid blob at the right end; letters are never that full.
-  const disc=x0>w*.7&&bh>h*.6&&bw>h*.3&&area>bw*bh*.55;
-  const line=(y0===0||y1===h-1)&&bh<h*.2&&bw>h*.5||(x0===0||x1===w-1)&&bw<h*.2&&bh>h*.5;
-  const tall=bh>h*.85||(y0===0&&y1===h-1)||line||disc;
+  const disc=x0>w*.75&&bh>h*.6;
+  const line=bh<=Math.max(2,h*.15)&&bw>h*.6||(y0===0||y1===h-1)&&bh<h*.2&&bw>h*.5||(x0===0||x1===w-1)&&bw<h*.2&&bh>h*.5;
+  // Box border pieces: bits of the left border, and specks along the top or bottom border outside the letters' rows.
+  const edge=x1<w*.02||y1<h*.15||y0>h*.88;
+  const tall=bh>h*.85||(y0===0&&y1===h-1)||line||disc||edge;
   keep.push(!tall&&area>=2);
-  if((tall&&!line)&&x0>w*.7&&x0<cut)cut=x0;
+  if(disc&&x0<cut)cut=x0;
  }
  // Kept letters plus their faint edge pixels (up to 2px around a kept core) for smooth antialiasing.
  const out=new Uint8ClampedArray(n);
