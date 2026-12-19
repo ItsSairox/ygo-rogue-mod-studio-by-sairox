@@ -168,7 +168,7 @@ def launcher_checks(game):
                 _, _, js = get(port, '/studio-online.js')
                 check(json.dumps(online) in js.decode('utf8'), 'online: studio-online.js carries the addresses')
             _, _, room_admin = get(port, '/room-admin.js')
-            check(b"'shop-pack','shop-card','reward-card'" in room_admin, f'{mode}: Tag hosts apply the run manipulators')
+            check(b"'shop-pack','shop-card','reward-card','gift-pack'" in room_admin, f'{mode}: Tag hosts apply the run manipulators (gift booster too)')
             _, _, loader = get(port, '/mod-loader.js')
             check(b"+'+s'+" in loader, f'{mode}: room version carries the Studio mark')
         finally:
@@ -244,6 +244,29 @@ run['studio_admin'] = {'next-pack': {'foil': 'ghost', 'rarity': 'rare'}}
 start = len(run['pool']); got = campaign.buy(run, 1)
 check(studio_foils.finish_at(run, start + len(got) - 1) == 'ghost', 'next-pack foil missing')
 check('next-pack' not in run['studio_admin'], 'next-pack was not used up')
+# gift-pack (Andi 2026-12-19): bad values are refused; a good one waits in the next shop for 0 coins, for its seat only,
+# with the chosen cards and foils in their slots and the empty slots drawn normally.
+for bad in ({'kind': 'gift-pack', 'pack': 'NOPE', 'side': 0, 'slots': []}, {'kind': 'gift-pack', 'pack': pack, 'side': 2, 'slots': []},
+            {'kind': 'gift-pack', 'pack': pack, 'side': 0, 'slots': [{'code': 1}]}, {'kind': 'gift-pack', 'pack': pack, 'side': 0, 'slots': [{'foil': 'gold'}]}):
+    try:
+        tag.admin(bad); failures.append(f'accepted {bad}')
+    except ValueError: pass
+check(not studio_admin.pending(tag.shared).get('gift'), 'a bad gift was queued')
+tag.admin({'kind': 'gift-pack', 'id': 'g1', 'pack': pack, 'side': 1, 'slots': [{'code': card, 'foil': 'ghost'}, None, {'code': None, 'foil': 'secret'}]})
+tag.shared['shop'] = []
+studio_admin.after_duel(tag, host, 1)
+gifts = [i for i in tag.shared['shop'] if i.get('studio_gift')]
+check(len(gifts) == 1 and gifts[0]['price'] == 0 and gifts[0]['id'] == pack and gifts[0]['studio_gift']['side'] == 1, f'gift in shop: {tag.shared["shop"]}')
+check(not studio_admin.pending(tag.shared).get('gift'), 'gift was not used up')
+run['studio_admin'] = {}
+run.update(tag_seat=0, shop=[dict(gifts[0])])
+try:
+    campaign.buy(run, 0); failures.append('the partner could open the gift booster')
+except ValueError: pass
+run.update(tag_seat=1, shop=[dict(gifts[0])])
+start = len(run['pool']); got = campaign.buy(run, 0)
+check(got[0] == card and studio_foils.finish_at(run, start) == 'ghost', f'gift slot 1: {got[:3]} {studio_foils.finish_at(run, start)}')
+check(studio_foils.finish_at(run, start + 2) == 'secret', f'gift slot 3 foil: {studio_foils.finish_at(run, start + 2)}')
 print(json.dumps({'failures': failures}))
 '''
 
