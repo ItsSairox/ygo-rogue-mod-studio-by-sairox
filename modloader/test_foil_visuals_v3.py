@@ -11,7 +11,9 @@ from test_foil_render import module, HERE
 FINISHES = ['rare', 'super', 'ultra', 'secret', 'ultimate', 'ghost']
 
 def main():
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="292"><rect width="200" height="292" fill="#997c59"/><rect x="14" y="10" width="172" height="22" fill="#f4eee2"/><rect x="18" y="14" width="120" height="14" fill="#151515"/><rect x="18" y="52" width="164" height="150" fill="#31465b"/><path fill="#78979b" d="M18 202L100 70 182 202Z"/><rect x="18" y="214" width="164" height="64" fill="#d5bf98"/></svg>'
+    # The "name": 3px letter strokes every 6px (a solid bar has no letter edges and is not lettering).
+    strokes = ''.join(f'<rect x="{x}" y="14" width="3" height="14" fill="#151515"/>' for x in range(18, 138, 6))
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="292"><rect width="200" height="292" fill="#997c59"/><rect x="14" y="10" width="172" height="22" fill="#f4eee2"/>' + strokes + '<rect x="18" y="52" width="164" height="150" fill="#31465b"/><path fill="#78979b" d="M18 202L100 70 182 202Z"/><rect x="18" y="214" width="164" height="64" fill="#d5bf98"/></svg>'
     img = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
     css = (HERE / 'studio-foils.css').read_text()
     for name in ('studio-foil-galaxy.svg', 'studio-foil-circuit.svg'):
@@ -66,12 +68,12 @@ def main():
             for j in range(len(FINISHES)): mask.paste(0, (18 + j * 220, 18, 222 + j * 220, 314))
             outside = sum(1 for p, m in zip(out.getdata(), mask.getdata()) if m and max(p) > 8)
             report[f] = dict(cycle=cycle, visible=round(visible, 3), moving=round(moving, 3), loop_jump=round(jump, 4), outside=outside)
-            # The name ink colours only the letters (here: the dark bar at x 18..138, y 14..28), never the light
+            # The name ink colours only the letters (here: the dark strokes at x 18..138, y 14..28), never the light
             # name box around them, so Rare (ink + one faint glint) changes less of the card than the holo finishes.
             name_box = (20 + i * 220 + 20, 20 + 16, 20 + i * 220 + 136, 20 + 26)
             report[f]['name'] = round(max(frac(base, s, name_box) for s in shots), 3)
-            assert visible > (.025 if f == 'rare' else .05), (f, 'not visible', report[f])
-            if f != 'super': assert report[f]['name'] > .8, (f, 'name not inked', report[f])
+            assert visible > (.01 if f == 'rare' else .05), (f, 'not visible', report[f])
+            if f != 'super': assert report[f]['name'] > .35, (f, 'name not inked', report[f])
             assert moving > .003, (f, 'does not move', report[f])
             assert jump < .01, (f, 'loop is not seamless', report[f])
             assert outside < 15, (f, 'paints outside the card', report[f])

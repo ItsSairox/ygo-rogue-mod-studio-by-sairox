@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: foil names on real card pictures. Checked on 69 card pictures of the mods and 120 random cards of the base game: Spells and Traps no longer get their whole name box gilded (the box's own colour is now measured as its most common colour), letters are told from the box texture and from the soft glow at the right end of Spell and Trap boxes by their local contrast, and the lettering band ends before the attribute, so the attribute and Spell/Trap icons are no longer gilded and long names keep their last letters.
 - Fix: tokens of mod cards had no name and no picture (Andi, 2026-12-19: "einige kartenbilder fehlen, vor allem für tokens (Beispiel black garden)"). The game only knows tokens its content lists, and the standard mods listed none, so Black Garden's Rose Token and 67 others showed as an empty card. The GX (1.2.2), 5D's (1.0.2) and ZEXAL (1.1.1) mods now add every token their cards make as a "Token" card with EDOPro's engine data; the launcher downloads their pictures like other official cards, and the GX mod carries the anime Load of Darkness Token's picture. `tools/mod_tokens.py` finds them (`--check` reports a mod that lacks one); tests in tools/test_mod_tokens.py. Every other card of the standard mods was checked: all have a picture on YGOPRODeck or in the mod.
 - tools/extra_packs.py leaves tokens out of the mix and color boosters.
 
