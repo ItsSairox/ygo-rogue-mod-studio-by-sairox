@@ -53,7 +53,7 @@
     "0.2.64": {
       "studio": "0.7.7",
       "asset": "YGO-Rogue-Mod-Studio-0.7.7.zip",
-      "sha256": "1a2a0c67bc33f055e637088f172d58c514e70cb38237c48d2efcfaf5d752d21c",
+      "sha256": "a52387e39d1891ca3df6e76371586851c2678df7d172e799f4a6a712c8bd183e",
       "mods": [
         {
           "id": "core_by_sairox",
@@ -66,26 +66,26 @@
         {
           "id": "gx_expansion_by_sairox_ed954222255b",
           "name": "GX Expansion",
-          "version": "1.2.1",
+          "version": "1.2.2",
           "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-          "sha256": "3291e7d204767a2d4295168c8be3a755c1d259c03264ae550599abb69c1bfbb8",
-          "size": 52479547
+          "sha256": "abe42d55c6fc0120a24536ada8b65036336b09ecfb21b91ea8d5168bf938e740",
+          "size": 52550481
         },
         {
           "id": "fiveds_expansion_by_sairox",
           "name": "5D's Expansion",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "asset": "fiveds_expansion_by_sairox.ygomod",
-          "sha256": "f1cc288f35c85556c91154dd6de768479600efcd0b67460517de310335d1a23c",
-          "size": 35139311
+          "sha256": "041a9acf5060fda828300f11446f34c94d6464846a6463fd4df38fc97c60945b",
+          "size": 35157676
         },
         {
           "id": "zexal_expansion_by_sairox",
           "name": "ZEXAL Expansion",
-          "version": "1.1.0",
+          "version": "1.1.1",
           "asset": "zexal_expansion_by_sairox.ygomod",
-          "sha256": "698da2b04a878c5b401c4a6834e7592610a1bb3f1d912c26e890f64faa542319",
-          "size": 35299589
+          "sha256": "4f1981d0658d43b8e0df06c1979a12fd6ddf0b244f7ba26556eba74f1384e3af",
+          "size": 35309430
         },
         {
           "id": "era_relics_by_sairox",
