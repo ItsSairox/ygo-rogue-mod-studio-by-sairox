@@ -38,7 +38,8 @@ def era_ids(path):
     doc = json.loads(Path(path).read_text(encoding='utf-8'))
     rows = doc['add'] if isinstance(doc, dict) and 'add' in doc else doc['cards'] if isinstance(doc, dict) else doc
     kind = lambda t: 's' if 'Spell' in t else 't' if 'Trap' in t else 'm'
-    return {int(c['id']): kind(str(c.get('type', ''))) for c in rows}
+    # Tokens (tools/mod_tokens.py) are made by effects only: never in a pack.
+    return {int(c['id']): kind(str(c.get('type', ''))) for c in rows if c.get('type') != 'Token'}
 
 
 def artworks(path):

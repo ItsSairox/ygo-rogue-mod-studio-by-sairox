@@ -2,7 +2,7 @@
  "format": 1,
  "id": "gx_expansion_by_sairox_ed954222255b",
  "name": "GX Expansion",
- "version": "1.2.1",
+ "version": "1.2.2",
  "game": "0.2.55",
  "requires": [
   "core_by_sairox"
@@ -15,6 +15,13 @@
  "author": "Sairox",
  "description": "Adding GX Era Cards, Characters, Opponents, Decks, etc. to the Game",
  "changelog": [
+  {
+   "version": "1.2.2",
+   "date": "2026-12-19",
+   "notes": [
+    "28 tokens now have their name and picture in duels, such as Black Garden's Rose Token, Fireball Token and Load of Darkness Token. Before, they showed as an empty card."
+   ]
+  },
   {
    "version": "1.2.1",
    "date": "2026-12-18",

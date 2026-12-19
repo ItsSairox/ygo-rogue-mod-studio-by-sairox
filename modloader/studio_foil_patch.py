@@ -30,8 +30,10 @@ def bundle(files,r):
     if 'tag_campaign.py' in files:
         s=files['tag_campaign.py']
         s=r(s,"   outgoing.append([(run['pool'][i],deepcopy(mods.get(str(i)))) for i in t['offers'][seat]])", "   from studio_foils import finish_at\n   outgoing.append([(run['pool'][i],deepcopy(mods.get(str(i))),finish_at(run,i)) for i in t['offers'][seat]])")
-        s=r(s,"   run['pool']=[run['pool'][i] for i in kept];", "   from studio_foils import remap,set_finish\n   remap(run,kept)\n   run['pool']=[run['pool'][i] for i in kept];")
-        s=r(s,"   for cid,mod in outgoing[1-seat]:", "   for cid,mod,finish in outgoing[1-seat]:\n    set_finish(run,len(run['pool']),finish)")
+        # complete_trade keeps its own local dict named remap (old pool index -> new): import the foil helpers under other
+        # names, or the import replaces that dict and every Tag trade fails at run['selected'] (Andi, 2026-12-19).
+        s=r(s,"   run['pool']=[run['pool'][i] for i in kept];", "   from studio_foils import remap as studio_remap,set_finish as studio_set_finish\n   studio_remap(run,kept)\n   run['pool']=[run['pool'][i] for i in kept];")
+        s=r(s,"   for cid,mod in outgoing[1-seat]:", "   for cid,mod,finish in outgoing[1-seat]:\n    studio_set_finish(run,len(run['pool']),finish)")
         s=r(s,"[cid for cid,_ in outgoing[1-seat]]", "[cid for cid,_,_ in outgoing[1-seat]]")
         files['tag_campaign.py']=s
     return files

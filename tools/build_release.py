@@ -17,7 +17,7 @@ import update_studio as up  # noqa: E402
 
 TOP_FILES = ['Start-Mod-Editor.bat', 'Start-Mod-Maker.bat', 'Start-Modded-YGO.bat', 'Update-Mod-Studio.bat']
 DOCS = {'README.md': 'README-ModStudio.md', 'README.de.md': 'README-ModStudio.de.md', 'CHANGELOG.md': 'CHANGELOG-ModStudio.md'}
-SKIP = re.compile(r'(^|/)(test_[^/]*|tests\.py|cache/.*|__pycache__/.*|[^/]*\.log|\.studio-files\.json)$')
+SKIP = re.compile(r'(^|/)(test_[^/]*|tests\.py|cache/.*|\.pytest_cache/.*|__pycache__/.*|[^/]*\.log|\.studio-files\.json)$')
 
 
 def studio_version():

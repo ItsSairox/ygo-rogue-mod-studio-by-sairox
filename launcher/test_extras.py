@@ -253,7 +253,48 @@ class AlphaChannel(unittest.TestCase):
             raise OSError('no')
         got = news.load(tmp, self.REPO, None, get, out=lambda *_: None, tries=['https://x/alpha/news.json'])
         self.assertEqual([r['version'] for r in got], ['0.7.5'])
-        self.assertEqual(seen, ['https://x/alpha/news.json'])
+        self.assertEqual(seen, ['https://x/alpha/news.json', 'https://raw.githubusercontent.com/o/r/main/news/news.json'])
+
+    def test_news_written_after_the_release(self):
+        """Andi, 2026-12-19: notes fixed or added on main after a release was built show; notes of a version that is
+        not released for the channel yet (0.7.7: its release build failed) do not."""
+        tmp = Path(tempfile.mkdtemp())
+        release = {'releases': [{'version': '0.7.6', 'title': 'old text'}, {'version': '0.7.5'}]}
+        main = {'releases': [{'version': '0.7.7', 'title': 'not out yet'}, {'version': '0.7.6', 'title': 'hotfix added'},
+                             {'version': '0.7.5'}, {'version': '0.7.4'}]}
+        files = {'https://x/v0.7.6/news.json': release, 'https://raw.githubusercontent.com/o/r/main/news/news.json': main}
+
+        def get(url, limit):
+            if url not in files:
+                raise OSError('no')
+            return json.dumps(files[url]).encode()
+        got = news.load(tmp, self.REPO, None, get, out=lambda *_: None, tries=['https://x/v0.7.6/news.json'])
+        self.assertEqual([r['version'] for r in got], ['0.7.6', '0.7.5', '0.7.4'])
+        self.assertEqual(got[0]['title'], 'hotfix added')
+        # an alpha channel that has 0.7.7 shows it
+        files['https://x/v0.7.7/news.json'] = {'releases': [{'version': '0.7.7', 'title': 'alpha'}]}
+        got = news.load(tmp, self.REPO, None, get, out=lambda *_: None, tries=['https://x/v0.7.7/news.json'])
+        self.assertEqual([r['version'] for r in got][:2], ['0.7.7', '0.7.6'])
+        self.assertEqual(got[0]['title'], 'not out yet')
+        # main not reachable: the release's own notes; both gone: the cache of the last load
+        del files['https://raw.githubusercontent.com/o/r/main/news/news.json']
+        got = news.load(tmp, self.REPO, None, get, out=lambda *_: None, tries=['https://x/v0.7.6/news.json'])
+        self.assertEqual([r.get('title') for r in got], ['old text', None])
+        files.clear()
+        got = news.load(tmp, self.REPO, None, get, out=lambda *_: None, tries=['https://x/v0.7.6/news.json'])
+        self.assertEqual([r.get('title') for r in got], ['old text', None])
+        # only main (release list down, old releases without news.json): all of main, as before
+        files['https://raw.githubusercontent.com/o/r/main/news/news.json'] = main
+        got = news.load(tmp, self.REPO, None, get, out=lambda *_: None, tries=['https://x/v0.7.6/news.json'])
+        self.assertEqual(got[0]['version'], '0.7.7')
+
+    def test_launcher_reloads_news_after_updates(self):
+        """The notes are loaded again after every "Check updates", and an older load cannot overwrite a newer one."""
+        src = (Path(__file__).resolve().parent / 'ygo_launcher.py').read_text(encoding='utf8')
+        check = src[src.index('    def check_updates(self):'):src.index('    def toggle_alpha(self):')]
+        self.assertIn('self.reload_news(alpha)', check)
+        self.assertNotIn('target=self.load_news', src.replace('threading.Thread(target=self.load_news, args=(alpha, seq)', ''))
+        self.assertIn('seq != self.news_seq', src)
 
     def test_release_compat(self):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))

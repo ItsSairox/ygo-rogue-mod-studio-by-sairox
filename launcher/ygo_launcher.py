@@ -302,6 +302,7 @@ class LauncherApp:
         self.busy = self.playing = False
         self.events = queue.Queue()
         self.images = []      # Tk keeps no reference of its own
+        self.news_seq, self.news_lock = 0, threading.Lock()   # only the newest patch notes request is shown
         self.animations = []
         self.win = tk.Tk()
         self.win.title(f'YGO-Rogue Launcher {LAUNCHER_VERSION}')
@@ -415,7 +416,7 @@ class LauncherApp:
         self.win.protocol('WM_DELETE_WINDOW', self.close)
         self.win.after(100, self.pump)
         self.load_logo()
-        threading.Thread(target=self.load_news, args=(self.alpha.get(),), daemon=True).start()
+        self.reload_news()
         if self.root_dir is None:
             self.events.put(('status', 'No game found - click "Install game" to download it.'))
             self.buttons['play']['text'] = 'Install game'
@@ -459,7 +460,16 @@ class LauncherApp:
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'YGO-Rogue-Launcher'}), timeout=30) as r:
             return r.read(limit)
 
-    def load_news(self, alpha=False):
+    def reload_news(self, alpha=None):
+        """Loads the patch notes in the background: at the start, after every "Check updates" (Andi, 2026-12-19: the
+        notes stayed old when an update came while the launcher was open) and when the alpha switch changes."""
+        with self.news_lock:
+            self.news_seq += 1
+            seq = self.news_seq
+        alpha = bool(self.alpha.get()) if alpha is None else alpha
+        threading.Thread(target=self.load_news, args=(alpha, seq), daemon=True).start()
+
+    def load_news(self, alpha=False, seq=None):
         import news
         repo = os.environ.get('YGO_STUDIO_REPO', 'ItsSairox/ygo-rogue-mod-studio-by-sairox')
         source = os.environ.get('YGO_STUDIO_SOURCE')
@@ -473,7 +483,7 @@ class LauncherApp:
             for b in r.get('blocks', []):
                 if isinstance(b, dict) and b.get('media'):
                     media[(r['version'], b['media'])] = news.media(self.root_dir, repo, source, self._get, r['version'], b['media'])
-        self.events.put(('news', (releases, media)))
+        self.events.put(('news', (releases, media, seq)))
         try:
             import messages
             items = [(m, messages.picture(self.root_dir, repo, source, self._get, m.get('image')) if m.get('image') else None)
@@ -564,7 +574,9 @@ class LauncherApp:
         self.notes.insert('end', text + '\n', tag)
         self.notes['state'] = 'disabled'
 
-    def show_news(self, releases, media):
+    def show_news(self, releases, media, seq=None):
+        if seq is not None and seq != self.news_seq:
+            return   # a newer request is on its way (an older one must not overwrite it)
         n = self.notes
         n['state'] = 'normal'
         n.delete('1.0', 'end')
@@ -852,6 +864,7 @@ class LauncherApp:
                 install_extras(self.root_dir, up, compat, game, out=self.log, progress=self.phase(0.65, 1))
             self.set_progress(1, 'Up to date')
             self.show_mode(game)
+            self.reload_news(alpha)
         self.background(work)
 
     def toggle_alpha(self):
@@ -867,7 +880,7 @@ class LauncherApp:
             return
         profiles.write_config(CONFIG, alpha=on)
         self.log('Alpha versions on.' if on else 'Alpha versions off: back to the newest full release.')
-        threading.Thread(target=self.load_news, args=(self.alpha.get(),), daemon=True).start()
+        self.reload_news()
         if self.root_dir is not None and not self.busy and not self.playing:
             self.check_updates()
         else:

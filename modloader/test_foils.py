@@ -51,5 +51,30 @@ old=dict(r);old.pop('pool_foils',None);storage.write(storage.run_path(r['_save_s
 print('PASS native starter packs, weighted purchase, per-copy persisted metadata, reload and legacy migration')
 ''',encoding='utf8')
         subprocess.run([sys.executable,'verify_foils.py'],cwd=root,check=True)
+        if 'tag_campaign.py' in patched:
+            # Online/Tag card trade (Andi, 2026-12-19): the foil patch must not break complete_trade, and the foils travel
+            # with the traded copies.
+            (root/'verify_tag_trade.py').write_text('''import uuid,json,storage
+from tag_campaign import TagCampaign
+p=storage.profile();p['unlocked']=[0,1];p['character_levels']={'0':2}
+s=TagCampaign([0,1],[p,p],level=0,seed=7)
+def command(seat,action,value):return s.command(seat,{'id':uuid.uuid4().hex,'revision':s.revision,'action':action,'value':value})['result']
+s.phase='draft';s.shared['round']=1
+for run in s.players:run['round']=1
+a,b=s.players;a['pool_foils']={'0':'ultra','3':'rare'};b['pool_foils']={'2':'super'}
+a['selected']=[0,1,3,4];before_a,before_b=a['pool'][:],b['pool'][:]
+tid=s.trade['id']
+command(0,'trade-vote',{'id':tid,'ready':True});command(1,'trade-vote',{'id':tid,'ready':True});assert s.trade['status']=='select'
+command(1,'trade-send',{'id':tid,'cards':[2]});command(0,'trade-send',{'id':tid,'cards':[0,1]})
+assert s.trade['status']=='received',s.trade['status']
+assert a['pool']==before_a[2:]+[before_b[2]] and b['pool']==before_b[:2]+before_b[3:]+before_a[:2]
+assert a['selected']==[1,2],a['selected']
+assert a['pool_foils']=={'1':'rare',str(len(a['pool'])-1):'super'},a['pool_foils']
+assert b['pool_foils']=={str(len(b['pool'])-2):'ultra'},b['pool_foils']
+command(0,'trade-ack',{'id':tid});command(1,'trade-ack',{'id':tid});assert s.trade['status']=='idle'
+TagCampaign.restore(json.loads(json.dumps(s.checkpoint())))
+print('PASS Tag card trade: copies, deck indices and foils move with the trade')
+''',encoding='utf8')
+            subprocess.run([sys.executable,'verify_tag_trade.py'],cwd=root,check=True)
 if __name__=='__main__':
     check_model();check_campaign()
