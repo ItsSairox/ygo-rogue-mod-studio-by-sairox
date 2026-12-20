@@ -73667,36 +73667,6 @@
    "wiki_hidden": true
   },
   {
-   "id": 15629802,
-   "name": "Waltz Token",
-   "desc": "Special Summoned with the effect of \"Battle Waltz\". Neither player takes battle damage from battles involving this Token.",
-   "type": "Token",
-   "race": "Token",
-   "attribute": "",
-   "level": 0,
-   "atk": 0,
-   "defense": 0,
-   "sets": [],
-   "strings": [],
-   "image": "assets/cards/15629802.jpg",
-   "data": {
-    "code": 15629802,
-    "alias": 0,
-    "setcodes": [],
-    "type": 16401,
-    "level": 0,
-    "attribute": 0,
-    "race": "0",
-    "attack": -2,
-    "defense": -2,
-    "lscale": 0,
-    "rscale": 0,
-    "link_marker": 0
-   },
-   "archetypes_by_name": false,
-   "wiki_hidden": true
-  },
-  {
    "id": 21179144,
    "name": "Reptilianne Token",
    "desc": "Special Summoned with the effect of \"Reptilianne Spawn\".",

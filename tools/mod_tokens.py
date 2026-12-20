@@ -104,7 +104,9 @@ def missing_tokens(mod, db, consts, scripts, known):
         if path is None:
             continue
         for t in tokens_in(cid, path.read_text(encoding='utf8', errors='ignore'), db, consts):
-            if t not in have:
+            # A token whose Type is set by the effect (race 0, Waltz Token) has no Type the game accepts: its mod
+            # loader rejects it ('unknown Type "Token"'), which failed the v0.7.7 release test. Left to the game.
+            if t not in have and db[t]['race'] in RACES:
                 out.setdefault(t, []).append(cid)
     return out
 
