@@ -45,6 +45,8 @@ class Tokens(unittest.TestCase):
             for cid, c in tokens.items():
                 self.assertEqual(c['data']['code'], cid)
                 self.assertTrue(c['data']['type'] & mt.TOKEN_BIT)
+                # The game's mod loader only takes real Types (v0.7.7 release test: Waltz Token, race 0).
+                self.assertIn(c['race'], mt.RACES.values(), cid)
                 # A token above the official range has no download: the mod carries its picture.
                 if cid > 99_999_999:
                     self.assertTrue((REPO / 'mods' / mod / f'cards/art/{cid}.jpg').is_file(), cid)
