@@ -431,7 +431,11 @@ def original_transform(name,source):
   source=replace_once(source,"const RENDER=4;","const RENDER=104;")
   source=replace_once(source,"[[0x40,'Fusion'],[0x80,'Ritual'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x200000,'Flip']]",
    "[[0x40,'Fusion'],[0x80,'Ritual'],[0x2000,'Synchro'],[0x800000,'Xyz'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x1000,'Tuner'],[0x200000,'Flip']]")
-  return replace_once(source,"flavor:!(type&0x20)&&parts.length===2&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2&&!(type&0x8020c0)}")
+  source=replace_once(source,"flavor:!(type&0x20)&&parts.length===2&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2&&!(type&0x8020c0)}")
+  # Studio 0.7.8: the foil lettering redraws the name box of an English scan with the game's own card drawing
+  # (studio-foils.js), so it needs the card's data by id (Andi 2026-12-19: "Warum zeichnen wir die englischen nicht
+  # auch einfach neu?").
+  return replace_once(source,"export function setupLocalizedCards({card}){cardOf=card","export function setupLocalizedCards({card}){cardOf=card;globalThis.studioCardOf=card")
  if name=='card-inspection.js':
   # Studio 0.7.3: Synchro and Xyz Monsters are named so in the card window (before: "Effect Monster").
   source=replace_once(source,"if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':","if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':")
