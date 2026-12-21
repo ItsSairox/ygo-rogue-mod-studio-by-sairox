@@ -19,7 +19,7 @@ import studio_xyz_patch as xyz_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.7.9"
+STUDIO_VERSION="0.7.10"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -432,7 +432,7 @@ def original_transform(name,source):
   source=replace_once(source,"[[0x40,'Fusion'],[0x80,'Ritual'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x200000,'Flip']]",
    "[[0x40,'Fusion'],[0x80,'Ritual'],[0x2000,'Synchro'],[0x800000,'Xyz'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x1000,'Tuner'],[0x200000,'Flip']]")
   source=replace_once(source,"flavor:!(type&0x20)&&parts.length===2+sub&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2+sub&&!(type&0x8020c0)}")
-  # Studio 0.7.9: English cards are drawn again like translated ones (Andi 2026-12-21: "Warum machen wir das anders als
+  # Studio 0.7.10: English cards are drawn again like translated ones (Andi 2026-12-21: "Warum machen wir das anders als
   # bei den deutschen karten?"). 0.7.8 laid a redrawn name box over the English scan as an extra foil layer, which sat
   # wrong in many views. Now the game draws every card picture itself in English too (English name and text in the
   # game's card faces, cached like a translation), and the foil lettering finds the letters on that picture.
@@ -441,7 +441,7 @@ def original_transform(name,source):
   source=replace_once(source,"export function localizedImage(id){\n if(lang==='en')return undefined;\n","export function localizedImage(id){\n")
   source=replace_once(source,"id=Number(id);if(lang==='en'||!eligible(id)","id=Number(id);if(!eligible(id)")
   source=replace_once(source,"export function warmLocalizedCards(ids){\n if(lang==='en'||!ids)return;","export function warmLocalizedCards(ids){\n if(!ids)return;")
-  return replace_once(source,"function infoFor(c,local=localCardText(c)){\n if(!local)return null;","function infoFor(c,local=localCardText(c)){\n if(!local&&lang==='en'&&c?.name)local={name:c.name,desc:c.desc||''};\n if(!local)return null;")
+  return replace_once(source,"function infoFor(c){\n const local=localCardText(c);\n if(!local)return null;","function infoFor(c){\n const local=localCardText(c)||(lang==='en'&&c?.name?{name:c.name,desc:c.desc||''}:null);\n if(!local)return null;")
  if name=='card-inspection.js':
   # Studio 0.7.3: Synchro and Xyz Monsters are named so in the card window (before: "Effect Monster").
   source=replace_once(source,"if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':","if(t&1)return t&0x40?'Fusion Monster':t&0x80?'Ritual Monster':t&0x2000?'Synchro Monster':t&0x800000?'Xyz Monster':")
