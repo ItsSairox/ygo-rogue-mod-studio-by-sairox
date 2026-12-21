@@ -29,35 +29,22 @@ function letteringFor(src,colour){
   if(letterCache.size>400)letterCache.delete(letterCache.keys().next().value);
   letterCache.set(key,new Promise(done=>{
    const img=new Image();img.decoding='async';
-   img.onload=()=>{paintLettering(img,colour,src).then(done,()=>done({}))};img.onerror=()=>done({});img.src=src;
+   img.onload=()=>{try{done(paintLettering(img,colour))}catch{done({})}};img.onerror=()=>done({});img.src=src;
   }));
  }
  return letterCache.get(key);
 }
-// English scans: the name box is drawn again with the game's own card drawing (the one that writes translated cards),
-// so the letters are known exactly instead of found in the scan. The redrawn box is shown under the foil (the plate)
-// and the foil lettering is cut from it. Translated pictures (blob URLs), mod pictures and cards the game cannot
-// draw keep the scan and the lettering found in it.
-let artModule=null;
-async function redrawnName(img,src){
- const id=Number(/(?:^|\/)assets\/cards\/(\d+)\.jpg(?:$|\?)/.exec(src)?.[1]);
- const card=id&&globalThis.studioCardOf?.(id);if(!card?.name)return null;
- artModule??=import('./localized-card-art.js').catch(()=>null);const art=await artModule;if(!art?.drawLocalizedCard)return null;
- await document.fonts?.load?.('600 20px "YGO Matrix SC"').catch(()=>{});
- const kind=card.type==='Spell Card'?'spell':card.type==='Trap Card'?'trap':'monster';
- const canvas=art.drawLocalizedCard(document.createElement('canvas'),img,{kind,name:card.name,desc:card.desc||'',line:'',icon:false},{lang:'en',scale:1});
- return canvas?.width?canvas:null;
-}
-async function paintLettering(img,[r,g,b],src){
+// English cards are drawn by the game itself like translated ones (launcher.py, localized-cards.js), so the picture
+// here is usually that drawing, with a flat name box and crisp letters; scans the game cannot draw keep the scan.
+function paintLettering(img,[r,g,b]){
  const W=img.naturalWidth,H=img.naturalHeight;if(!W||!H)return {};
  const sx=Math.round(W*INK_BAND.left),sy=Math.round(H*INK_BAND.top);
  const w=Math.max(1,Math.round(W*INK_BAND.right)-sx),h=Math.max(1,Math.round(H*INK_BAND.bottom)-sy);
- let drawn=null;try{drawn=await redrawnName(img,src)}catch{drawn=null}
- const source=drawn||img,c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});
- ctx.drawImage(source,sx*(source.width||W)/W,sy*(source.height||H)/H,w*(source.width||W)/W,h*(source.height||H)/H,0,0,w,h);
- const px=ctx.getImageData(0,0,w,h),plate=drawn?c.toDataURL('image/png'):'',a=letteringMask(px.data,w,h);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(img,sx,sy,w,h,0,0,w,h);
+ const px=ctx.getImageData(0,0,w,h),a=letteringMask(px.data,w,h);
  for(let i=0;i<a.length;i++){px.data[i*4]=r;px.data[i*4+1]=g;px.data[i*4+2]=b;px.data[i*4+3]=a[i]}
- ctx.putImageData(px,0,0);return {ink:c.toDataURL('image/png'),plate};
+ ctx.putImageData(px,0,0);return {ink:c.toDataURL('image/png')};
 }
 export function letteringMask(data,w,h){
  // data: RGBA of the band. Returns alpha 0..255 per pixel for the letters only.
@@ -152,19 +139,9 @@ function inkAll(root=document){
   layer.dataset.inked=src;delete layer.dataset.inkMask;layer.style.removeProperty('--studio-ink-img');
   layer.style.setProperty('--studio-art',`url("${src.replace(/["\\]/g,'\\$&')}")`);
   const colour=INK_COLOURS[[...layer.classList].find(c=>c.startsWith('studio-ink-'))?.slice(11)];
-  layer.previousElementSibling?.matches?.('.studio-plate')&&layer.previousElementSibling.remove();
-  for(const old of layer.parentElement?.querySelectorAll(':scope > .studio-plate')||[])old.remove();
-  if(colour)letteringFor(src,colour).then(({ink,plate})=>{
+  if(colour)letteringFor(src,colour).then(({ink})=>{
    if(!ink||layer.dataset.inked!==src||!layer.isConnected)return;
    layer.style.setProperty('--studio-ink-img',`url("${ink}")`);layer.dataset.inkMask='1';
-   if(plate){
-    // Under every foil layer of the card, so holo effects still play over the redrawn name box.
-    const kind=[...layer.classList].find(c=>/^studio-foil-(tile|field|hand|pack|picture|reveal)$/.test(c))||'studio-foil-tile';
-    const el=document.createElement('i');el.className=`studio-foil-layer studio-plate ${kind}`;el.setAttribute('aria-hidden','true');
-    el.innerHTML='<i class="studio-foil-surface"></i>';el.style.setProperty('--studio-plate-img',`url("${plate}")`);
-    const ratio=layer.style.getPropertyValue('--studio-card-ratio');if(ratio)el.style.setProperty('--studio-card-ratio',ratio);
-    layer.parentElement.querySelector(':scope > .studio-foil-layer')?.before(el);
-   }
   });
  }
 }

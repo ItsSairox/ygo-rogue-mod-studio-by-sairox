@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: display errors of foil names on English cards (Andi, 2026-12-21: "Warum machen wir das anders als bei den deutschen karten?"). English cards are now drawn by the game itself exactly like translated ones (English name and text in the game's card faces, kept in Cache Storage), and the foil lettering is found on that picture. The extra name-box layer of 0.7.8, which sat wrong in many views, is gone. Checked on 18 base-game cards (monsters, Normal monsters, Spells, Traps): every name redrawn and lettered cleanly.
+
 ## Mod Studio 0.7.8 (YGO-Rogue 0.2.65)
 
 - The Mod Studio for game version 0.2.65 (Andi, 2026-12-21: "neue spielversion"). Six patch anchors moved in the new game files and follow them now: the game's own shiny cards (shiny-cards.js, a 1 in 100 chance per solo duel that a card of your deck turns shiny for good) sit right after the card picture, so in the card window, in the Collection and on the tilting card preview the Studio's foil now goes around them instead of replacing them; translated card pictures (localized-cards.js), the shop's card weights (the new backrow boost after rerolls) and the Tag team's shared state (the new general shop) keep the Studio's changes. Everything else applied unchanged.
