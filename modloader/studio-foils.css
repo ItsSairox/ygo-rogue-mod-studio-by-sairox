@@ -80,6 +80,9 @@
 /* Measured lettering (studio-foils.js paints only the letters of the name, already in metal colour). The band
    (INK_BAND) runs up to the attribute, so long names are inked to their last letter. Wins over the filter rules above. */
 .studio-ink[data-ink-mask] .studio-foil-surface::after{content:'';inset:3.3% 16.2% 89.2% 5%;clip-path:none;background:var(--studio-ink-img) 0 0/100% 100% no-repeat;filter:drop-shadow(0 0 .6px #000) drop-shadow(0 0 .4px #000)}
+/* English scans: the name box as the game redraws it (studio-foils.js), under the foil layers; the lettering is cut from it. */
+.studio-plate{z-index:1}
+.studio-plate .studio-foil-surface::after{content:'';inset:3.3% 16.2% 89.2% 5%;background:var(--studio-plate-img) 0 0/100% 100% no-repeat;opacity:1!important;animation:none!important}
 /* The shine moves on the ink layer itself, so the filter chain above can stay static. */
 .studio-ink-rare,.studio-ink-ghost{animation:studio-ink-glint 3.2s ease-in-out infinite}
 .studio-ink-ultra{animation:studio-ink-glint 2.6s ease-in-out infinite}
