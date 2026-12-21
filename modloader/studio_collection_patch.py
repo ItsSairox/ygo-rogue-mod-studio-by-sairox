@@ -48,14 +48,15 @@ def transform(name,s,r):
         s=r(s,"if(collectionKind==='cards'&&collectionRegistration!=='All cards')","if(collectionKind==='cards')rows=studioFilterRows(rows);if(collectionKind==='cards'&&collectionRegistration!=='All cards')")
         s=r(s,'<label>Registration<select data-collection-filter="registration">','${studioFoilFilterMarkup()}<label>Registration<select data-collection-filter="registration">')
         s=r(s,'`data-inspect="${r.id}"`:`data-do="collection-item"','`data-inspect="${r.id}"${studioTileAttr(r.id)}`:`data-do="collection-item"')
-        s=r(s,'<img loading="lazy" src="${r.img}">`}<span>${esc(r.name)}</span>','<img loading="lazy" src="${r.img}">${collectionKind===\'cards\'?studioTileFoil(r.id):\'\'}`}<span>${esc(r.name)}</span>')
+        # Game 0.2.65 puts its own shiny foil right after the tile's picture; the Studio's foil and badge follow it.
+        s=r(s,'${collectionKind===\'cards\'?shinyFoil(r.id):\'\'}`}<span>${esc(r.name)}</span>','${collectionKind===\'cards\'?shinyFoil(r.id)+studioTileFoil(r.id):\'\'}`}<span>${esc(r.name)}</span>')
         # Card inspection outside duels: open the 3D viewer.
         s=r(s,'${liveCardDetails(Number(id))}','${screen!==\'duel\'?studioViewerButton(id,finish):\'\'}${liveCardDetails(Number(id))}')
         # Free Duels: the player's cards show their unlocked foils (Mod Maker test duels stay plain).
         s=r(s,"const relics=await command('sandbox-setup',","const studioFoilMarker=setup.modTest?null:await studioSandboxFoils();\n  const relics=await command('sandbox-setup',")
         s=r(s,"relics.passives+(setup.destiny?.passives?","relics.passives+(studioFoilMarker?studioFoilMarker(main[0],setup.decks[0].extra):'')+(setup.destiny?.passives?")
         # Duel card preview: a tiltable 3D card unless Performance Mode is on.
-        s=r(s,'return `${foilPicture(`<img src="${image(c.id)}">`,finish)}<h3>','return `${studioPreviewCard(image(c.id),finish,foilPicture(`<img src="${image(c.id)}">`,finish))}<h3>')
+        s=r(s,'return `${foilPicture(`<img src="${image(c.id)}">${shinyFoil(c.id,inspectOwner())}`,finish)}<h3>','return `${studioPreviewCard(image(c.id),finish,foilPicture(`<img src="${image(c.id)}">${shinyFoil(c.id,inspectOwner())}`,finish),shinyFoil(c.id,inspectOwner()))}<h3>')
         return s
     # Free Duel / Dueling Engine deck editor and "pick any card" relics: hidden cards only once owned.
     if name=='cpu-deck-editor.js':

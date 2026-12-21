@@ -1,4 +1,4 @@
-"""Native 0.2.64 project files, archive I/O, and card pool import."""
+"""Native 0.2.65 project files, archive I/O, and card pool import."""
 from pathlib import Path, PurePosixPath
 import csv, io, json, re, sqlite3, urllib.request, uuid, zipfile, shutil, unicodedata, difflib, threading, time
 ROOT=Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ def new_project(path,name):
  path=Path(path);path.mkdir(parents=True,exist_ok=True)
  if (path/'mod.json').exists():raise ValueError('Project already exists')
  mid=slug(name)[:22]+'_'+uuid.uuid4().hex[:12]
- m=dict(format=1,id=mid,name=name,version='1.0.0',game='0.2.64',requires=[],loadAfter=[],separateSave=True)
+ m=dict(format=1,id=mid,name=name,version='1.0.0',game='0.2.65',requires=[],loadAfter=[],separateSave=True)
  save(path/'mod.json',m);return m
 def manifest(path):
  m=read(path/'mod.json')

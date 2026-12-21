@@ -222,9 +222,10 @@ export async function studioSandboxFoils(){
 // normal 2D picture. Nothing runs while the pointer is elsewhere: the card rests, and its
 // foil animations play as usual.
 const performanceMode=()=>typeof document!=='undefined'&&document.documentElement.classList.contains('performance-mode');
-export function studioPreviewCard(src,finish,flat){
+// shiny: the game's own shiny foil (0.2.65, shiny-cards.js), which must follow the <img> directly.
+export function studioPreviewCard(src,finish,flat,shiny=''){
  if(performanceMode())return flat;
- return `<div class="studio-foil-picture-wrap studio-tilt" data-studio-tilt><div class="studio-tilt-card"><img src="${esc(src)}" alt="" draggable="false">${foilLayer(finish,'picture')}<i class="studio-viewer-glare"></i></div></div>`;
+ return `<div class="studio-foil-picture-wrap studio-tilt" data-studio-tilt><div class="studio-tilt-card"><img src="${esc(src)}" alt="" draggable="false">${shiny}${foilLayer(finish,'picture')}<i class="studio-viewer-glare"></i></div></div>`;
 }
 const tilt={el:null,anims:[],raf:0,x:0,y:0,tx:0,ty:0,active:false};
 function tiltCollect(card){

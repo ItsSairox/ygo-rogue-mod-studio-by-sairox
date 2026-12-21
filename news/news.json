@@ -1,6 +1,37 @@
 {
  "releases": [
   {
+   "version": "0.7.8",
+   "date": "2026-12-21",
+   "title": "Game 0.2.65, tokens with pictures and fixes",
+   "blocks": [
+    {
+     "h": "Game 0.2.65"
+    },
+    {
+     "p": "The Studio now runs on Thronior's newest game version 0.2.65, with its shiny cards: each solo duel has a 1 in 100 chance that a card of your deck turns shiny for good. Shiny cards and Studio foils show together."
+    },
+    {
+     "h": "Tokens"
+    },
+    {
+     "p": "Tokens of mod cards, like Black Garden's Rose Token, now have their name and picture instead of an empty card."
+    },
+    {
+     "h": "Name Changer"
+    },
+    {
+     "p": "The Name Changer relic offers the archetypes of your mods too: with GX, 5D's and ZEXAL that is 174 archetypes, like Blackwing, Gem-Knight and Six Samurai."
+    },
+    {
+     "h": "Fixes"
+    },
+    {
+     "p": "Foil names on real card pictures: Spells and Traps no longer get their whole name box gilded, and the attribute icon and the last letters of long names stay right. The admin panel's gift booster works."
+    }
+   ]
+  },
+  {
    "version": "0.7.7",
    "date": "2026-12-18",
    "title": "Launcher 1.5.1: the game starts without Node.js installed",
