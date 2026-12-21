@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Mod Studio 0.7.9 (YGO-Rogue 0.2.65)
 
 - Fix: display errors of foil names on English cards (Andi, 2026-12-21: "Warum machen wir das anders als bei den deutschen karten?"). English cards are now drawn by the game itself exactly like translated ones (English name and text in the game's card faces, kept in Cache Storage), and the foil lettering is found on that picture. The extra name-box layer of 0.7.8, which sat wrong in many views, is gone. Checked on 18 base-game cards (monsters, Normal monsters, Spells, Traps): every name redrawn and lettered cleanly.
 
