@@ -27,7 +27,7 @@ def main():
     stack=module(source('deck-stacks.js'),'const {finishAt}=F;','groupStacks,stackButton,applyTaps')
     # 0.2.62: the pack opening takes each card's shine from ultra-rarity.js (pack "mod_rarity").
     ultra=module((WEB/'ultra-rarity.js').read_text(encoding='utf8'),'const LIMITS={};const championCards=[];','shineOf')
-    pack=module(source('pack-opening.js'),'const {foilLayer,foilButton,foilBadge}=F;const {shineOf}=U;const ULTRA_RARE=new Set();const buzz=()=>{};','openPacks')
+    pack=module(source('pack-opening.js'),'const {foilLayer,foilButton,foilBadge}=F;const {shineOf}=U;const ULTRA_RARE=new Set();const buzz=()=>{};const shinyFoil=()=>\'\';','openPacks')  # game 0.2.65: no shiny cards here
     script=f'const F={foil};const U={ultra};const D={feedback};const S={stack};const P={pack};const img={json.dumps(img)};'+'''\nconst ids=[1,2,3,4],finishes=['common','rare','super','ultra'];
     const cards=ids.map(id=>({id,name:'Sample',data:{type:2}}));
     const p={id:'test',name:'Test Pack',common:[1],rare:[2,3,4],rarities:{1:['Common'],2:['Rare'],3:['Super Rare'],4:['Ultra Rare']},rarity_draw_weights:{Common:70,Rare:20,'Super Rare':8,'Ultra Rare':2}};

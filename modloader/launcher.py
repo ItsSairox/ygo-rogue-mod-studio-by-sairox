@@ -1,4 +1,4 @@
-"""Local-only adapter for YGO-Rogue 0.2.64. No original files are patched on disk."""
+"""Local-only adapter for YGO-Rogue 0.2.65. No original files are patched on disk."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -19,7 +19,7 @@ import studio_xyz_patch as xyz_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.7.7"
+STUDIO_VERSION="0.7.8"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -249,8 +249,8 @@ def patch_campaign_bundle(raw):
  # Studio 0.7 (Andi, 2026-12-16): alternate artworks do not make a card more common in the shop. Every print is its own
  # card in the single stock, so Blue-Eyes with 8 prints came up about 8 times as often; now each name counts once (its
  # weight is shared by its prints) and the shop shows one print of a name at a time.
- old="   return sorted(cards,key=lambda c:rng.random()**(1/((4 if c['id'] in like else 1)*card_rarity.weight(c['id'])*boost.get(c['id'],1.0)*modded.get(c['id'],1.0)*poly.get(c['id'],1.0)*shop_rewards.focus_weight(c,focus))),reverse=True)[:count]"
- new="   from studio_rules import one_print_each\n   prints=__import__('collections').Counter(g.print_identity(c['id']) for c in cards)\n   return one_print_each(sorted(cards,key=lambda c:rng.random()**(prints[g.print_identity(c['id'])]/((4 if c['id'] in like else 1)*card_rarity.weight(c['id'])*boost.get(c['id'],1.0)*modded.get(c['id'],1.0)*poly.get(c['id'],1.0)*shop_rewards.focus_weight(c,focus))),reverse=True),count)"
+ old="   return sorted(cards,key=lambda c:rng.random()**(1/((4 if c['id'] in like else 1)*card_rarity.weight(c['id'])*boost.get(c['id'],1.0)*modded.get(c['id'],1.0)*poly.get(c['id'],1.0)*(backrow_boost if c['id'] in backrow_ids else 1)*shop_rewards.focus_weight(c,focus))),reverse=True)[:count]"
+ new="   from studio_rules import one_print_each\n   prints=__import__('collections').Counter(g.print_identity(c['id']) for c in cards)\n   return one_print_each(sorted(cards,key=lambda c:rng.random()**(prints[g.print_identity(c['id'])]/((4 if c['id'] in like else 1)*card_rarity.weight(c['id'])*boost.get(c['id'],1.0)*modded.get(c['id'],1.0)*poly.get(c['id'],1.0)*(backrow_boost if c['id'] in backrow_ids else 1)*shop_rewards.focus_weight(c,focus))),reverse=True),count)"
  src=replace_once(src,old,new)
  src=replace_once(src,"  remaining=[c for c in eligible if c not in top]\n  rest=stock_sample(remaining,4,affinity=True)","  shown={g.print_identity(c['id']) for c in top}\n  remaining=[c for c in eligible if c not in top and g.print_identity(c['id']) not in shown]\n  rest=stock_sample(remaining,4,affinity=True)")
  files['campaign_expansion.py']=src
@@ -296,7 +296,7 @@ def patch_campaign_bundle(raw):
   src=files['tag_campaign.py']
   src=replace_once(src,"  else:raise ValueError('Unknown room tool action.')","  elif kind in __import__('studio_admin').KINDS:__import__('studio_admin').queue(self,action)\n  else:raise ValueError('Unknown room tool action.')")
   src=replace_once(src,"   run['routes']=[i for i in run['routes'] if i not in excluded]\n","   run['routes']=[i for i in run['routes'] if i not in excluded]\n   if boss and seat==0:__import__('studio_admin').boss(self,run,excluded)\n")
-  old="  for key in ('gold','lp','artifacts','shop','round','curses','cursed_offer','cursed_artifacts','shop_rerolls','relic_locks','relic_skips','relic_banishes'):self.shared[key]=deepcopy(host.get(key))"
+  old="  for key in ('gold','lp','artifacts','shop','round','curses','cursed_offer','cursed_artifacts','shop_rerolls','shop_general','relic_locks','relic_skips','relic_banishes'):self.shared[key]=deepcopy(host.get(key))"
   src=replace_once(src,old,old+"\n  __import__('studio_admin').after_duel(self,host,winner)")
   # A booster bought in Tag may use up the queued rarity/foil: the buyer's run hands it back to the team.
   src=replace_once(src,"   for key in ('gold','lp','artifacts','shop','fusion_events','greed_relic_taken','relic_locks'):self.shared[key]","   for key in ('gold','lp','artifacts','shop','fusion_events','greed_relic_taken','relic_locks','studio_admin'):self.shared[key]")
@@ -431,7 +431,7 @@ def original_transform(name,source):
   source=replace_once(source,"const RENDER=4;","const RENDER=104;")
   source=replace_once(source,"[[0x40,'Fusion'],[0x80,'Ritual'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x200000,'Flip']]",
    "[[0x40,'Fusion'],[0x80,'Ritual'],[0x2000,'Synchro'],[0x800000,'Xyz'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x1000,'Tuner'],[0x200000,'Flip']]")
-  source=replace_once(source,"flavor:!(type&0x20)&&parts.length===2&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2&&!(type&0x8020c0)}")
+  source=replace_once(source,"flavor:!(type&0x20)&&parts.length===2+sub&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2+sub&&!(type&0x8020c0)}")
   # Studio 0.7.8: the foil lettering redraws the name box of an English scan with the game's own card drawing
   # (studio-foils.js), so it needs the card's data by id (Andi 2026-12-19: "Warum zeichnen wir die englischen nicht
   # auch einfach neu?").
@@ -499,7 +499,7 @@ def online_page(html,servers):
 
 def online_script(servers):
  src=Path(__file__).with_name('studio-online.js').read_text(encoding='utf8')
- config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.64'})
+ config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.65'})
  return replace_once(src,"/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''}",config)
 
 CORE_MOD_IDS=('core_by_sairox',)
@@ -603,7 +603,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.64','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.65','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/studio-online.js':
    if not ONLINE:self.send_error(404);return
    self.reply(online_script(ONLINE).encode(),'text/javascript; charset=utf-8');return
@@ -717,7 +717,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
  version=(ROOT/'VERSION').read_text().strip()
- if version!='0.2.64':raise SystemExit('This adapter is for YGO-Rogue 0.2.64; found '+version)
+ if version!='0.2.65':raise SystemExit('This adapter is for YGO-Rogue 0.2.65; found '+version)
  for n in TRANSFORMED:transform(n,(WEB/n).read_text(encoding='utf8'))
  required=['content.json','campaign-files.json','build.json','system-strings.js','assets/rogue-duelist-logo.png']
  missing=[n for n in required if not (WEB/n).is_file()]
