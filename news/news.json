@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "version": "0.7.9",
+   "date": "2026-12-21",
+   "title": "Foil names on English cards",
+   "blocks": [
+    {
+     "h": "Fixes"
+    },
+    {
+     "p": "Foil names on English cards no longer sit wrong. English cards are now drawn by the game itself, like German and other translated cards, and the foil lettering follows that picture."
+    }
+   ]
+  },
+  {
    "version": "0.7.8",
    "date": "2026-12-21",
    "title": "Game 0.2.65, tokens with pictures and fixes",
