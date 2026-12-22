@@ -4,6 +4,7 @@
 
 - The standard mods get ready for the game's own mod loader (Thronior, 2026-12-22: from game 0.2.66 on, mods made for the Studio load there too). Sairox Core 1.1.0 brings the era rules as `code/python/hooks.py`, written by Thronior. Added to it: the Vagabund's Random Run keeps every era open, the Synchro and Xyz relics are offered only where their era is open, and the hooks step aside when the Studio runs the game (studio_rules.py does the same there).
 - Era Relics 1.2.1: Era Gate has a fixed `fused_from` (GX + 5D's + ZEXAL) for the game's loader. The Studio leaves it out and keeps its recipe per run (`studio_rules.run_recipe`).
+- Era Relics' six Synchro and Xyz relics carry their effects as Lua files (`relics/<key>.lua`, written by `tools/relic_lua.py` from studio_rules.py) instead of `studio_effects`: game 0.2.66 does not know those kinds and would leave the relics out.
 - `"game"` in every standard mod's mod.json names the version it was tested on (0.2.65). GX 1.2.3, 5D's 1.0.3, ZEXAL 1.1.2, Era Mode 0.4.3.
 - Tests: tests/test_core_hooks.py.
 

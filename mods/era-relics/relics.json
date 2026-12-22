@@ -60,13 +60,7 @@
    "price": 90,
    "tag": "other",
    "art": "fiveds_level_modulator.png",
-   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn.",
-   "studio_effects": [
-    {
-     "kind": "level_shift",
-     "amount": 2
-    }
-   ]
+   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn."
   },
   {
    "key": "fiveds_tuning_fork",
@@ -75,13 +69,7 @@
    "price": 90,
    "tag": "other",
    "art": "fiveds_tuning_fork.png",
-   "description": "Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn.",
-   "studio_effects": [
-    {
-     "kind": "grant_tuner",
-     "amount": 0
-    }
-   ]
+   "description": "Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn."
   },
   {
    "key": "fiveds_synchro_resonance",
@@ -93,21 +81,7 @@
    ],
    "tag": "other",
    "art": "fiveds_synchro_resonance.png",
-   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn. Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn. You can also Synchro Summon by banishing the materials from your field and/or GY.",
-   "studio_effects": [
-    {
-     "kind": "level_shift",
-     "amount": 2
-    },
-    {
-     "kind": "grant_tuner",
-     "amount": 0
-    },
-    {
-     "kind": "banish_synchro",
-     "amount": 0
-    }
-   ]
+   "description": "Once per turn, during your Main Phase: you can increase or reduce the Level of 1 face-up monster you control by 1 or 2 until the end of this turn. Once per turn, during your Main Phase: you can make 1 face-up monster you control with a Level a Tuner until the end of this turn. You can also Synchro Summon by banishing the materials from your field and/or GY."
   },
   {
    "key": "zexal_level_resonance",
@@ -116,13 +90,7 @@
    "price": 90,
    "tag": "other",
    "art": "zexal_level_resonance.png",
-   "description": "Once per turn, during your Main Phase: you can choose 1 face-up monster you control with a Level; every other face-up monster you control with a Level becomes its Level until the end of this turn.",
-   "studio_effects": [
-    {
-     "kind": "level_match",
-     "amount": 0
-    }
-   ]
+   "description": "Once per turn, during your Main Phase: you can choose 1 face-up monster you control with a Level; every other face-up monster you control with a Level becomes its Level until the end of this turn."
   },
   {
    "key": "zexal_overlay_anchor",
@@ -131,13 +99,7 @@
    "price": 90,
    "tag": "other",
    "art": "zexal_overlay_anchor.png",
-   "description": "Once per turn, at the start of your Standby Phase: you can attach 1 monster from your GY to a face-up Xyz Monster you control as material.",
-   "studio_effects": [
-    {
-     "kind": "standby_attach",
-     "amount": 0
-    }
-   ]
+   "description": "Once per turn, at the start of your Standby Phase: you can attach 1 monster from your GY to a face-up Xyz Monster you control as material."
   },
   {
    "key": "zexal_overlay_network",
@@ -149,17 +111,7 @@
    ],
    "tag": "other",
    "art": "zexal_overlay_network.png",
-   "description": "Once per turn, during your Main Phase: you can make every face-up monster you control with a Level the Level you choose (1-12) until the end of this turn. Once per turn, at the start of your Standby Phase: you can attach 1 monster from either GY to a face-up Xyz Monster you control as material.",
-   "studio_effects": [
-    {
-     "kind": "level_any",
-     "amount": 0
-    },
-    {
-     "kind": "standby_attach_any",
-     "amount": 0
-    }
-   ]
+   "description": "Once per turn, during your Main Phase: you can make every face-up monster you control with a Level the Level you choose (1-12) until the end of this turn. Once per turn, at the start of your Standby Phase: you can attach 1 monster from either GY to a face-up Xyz Monster you control as material."
   }
  ]
 }
