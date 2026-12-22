@@ -19,7 +19,7 @@ import studio_xyz_patch as xyz_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.7.11"
+STUDIO_VERSION="0.7.12"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}

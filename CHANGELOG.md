@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Mod Studio 0.7.12 (YGO-Rogue 0.2.66)
 
 - The standard mods get ready for the game's own mod loader (Thronior, 2026-12-22: from game 0.2.66 on, mods made for the Studio load there too). Sairox Core 1.1.0 brings the era rules as `code/python/hooks.py`, written by Thronior. Added to it: the Vagabund's Random Run keeps every era open, the Synchro and Xyz relics are offered only where their era is open, and the hooks step aside when the Studio runs the game (studio_rules.py does the same there).
 - Era Relics 1.2.1: Era Gate has a fixed `fused_from` (GX + 5D's + ZEXAL) for the game's loader. The Studio leaves it out and keeps its recipe per run (`studio_rules.run_recipe`).
