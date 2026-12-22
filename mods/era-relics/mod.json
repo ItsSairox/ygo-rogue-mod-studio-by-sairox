@@ -2,7 +2,8 @@
  "format": 1,
  "id": "era_relics_by_sairox",
  "name": "Era Relics",
- "version": "1.2.0",
+ "version": "1.2.1",
+ "game": "0.2.66",
  "author": "Sairox",
  "description": "Relics that open later eras in standard runs: one Era Gate per era (its opponents, packs and cards), one era at a time and in order, and Time Traveler. Gates of eras that are not installed never appear. Turn the mod off to keep every run to its duelist's era and the earlier ones. Also Synchro relics (5D's) and Xyz relics (ZEXAL), offered in runs where their era is open.",
  "loadAfter": [
@@ -10,6 +11,14 @@
   "gx_expansion_by_sairox_ed954222255b"
  ],
  "changelog": [
+  {
+   "version": "1.2.1",
+   "date": "2026-12-22",
+   "notes": [
+    "For the game's own mod loader: Era Gate has a fixed recipe there (Era Gate GX + 5D's + ZEXAL), because it has no recipe per run. In the Mod Studio Era Gate still fuses from your run's gates.",
+    "The six Synchro and Xyz relics bring their effects as Lua files, so they load in the game's own mod loader too. There, Era Relics asks you to trust it."
+   ]
+  },
   {
    "version": "1.2.0",
    "date": "2026-12-18",

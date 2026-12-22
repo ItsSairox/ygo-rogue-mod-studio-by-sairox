@@ -161,57 +161,57 @@
       ]
     },
     "0.2.66": {
-      "studio": "0.7.11",
-      "asset": "YGO-Rogue-Mod-Studio-0.7.11.zip",
-      "sha256": "ad3607393f89d2f84670d35754083f057f8d20a746227e792280a6b4e8e281ff",
+      "studio": "0.7.12",
+      "asset": "YGO-Rogue-Mod-Studio-0.7.12.zip",
+      "sha256": "2e7d1f59c7b462490cad9e0867dd78637bbaed7e30f829120856ba8200d6eca7",
       "mods": [
         {
           "id": "core_by_sairox",
           "name": "Sairox Core",
-          "version": "1.0.1",
+          "version": "1.1.0",
           "asset": "core_by_sairox.ygomod",
-          "sha256": "bac21b88e5d3cfe58a3a6eab13d051ce3213847b75ea99fb7f389aeecaa72317",
-          "size": 219169
+          "sha256": "6ebf5bfc3a5dee1a17d22ae8ae990c2dd44407ce27f82e159d60ee8d11c391c1",
+          "size": 227121
         },
         {
           "id": "gx_expansion_by_sairox_ed954222255b",
           "name": "GX Expansion",
-          "version": "1.2.2",
+          "version": "1.2.3",
           "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-          "sha256": "abe42d55c6fc0120a24536ada8b65036336b09ecfb21b91ea8d5168bf938e740",
-          "size": 52550481
+          "sha256": "fa69e945e2a2befb733248bc16476b5dc2d5f2b908454d5d91e58d7119de5759",
+          "size": 52550654
         },
         {
           "id": "fiveds_expansion_by_sairox",
           "name": "5D's Expansion",
-          "version": "1.0.2",
+          "version": "1.0.3",
           "asset": "fiveds_expansion_by_sairox.ygomod",
-          "sha256": "2b5a46ef9853b8a6b098f6a0d2e4a22823bc5cd64500b6351c6df4cee40b2187",
-          "size": 35157009
+          "sha256": "132155a92273f8c68469690dea4bcc74a2eb43b7ed4a16b6fb64860419d8e39d",
+          "size": 35157182
         },
         {
           "id": "zexal_expansion_by_sairox",
           "name": "ZEXAL Expansion",
-          "version": "1.1.1",
+          "version": "1.1.2",
           "asset": "zexal_expansion_by_sairox.ygomod",
-          "sha256": "4f1981d0658d43b8e0df06c1979a12fd6ddf0b244f7ba26556eba74f1384e3af",
-          "size": 35309430
+          "sha256": "0261c2a3eaa95273f8cf874e184ac7996ee8de48af11122afa178adc75e14872",
+          "size": 35309603
         },
         {
           "id": "era_relics_by_sairox",
           "name": "Era Relics",
-          "version": "1.2.0",
+          "version": "1.2.1",
           "asset": "era_relics_by_sairox.ygomod",
-          "sha256": "ba99e6c75fb4689416dd376a5917c65df34fcdbdf57f8085c6e4e1b7ae207a3f",
-          "size": 1437292
+          "sha256": "7bf0e8a75a50c674cae31742af12f09c3ad4ace8cdb72c90355e0c95674680b3",
+          "size": 1450480
         },
         {
           "id": "era_mode_by_sairox",
           "name": "Era Mode",
-          "version": "0.4.2",
+          "version": "0.4.3",
           "asset": "era_mode_by_sairox.ygomod",
-          "sha256": "db69e2f827de524bd7cca86b50fe9167c1b4387b415016521cc15972c56a21d6",
-          "size": 813740
+          "sha256": "a93b74aeb4165b7b27bebe03db1da14f644ffb26598c5f379b7af941424a3695",
+          "size": 814345
         }
       ]
     }

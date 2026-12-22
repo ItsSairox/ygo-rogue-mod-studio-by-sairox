@@ -363,6 +363,13 @@ def era_missing(raw):
     if era:RELIC_ERAS[str(raw.get('key',''))]=era
     return era is not None and not (era in installed_eras() or (era==1 and len(installed_eras())>1))
 
+def run_recipe(raw):
+    """relics.json "fused_from" of Era Gate is for the game's own mod loader, which has one recipe for every run. The
+    Studio sets the recipe per run (era_recipes), and a gate of an era that is not installed is left out here."""
+    if isinstance(raw,dict) and raw.get('key') in ERA_LINES and 'fused_from' in raw:
+        return {k:v for k,v in raw.items() if k!='fused_from'}
+    return raw
+
 def era_parts(line):
     """[(key, era)] of a line's parts that some installed mod adds, oldest era first."""
     from content import ARTIFACTS

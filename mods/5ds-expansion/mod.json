@@ -2,8 +2,8 @@
  "format": 1,
  "id": "fiveds_expansion_by_sairox",
  "name": "5D's Expansion",
- "version": "1.0.2",
- "game": "0.2.55",
+ "version": "1.0.3",
+ "game": "0.2.66",
  "requires": [
   "core_by_sairox",
   "era_relics_by_sairox",
@@ -19,6 +19,13 @@
  "author": "Sairox",
  "description": "Adding 5D's Era Cards, Characters, Opponents, Decks, etc. to the Game",
  "changelog": [
+  {
+   "version": "1.0.3",
+   "date": "2026-12-22",
+   "notes": [
+    "The mod names the game version it was tested on (0.2.66), shown in the game's Mods window."
+   ]
+  },
   {
    "version": "1.0.2",
    "date": "2026-12-19",

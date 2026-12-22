@@ -1,6 +1,28 @@
 {
  "releases": [
   {
+   "version": "0.7.12",
+   "date": "2026-12-22",
+   "title": "The mods also run in the game's own mod loader",
+   "blocks": [
+    {
+     "h": "Mods without the Studio"
+    },
+    {
+     "p": "From game 0.2.66 on, Sairox's six mods also load in the game's own Mods window, thanks to Thronior. Install Sairox Core first, then the others. The game asks you to trust the mods that contain code."
+    },
+    {
+     "p": "Some things stay in the Mod Studio only: foils and the foil collection, the Studio's online servers and leaderboards, the wiki, and all decks of an opponent. Without the Studio, Era Gate always needs all three gates to fuse."
+    },
+    {
+     "h": "Fixes"
+    },
+    {
+     "p": "In an Era Journey, the Vagabund's Daily Run and Random Run no longer start with a Synchro or Xyz relic from an era you have not reached."
+    }
+   ]
+  },
+  {
    "version": "0.7.11",
    "date": "2026-12-22",
    "title": "Game 0.2.66",

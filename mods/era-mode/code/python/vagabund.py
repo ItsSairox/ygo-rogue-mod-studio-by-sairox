@@ -74,6 +74,16 @@ def _newest_era():
         return max(int(c.get('era') or 0) for c in content.CHARACTERS)
 
 
+def _relic_open(run, key):
+    """The era rules for a relic: the Studio's, or in the game's own mod loader Sairox Core's on_relic_allowed."""
+    try:
+        import studio_rules
+        return studio_rules.relic_allowed(run, key)
+    except ImportError:
+        import mod_hooks
+        return not (hasattr(mod_hooks, 'vetoed') and mod_hooks.vetoed('relic_allowed', run=run, key=key))
+
+
 def today():
     return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
@@ -163,7 +173,7 @@ def signatures(era, rng):
 
 def relics(run, journey=False):
     """Relics a rolled start may give: no fused relic, no shadow relic, no loadout-only relic; an Era Journey has none of
-    the era relics, a normal run only those the Studio's era rules allow it (none for the Random Run, the newest era)."""
+    the era relics, and every run only those the era rules allow it (no Era Gate for the Random Run, the newest era)."""
     import content
     import cursed_relics
     import relic_fusions
@@ -173,10 +183,6 @@ def relics(run, journey=False):
         fused = set(relic_fusions.RECIPES) | set(getattr(mod_hooks, 'MOD_FUSIONS', {}) or {})
     except ImportError:
         fused = set(relic_fusions.RECIPES)
-    try:
-        import studio_rules
-    except ImportError:
-        studio_rules = None
     cursed = set(cursed_relics.approved())
     out = []
     for k in sorted(content.ARTIFACTS):
@@ -187,10 +193,9 @@ def relics(run, journey=False):
             continue
         if not unlocks.available('relic', k):
             continue
-        if journey:
-            if k in ERA_RELICS or (studio_rules and studio_rules.part_of(k)):
-                continue
-        elif studio_rules and not studio_rules.relic_allowed(run, k):
+        if journey and (k in ERA_RELICS or k.startswith('era_gate_')):
+            continue
+        if not _relic_open(run, k):
             continue
         if k == 'absolute_random':
             import random_cards
