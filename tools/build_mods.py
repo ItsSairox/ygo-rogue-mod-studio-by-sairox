@@ -31,7 +31,8 @@ def write_zip(out, files):
 
 
 def folder_files(src):
-    return {f.relative_to(src).as_posix(): f.read_bytes() for f in sorted(src.rglob('*')) if f.is_file()}
+    return {f.relative_to(src).as_posix(): f.read_bytes() for f in sorted(src.rglob('*'))
+            if f.is_file() and '__pycache__' not in f.parts}
 
 
 def manifest(src):

@@ -5,6 +5,7 @@
 from pathlib import Path
 import importlib.util, random, sys, types, unittest
 
+sys.dont_write_bytecode = True   # no __pycache__ in the mod's folder
 HOOKS = Path(__file__).resolve().parents[1] / 'mods/core/code/python/hooks.py'
 GATES = ('era_gate_gx', 'era_gate_5ds', 'era_gate_zexal')
 RECIPES = {'era_gate': GATES, 'time_traveler': ('era_gate', 'duelist_catalogue')}
