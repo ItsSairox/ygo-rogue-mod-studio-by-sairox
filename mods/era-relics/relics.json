@@ -34,6 +34,11 @@
    "price": 0,
    "tag": "other",
    "art": "era_gate.png",
+   "fused_from": [
+    "era_gate_gx",
+    "era_gate_5ds",
+    "era_gate_zexal"
+   ],
    "description": "Opponents, packs and single cards of every era can appear in this run."
   },
   {
