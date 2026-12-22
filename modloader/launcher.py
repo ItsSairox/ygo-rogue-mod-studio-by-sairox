@@ -379,6 +379,9 @@ def original_transform(name,source):
   # may stay Blobs (0.2.62's own large-mod format).
   return replace_once(source," return meta?{...record,...meta,files:record.files}:record;\n}"," if(record.files instanceof Map)for(const [path,value] of record.files)if(typeof Blob!=='undefined'&&value instanceof Blob&&/\\.(json|ydk|lua|js|mjs|py|css|md|txt|csv)$/i.test(path))record.files.set(path,new Uint8Array(await value.arrayBuffer()));\n return meta?{...record,...meta,files:record.files}:record;\n}")
  if name=='mod-merge.js':
+  # Game 0.2.66 leaves "admin_only" packs out of the merge (it has no admin tools). The Studio keeps them: they are never
+  # offered (ADMIN_PACKS, patch_campaign_bundle), but the admin panel's gift booster opens them (Sairox Core's Divine Ascension).
+  source=replace_once(source,"export const adminOnlyPack=pack=>pack?.admin_only===true;","export const adminOnlyPack=pack=>false&&pack?.admin_only===true;")
   # Old editor archives used a separate Character booster flag. Honor it as native draft_only.
   source=replace_once(source," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};"," const out={region:'EN',code:pack.id,date:'2026-01-01',image:'',size:9,common:[],rare:[],rarities:{},...pack};\n if(out.character_booster===true)out.draft_only=true;delete out.character_booster;")
   source=replace_once(source,"'Fusion Monster':0x41,","'Fusion Monster':0x41,'Synchro Monster':0x2001,'XYZ Monster':0x800001,")
