@@ -1,5 +1,10 @@
 # Changelog
 
+## Mod Studio 0.7.11 (YGO-Rogue 0.2.66)
+
+- The Mod Studio for game version 0.2.66 (Andi, 2026-12-22: "er hat grad wieder n update eingespielt"). The game now reads several Studio fields itself (deck_alternatives, studio_effects, studio_tiers, boss_allowed). Two Studio changes follow it: a mod opponent keeps every alternative deck of a tier (the game would play only the first), and relics.json "studio_effects" also knows the Studio's Synchro and Xyz kinds (level_shift, grant_tuner, banish_synchro, level_match, level_any, standby_attach, standby_attach_any), which the game alone rejects ("there is no relic effect"). Everything else applied unchanged.
+- Game 0.2.65 keeps Mod Studio 0.7.10 (launcher version choice).
+
 ## Mod Studio 0.7.10 (YGO-Rogue 0.2.65)
 
 - Version 0.7.9 was never shipped: its release build stopped at an anchor that moved in game 0.2.65 (infoFor in localized-cards.js).

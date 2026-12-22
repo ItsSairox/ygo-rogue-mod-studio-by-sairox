@@ -1,4 +1,4 @@
-"""Local-only adapter for YGO-Rogue 0.2.65. No original files are patched on disk."""
+"""Local-only adapter for YGO-Rogue 0.2.66. No original files are patched on disk."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -19,7 +19,7 @@ import studio_xyz_patch as xyz_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.7.10"
+STUDIO_VERSION="0.7.11"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -123,8 +123,10 @@ def patch_campaign_bundle(raw):
  # v0.4.6: keep the original source files intact; extend only the served campaign bundle.
  files['studio_rules.py']=Path(__file__).with_name('studio_rules.py').read_text(encoding='utf8')
  src=files['mod_hooks.py']
- start=src.index("        decks = list(opponent.get('decks') or [])")
- end=src.index('        content.FIXED_OPPONENTS[str(cid)] = rows',start)
+ # Game 0.2.66 reads "deck_alternatives" itself but plays only the first deck of a tier; the Studio keeps every
+ # alternative (studio_rules.encounter_deck). The game's own "limited_list" handling after the rows stays.
+ start=src.index("        alternatives = opponent.get('deck_alternatives')")
+ end=src.index("        # \"limited_list\": false",start)
  src=src[:start]+'''        from studio_rules import tier_groups
         groups=tier_groups(opponent)
         index=json.loads((ROOT / 'data/decks/index.json').read_text(encoding='utf8'))
@@ -143,8 +145,9 @@ def patch_campaign_bundle(raw):
  # Studio 0.7: relics.json "studio_effects" (studio_rules.relic_effects_lua), also beside blocks.
  # Studio 0.7: a relic of an era no installed mod adds is left out (relics.json "era", studio_rules.era_missing).
  src=replace_once(src,"                key = str(raw.get('key', ''))\n                if not RELIC_KEY.match(key):","                key = str(raw.get('key', ''))\n                from studio_rules import era_missing\n                if era_missing(raw):\n                    continue\n                if not RELIC_KEY.match(key):")
- src=replace_once(src,"                blocks = raw.get('blocks')\n                effect = 'mod_lua' if key in lua or blocks else str(raw.get('effect', ''))","                blocks = raw.get('blocks')\n                from studio_rules import relic_effects_lua\n                studio_lua = relic_effects_lua(raw.get('studio_effects'))\n                effect = 'mod_lua' if key in lua or blocks or studio_lua else str(raw.get('effect', ''))")
- src=replace_once(src,"                elif effect == 'mod_lua':\n                    RELIC_LUA[key] = lua[key]\n","                elif key in lua:\n                    RELIC_LUA[key] = lua[key]\n                if studio_lua:\n                    RELIC_LUA[key] = (RELIC_LUA.get(key, '') + '\\n' + studio_lua).strip()\n")
+ # Game 0.2.66 reads "studio_effects" itself (mod_hooks.studio_effects_lua) but knows only the game's effect kinds; the
+ # Studio's own kinds (level_shift, grant_tuner, banish_synchro, level_match, ...) come from studio_rules.relic_effects_lua.
+ src=replace_once(src,"                studio = studio_effects_lua(raw.get('studio_effects'))","                from studio_rules import relic_effects_lua\n                studio = relic_effects_lua(raw.get('studio_effects'))")
  # Studio 0.7: a mod's own Synchro and Xyz Monsters and the "detach" cost, built from blocks without Lua (studio_cards.py).
  files['studio_cards.py']=Path(__file__).with_name('studio_cards.py').read_text(encoding='utf8')
  src=replace_once(src,"    import randomizer\n    for cid in ids:","    import randomizer\n    import studio_cards\n    studio_cards.install(randomizer, sys.modules[__name__])\n    for cid in ids:")
@@ -432,7 +435,7 @@ def original_transform(name,source):
   source=replace_once(source,"[[0x40,'Fusion'],[0x80,'Ritual'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x200000,'Flip']]",
    "[[0x40,'Fusion'],[0x80,'Ritual'],[0x2000,'Synchro'],[0x800000,'Xyz'],[0x400000,'Toon'],[0x200,'Spirit'],[0x400,'Union'],[0x1000,'Tuner'],[0x200000,'Flip']]")
   source=replace_once(source,"flavor:!(type&0x20)&&parts.length===2+sub&&!(type&0xc0)}","flavor:!(type&0x20)&&parts.length===2+sub&&!(type&0x8020c0)}")
-  # Studio 0.7.10: English cards are drawn again like translated ones (Andi 2026-12-21: "Warum machen wir das anders als
+  # Studio 0.7.11: English cards are drawn again like translated ones (Andi 2026-12-21: "Warum machen wir das anders als
   # bei den deutschen karten?"). 0.7.8 laid a redrawn name box over the English scan as an extra foil layer, which sat
   # wrong in many views. Now the game draws every card picture itself in English too (English name and text in the
   # game's card faces, cached like a translation), and the foil lettering finds the letters on that picture.
@@ -505,7 +508,7 @@ def online_page(html,servers):
 
 def online_script(servers):
  src=Path(__file__).with_name('studio-online.js').read_text(encoding='utf8')
- config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.65'})
+ config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.66'})
  return replace_once(src,"/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''}",config)
 
 CORE_MOD_IDS=('core_by_sairox',)
@@ -609,7 +612,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.65','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.66','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/studio-online.js':
    if not ONLINE:self.send_error(404);return
    self.reply(online_script(ONLINE).encode(),'text/javascript; charset=utf-8');return
@@ -723,7 +726,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
  version=(ROOT/'VERSION').read_text().strip()
- if version!='0.2.65':raise SystemExit('This adapter is for YGO-Rogue 0.2.65; found '+version)
+ if version!='0.2.66':raise SystemExit('This adapter is for YGO-Rogue 0.2.66; found '+version)
  for n in TRANSFORMED:transform(n,(WEB/n).read_text(encoding='utf8'))
  required=['content.json','campaign-files.json','build.json','system-strings.js','assets/rogue-duelist-logo.png']
  missing=[n for n in required if not (WEB/n).is_file()]
