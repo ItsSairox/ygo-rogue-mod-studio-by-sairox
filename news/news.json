@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "version": "0.7.11",
+   "date": "2026-12-22",
+   "title": "Game 0.2.66",
+   "blocks": [
+    {
+     "h": "Game 0.2.66"
+    },
+    {
+     "p": "The Studio now runs on Thronior's game version 0.2.66: Bahasa Indonesia, a window for new shiny cards, clearer duel prompts, better pulls in the real sets and many CPU and card fixes. All mods, relics and foils work as before."
+    }
+   ]
+  },
+  {
    "version": "0.7.10",
    "date": "2026-12-21",
    "title": "Foil names on English cards",
