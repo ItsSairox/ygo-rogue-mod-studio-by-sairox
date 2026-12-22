@@ -3,7 +3,7 @@
  "id": "gx_expansion_by_sairox_ed954222255b",
  "name": "GX Expansion",
  "version": "1.2.3",
- "game": "0.2.65",
+ "game": "0.2.66",
  "requires": [
   "core_by_sairox"
  ],
@@ -19,7 +19,7 @@
    "version": "1.2.3",
    "date": "2026-12-22",
    "notes": [
-    "The mod names the game version it was tested on (0.2.65), shown in the game's Mods window."
+    "The mod names the game version it was tested on (0.2.66), shown in the game's Mods window."
    ]
   },
   {

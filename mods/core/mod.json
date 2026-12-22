@@ -3,7 +3,7 @@
  "id": "core_by_sairox",
  "name": "Sairox Core",
  "version": "1.1.0",
- "game": "0.2.65",
+ "game": "0.2.66",
  "author": "Sairox",
  "description": "Shared base of Sairox's mods. The other Sairox mods need it; it adds nothing to a normal run.",
  "wiki_hidden": true,
@@ -12,7 +12,7 @@
    "version": "1.1.0",
    "date": "2026-12-22",
    "notes": [
-    "Works in the game's own mod loader (the update after 0.2.65): the era rules of the Mod Studio come along as code/python/hooks.py, by Thronior. There, Core now asks you to trust it. In the Mod Studio nothing changes."
+    "Works in the game's own mod loader (from game 0.2.66 on): the era rules of the Mod Studio come along as code/python/hooks.py, by Thronior. There, Core now asks you to trust it. In the Mod Studio nothing changes."
    ]
   },
   {

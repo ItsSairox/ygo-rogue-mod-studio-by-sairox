@@ -3,7 +3,7 @@
  "id": "zexal_expansion_by_sairox",
  "name": "ZEXAL Expansion",
  "version": "1.1.2",
- "game": "0.2.65",
+ "game": "0.2.66",
  "requires": [
   "core_by_sairox",
   "era_relics_by_sairox",
@@ -25,7 +25,7 @@
    "version": "1.1.2",
    "date": "2026-12-22",
    "notes": [
-    "The mod names the game version it was tested on (0.2.65), shown in the game's Mods window."
+    "The mod names the game version it was tested on (0.2.66), shown in the game's Mods window."
    ]
   },
   {
