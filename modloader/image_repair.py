@@ -2,6 +2,7 @@
 from pathlib import Path
 from io import BytesIO
 import native as n
+import game_paths
 
 EXTS=('jpg','jpeg','png','webp')
 
@@ -22,7 +23,8 @@ def valid_full(source):
 def local_paths(game,project,cid):
  roots=[]
  if project:roots.append(project/'cards/art')
- roots.extend(game/f for f in ('assets/cards','android/web/assets/cards','assets/assets/cards','assets/cards-thumb','android/web/assets/cards-thumb','assets/assets/cards-thumb'))
+ art,web=game_paths.art_dir(game),game_paths.web_assets(game)
+ roots.extend((art/'cards',web/'cards',game/'assets/assets/cards',art/'cards-thumb',web/'cards-thumb',game/'assets/assets/cards-thumb'))
  for folder in roots:
   for stem in dict.fromkeys((str(cid),f'{cid:08d}')):
    for ext in EXTS:
@@ -49,7 +51,7 @@ def repair(ws,ids,progress=lambda s:None):
  for ix,cid in enumerate(dict.fromkeys(ids),1):
   if cid not in ws.cards:continue
   progress(f'Repairing images {ix}/{len(ids)} — {ws.cards[cid]["name"]} ({cid})')
-  source=resolve(ws,cid);base=ws.source.get(cid)=='Base game';full=(game/'assets/cards' if base else p/'cards/art')/f'{cid}.jpg'
+  source=resolve(ws,cid);base=ws.source.get(cid)=='Base game';full=(game_paths.art_dir(game)/'cards' if base else p/'cards/art')/f'{cid}.jpg'
   changed=False
   # Restore missing base originals, or supply an archive-level override for a missing mod image.
   if (base and not valid_full(full)) or (cid in own and not valid_full(full)) or source is None:
@@ -65,8 +67,8 @@ def repair(ws,ids,progress=lambda s:None):
       with Image.open(temp) as im:n.write_jpeg(im,full)
     changed=True;source=full
    except Exception as e:report['image_errors'].append({'id':cid,'kind':'card','reason':str(e)})
-  if base and source is not None and (game/'android/web/assets').is_dir():
-   web=game/'android/web/assets/cards'/f'{cid}.jpg'
+  if base and source is not None and game_paths.web_assets(game).is_dir():
+   web=game_paths.web_assets(game)/'cards'/f'{cid}.jpg'
    if not valid_full(web):
     try:
      with Image.open(BytesIO(source) if isinstance(source,bytes) else source) as im:

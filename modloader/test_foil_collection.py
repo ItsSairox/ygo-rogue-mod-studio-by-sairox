@@ -6,10 +6,12 @@ HERE=Path(__file__).parent
 GAME=Path(os.environ.get('YGO_TEST_GAME',HERE.parent))
 sys.path.insert(0,str(HERE))
 import launcher
+import game_paths
 
 def patched_modules(root):
-    files=json.loads(launcher.patch_campaign_bundle((GAME/'android/web/campaign-files.json').read_text(encoding='utf8')))
+    files=launcher.Bundle(json.loads(launcher.patch_campaign_bundle(launcher.web_file('campaign-files.json',GAME/'android/web').read_text(encoding='utf8'))))
     mods={}
+    game_paths.use_campaign(GAME)
     # 0.2.62: storage.register_collection asks mod_modes whether a run counts (mod modes without progress). A normal run does.
     stub=types.ModuleType('mod_modes');stub.no_progress=lambda run:False;sys.modules['mod_modes']=stub
     for name in ('studio_rules','storage','studio_collection'):
@@ -18,7 +20,7 @@ def patched_modules(root):
     mods['storage'].ROOT=root/'saves'
     return mods,files
 
-@unittest.skipUnless((GAME/'android/web/campaign-files.json').exists(),'game files not found')
+@unittest.skipUnless(launcher.web_file('campaign-files.json',GAME/'android/web').exists(),'game files not found')
 class FoilCollection(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.mods,self.files=patched_modules(Path(self.tmp.name))
@@ -71,12 +73,12 @@ class FoilCollection(unittest.TestCase):
         compile(src,'mobile_backend.py','exec')
 
 class Transform(unittest.TestCase):
-    @unittest.skipUnless((GAME/'android/web/mobile.js').exists(),'game files not found')
+    @unittest.skipUnless(launcher.web_file('mobile.js',GAME/'android/web').exists(),'game files not found')
     def test_mobile_js(self):
-        s=launcher.transform('mobile.js',(GAME/'android/web/mobile.js').read_text(encoding='utf8'))
-        for needle in ('studioFoilFilterMarkup()','studioTileFoil(r.id)','studioViewerButton(id,finish)','studioFoilMarker(main[0],setup.decks[0].extra)','studioCollectionInit({command','studioPreviewCard(image(c.id),finish,'):
+        s=launcher.transform('mobile.js',launcher.web_file('mobile.js',GAME/'android/web').read_text(encoding='utf8'))
+        for needle in ('studioFoilFilterMarkup()','studioTileFoil(row.id)','studioViewerButton(id,finish)','studioFoilMarker(main[0],setup.decks[0].extra)','studioCollectionInit({command','studioPreviewCard(image(cardInfo.id),finish,'):
             self.assertIn(needle,s)
-        css=launcher.transform('mobile.css',(GAME/'android/web/mobile.css').read_text(encoding='utf8'))
+        css=launcher.transform('mobile.css',launcher.web_file('mobile.css',GAME/'android/web').read_text(encoding='utf8'))
         self.assertIn('dialog.studio-viewer',css)
 
 if __name__=='__main__':unittest.main()

@@ -2,17 +2,15 @@
 import json, random, tempfile, shutil, subprocess, sys
 from pathlib import Path
 import launcher
+import game_paths
 ROOT=Path(__file__).resolve().parents[1]
 def main():
-    files={p.name:p.read_text(encoding='utf8') for p in ROOT.glob('*.py')}
-    files['mobile_backend.py']=(ROOT/'android/mobile_backend.py').read_text(encoding='utf8')
-    patched=json.loads(launcher.patch_campaign_bundle(json.dumps(files)))
+    patched=json.loads(launcher.patch_campaign_bundle(launcher.web_file('campaign-files.json').read_text(encoding='utf8')))
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
-        for name,src in patched.items():compile(src,name,'exec');(root/name).write_text(src,encoding='utf8')
-        shutil.copytree(ROOT/'data',root/'data')
+        game_paths.unpack_campaign(root,patched)
         (root/'runtime').mkdir()
-        (root/'verify_acquisitions.py').write_text(VERIFY,encoding='utf8')
+        (root/'verify_acquisitions.py').write_text(game_paths.CAMPAIGN_IMPORT+VERIFY,encoding='utf8')
         subprocess.run([sys.executable,'verify_acquisitions.py'],cwd=root,check=True)
 VERIFY=r"""
 import random,json

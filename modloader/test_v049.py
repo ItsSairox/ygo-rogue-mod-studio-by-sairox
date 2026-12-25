@@ -4,6 +4,7 @@ import sys, tempfile, subprocess, json, shutil
 import native as n
 import studio_features as sf
 import launcher
+import game_paths
 from workspace import Workspace
 from webedit import Session
 ROOT=Path(__file__).resolve().parents[1]
@@ -39,11 +40,11 @@ def check_workspace():
  finally:shutil.rmtree(p,ignore_errors=True)
 
 def check_runtime(cid,weights):
- files={p.name:p.read_text(encoding='utf8') for p in ROOT.glob('*.py')};files['mobile_backend.py']=(ROOT/'android/mobile_backend.py').read_text(encoding='utf8');patched=json.loads(launcher.patch_campaign_bundle(json.dumps(files)))
+ patched=json.loads(launcher.patch_campaign_bundle(launcher.web_file('campaign-files.json').read_text(encoding='utf8')))
  with tempfile.TemporaryDirectory() as td:
   root=Path(td)
-  for name,src in patched.items():compile(src,name,'exec');(root/name).write_text(src,encoding='utf8')
-  shutil.copytree(ROOT/'data',root/'data');(root/'mods').mkdir();n.save(root/'mods/enabled.json',[{'id':'studio49','name':'Studio49','package':'m_studio49','trusted':False}]);n.save(root/'mods/weights.json',[{'mod':'Studio49','data':weights}]);
+  game_paths.unpack_campaign(root,patched)
+  (root/'mods').mkdir();n.save(root/'mods/enabled.json',[{'id':'studio49','name':'Studio49','package':'m_studio49','trusted':False}]);n.save(root/'mods/weights.json',[{'mod':'Studio49','data':weights}]);
   code=f'''import content,campaign as g,mod_hooks,relic_affinity as ra,mod_weights,studio_cpu,boss_preview,random
 c=g.BY_ID[{cid}]
 assert 'race:Dragon' not in ra.card_tags(c) and 'test:custom' in ra.card_weight_tags(c)
@@ -64,5 +65,5 @@ except ValueError:pass
 else:raise AssertionError('No-boss character reintroduced')
 print('PASS: real shop tag overrides, relic theme registration, CPU profile resolution, ordinary routes, boss filter, saved boss invalidation, fallback protection')
 '''
-  subprocess.run([sys.executable,'-c',code],cwd=root,check=True)
+  subprocess.run([sys.executable,'-c',game_paths.CAMPAIGN_IMPORT+code],cwd=root,check=True)
 if __name__=='__main__':check_runtime(*check_workspace())

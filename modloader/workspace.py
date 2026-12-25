@@ -2,6 +2,7 @@
 from pathlib import Path
 import json, uuid, shutil, tempfile, subprocess, sys, re, hashlib
 import native as n
+import game_paths
 from studio_rules import tier_groups, rarity_weights, card_rarity
 FILES={'Booster':'packs.json','Characters':'characters.json','Relics':'relics.json'}
 KEY={'Booster':'id','Characters':'key','Relics':'key'}
@@ -47,17 +48,18 @@ class Workspace:
  def base_catalog(self):
   if self.catalog is None:
    # Use the game's public Python models, not the exporter that expects excluded docs/examples.
-   code='''import json,content;print(json.dumps({'packs':content.PACKS,'characters':[dict(c,id=i,playable=i in content.PLAYABLE_IDS) for i,c in enumerate(content.CHARACTERS)],'relics':[dict(key=k,name=v[0]) for k,v in content.ARTIFACTS.items()]}))'''
+   code=game_paths.CAMPAIGN_IMPORT+'''import json,content;print(json.dumps({'packs':content.PACKS,'characters':[dict(c,id=i,playable=i in content.PLAYABLE_IDS) for i,c in enumerate(content.CHARACTERS)],'relics':[dict(key=k,name=v[0]) for k,v in content.ARTIFACTS.items()]}))'''
    try:
     out=subprocess.check_output([sys.executable,'-c',code],cwd=self.game,text=True,encoding='utf8',timeout=35);self.catalog=json.loads(out)
    except (subprocess.SubprocessError,ValueError,OSError):
-    self.catalog={'packs':n.read(self.game/'data/packs.json',[]),'characters':[],'relics':[]}
+    self.catalog={'packs':n.read(game_paths.data_dir(self.game)/'packs.json',[]),'characters':[],'relics':[]}
   return self.catalog
  def refresh(self):
   self.problem='';self.origin={};self.dependencies=[];self.dependency_weights=[];self.dependency_art={};self.art_paths={};self.set_names=n.set_names(self.game);cat=self.base_catalog();self.cards={};self.source={};self.packs={str(x['id']):x for x in cat['packs']};self.characters={str(x['id']):x for x in cat['characters']};self.relics={x['key']:x for x in cat['relics']};self.relics.update({x:{'key':x,'name':x} for x in ('random','none')});self.decks={p.stem:p for p in (self.game/'data/decks').glob('*.ydk')}
-  for k,v in n.read(self.game/'data/decks/index.json',{}).items():self.decks[k]=self.game/'data/decks'/f'{v}.ydk'
+  decks=game_paths.data_dir(self.game)/'decks'
+  for k,v in n.read(decks/'index.json',{}).items():self.decks[k]=decks/f'{v}.ydk'
   for name in ('era-cards','custom-cards'):
-   for c in n.read(self.game/'data'/f'{name}.json',[]):self.cards[int(c['id'])]=c;self.source[int(c['id'])]='Base game'
+   for c in n.read(game_paths.data_dir(self.game)/f'{name}.json',[]):self.cards[int(c['id'])]=c;self.source[int(c['id'])]='Base game'
   if not self.project:return
   problems=[]
   try:deps=n.mod_index(self.game,self.project,problems)
@@ -85,7 +87,7 @@ class Workspace:
   from image_repair import resolve
   if i not in self.art_paths:self.art_paths[i]=resolve(self,i)
   source=self.art_paths[i]
-  return BytesIO(source) if isinstance(source,bytes) else source if source is not None else self.game/f'assets/cards/{i}.jpg'
+  return BytesIO(source) if isinstance(source,bytes) else source if source is not None else game_paths.art_dir(self.game)/f'cards/{i}.jpg'
  def has_art(self,i):
   self.card_art(i)
   return self.art_paths[i] is not None

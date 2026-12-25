@@ -17,7 +17,7 @@ def main():
   f=p/'test-list.txt';f.write_text('Cyber Dragon\nStardust Dragon\nNumber 39: Utopia\n',encoding='utf8')
   result=n.import_cards(game,p,f,images=False,translations=False);f.unlink();assert not result['unsupported'],result;assert not result['unresolved'],result
   w.refresh();assert w.cards[44508094]['data']['type']&0x2000;assert any(c['data']['type']&0x800000 for c in w.cards.values());assert w.cards[70095154]['data']['setcodes']
-  bundle=json.loads(l.patch_campaign_bundle((game/'android/web/campaign-files.json').read_text(encoding='utf8')))
+  bundle=l.Bundle(json.loads(l.patch_campaign_bundle(l.web_file('campaign-files.json',game/'android/web').read_text(encoding='utf8'))))
   for name in ('campaign.py','campaign_expansion.py','mod_hooks.py','deck_files.py'):compile(bundle[name],name,'exec')
   print('PASS: historical names, ambiguous identities, numeric card name, Synchro/Xyz import, setcodes, campaign patch compilation')
   s=Session(w,'deck',{'name':'Test','sections':{'main':[],'extra':[],'side':[]}})

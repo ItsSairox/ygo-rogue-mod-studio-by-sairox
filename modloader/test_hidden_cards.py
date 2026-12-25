@@ -70,6 +70,6 @@ class Patched(unittest.TestCase):
     def test_every_list_is_patched(self):
         for name,needle in [('mobile.js','studioShownEntries(await command'),('mobile.js','card(id)&&studioShowCard(id)'),('mobile.js','content.packs.filter(studioShowPack)'),
                             ('mobile.js','studioCountedCards(studioAllCollectionCards())'),('cpu-deck-editor.js','globalThis.studioShowCard'),('choice-relics-ui.js','globalThis.studioShowCard')]:
-            self.assertIn(needle,launcher.transform(name,(WEB/name).read_text(encoding='utf8')),name)
+            self.assertIn(needle,launcher.transform(name,launcher.web_file(name,WEB).read_text(encoding='utf8')),name)
 
 if __name__=='__main__':unittest.main()

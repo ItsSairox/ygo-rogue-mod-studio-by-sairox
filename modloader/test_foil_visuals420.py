@@ -16,11 +16,11 @@ def main():
     galaxy='data:image/svg+xml;base64,'+base64.b64encode((HERE/'studio-foil-galaxy.svg').read_bytes()).decode()
     css=source('mobile.css').replace('studio-foil-circuit.svg',mask).replace('studio-foil-galaxy.svg',galaxy)
     foil=module((HERE/'studio-foils.js').read_text(),'','foilLayer,foilButton,foilPicture,foilBadge')
-    mobile=source('mobile.js'); start=mobile.index('function zone(c,'); end=mobile.index('\n// Contact Fusions',start); zone=mobile[start:end]
-    start=mobile.index('function pile(player,');end=mobile.index('\nconst phases=',start);pile=mobile[start:end]
+    mobile=source('mobile.js'); start=re.search(r'function zone\((c|live),',mobile).start(); end=mobile.index('\n// Contact Fusions',start); zone=mobile[start:end]
+    start=mobile.index('function pile(player,');end=re.search(r'\nconst phases ?=',mobile[start:]).start()+start;pile=mobile[start:end]
     # Native board renderer is executed with controlled state; it produces the actual zone and pile DOM.
     script=f'const F={foil};const {{foilLayer,foilButton,foilPicture}}=F;const img={json.dumps(img)};'+'''
-    const shinyFoil=()=>'',shinySide=()=>0;const engine={pending:null};const M={},R={},B={},L={MZONE:4,SZONE:8};const autoPlaces=()=>false,canDragIntoBattle=()=>false,selectionEntries=()=>[],pickSet=new Set(),legalCardActions=()=>[],card=()=>({name:'Test',atk:1000,defense:800}),cardFrame=()=> 'normal',image=()=>img,fieldBack=()=>img,esc=x=>x||'',statText=x=>x,cardCountersMarkup=()=>'',levelChangeMarkup=()=>'',extraSummonReady=()=>false,backFor=()=>img,studioXyzStack=()=>'',studioXyzBadge=()=>'',studioMaterialBadge=()=>'',studioIsMaterialEntry=()=>false,studioXyzSection=()=>'';
+    const shinyFoil=()=>'',shinySide=()=>0;const engine={pending:null};const M={},R={},B={},L={MZONE:4,SZONE:8};const autoPlaces=()=>false,canDragIntoBattle=()=>false,selectionEntries=()=>[],pickSet=new Set(),legalCardActions=()=>[],card=()=>({name:'Test',atk:1000,defense:800}),cardFrame=()=> 'normal',image=()=>img,fieldBack=()=>img,esc=x=>x||'',statText=x=>x,cardCountersMarkup=()=>'',levelChangeMarkup=()=>'',extraSummonReady=()=>false,backFor=()=>img,studioXyzStack=()=>'',studioXyzBadge=()=>'',studioMaterialBadge=()=>'',studioIsMaterialEntry=()=>false,studioXyzSection=()=>'',graveActionReady=()=>false,targetPicked=()=>false,riteSummonEntries=()=>[],choices=()=>[],POS_FACEUP=5;
     const snapshot={players:[{locked:0,grave:[{code:1,position:1,studioFoil:'ultra'}]},{locked:0}]};
     '''+zone+'\n'+pile+'''
     const cardRow=(studioFoil,position=1)=>({code:1,position,attack:1000,defense:800,studioFoil});
@@ -38,7 +38,7 @@ def main():
         if os.environ.get('CHROMIUM'):opts['executable_path']=os.environ['CHROMIUM']
         b=pw.chromium.launch(**opts);pg=b.new_page(viewport={'width':1100,'height':750},reduced_motion='no-preference',device_scale_factor=1);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
         pg.set_content('<!doctype html><style>'+css+layout+'</style>'+fixture+'<script>'+script+'</script>')
-        pg.wait_for_function('window.ready===true',timeout=5000)
+        pg.wait_for_function('window.ready===true||window.failed',timeout=5000);assert not errors,errors
         pg.evaluate('document.fonts.ready');pg.wait_for_function('[...document.images].every(i=>i.complete&&i.naturalWidth)')
         assert pg.locator('#tiles .studio-rarity-label').all_text_contents()==['N','R','SR','UR']
         assert pg.locator('#field .studio-rarity-label, #pile .studio-rarity-label').count()==0

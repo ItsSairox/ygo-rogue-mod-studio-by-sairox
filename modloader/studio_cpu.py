@@ -1,7 +1,10 @@
 """Read and validate declarative CPU settings in native merged mod weights."""
 from pathlib import Path
 import json, math
-ROOT=Path(__file__).parent
+try:  # game 0.2.67: this module sits in game/modding/; the installed mods are in the game root's mods/
+    from game_path import ROOT
+except ImportError:
+    ROOT=Path(__file__).parent
 _cache=None
 
 def settings():

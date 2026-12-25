@@ -181,7 +181,11 @@ def launcher_checks(game):
 # ---------------------------------------------------------------- 2. campaign
 INNER = r'''
 import json, sys, random
-sys.path.insert(0, '.')
+import os
+_g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
+sys.path.insert(0, 'game' if _g else '.')
+if _g:
+    __import__('game_path').install()
 import storage
 _profile = storage.profile
 def profile():
@@ -274,7 +278,7 @@ print(json.dumps({'failures': failures}))
 def campaign_checks(game):
     sys.path.insert(0, str(game / 'modloader'))
     import launcher as l
-    files = json.loads(l.patch_campaign_bundle((l.WEB / 'campaign-files.json').read_text(encoding='utf8')))
+    files = json.loads(l.patch_campaign_bundle(l.web_file('campaign-files.json').read_text(encoding='utf8')))
     with tempfile.TemporaryDirectory() as td:
         t = Path(td)
         camp = t / 'game'

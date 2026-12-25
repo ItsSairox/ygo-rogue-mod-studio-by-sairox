@@ -35,7 +35,11 @@ console.log(JSON.stringify({problems:[...new Set(problems)],cards:content.cards.
 
 INNER = r"""
 import json, sys, traceback
-sys.path.insert(0, '.')
+import os
+_g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
+sys.path.insert(0, 'game' if _g else '.')
+if _g:
+    __import__('game_path').install()
 import storage
 _profile = storage.profile
 def profile():
@@ -230,7 +234,11 @@ print(json.dumps({'mod_characters': len(mod_ids), 'decks_read': read, 'runs_star
 
 VARIANT_INNER = r"""
 import json, random, sys, collections
-sys.path.insert(0, '.')
+import os
+_g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
+sys.path.insert(0, 'game' if _g else '.')
+if _g:
+    __import__('game_path').install()
 import storage
 _profile = storage.profile
 def profile():
@@ -326,7 +334,11 @@ print(json.dumps(dict(report=report, failures=failures)))
 
 ERA_INNER = r"""
 import json, random, sys, types
-sys.path.insert(0, '.')
+import os
+_g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
+sys.path.insert(0, 'game' if _g else '.')
+if _g:
+    __import__('game_path').install()
 import storage
 _profile = storage.profile
 def profile():
@@ -550,7 +562,11 @@ print(json.dumps({'duels': duels, 'opponents_seen': {str(k): len(v) for k, v in 
 
 RELIC_INNER = r"""
 import json, sys
-sys.path.insert(0, '.')
+import os
+_g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
+sys.path.insert(0, 'game' if _g else '.')
+if _g:
+    __import__('game_path').install()
 import storage
 _profile = storage.profile
 def profile():
@@ -574,20 +590,19 @@ print(json.dumps(out))
 # The block cards' Lua and text as the game builds them at start-up (mod_hooks.build_block_cards, Studio patches applied).
 CARD_INNER = r"""
 import json, sys
-sys.path.insert(0, '.')
+import os
+_g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
+sys.path.insert(0, 'game' if _g else '.')
+if _g:
+    __import__('game_path').install()
 import campaign, mod_hooks
 print(json.dumps(mod_hooks.block_results))
 """
 
 
 def engine_folder(js, game, web):
-    """The game's web modules plus the Studio's own ones and the engine (vendor/), for node duel scripts."""
-    for src in (game / 'modloader').glob('*.js'):   # the Studio's own modules the patched game imports
-        if not (js / src.name).exists():
-            (js / src.name).write_text(src.read_text(encoding='utf8'), encoding='utf8')
-    for sub in web.iterdir():
-        if sub.is_dir() and not (js / sub.name).exists():
-            (js / sub.name).symlink_to(sub, target_is_directory=True)
+    """The game's web modules plus the Studio's own ones and the engine (vendor/), for node duel scripts: copy_web()
+    already put them in js."""
 
 
 def main(argv=None):
@@ -606,17 +621,14 @@ def main(argv=None):
     web = game / 'android/web'
     sys.path.insert(0, str(game / 'modloader'))
     import launcher
+    import game_web
     ok = True
     with tempfile.TemporaryDirectory() as td:
         t = Path(td)
-        js = t / 'web'
-        js.mkdir()
-        (js / 'package.json').write_text('{"type":"module"}')
-        for src in web.glob('*.js'):
-            (js / src.name).write_text(launcher.transform(src.name, src.read_text(encoding='utf8')), encoding='utf8')
+        js = game_web.copy_web(game, launcher, t / 'web')
         (js / 'merge.mjs').write_text(MERGE, encoding='utf8')
         merged = t / 'campaign-files.json'
-        r = subprocess.run(['node', '--max-old-space-size=6000', 'merge.mjs', str(web), str(merged),
+        r = subprocess.run(['node', '--max-old-space-size=6000', 'merge.mjs', str(js), str(merged),
                             *map(str, (m.resolve() for m in a.mod))], cwd=js, capture_output=True, text=True,
                            encoding='utf8')
         if r.returncode:
@@ -633,7 +645,7 @@ def main(argv=None):
             dest = camp / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text, encoding='utf8')
-        base = len(json.loads((web / 'content.json').read_text(encoding='utf8'))['characters'])
+        base = len(json.loads(launcher.web_file('content.json').read_text(encoding='utf8'))['characters'])
         (camp / 'inner.py').write_text(INNER, encoding='utf8')
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', HOME=str(t), USERPROFILE=str(t), APPDATA=str(t))
         r = subprocess.run([sys.executable, '-I', 'inner.py', str(base)], cwd=camp, capture_output=True, text=True,

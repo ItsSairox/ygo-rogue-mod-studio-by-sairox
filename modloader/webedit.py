@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import json, secrets, threading, webbrowser, queue, io, logging
 from collections import OrderedDict
+import game_paths
 
 class StudioHTTPServer(ThreadingHTTPServer):
  request_queue_size=128
@@ -23,8 +24,8 @@ class Session:
   cards=[]
   ultra=set()
   import native as n
-  ultra.update(n.read(ws.game/'data/champion-ultra.json',{}).get('cards',[]))
-  ultra.update(int(i) for i,v in n.read(ws.game/'data/collector-banlist.json',{}).get('limits',{}).items() if v==1)
+  ultra.update(n.read(game_paths.data_dir(ws.game)/'champion-ultra.json',{}).get('cards',[]))
+  ultra.update(int(i) for i,v in n.read(game_paths.data_dir(ws.game)/'collector-banlist.json',{}).get('limits',{}).items() if v==1)
   for i,c in ws.cards.items():
    cards.append(dict(id=i,name=c['name'],desc=c.get('desc',''),type=c.get('type',''),race=c.get('race',''),attribute=c.get('attribute',''),level=c.get('level',0),atk=c.get('atk',0),defense=c.get('defense',0),era=c.get('era',0),source=ws.source.get(i,''),archetypes=ws.archetypes(i),art=ws.has_art(i),weight=.252393 if i==190000050 else .65 if i in ultra else 1,extra=bool(int(c.get('data',{}).get('type',0))&(0x40|0x2000|0x800000))))
   self.cards={c['id']:c for c in cards};self.profiles={'native':sf.AI_DEFAULT};extra={}

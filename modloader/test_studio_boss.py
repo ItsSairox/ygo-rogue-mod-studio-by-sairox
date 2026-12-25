@@ -6,23 +6,19 @@ import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import launcher
+import game_paths
 
 
 def main():
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
-    files = {p.name: p.read_text(encoding='utf8') for p in root.glob('*.py')}
-    files['mobile_backend.py'] = (root / 'android/mobile_backend.py').read_text(encoding='utf8')
-    patched = json.loads(launcher.patch_campaign_bundle(json.dumps(files)))
+    patched=json.loads(launcher.patch_campaign_bundle(launcher.web_file('campaign-files.json').read_text(encoding='utf8')))
     with tempfile.TemporaryDirectory() as td:
         game = Path(td)
-        for name, src in patched.items():
-            compile(src, name, 'exec')
-            (game / name).write_text(src, encoding='utf8')
-        shutil.copytree(root / 'data', game / 'data')
+        game_paths.unpack_campaign(game, patched)
         (game / 'runtime').mkdir()
         if (root / 'runtime/puzzles').is_dir():
             shutil.copytree(root / 'runtime/puzzles', game / 'runtime/puzzles')
-        (game / 'verify_boss.py').write_text(VERIFY, encoding='utf8')
+        (game / 'verify_boss.py').write_text(game_paths.CAMPAIGN_IMPORT + VERIFY, encoding='utf8')
         subprocess.run([sys.executable, 'verify_boss.py'], cwd=game, check=True)
 
 

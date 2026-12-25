@@ -54,15 +54,15 @@ print('maker wiki files: ok')
 
 # The wiki patch on the game (anchors in mobile.js, mobile_backend.py, mod-loader.js), when run from a game root.
 game = HERE.parent
-if (game / 'android/web/mobile.js').is_file():
-    import launcher
+import launcher  # noqa: E402
+if launcher.web_file('mobile.js',game/'android/web').is_file():
     assert not launcher.patch_report(), launcher.patch_report()
-    js = launcher.transform('mobile.js', (game / 'android/web/mobile.js').read_text(encoding='utf8'))
+    js = launcher.transform('mobile.js', launcher.web_file('mobile.js',game/'android/web').read_text(encoding='utf8'))
     for needle in ("'studio-wiki':()=>void studioWikiRender()", 'studioWikiCardButton(id)', 'studioWikiInit({',
                    "if(a==='studio-wiki-toggle'){studioWikiToggle();return}", "studioWikiButton('studio-wiki-title-button')",
                    'studioFlatMenu:mountMenuMotion', 'studioMenuSplit(menu,menuPage)'):
         assert needle in js, needle
     assert "['Wiki',70791313," not in js   # no main menu card any more: F1 and the book button
-    files = json.loads(launcher.patch_campaign_bundle((game / 'android/web/campaign-files.json').read_text(encoding='utf8')))
+    files = launcher.Bundle(json.loads(launcher.patch_campaign_bundle(launcher.web_file('campaign-files.json',game/'android/web').read_text(encoding='utf8'))))
     assert 'studio_wiki.py' in files and "action in ('studio-wiki','studio-wiki-card')" in files['mobile_backend.py']
     print('wiki patch on the game: ok')

@@ -2,6 +2,7 @@
 from pathlib import Path
 import tempfile, shutil, sys, unittest
 import native as n
+import game_paths
 from workspace import Workspace
 from bulk_decks import discover, inspect, commit, parse_ydk, render
 GAME=Path(sys.argv.pop(1)).resolve() if len(sys.argv)>1 else n.ROOT
@@ -13,7 +14,7 @@ class BulkImport(unittest.TestCase):
   game=self.root/'game';game.mkdir()
   (game/'data').mkdir()
   for f in ('era-cards.json','custom-cards.json','card-aliases.json'):
-   if (GAME/'data'/f).exists():shutil.copy2(GAME/'data'/f,game/'data'/f)
+   if (game_paths.data_dir(GAME)/f).exists():shutil.copy2(game_paths.data_dir(GAME)/f,game/'data'/f)
   (game/'runtime/expansions').mkdir(parents=True)
   for f in ('cards.cdb','cards-unofficial.cdb','cards-unofficial-new.cdb'):
    if (GAME/'runtime/expansions'/f).exists():shutil.copy2(GAME/'runtime/expansions'/f,game/'runtime/expansions'/f)

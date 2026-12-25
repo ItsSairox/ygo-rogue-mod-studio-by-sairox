@@ -24,11 +24,12 @@ TO = [['destroy', 'destroy'], ['hand', 'to the hand'], ['banish', 'banish'], ['g
 
 def load(game):
     os.chdir(game)
-    sys.path.insert(0, game)
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the Studio's modloader/
+    import game_paths
+    game_paths.use_campaign(game)
     with redirect_stdout(io.StringIO()):
         import randomizer
         import mod_hooks
-    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the Studio's modloader/
     import studio_cards
     studio_cards.install(randomizer, mod_hooks)
     return randomizer, mod_hooks

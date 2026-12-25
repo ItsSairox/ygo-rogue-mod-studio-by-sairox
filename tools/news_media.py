@@ -35,7 +35,7 @@ def media_names(entry):
 
 
 def _card_picture(game, cid):
-    for folder in ('android/web/assets/cards', 'assets/cards'):
+    for folder in ('android/web/public/assets/cards', 'android/web/assets/cards', 'assets/img/cards', 'assets/cards'):
         p = Path(game) / folder / f'{cid}.jpg'
         if p.is_file():
             return 'data:image/jpeg;base64,' + base64.b64encode(p.read_bytes()).decode()

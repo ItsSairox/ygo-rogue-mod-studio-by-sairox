@@ -15,21 +15,11 @@ def main():
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
     web = root / 'android/web'
     with tempfile.TemporaryDirectory() as td:
-        out = Path(td) / 'web'
-        out.mkdir()
-        for f in web.glob('*.js'):
-            text = f.read_text(encoding='utf8')
-            (out / f.name).write_text(launcher.transform(f.name, text) if f.name in launcher.TRANSFORMED else text, encoding='utf8')
-        for f in Path(launcher.__file__).parent.glob('studio-*.js'):
-            if not (out / f.name).exists():
-                shutil.copy(f, out / f.name)
-        for f in web.glob('*.json'):
-            shutil.copy(f, out / f.name)
-        if (web / 'vendor').is_dir():
-            (out / 'vendor').symlink_to(web / 'vendor', target_is_directory=True)
+        # The client as the Studio serves it (game 0.2.67: modules in src/<area>/, reachable by name; game_web.py).
+        import game_web
+        out = game_web.copy_web(root, launcher, Path(td) / 'web')
         if not (out / 'system-strings.js').exists():
             (out / 'system-strings.js').write_text('export const systemStrings={};\n', encoding='utf8')
-        (out / 'package.json').write_text('{"type":"module"}', encoding='utf8')
         (Path(td) / 'live_boss.mjs').write_text(TEST, encoding='utf8')
         subprocess.run(['node', 'live_boss.mjs'], cwd=td, check=True)
 

@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from maker.project import Maker, Problem  # noqa: E402
 from maker import schema  # noqa: E402
+import game_paths  # noqa: E402
 
 WEB = HERE / 'web'
 MAX_BODY = 64 * 1024 * 1024
@@ -243,6 +244,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(403, 'Forbidden', 'text/plain')
         web = (Path(self.server.maker.game) / 'android/web').resolve()
         f = (web / rel).resolve()
+        if f.is_relative_to(web) and f.suffix in self.GAME_FILE and not f.is_file() and '/' not in rel:
+            # Game 0.2.67 keeps duel.js and the other modules in src/<area>/ and built files in public/: the page asks by
+            # file name and is sent to the file's real place, so a module's own relative imports work there.
+            found = game_paths.web_file(rel, web).resolve()
+            if found.is_file() and found.is_relative_to(web):
+                self.send_response(302)
+                self.send_header('Location', '/game/' + found.relative_to(web).as_posix())
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
         if not f.is_relative_to(web) or f.suffix not in self.GAME_FILE or not f.is_file():
             return self.send(404, 'Not found', 'text/plain')
         ctype = 'text/javascript; charset=utf-8' if f.suffix == '.js' else 'application/json; charset=utf-8'

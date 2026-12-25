@@ -56,6 +56,27 @@ class GameUpdateTest(unittest.TestCase):
         self.assertEqual(gu.build_missing(self.root), list(gu.BUILD_OUTPUTS))
         self.assertFalse(gu.studio_supports(self.root, '0.2.64'))
 
+    def test_new_layout_removes_old_copies(self):
+        # Game 0.2.67: Python in game/<area>/, web modules in android/web/src/<area>/, built files in public/.
+        (self.root / 'content.py').write_text('# old')
+        (self.root / 'android/web/pack-opening.js').write_text('// old')
+        z = self.t / 'g.zip'
+        game_zip(z, '0.2.67', [('game/core/campaign.py', '# new'), ('android/web/src/packs/pack-opening.js', '// new'),
+                               ('android/web/package.json', '{}')])
+        gu.install_game(self.root, z, '0.2.67', out=lambda *_: None)
+        self.assertFalse((self.root / 'content.py').exists())
+        self.assertFalse((self.root / 'android/web/pack-opening.js').exists())
+        self.assertTrue((self.root / 'campaign.py').is_file())  # in the download (game_zip writes it)
+        self.assertTrue((self.root / 'android/web/mobile.js').is_file())
+        self.assertTrue((self.root / 'android/web/package.json').is_file())
+        self.assertEqual((self.root / 'mods/my.ygomod').read_text(), 'mine')
+        self.assertEqual((self.root / 'modloader/launcher.py').read_text()[:12], 'STUDIO_VERSI')
+        (self.root / 'android/web/public').mkdir()
+        for n in gu.BUILD_REQUIRED:
+            (self.root / 'android/web/public' / n).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / 'android/web/public' / n).write_text('built')
+        self.assertEqual(gu.build_missing(self.root), [])
+
     def test_wrong_version_or_unsafe_zip_changes_nothing(self):
         z = self.t / 'g.zip'
         game_zip(z, '0.2.64')
@@ -71,6 +92,7 @@ class GameUpdateTest(unittest.TestCase):
 
     def test_incomplete_game_folder_is_reported(self):
         for n in gu.REQUIRED_GAME_FILES:
+            n = n.split(' | ')[0]
             (self.root / n).parent.mkdir(parents=True, exist_ok=True)
             (self.root / n).touch()
         self.assertEqual(gu.missing_game_files(self.root), [])

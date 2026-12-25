@@ -2,6 +2,7 @@
 import json, random, tempfile, shutil, subprocess, sys
 from pathlib import Path
 import launcher
+import game_paths
 from studio_foils import *
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -20,14 +21,11 @@ def check_model():
     print('PASS per-copy saves, legacy default, ordered deck mapping, trade remap, replacement')
 
 def check_campaign():
-    files={p.name:p.read_text(encoding='utf8') for p in ROOT.glob('*.py')}
-    files['mobile_backend.py']=(ROOT/'android/mobile_backend.py').read_text(encoding='utf8')
-    patched=json.loads(launcher.patch_campaign_bundle(json.dumps(files)))
+    patched=json.loads(launcher.patch_campaign_bundle(launcher.web_file('campaign-files.json').read_text(encoding='utf8')))
     with tempfile.TemporaryDirectory() as td:
         root=Path(td)
-        for name,src in patched.items():compile(src,name,'exec');(root/name).write_text(src,encoding='utf8')
-        shutil.copytree(ROOT/'data',root/'data')
-        (root/'verify_foils.py').write_text('''import json,random
+        game_paths.unpack_campaign(root,patched)
+        (root/'verify_foils.py').write_text(game_paths.CAMPAIGN_IMPORT+'''import json,random
 import campaign as g, content, storage, unlocks, studio_foils as f, card_rarity, mobile_backend as mb
 r=g.new_run(0,random.Random(501));expected=[]
 o=len(r['guaranteed'])
@@ -54,7 +52,7 @@ print('PASS native starter packs, weighted purchase, per-copy persisted metadata
         if 'tag_campaign.py' in patched:
             # Online/Tag card trade (Andi, 2026-12-19): the foil patch must not break complete_trade, and the foils travel
             # with the traded copies.
-            (root/'verify_tag_trade.py').write_text('''import uuid,json,storage
+            (root/'verify_tag_trade.py').write_text(game_paths.CAMPAIGN_IMPORT+'''import uuid,json,storage
 from tag_campaign import TagCampaign
 p=storage.profile();p['unlocked']=[0,1];p['character_levels']={'0':2}
 s=TagCampaign([0,1],[p,p],level=0,seed=7)
