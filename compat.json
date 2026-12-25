@@ -214,6 +214,61 @@
           "size": 814345
         }
       ]
+    },
+    "0.2.67": {
+      "studio": "0.8.0",
+      "asset": "YGO-Rogue-Mod-Studio-0.8.0.zip",
+      "sha256": "33987d20c80e4e2621ceb1c3e500691dcbca97eb9a6bd731b94067f11413cb87",
+      "mods": [
+        {
+          "id": "core_by_sairox",
+          "name": "Sairox Core",
+          "version": "1.1.1",
+          "asset": "core_by_sairox.ygomod",
+          "sha256": "902944b92acf0262c94450af54c98e68ebdf0f6ff892dfeac74d99cf96d15c76",
+          "size": 227121
+        },
+        {
+          "id": "gx_expansion_by_sairox_ed954222255b",
+          "name": "GX Expansion",
+          "version": "1.2.4",
+          "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
+          "sha256": "e861c2d381fa2d2ad105cddbaf9d1ce01790555e561986590a6f4cfa354092b5",
+          "size": 52550654
+        },
+        {
+          "id": "fiveds_expansion_by_sairox",
+          "name": "5D's Expansion",
+          "version": "1.0.4",
+          "asset": "fiveds_expansion_by_sairox.ygomod",
+          "sha256": "9135c023d9a9e0436ee641d8efeefb537cd44d25a194487d0951bf23af383948",
+          "size": 35157182
+        },
+        {
+          "id": "zexal_expansion_by_sairox",
+          "name": "ZEXAL Expansion",
+          "version": "1.1.3",
+          "asset": "zexal_expansion_by_sairox.ygomod",
+          "sha256": "e0cdd38d2952a3e7611a37d143b3f48f2d16849d5fc22b2ac4bef13417f7ed94",
+          "size": 35309603
+        },
+        {
+          "id": "era_relics_by_sairox",
+          "name": "Era Relics",
+          "version": "1.2.2",
+          "asset": "era_relics_by_sairox.ygomod",
+          "sha256": "0cdf88189cdbeac4c86f52a7d13ed666dc42de322f99087569da1dd84ca4085f",
+          "size": 1450480
+        },
+        {
+          "id": "era_mode_by_sairox",
+          "name": "Era Mode",
+          "version": "0.4.4",
+          "asset": "era_mode_by_sairox.ygomod",
+          "sha256": "029fe79d533c98c7fcf8fefb111166a9c0c2ae64f7d3c8949e8bd1d31ba87fbc",
+          "size": 814345
+        }
+      ]
     }
   },
   "launcher": {

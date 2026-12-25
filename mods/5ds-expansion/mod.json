@@ -2,7 +2,7 @@
  "format": 1,
  "id": "fiveds_expansion_by_sairox",
  "name": "5D's Expansion",
- "version": "1.0.3",
+ "version": "1.0.4",
  "game": "0.2.67",
  "requires": [
   "core_by_sairox",

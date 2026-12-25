@@ -39,14 +39,17 @@ def web_file(name, web):
         if path.is_file():
             return path
     key = str(web)
-    if key not in _SOURCE_INDEX:
-        src = web / 'src'
-        _SOURCE_INDEX[key] = {}
+    index = _SOURCE_INDEX.get(key)
+    if index is None:
+        # Built whole before it is stored: the Studio's servers answer requests in threads, and a half-built index
+        # would send a module that exists to 404.
+        src, index = web / 'src', {}
         if src.is_dir():
             for path in sorted(src.rglob('*')):
                 if path.is_file():
-                    _SOURCE_INDEX[key].setdefault(path.name, path)
-    return _SOURCE_INDEX[key].get(Path(name).name, web / name)
+                    index.setdefault(path.name, path)
+        _SOURCE_INDEX[key] = index
+    return index.get(Path(name).name, web / name)
 
 
 def forget_files():

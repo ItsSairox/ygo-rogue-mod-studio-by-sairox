@@ -37,7 +37,7 @@ INNER = r"""
 import json, sys, traceback
 import os
 _g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
-sys.path.insert(0, 'game' if _g else '.')
+sys.path[:0] = ['game', '.'] if _g else ['.']  # '.': the installed mods' package mods.<name> (mod_hooks)
 if _g:
     __import__('game_path').install()
 import storage
@@ -236,7 +236,7 @@ VARIANT_INNER = r"""
 import json, random, sys, collections
 import os
 _g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
-sys.path.insert(0, 'game' if _g else '.')
+sys.path[:0] = ['game', '.'] if _g else ['.']  # '.': the installed mods' package mods.<name> (mod_hooks)
 if _g:
     __import__('game_path').install()
 import storage
@@ -336,7 +336,7 @@ ERA_INNER = r"""
 import json, random, sys, types
 import os
 _g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
-sys.path.insert(0, 'game' if _g else '.')
+sys.path[:0] = ['game', '.'] if _g else ['.']  # '.': the installed mods' package mods.<name> (mod_hooks)
 if _g:
     __import__('game_path').install()
 import storage
@@ -564,7 +564,7 @@ RELIC_INNER = r"""
 import json, sys
 import os
 _g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
-sys.path.insert(0, 'game' if _g else '.')
+sys.path[:0] = ['game', '.'] if _g else ['.']  # '.': the installed mods' package mods.<name> (mod_hooks)
 if _g:
     __import__('game_path').install()
 import storage
@@ -592,7 +592,7 @@ CARD_INNER = r"""
 import json, sys
 import os
 _g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
-sys.path.insert(0, 'game' if _g else '.')
+sys.path[:0] = ['game', '.'] if _g else ['.']  # '.': the installed mods' package mods.<name> (mod_hooks)
 if _g:
     __import__('game_path').install()
 import campaign, mod_hooks

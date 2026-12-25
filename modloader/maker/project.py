@@ -292,7 +292,7 @@ class Maker:
         """The game's own shop categories (shop_rewards.LABELS): a mod can extend them."""
         if getattr(self, '_shop_labels', None) is None:
             import subprocess
-            code = 'import json,shop_rewards;print(json.dumps(shop_rewards.LABELS))'
+            code = game_paths.CAMPAIGN_IMPORT + 'import json,shop_rewards;print(json.dumps(shop_rewards.LABELS))'
             try:
                 out = subprocess.check_output([sys.executable, '-c', code], cwd=self.game, text=True, encoding='utf8', timeout=60,
                                               stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))

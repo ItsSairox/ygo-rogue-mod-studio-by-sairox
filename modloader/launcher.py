@@ -473,7 +473,7 @@ def original_transform(name,source):
   # online.json: the Studio's servers instead of Thronior's (servers.js signs requests to exactly these hosts).
   old=next((line for line in source.splitlines() if line.startswith('export const servers={')),'export const servers={')
   if not need(source,old) or not ONLINE:return source
-  return source.replace(old,'export const servers='+json.dumps(ONLINE)+';',1)
+  return replace_once(source,old,'export const servers='+json.dumps(ONLINE)+';')
  if name=='room-admin.js':
   # The admin panel's run manipulators (studio_admin.py) are run changes: the Tag host applies them (TagSession.admin).
   return replace_once(source,"const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool']);","const RUN_KINDS=new Set(['coins','run-lp','relic-add','relic-remove','curse-add','curse-remove','pool','next-boss','next-pack','shop-relic','shop-pack','shop-card','reward-card','gift-pack']);")
@@ -518,7 +518,7 @@ def original_transform(name,source):
   # Installed before (untrusted, from an older Studio): trusted now if it is still the launcher's checked file.
   source=replace_once(source," save();\n"," save();\n for(const f of files){if(!f?.standard)continue;try{const m=await getModInfo(String(f.standard));if(m&&!m.trusted&&m.code?.length&&String(m.manifest?.version||'')===String(f.version||''))await updateMod(m.id,{trusted:true})}catch{}}\n")
   source=replace_once(source,"import {getModInfo,installMod} from './mod-store.js';","import {getModInfo,installMod,updateMod} from './mod-store.js';")
-  source=source.replace(old,old+"""
+  source=replace_once(source,old,old+"""
  return {
   list:async()=>{const r=await fetch('/__ygomod/list',{cache:'no-store'});if(!r.ok)throw Error('Mod folder unavailable');return r.json()},
   // 0.2.63 reads a streamed ZIP as a Blob in slices (up to 2 GB), like Android's modsFolderFileUrl.
@@ -526,7 +526,7 @@ def original_transform(name,source):
   stream:async name=>{const r=await fetch('/__ygomod/file?name='+encodeURIComponent(name),{cache:'no-store'});if(!r.ok)throw Error('it could not be read.');return r.blob()},
   open:null,choose:null,reset:null
  };
-""",1)
+""")
   return source
  return source
 
@@ -582,7 +582,8 @@ def _transform(name,source):
 def online_page(html,servers):
  """The page's own security policy names Thronior's servers: with online.json it names exactly the Studio's servers."""
  import re
- html,n=re.subn(r"connect-src [^;\"]*",online_csp(servers),html,count=1)
+ # Game 0.2.67: a comment above the policy names connect-src too, so only the policy's own content attribute is changed.
+ html,n=re.subn(r'(http-equiv="Content-Security-Policy"\s+content="[^"]*?)connect-src [^;"]*',lambda m:m.group(1)+online_csp(servers),html,count=1)
  if not n:raise PatchMiss('index.html: connect-src not found')
  return replace_once(html,'<script src="studio-start.js',f'<script type="module" src="studio-online.js?v={STUDIO_VERSION}"></script><script src="studio-start.js')
 

@@ -19,7 +19,20 @@ from playwright.sync_api import sync_playwright
 PORT = 4187
 
 
+GAME = None   # the game root of the running server (start_server)
+
+
+def module_url(name):
+    """The URL the game itself loads its module `name` from (game 0.2.67: /src/<area>/<name>; older games: /<name>).
+    Importing it from another URL would load a second copy of the module, with its own state."""
+    web = Path(GAME) / 'android/web'
+    found = sorted((web / 'src').glob('*/' + name)) if (web / 'src').is_dir() else []
+    return '/' + (found[0].relative_to(web).as_posix() if found else name)
+
+
 def start_server(python, game, log):
+    global GAME
+    GAME = game
     out = open(log, 'w', encoding='utf8')
     cmd = python + [str(game / 'modloader/launcher.py'), '--no-browser']
     proc = subprocess.Popen(cmd, cwd=game, stdout=out, stderr=subprocess.STDOUT)
@@ -57,6 +70,9 @@ def open_game(page, url):
     else:
         raise AssertionError('the game did not reach its title screen: ' + page.inner_text('body')[:300])
     page.wait_for_timeout(3000)
+    # Studio 0.8.0: a broken page head (the security policy rewritten inside a comment) dropped the game's stylesheet.
+    rules = page.evaluate('()=>[...document.styleSheets].filter(s=>(s.href||"").includes("/mobile.css")).map(s=>s.cssRules.length)')
+    assert rules and rules[0] > 1000, f'the game\'s stylesheet is not loaded: {rules}'
 
 
 def python_run(page, code):
@@ -73,7 +89,7 @@ def unlock(page, character):
 
 
 def mods_info(page):
-    return page.evaluate('(async()=>{const L=await import("/mod-loader.js");return L.modsInfo()})()')
+    return page.evaluate('(async()=>{const L=await import("%s");return L.modsInfo()})()' % module_url('mod-loader.js'))
 
 
 def check_loaded(page, mod_id, step):
@@ -115,7 +131,7 @@ def main(argv=None):
         try:
             # 1. First start
             open_game(page, url)
-            page.evaluate(f'(async()=>{{const S=await import("/mod-store.js");await S.updateMod({json.dumps(a.mod_id)},{{trusted:true}});return 1}})()')
+            page.evaluate(f'(async()=>{{const S=await import({json.dumps(module_url('mod-store.js'))});await S.updateMod({json.dumps(a.mod_id)},{{trusted:true}});return 1}})()')
             page.reload()
             open_game(page, url)
             check_loaded(page, a.mod_id, 'first start')
