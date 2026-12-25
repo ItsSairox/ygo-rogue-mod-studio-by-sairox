@@ -3,13 +3,13 @@
   {
    "version": "0.8.0",
    "date": "2026-12-25",
-   "title": "Ready for game version 0.2.67",
+   "title": "Ready for game version 0.2.68",
    "blocks": [
     {
      "h": "New game version"
     },
     {
-     "p": "The Mod Studio now works with YGO-Rogue 0.2.67. The game moved most of its files into new folders, and the Studio follows them: mods, foils, the online servers, the wiki and the Mod Maker work as before."
+     "p": "The Mod Studio now works with YGO-Rogue 0.2.68. The game moved most of its files into new folders, and the Studio follows them: mods, foils, the online servers, the wiki and the Mod Maker work as before."
     },
     {
      "p": "When the launcher updates an existing game folder, it removes the old copies of the moved files, so nothing outdated is left behind."

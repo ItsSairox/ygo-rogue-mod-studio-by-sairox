@@ -3,7 +3,7 @@
  "id": "core_by_sairox",
  "name": "Sairox Core",
  "version": "1.1.1",
- "game": "0.2.67",
+ "game": "0.2.68",
  "author": "Sairox",
  "description": "Shared base of Sairox's mods. The other Sairox mods need it; it adds nothing to a normal run.",
  "wiki_hidden": true,

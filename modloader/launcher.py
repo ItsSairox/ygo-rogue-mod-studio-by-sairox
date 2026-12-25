@@ -1,4 +1,4 @@
-"""Local-only adapter for YGO-Rogue 0.2.67. No original files are patched on disk."""
+"""Local-only adapter for YGO-Rogue 0.2.68. No original files are patched on disk."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -153,9 +153,9 @@ def _patch_campaign_bundle(raw):
  files['studio_rules.py']=Path(__file__).with_name('studio_rules.py').read_text(encoding='utf8')
  src=files['mod_hooks.py']
  # Game 0.2.66 reads "deck_alternatives" itself but plays only the first deck of a tier; the Studio keeps every
- # alternative (studio_rules.encounter_deck). The game's own "limited_list" handling after the rows stays.
+ # alternative (studio_rules.encounter_deck). Game 0.2.68 dropped its "limited_list" handling after the rows.
  start=src.index('        alternatives = opponent.get("deck_alternatives")')
- end=src.index('        # "limited_list": false',start)
+ end=src.index('        content.FIXED_OPPONENTS[str(character_id)] = rows',start)
  src=src[:start]+'''        from studio_rules import tier_groups
 
         groups = tier_groups(opponent)
@@ -326,9 +326,8 @@ def _patch_campaign_bundle(raw):
  files['studio_cpu.py']=Path(__file__).with_name('studio_cpu.py').read_text(encoding='utf8')
  src=files['deck_files.py']
  src=replace_once(src,' result=dict(fallback);result.update(main=[],extra=[],side=[])',' result=dict(fallback);result.update(deck=name,main=[],extra=[],side=[])')
- # Opponent decks are not bound to the Ultimate Collector limited list (Andi, 2026-12-16: "die gegnerdecks sind nicht
- # an die banlist gebunden"); 3 copies of a name stay the maximum. Before, a mod deck with 3 Exiled Force stopped the run.
- src=replace_once(src,'            if fallback.get("ignore_limited_list")\n','            if True or fallback.get("ignore_limited_list")\n')
+ # Game 0.2.68 binds no opponent deck to the limited list any more (3 copies of a name stay the maximum), as the Studio
+ # did since 2026-12-16 ("die gegnerdecks sind nicht an die banlist gebunden"): that patch is gone.
  files['deck_files.py']=src
  src=files['campaign_expansion.py']
  src=replace_once(src,"  rng.shuffle(enemy)\n  run['new_cards_from']=len(run['pool'])", "  rng.shuffle(enemy)\n  if not (fallen or run.get('encore_active') or run.get('secret_challenge') or run.get('history_mode')=='tag' or deck_round(run)==0 and not run.get('loop')):\n   from studio_cpu import profile_for\n   selected_deck=opponent_record(deck_round(run),run['opponent'],run.get('loop',0),run=run).get('deck')\n   profile=profile_for(selected_deck)\n   if profile:request['studio_cpu_profile']=profile\n  run['new_cards_from']=len(run['pool'])")
@@ -589,7 +588,7 @@ def online_page(html,servers):
 
 def online_script(servers):
  src=Path(__file__).with_name('studio-online.js').read_text(encoding='utf8')
- config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.67'})
+ config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.68'})
  return replace_once(src,"/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''}",config)
 
 CORE_MOD_IDS=('core_by_sairox',)
@@ -693,7 +692,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.67','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.68','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/studio-online.js':
    if not ONLINE:self.send_error(404);return
    self.reply(fix_imports(online_script(ONLINE)).encode(),'text/javascript; charset=utf-8');return
@@ -815,7 +814,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
  version=(ROOT/'VERSION').read_text().strip()
- if version!='0.2.67':raise SystemExit('This adapter is for YGO-Rogue 0.2.67; found '+version)
+ if version!='0.2.68':raise SystemExit('This adapter is for YGO-Rogue 0.2.68; found '+version)
  for n in TRANSFORMED:transform(n,web_file(n).read_text(encoding='utf8'))
  required=['content.json','campaign-files.json','build.json','system-strings.js','assets/rogue-duelist-logo.png']
  missing=[n for n in required if not web_file(n).is_file()]

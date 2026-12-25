@@ -1,11 +1,11 @@
-"""Run from the installed overlay, using the original 0.2.67 local source data."""
+"""Run from the installed overlay, using the original 0.2.68 local source data."""
 import tempfile, pathlib, json, shutil, subprocess
 import native as n
 import launcher as l
 
 def main():
  game=n.ROOT
- assert (game/'VERSION').read_text().strip()=='0.2.67'
+ assert (game/'VERSION').read_text().strip()=='0.2.68'
  with tempfile.TemporaryDirectory() as td:
   t=pathlib.Path(td)
   p=t/'project';n.new_project(p,'Integration test')
