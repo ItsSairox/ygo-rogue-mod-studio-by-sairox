@@ -2,6 +2,7 @@
 import json, random, tempfile, shutil, subprocess, sys
 from pathlib import Path
 import launcher
+import game_paths
 from studio_rules import tier_groups, encounter_deck, rarity_weights, weighted_pack, DEFAULT_WEIGHTS
 from webedit import Session
 
@@ -42,15 +43,12 @@ def check_rules():
 
 def check_campaign():
  # Use the actual 0.2.55 source, not a mock of the campaign.
- files={p.name:p.read_text(encoding='utf8') for p in ROOT.glob('*.py')}
- files['mobile_backend.py']=(ROOT/'android/mobile_backend.py').read_text(encoding='utf8')
- patched=json.loads(launcher.patch_campaign_bundle(json.dumps(files)))
+ patched=json.loads(launcher.patch_campaign_bundle(launcher.web_file('campaign-files.json').read_text(encoding='utf8')))
  with tempfile.TemporaryDirectory() as td:
   root=Path(td)
-  for name,src in patched.items():compile(src,name,'exec');(root/name).write_text(src,encoding='utf8')
-  shutil.copytree(ROOT/'data',root/'data')
+  game_paths.unpack_campaign(root,patched)
   # Native character records and two existing YDKs per tier.
-  (root/'verify46.py').write_text('''import json,random,collections
+  (root/'verify46.py').write_text(game_paths.CAMPAIGN_IMPORT+'''import json,random,collections
 import campaign as g,content,mod_hooks,pack_odds,storage
 from deck_files import read
 p=next(x for x in content.PACKS if not x.get('draft_only') and len(x['common']+x['rare'])>=30)

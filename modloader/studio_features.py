@@ -2,6 +2,7 @@
 import json, re, sys, importlib, math
 from pathlib import Path
 import native as n
+import game_paths
 AI_DEFAULT={'name':'Native AI','monster':1.0,'spell':1.0,'trap':1.0}
 AI_KEYS=('monster','spell','trap')
 
@@ -35,7 +36,7 @@ def coverage(ws,exclude=None):
 
 def identity_map(ws):
  # Native aliases in metadata, plus the game's legacy art aliases. Do not equate different implementations by name.
- aliases=n.read(ws.game/'data/card-aliases.json',{})
+ aliases=n.read(game_paths.data_dir(ws.game)/'card-aliases.json',{})
  def canonical(i):
   seen=set()
   while i not in seen:
@@ -47,7 +48,7 @@ def identity_map(ws):
  return {i:canonical(i) for i in ws.cards}
 
 def affinity(ws):
- if str(ws.game) not in sys.path:sys.path.insert(0,str(ws.game))
+ game_paths.use_campaign(ws.game)
  return importlib.import_module('relic_affinity')
 
 def automatic_labels(ws,c):

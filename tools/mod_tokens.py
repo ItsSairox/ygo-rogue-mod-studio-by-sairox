@@ -86,9 +86,10 @@ def token_card(row):
 
 
 def game_tokens(game):
-    game = Path(game)
-    return ({t['id'] for t in json.loads((game / 'data/tokens.json').read_text(encoding='utf8'))}
-            | {t['id'] for t in json.loads((game / 'data/custom-tokens.json').read_text(encoding='utf8'))})
+    data = Path(game) / 'assets/data'   # game 0.2.67; data/ before
+    data = data if data.is_dir() else Path(game) / 'data'
+    return ({t['id'] for t in json.loads((data / 'tokens.json').read_text(encoding='utf8'))}
+            | {t['id'] for t in json.loads((data / 'custom-tokens.json').read_text(encoding='utf8'))})
 
 
 def missing_tokens(mod, db, consts, scripts, known):

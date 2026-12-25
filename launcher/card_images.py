@@ -19,7 +19,9 @@ RETRY_AFTER = 7 * 24 * 3600               # a picture the server did not have is
 
 
 def web_dir(root):
-    return Path(root) / 'android/web'
+    """Where the app's pictures are: android/web/public (game 0.2.67, served at the root), android/web before."""
+    web = Path(root) / 'android/web'
+    return web / 'public' if (web / 'public').is_dir() else web
 
 
 def _state_path(root):

@@ -21,7 +21,7 @@ def main():
   print('PASS: actual 270 MiB expanded project export and re-import; file count and new size boundaries')
   if not shutil.which('node'):print('SKIP: JavaScript tests need Node.js');return
   for name in ('mod-zip.js','mod-store.js','mod-loader.js','mod-folder.js','mod-format.js','mod-merge.js','mobile.js','engine.js'):
-   js=l.transform(name,(l.WEB/name).read_text(encoding='utf8')); dest=root/name.replace('.js','.mjs');dest.write_text(js,encoding='utf8');subprocess.run(['node','--check',str(dest)],check=True)
+   js=l.transform(name,l.web_file(name).read_text(encoding='utf8')); dest=root/name.replace('.js','.mjs');dest.write_text(js,encoding='utf8');subprocess.run(['node','--check',str(dest)],check=True)
   script=root/'test.mjs';script.write_text('''import fs from 'node:fs'; import assert from 'node:assert/strict';
 import {readZip,MAX_MOD_BYTES} from './mod-zip.mjs';
 assert.equal(MAX_MOD_BYTES,2*1024**3);

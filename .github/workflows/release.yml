@@ -113,13 +113,13 @@ jobs:
           python -m pip install pefile
           python -c "import pefile; pe=pefile.PE('dist/YGO-Rogue-Launcher.exe'); g=[e for e in pe.DIRECTORY_ENTRY_RESOURCE.entries if e.id==pefile.RESOURCE_TYPE['RT_GROUP_ICON']]; d=g[0].directory.entries[0].directory.entries[0].data.struct; n=int.from_bytes(pe.get_data(d.OffsetToData, d.Size)[4:6],'little'); assert n==7, n; print('icon sizes:', n)"
       - name: Build Studio ZIP
-        run: python tools/build_release.py --game 0.2.66 --no-compat
+        run: python tools/build_release.py --game 0.2.68 --no-compat
       - name: Check that the ZIP matches compat.json
         shell: pwsh
         run: |
-          python -c "import hashlib,json,glob; z=glob.glob('dist/YGO-Rogue-Mod-Studio-*.zip')[0]; h=hashlib.sha256(open(z,'rb').read()).hexdigest(); s=json.load(open('compat.json'))['games']['0.2.66']['sha256']; assert h==s, (h,s); print('compat.json matches', h)"
+          python -c "import hashlib,json,glob; z=glob.glob('dist/YGO-Rogue-Mod-Studio-*.zip')[0]; h=hashlib.sha256(open(z,'rb').read()).hexdigest(); s=json.load(open('compat.json'))['games']['0.2.68']['sha256']; assert h==s, (h,s); print('compat.json matches', h)"
           if ($LASTEXITCODE) { exit 1 }
-          python -c "import json; built=json.load(open('dist/mods/mods.json')); listed=json.load(open('compat.json'))['games']['0.2.66']['mods']; assert built==listed, (built,listed); print('standard mods match compat.json:', [m['asset'] for m in built])"
+          python -c "import json; built=json.load(open('dist/mods/mods.json')); listed=json.load(open('compat.json'))['games']['0.2.68']['mods']; assert built==listed, (built,listed); print('standard mods match compat.json:', [m['asset'] for m in built])"
           if ($LASTEXITCODE) { exit 1 }
       # Andi, 2026-12-17: alpha releases. Every release carries its own compat.json (with this exe as the launcher
       # update) and news.json; the launcher reads the newest full release's, or with "Alpha versions" on the newest
@@ -204,13 +204,15 @@ jobs:
             Get-Content "setup-$run.log" -Tail 40; Get-Content "setup-$run.err" -Tail 40
             if ($p.ExitCode -ne 0) { throw "setup run $run failed with exit code $($p.ExitCode)" }
           }
-          if (-not (Test-Path (Join-Path $dir 'android/web/content.json'))) { throw 'the game was not built' }
+          # game 0.2.67: the built client is in android/web/public (older games: android/web)
+          $web = Join-Path $dir 'android/web/public'; if (-not (Test-Path $web)) { $web = Join-Path $dir 'android/web' }
+          if (-not (Test-Path (Join-Path $web 'content.json'))) { throw 'the game was not built' }
           if (-not (Test-Path (Join-Path $dir 'third_party/BabelCDB/cards.cdb'))) { throw 'the card databases are missing' }
           # The standard mods and the pictures of the official cards they use (downloaded once, not on the restart).
           foreach ($m in 'core_by_sairox', 'gx_expansion_by_sairox_ed954222255b', 'era_relics_by_sairox', 'era_mode_by_sairox') {
             if (-not (Test-Path (Join-Path $dir "mods/$m.ygomod"))) { throw "standard mod $m was not installed" }
           }
-          if (-not (Test-Path (Join-Path $dir 'android/web/assets/cards/89631140.jpg'))) { throw 'the GX card pictures were not downloaded' }
+          if (-not (Test-Path (Join-Path $web 'assets/cards/89631140.jpg'))) { throw 'the GX card pictures were not downloaded' }
           if (Select-String -Path setup-2.log -Pattern 'Downloading \d+ card pictures|Installing standard mod' -Quiet) { throw 'the restart downloaded again' }
       - name: The newest game version can be read
         shell: pwsh

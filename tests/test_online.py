@@ -133,7 +133,7 @@ def launcher_checks(game):
     if l.DEFAULT_ONLINE_FILE.is_file():
         check(l.online_servers(l.DEFAULT_ONLINE_FILE) is not None, f'the shipped servers are valid ({l.DEFAULT_ONLINE_FILE.name})')
     web = l.WEB
-    original_build = (web / 'official-build.js').read_text(encoding='utf8')
+    original_build = l.web_file('official-build.js', web).read_text(encoding='utf8')
     for mode, online in (('offline', None), ('online', {'rooms': 'https://ygomod-rooms.example.workers.dev', 'replays': 'https://ygomod-replays.example.workers.dev', 'stats': 'https://ygomod-stats.example.workers.dev'})):
         l.ONLINE = online
         server = l.StudioServer(('127.0.0.1', 0), l.Handler)
@@ -160,7 +160,7 @@ def launcher_checks(game):
                 hosts = sorted(set(re.findall(r'https://([a-z0-9.-]+)', csp)))
                 check(hosts == sorted(u[8:] for u in online.values()), f'online: CSP names exactly the Studio servers ({csp})')
                 check('wss://ygomod-rooms.example.workers.dev' in csp and 'hadow--un--esktop' not in csp, 'online: rooms WebSocket allowed, Thronior not')
-                meta = re.search(r'connect-src [^;"]*', page).group(0)
+                meta = re.search(r'http-equiv="Content-Security-Policy"\s+content="[^"]*?(connect-src [^;"]*)', page).group(1)  # not the comment above it (0.2.67)
                 check('hadow--un--esktop' not in meta and 'ygomod-rooms.example.workers.dev' in meta and 'api.github.com' not in meta, f'online: the page policy names only the Studio servers ({meta[:120]})')
                 check('export const servers=' + json.dumps(online) + ';' in build, 'online: official-build.js lists the Studio servers')
                 check(config['signalingUrl'] == online['rooms'] and config['replaysUrl'] == online['replays'] and config['statsUrl'] == online['stats'], 'online: multiplayer-config.json lists the Studio servers')
@@ -181,7 +181,11 @@ def launcher_checks(game):
 # ---------------------------------------------------------------- 2. campaign
 INNER = r'''
 import json, sys, random
-sys.path.insert(0, '.')
+import os
+_g = os.path.isfile('game/game_path.py')   # game 0.2.67: the campaign's modules are in game/<area>/
+sys.path[:0] = ['game', '.'] if _g else ['.']  # '.': the installed mods' package mods.<name> (mod_hooks)
+if _g:
+    __import__('game_path').install()
 import storage
 _profile = storage.profile
 def profile():
@@ -274,7 +278,7 @@ print(json.dumps({'failures': failures}))
 def campaign_checks(game):
     sys.path.insert(0, str(game / 'modloader'))
     import launcher as l
-    files = json.loads(l.patch_campaign_bundle((l.WEB / 'campaign-files.json').read_text(encoding='utf8')))
+    files = json.loads(l.patch_campaign_bundle(l.web_file('campaign-files.json').read_text(encoding='utf8')))
     with tempfile.TemporaryDirectory() as td:
         t = Path(td)
         camp = t / 'game'
@@ -338,7 +342,7 @@ def browser_checks(game, python):
             for _ in range(120):
                 if page.evaluate('()=>!!document.querySelector(".studio-online-layer")'):
                     break
-                for label in ('Start modded', 'Start sooner'):
+                for label in ('Start modded', 'Start sooner', 'Not now'):  # 'Not now': the game's own cloud save offer
                     button = page.get_by_text(label, exact=True)
                     if button.count() and button.first.is_visible():
                         button.first.click()
@@ -370,7 +374,7 @@ def browser_checks(game, python):
             for _ in range(180):
                 if page.evaluate('()=>!!document.querySelector(".title")'):
                     break
-                for label in ('Start modded', 'Start sooner'):
+                for label in ('Start modded', 'Start sooner', 'Not now'):  # 'Not now': the game's own cloud save offer
                     button = page.get_by_text(label, exact=True)
                     if button.count() and button.first.is_visible():
                         button.first.click()
@@ -401,7 +405,10 @@ def browser_checks(game, python):
             loaded = page.wait_for_function('()=>{const i=document.querySelector(".studio-announce img");return i&&i.complete&&i.naturalWidth===1}', timeout=10000)
             check(text.strip() == '<b>Hallo</b> zusammen' and bool(loaded), f'browser: announcement as plain text with the picture ({text!r})')
             # The room version carries the Studio mark.
-            version = page.evaluate('async()=>{const L=await import("/mod-loader.js");const {replayVersion}=await import("/replay-version.js");return L.roomVersion(replayVersion)}')
+            # The modules from where the game loads them (game 0.2.67: /src/<area>/<name>).
+            import e2e_browser
+            e2e_browser.GAME = game
+            version = page.evaluate('async()=>{const L=await import("%s");const {replayVersion}=await import("%s");return L.roomVersion(replayVersion)}' % (e2e_browser.module_url('mod-loader.js'), e2e_browser.module_url('replay-version.js')))
             check(bool(re.search(r'\+s[0-9a-f]{12}$', version)) and len(version) <= 64, f'browser: room version {version}')
             # A finished duel goes out as a duel log; one with a custom card never does.
             engine = "{turn:4,finished:{player:0},replayRecord:{format:'ygo-replay',version:1,players:'pve',ended:true,responses:[[1]],start:[[89631139,89631139],[46986414],8000,8000,5,%s,[],[]]}}"

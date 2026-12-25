@@ -257,7 +257,9 @@ function openSettings(){
 function otherDialogOpen(){
  if(document.querySelector('.studio-online-layer'))return true;
  if([...document.querySelectorAll('dialog')].some(d=>d.open))return true;
- return [...document.querySelectorAll('[role=dialog],[aria-modal=true]')].some(e=>!e.closest('.studio-online-layer')&&e.getClientRects().length>0);
+ // .loading: the game is still starting (its "Preload game?" question appears there later, a plain section that a
+ // Studio dialog would cover) or loads a duel.
+ return [...document.querySelectorAll('[role=dialog],[aria-modal=true],.loading')].some(e=>!e.closest('.studio-online-layer')&&e.getClientRects().length>0);
 }
 function whenQuiet(fn){let quiet=0;const wait=setInterval(()=>{quiet=otherDialogOpen()?0:quiet+1;if(quiet>=3){clearInterval(wait);fn()}},1000)}
 function start(){

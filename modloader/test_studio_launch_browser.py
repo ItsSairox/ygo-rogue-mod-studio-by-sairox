@@ -14,10 +14,8 @@ GAME=Path(os.environ.get('YGO_TEST_GAME',Path(__file__).resolve().parents[1]))
 with tempfile.TemporaryDirectory() as td:
  web=Path(td)
  for name in ('index.html','mobile.js','mobile.css','startup-status.js','animation-speed.js','frame-cap.js','reward-slots.js'):
-  (web/name).write_bytes((GAME/'android/web'/name).read_bytes())
- files={p.name:p.read_text(encoding='utf8') for p in GAME.glob('*.py')}
- files['mobile_backend.py']=(GAME/'android/mobile_backend.py').read_text(encoding='utf8')
- (web/'campaign-files.json').write_text(json.dumps(files),encoding='utf8')
+  (web/name).write_bytes(launcher.web_file(name,GAME/'android/web').read_bytes())
+ (web/'campaign-files.json').write_bytes(launcher.web_file('campaign-files.json',GAME/'android/web').read_bytes())
  with patch.object(launcher,'WEB',web):
   server=ThreadingHTTPServer(('127.0.0.1',0),launcher.Handler)
   t=threading.Thread(target=server.serve_forever,daemon=True);t.start()

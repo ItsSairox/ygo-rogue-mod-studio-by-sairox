@@ -31,7 +31,7 @@ def bundle(files,r):
     # Every relic is sealed in the duel (like Relic Seal from Challenge Level 2).
     src=files['approved_relics.py']
     src=r(src," return seal_pick(run) if 'relic_seal' in run.get('curses',[]) else []"," if 'emperor_seal' in run.get('curses',[]):return list(range(len(run.get('artifacts',[]))))\n return seal_pick(run) if 'relic_seal' in run.get('curses',[]) else []")
-    src=r(src," if 'relic_seal' not in run.get('curses',[]):return run"," if 'emperor_seal' in run.get('curses',[]):return dict(run,artifacts=[],mirror_copy=None,duel_modifications=[],relics_suppressed=True)\n if 'relic_seal' not in run.get('curses',[]):return run")
+    src=r(src,"    if \"relic_seal\" not in run.get(\"curses\", []) or run.get(\"relics_sealed\"):\n        return run","    if 'emperor_seal' in run.get('curses',[]):\n        return dict(run,artifacts=[],mirror_copy=None,duel_modifications=[],relics_suppressed=True)\n    if \"relic_seal\" not in run.get(\"curses\", []) or run.get(\"relics_sealed\"):\n        return run")
     files['approved_relics.py']=src
     # Protection Charm and Royal Guard are relics: sealed, they lift no curse (the same as under Relic Seal).
     src=files['campaign_expansion.py']
@@ -66,13 +66,13 @@ def transform(name,s,r):
 async function openSpectator(spec){""")
         s=r(s,"tagUI=owner;render();void owner.init().catch(()=>{});","if(spec.studioBoss)owner.studioBossInit(spec.studioBoss);tagUI=owner;render();void owner.init().catch(()=>{});")
         # The boss hears their own theme (music.json "bosses"), not the PvP track.
-        s=r(s,"if(state.run?.encore_active&&!snapshot?.tag||snapshot?.tag?.pvp)return 'champion';","if(snapshot?.tag?.studioBoss){const me=activeTagCharacters(content,tagUI?.view||{},snapshot.tag)[0];return modDuelMusic(content,null,null,true,me)||'boss'}if(state.run?.encore_active&&!snapshot?.tag||snapshot?.tag?.pvp)return 'champion';")
-        s=r(s,"const usable=r.challenge_level===-1?[]:r.curses?.includes('relic_seal')?unsealedArtifacts(r)","const usable=r.challenge_level===-1?[]:r.curses?.includes('relic_seal')||r.curses?.includes('emperor_seal')?unsealedArtifacts(r)")
+        s=r(s,"    if ((state.run?.encore_active && !snapshot?.tag) || snapshot?.tag?.pvp)\n","    if(snapshot?.tag?.studioBoss){const me=activeTagCharacters(content,tagUI?.view||{},snapshot.tag)[0];return modDuelMusic(content,null,null,true,me)||'boss'}\n    if ((state.run?.encore_active && !snapshot?.tag) || snapshot?.tag?.pvp)\n")
+        s=r(s,"const usable=run.challenge_level===-1?[]:run.curses?.includes('relic_seal')?unsealedArtifacts(run)","const usable=run.challenge_level===-1?[]:run.curses?.includes('relic_seal')||run.curses?.includes('emperor_seal')?unsealedArtifacts(run)")
         return r(s,"function relicNegated(id){if(screen!=='duel'||!state.run?.curses?.includes('relic_seal'))return false;","function relicNegated(id){if(screen!=='duel'||!state.run?.curses?.includes('relic_seal')&&!state.run?.curses?.includes('emperor_seal'))return false;")
     if name=='tag-ui.js':
         # Both seats lock in on a solo boss; nobody rerolls it.
         s=r(s,"taken=theirs===i,picked=mine===i","taken=theirs===i&&!this.content.characters[i]?.studio_solo_boss,picked=mine===i")
-        return r(s,"${waiting||this.working||picked||taken||r.gold<bossCost?'disabled':''}","${waiting||this.working||picked||taken||this.content.characters[i]?.studio_solo_boss||r.gold<bossCost?'disabled':''}")
+        return r(s,'${waiting || this.working || picked || taken || run.gold < bossCost ? "disabled" : ""}','${waiting || this.working || picked || taken || this.content.characters[i]?.studio_solo_boss || run.gold < bossCost ? "disabled" : ""}')
     if name=='tag-peer.js':
         return r(s,"if(packet.hub==='admin'){this.onAdmin?.(packet.action);return}","if(packet.hub==='boss'){this.onBoss?.(packet);return}if(packet.hub==='admin'){this.onAdmin?.(packet.action);return}")
     if name=='tag-session.js':
@@ -97,7 +97,7 @@ async function openSpectator(spec){""")
     if name=='spectate-ui.js':
         s=r(s,"import {TagDuel} from './tag-duel.js';","import {TagDuel,flipPerspective as studioFlip} from './tag-duel.js';")
         s=r(s,"this.hub=new HubSocket(this.endpoint.replace(/^http/,'ws')+path,['shadowrun','room.'+this.code,'watch.'+this.key],{","this.hub=new HubSocket(this.endpoint.replace(/^http/,'ws')+path,['shadowrun','room.'+this.code,'watch.'+this.key,...(this.studioBoss?['boss.'+this.studioBoss]:[])],{")
-        s=r(s,"this.presented=Promise.resolve(this.onDuel(e.spectatorSnapshot({hands:this.kind==='tag'}),cues))","this.presented=Promise.resolve(this.onDuel(this.studioBoss?this.studioBossSnapshot(e):e.spectatorSnapshot({hands:this.kind==='tag'}),this.studioBoss?studioFlip(cues):cues))")
+        s=r(s,'        engine.spectatorSnapshot({ hands: this.kind === "tag" }),\n        cues,','        this.studioBoss ? this.studioBossSnapshot(engine) : engine.spectatorSnapshot({ hands: this.kind === "tag" }),\n        this.studioBoss ? studioFlip(cues) : cues,')
         return r(s," connect(){\n",""" // Live boss (studio_boss_patch.py): this spectator holds the room's boss key, sees the duel from the boss side and
  // answers the boss side's prompts; the host takes an answer only for the open prompt at the end of its log.
  studioBossInit(key){
@@ -114,5 +114,5 @@ async function openSpectator(spec){""")
 """)
     if name=='tag-duel.js':
         # 2 v 1: a Tag duel's CPU team may have one duelist (EDOPro swaps only teams with a partner).
-        return r(s,"teams.some(t=>t.length!==(this.pvp&&!this.team?1:2)||","teams.some((t,i)=>t.length!==(this.pvp&&!this.team?1:i===1&&mode==='tag'&&t.length===1?1:2)||")
+        return r(s,"(teamDecks) =>\n          teamDecks.length !== (this.pvp && !this.team ? 1 : 2) ||","(teamDecks, i) =>\n          teamDecks.length !== (this.pvp && !this.team ? 1 : i === 1 && mode === 'tag' && teamDecks.length === 1 ? 1 : 2) ||")
     return s

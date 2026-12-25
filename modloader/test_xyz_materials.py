@@ -7,6 +7,7 @@ import json, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import launcher
+import studio_match
 import studio_xyz_patch as xyz
 
 # The helpers alone, with the few game names they use stubbed (no game code runs here).
@@ -32,12 +33,13 @@ def main():
     web = root / 'android/web'
     misses = [m for m in launcher.patch_report(web) if m[0] in xyz.FILES]
     assert not misses, misses
-    patched = {n: launcher.transform(n, (web / n).read_text(encoding='utf8')) for n in xyz.FILES}
-    assert 'Q.OWNER|Q.OVERLAY_CARD}' in patched['engine.js']
+    patched = {n: launcher.transform(n, launcher.web_file(n, web).read_text(encoding='utf8')) for n in xyz.FILES}
+    assert 'Q.OWNER|Q.OVERLAY_CARD' in patched['engine.js']
     assert '.studio-xyz-layer' in patched['mobile.css']
     m = patched['mobile.js']
-    for part in ('[L.MZONE,L.SZONE].includes(c.location)&&!studioIsMaterialEntry(c)', 'x.c.sequence===seq&&!studioIsMaterialEntry(x.c)', 'if(studioIsMaterialEntry(c))return studioMaterialBadge(c);', 'studioXyzStack(c)', 'studioXyzBadge(c)', 'studioXyzSection(previewLocation,c.id)', 'studioXyzSection(previewLocation,id)'):
-        assert part in m, part
+    # game 0.2.67: Prettier format and new variable names (studio_match compares without spaces and quotes)
+    for part in ('[L.MZONE,L.SZONE].includes(entry.location)&&!studioIsMaterialEntry(entry)', 'x.c.sequence===seq&&!studioIsMaterialEntry(x.c)', 'if(studioIsMaterialEntry(entry))return studioMaterialBadge(entry);', 'studioXyzStack(live)', 'studioXyzBadge(live)', 'studioXyzSection(previewLocation,cardInfo.id)', 'studioXyzSection(previewLocation,id)'):
+        assert studio_match.contains(m, part), part
     with tempfile.TemporaryDirectory() as td:
         for n in ('mobile.js', 'engine.js'):
             f = Path(td) / n.replace('.js', '.mjs')

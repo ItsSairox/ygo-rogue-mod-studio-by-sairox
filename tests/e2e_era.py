@@ -16,7 +16,7 @@ import argparse, json, sys, tempfile
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from e2e_browser import start_server, stop_server, open_game, check_loaded, python_run
+from e2e_browser import module_url, start_server, stop_server, open_game, check_loaded, python_run
 
 GX = 'gx_expansion_by_sairox_ed954222255b'
 ERA = 'era_mode_by_sairox'
@@ -50,7 +50,7 @@ def main(argv=None):
         try:
             open_game(page, url)
             for mod in (GX, ERA):
-                page.evaluate(f'(async()=>{{const S=await import("/mod-store.js");await S.updateMod({json.dumps(mod)},{{trusted:true}});return 1}})()')
+                page.evaluate(f'(async()=>{{const S=await import({json.dumps(module_url('mod-store.js'))});await S.updateMod({json.dumps(mod)},{{trusted:true}});return 1}})()')
             page.reload()
             open_game(page, url)
             check_loaded(page, GX, 'era: GX')

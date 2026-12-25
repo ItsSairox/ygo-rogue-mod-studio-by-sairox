@@ -2,8 +2,8 @@
  "format": 1,
  "id": "era_relics_by_sairox",
  "name": "Era Relics",
- "version": "1.2.1",
- "game": "0.2.66",
+ "version": "1.2.2",
+ "game": "0.2.68",
  "author": "Sairox",
  "description": "Relics that open later eras in standard runs: one Era Gate per era (its opponents, packs and cards), one era at a time and in order, and Time Traveler. Gates of eras that are not installed never appear. Turn the mod off to keep every run to its duelist's era and the earlier ones. Also Synchro relics (5D's) and Xyz relics (ZEXAL), offered in runs where their era is open.",
  "loadAfter": [

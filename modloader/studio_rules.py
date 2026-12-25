@@ -625,8 +625,11 @@ def era_decks():
         import json,mod_hooks
         from content import CHARACTERS
         if mod_hooks.enabled() and (mod_hooks.ROOT/'mods/characters.json').exists():
-            index=json.loads((mod_hooks.ROOT/'data/decks/index.json').read_text(encoding='utf8'))
-            exists=lambda d:(mod_hooks.ROOT/'data/decks'/(index.get(d,d)+'.ydk')).exists()
+            # Game 0.2.67: the data folder is game_path.DATA (assets/data, data/ in the app).
+            import game_path
+            decks=game_path.DATA/'decks'
+            index=json.loads((decks/'index.json').read_text(encoding='utf8'))
+            exists=lambda d:(decks/(index.get(d,d)+'.ydk')).exists()
             by_key={c.get('mod_key'):i for i,c in enumerate(CHARACTERS) if c.get('mod_key')}
             by_name={}
             for i,c in enumerate(CHARACTERS):by_name.setdefault(c.get('name'),i)

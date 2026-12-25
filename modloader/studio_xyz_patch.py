@@ -70,20 +70,20 @@ def transform(name,s,r):
         return r(s,FLAGS,FLAGS.replace('|Q.OWNER}','|Q.OWNER|Q.OVERLAY_CARD}'))
     if name=='mobile.js':
         # The field: material cards under the monster's picture, the count beside its level marks.
-        s=r(s,'${c?`<img src="${hidden&&!c.watchRevealed?fieldBack(c,player,loc,seq)',
-            '${c?`${mon&&known&&!hidden?studioXyzStack(c):\'\'}<img src="${hidden&&!c.watchRevealed?fieldBack(c,player,loc,seq)')
-        s=r(s,"${known&&mon?levelChangeMarkup(c):''}","${known&&mon?levelChangeMarkup(c):''}${known&&mon&&!hidden?studioXyzBadge(c):''}")
+        s=r(s,'${live?`<img src="${hidden&&!live.watchRevealed?fieldBack(live,player,loc,seq)',
+            '${live?`${mon&&known&&!hidden?studioXyzStack(live):\'\'}<img src="${hidden&&!live.watchRevealed?fieldBack(live,player,loc,seq)')
+        s=r(s,"${known&&mon?levelChangeMarkup(live):''}","${known&&mon?levelChangeMarkup(live):''}${known&&mon&&!hidden?studioXyzBadge(live):''}")
         # The card panel beside the field, above the card text.
-        s=r(s,'${genreIcons(c)}<div class="card-text">${esc(displayCardText(c.desc))}</div>`}',
-            '${genreIcons(c)}${studioXyzSection(previewLocation,c.id)}<div class="card-text">${esc(displayCardText(c.desc))}</div>`}')
+        s=r(s,'${genreIcons(cardInfo)}<div class="card-text">${esc(displayCardText(cardInfo.desc))}</div>`',
+            '${genreIcons(cardInfo)}${studioXyzSection(previewLocation,cardInfo.id)}<div class="card-text">${esc(displayCardText(cardInfo.desc))}</div>`')
         # The card window (inspect).
         s=r(s,'${liveCardDetails(Number(id))}','${liveCardDetails(Number(id))}${studioXyzSection(previewLocation,id)}')
         # Detaching: the materials are picked one by one from a list, not through the Xyz Monster's zone.
-        s=r(s,'function fieldEntry(c){return [L.MZONE,L.SZONE].includes(c.location)}',
-            'function fieldEntry(c){return [L.MZONE,L.SZONE].includes(c.location)&&!studioIsMaterialEntry(c)}')
-        s=r(s,'const target=selectionEntries(m).find(x=>x.c.controller===player&&x.c.location===loc&&x.c.sequence===seq);',
-            'const target=selectionEntries(m).find(x=>x.c.controller===player&&x.c.location===loc&&x.c.sequence===seq&&!studioIsMaterialEntry(x.c));')
-        s=r(s,'function placeBadge(c){const place=','function placeBadge(c){if(studioIsMaterialEntry(c))return studioMaterialBadge(c);const place=')
+        s=r(s,'function fieldEntry(entry){return [L.MZONE,L.SZONE].includes(entry.location)}',
+            'function fieldEntry(entry){return [L.MZONE,L.SZONE].includes(entry.location)&&!studioIsMaterialEntry(entry)}')
+        s=r(s,'const target=selectionEntries(pending).find(x=>x.c.controller===player&&x.c.location===loc&&x.c.sequence===seq);',
+            'const target=selectionEntries(pending).find(x=>x.c.controller===player&&x.c.location===loc&&x.c.sequence===seq&&!studioIsMaterialEntry(x.c));')
+        s=r(s,'function placeBadge(entry){const place=','function placeBadge(entry){if(studioIsMaterialEntry(entry))return studioMaterialBadge(entry);const place=')
         return s+JS
     if name=='mobile.css':
         return s+CSS

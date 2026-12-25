@@ -14,8 +14,8 @@ def transform(name,s,r):
     if name=='mobile.js':
         s="import {studioMenuSplit,studioFlatMenu} from './studio-menu.js';\n"+s
         # Main and Online page: the play modes stay menu cards, the rest becomes tiles.
-        s=r(s,"menuIndex=menu.findIndex(m=>m[4]===activeMenu);",
-            "let studioTiles=[];if(menuPage==='main'||menuPage==='online'){const split=studioMenuSplit(menu,menuPage);menu=split.play;studioTiles=split.tiles}menuIndex=menu.findIndex(m=>m[4]===activeMenu);")
+        s=r(s,"menuIndex=menu.findIndex(item=>item[4]===activeMenu);",
+            "let studioTiles=[];if(menuPage==='main'||menuPage==='online'){const split=studioMenuSplit(menu,menuPage);menu=split.play;studioTiles=split.tiles}menuIndex=menu.findIndex(item=>item[4]===activeMenu);")
         s=r(s,'<div class="carousel">','<div class="carousel${menuPage===\'main\'||menuPage===\'online\'?\' studio-flat\':\'\'}">')
         s=r(s,"}).join('')}</div><div class=\"title-meta\">","}).join('')}</div>${studioTiles.length?`"+TILE+"`:''}<div class=\"title-meta\">")
         s=r(s,"titleMotion=mountMenuMotion(app.querySelector('.carousel'),","titleMotion=(menuPage==='main'||menuPage==='online'?studioFlatMenu:mountMenuMotion)(app.querySelector('.carousel'),")

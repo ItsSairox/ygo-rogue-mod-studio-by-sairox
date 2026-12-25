@@ -1,5 +1,22 @@
 # Changelog
 
+## Mod Studio 0.8.0 (YGO-Rogue 0.2.68)
+
+- The Mod Studio for game version 0.2.68 (Andi, 2026-12-25: "neue game version ist raus"). Game 0.2.67 came out a day earlier and gets no Studio of its own; this port was made for it and moved on to 0.2.68. Game 0.2.67 moved its files into folders: Python in `game/<core|run|cards|relics|progression|modding>/` (found through `game/game_path.py`), the web client's modules in `android/web/src/<area>/`, the built and served files in `android/web/public/`, and `assets/` split into `assets/img`, `assets/audio` and `assets/data`. New `modloader/game_paths.py` finds every file in the new and the old layout; the campaign bundle's keys (`game/core/campaign.py`, ...) are read by file name (`launcher.Bundle`), and the game's relative imports are served by name (`fix_imports`).
+- The game's code is now formatted (Prettier, black) and many variables were renamed. Patch anchors are compared without spaces, line breaks, quotes, semicolons and trailing commas (new `modloader/studio_match.py`); a Python insertion takes the indentation of the place it goes to. 40 anchors were rewritten for the new names.
+- Anchors that changed source with a plain `str.replace` go through `replace_once`, so a miss shows in the patch report. Three of them had missed on the new files: foil copies stacking apart in the deck editor, the mods folder bridge (the launcher's mods/ were not installed in the game), and the online servers in official-build.js.
+- The page's security policy: game 0.2.67 has a comment above it that names connect-src too. The Studio rewrote the comment instead of the policy, which broke the page head (no stylesheet, Thronior's servers in the policy). Only the policy's content attribute is changed now; the browser test checks that the game's stylesheet is loaded.
+- The Studio's username and duel-log questions wait while the game is still loading, so they no longer cover its "Preload game?" question.
+- The game file index (game_paths.web_file) is built whole before it is used: the Mod Maker's test duel could get a 404 for a module on its first load.
+- Mod Maker: the game's own shop categories are read through game_path again (a mod could not extend "Dragon").
+- The build skips the game's Sass and Vitest steps, which need npm packages the launcher does not install.
+- Game update (launcher): an update from an old-layout game removes the moved files' old copies, so no outdated module is served next to the new one. The setup checks and card pictures use `android/web/public`.
+- CPU profiles, era decks and the Mod Maker read the game's data from `assets/data`.
+- Tests and the Windows end-to-end test follow the new layout (`modloader/game_web.py` builds a client copy for the Node tests).
+- `"game"` in every standard mod's mod.json names 0.2.68, the version they were tested on: Core 1.1.1, GX 1.2.4, 5D's 1.0.4, ZEXAL 1.1.3, Era Relics 1.2.2, Era Mode 0.4.4.
+- Game 0.2.68 binds no opponent deck to the limited list any more; the Studio's own patch for that is gone. The opponent block of mod_hooks.py ends at the new place (the game dropped its `limited_list` handling).
+- Game 0.2.66 keeps Mod Studio 0.7.12 (launcher version choice).
+
 ## Mod Studio 0.7.12 (YGO-Rogue 0.2.66)
 
 - The standard mods get ready for the game's own mod loader (Thronior, 2026-12-22: from game 0.2.66 on, mods made for the Studio load there too). Sairox Core 1.1.0 brings the era rules as `code/python/hooks.py`, written by Thronior. Added to it: the Vagabund's Random Run keeps every era open, the Synchro and Xyz relics are offered only where their era is open, and the hooks step aside when the Studio runs the game (studio_rules.py does the same there).

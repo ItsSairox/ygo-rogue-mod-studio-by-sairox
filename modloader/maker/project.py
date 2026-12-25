@@ -9,6 +9,7 @@ import base64, copy, json, re, sys, threading, uuid, traceback
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import native as n  # noqa: E402
+import game_paths  # noqa: E402
 from workspace import Workspace, FILES  # noqa: E402
 import studio_rules as rules  # noqa: E402
 import studio_features as sf  # noqa: E402
@@ -291,7 +292,7 @@ class Maker:
         """The game's own shop categories (shop_rewards.LABELS): a mod can extend them."""
         if getattr(self, '_shop_labels', None) is None:
             import subprocess
-            code = 'import json,shop_rewards;print(json.dumps(shop_rewards.LABELS))'
+            code = game_paths.CAMPAIGN_IMPORT + 'import json,shop_rewards;print(json.dumps(shop_rewards.LABELS))'
             try:
                 out = subprocess.check_output([sys.executable, '-c', code], cwd=self.game, text=True, encoding='utf8', timeout=60,
                                               stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
@@ -305,13 +306,10 @@ class Maker:
         if getattr(self, '_blocks', None) is None:
             try:
                 import importlib.util
-                spec = importlib.util.spec_from_file_location('game_relic_blocks', self.game / 'mod_relic_blocks.py')
+                game_paths.use_campaign(self.game)
+                spec = importlib.util.spec_from_file_location('game_relic_blocks', game_paths.campaign_file(self.game, 'mod_relic_blocks.py'))
                 mod = importlib.util.module_from_spec(spec)
-                sys.path.insert(0, str(self.game))
-                try:
-                    spec.loader.exec_module(mod)
-                finally:
-                    sys.path.remove(str(self.game))
+                spec.loader.exec_module(mod)
                 out = {}
                 for group, rows in mod.CATALOGUE.items():
                     out[group] = [dict(k=k, text=v.get('text', k), params={p: (list(t) if isinstance(t, tuple) else t) for p, t in v.get('params', {}).items()},
@@ -988,7 +986,7 @@ end
         card = {k: rec.get(k) for k in ('id', 'name', 'desc', 'type', 'race', 'attribute', 'level', 'atk', 'defense', 'data')}
         card['strings'] = strings + [''] * (16 - len(strings))
         web = self.game / 'android/web'
-        ready = all((web / f).is_file() for f in ('duel.js', 'mod-test-duel.js', 'content.json', 'engine-data.json', 'scripts.json'))
+        ready = all(game_paths.web_file(f, web).is_file() for f in ('duel.js', 'mod-test-duel.js', 'content.json', 'engine-data.json', 'scripts.json'))
         return dict(card=card, script=script, problem=problem, engine=ready)
 
     def render_card_art(self, rec, text=None):
@@ -1243,7 +1241,7 @@ end
         n.safe_name(rel)
         p = (self.ws.project / rel).resolve()
         if not p.is_relative_to(self.ws.project.resolve()) or not p.is_file():
-            alt = self.game / rel
+            alt = game_paths.art_dir(self.game) / rel.removeprefix('assets/')
             if rel.startswith('assets/') and alt.is_file():
                 return alt
             raise Problem('Picture not found.')

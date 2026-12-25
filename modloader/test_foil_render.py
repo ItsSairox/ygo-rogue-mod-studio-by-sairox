@@ -9,7 +9,7 @@ import launcher
 HERE=Path(__file__).parent
 ROOT=Path(os.environ.get('YGO_TEST_GAME',HERE.parent));WEB=ROOT/'android/web'
 
-def source(name):return launcher.transform(name,(WEB/name).read_text(encoding='utf8'))
+def source(name):return launcher.transform(name,launcher.web_file(name,WEB).read_text(encoding='utf8'))
 def module(src,bindings,returns):
     src=re.sub(r'^import .*?;\s*','',src,flags=re.M)
     src=src.replace('export ','')
@@ -26,7 +26,7 @@ def main():
     feedback=module(source('feedback-ui.js'),'const {finishAt,foilButton}=F;','deckCardMarkup')
     stack=module(source('deck-stacks.js'),'const {finishAt}=F;','groupStacks,stackButton,applyTaps')
     # 0.2.62: the pack opening takes each card's shine from ultra-rarity.js (pack "mod_rarity").
-    ultra=module((WEB/'ultra-rarity.js').read_text(encoding='utf8'),'const LIMITS={};const championCards=[];','shineOf')
+    ultra=module(launcher.web_file('ultra-rarity.js',WEB).read_text(encoding='utf8'),'const LIMITS={};const championCards=[];','shineOf')
     pack=module(source('pack-opening.js'),'const {foilLayer,foilButton,foilBadge}=F;const {shineOf}=U;const ULTRA_RARE=new Set();const buzz=()=>{};const shinyFoil=()=>\'\';','openPacks')  # game 0.2.65: no shiny cards here
     script=f'const F={foil};const U={ultra};const D={feedback};const S={stack};const P={pack};const img={json.dumps(img)};'+'''\nconst ids=[1,2,3,4],finishes=['common','rare','super','ultra'];
     const cards=ids.map(id=>({id,name:'Sample',data:{type:2}}));
@@ -44,7 +44,7 @@ def main():
         if os.environ.get('CHROMIUM'):opts['executable_path']=os.environ['CHROMIUM']
         b=pw.chromium.launch(**opts);pg=b.new_page(viewport={'width':1050,'height':800},reduced_motion='reduce');errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.set_content('<!doctype html><style>'+css+'\n#tiles{display:grid;grid-template-columns:repeat(4,120px);gap:10px}#check{max-width:500px}</style><main><div class="draft-scroll"><div id="tiles"></div></div><div id="check"></div></main><script>'+script+'</script>')
-        pg.wait_for_function('window.ready===true',timeout=5000)
+        pg.wait_for_function('window.ready===true||window.failed',timeout=5000);assert not errs,errs
         assert pg.locator('#tiles .cardbtn').count()==4
         # One card-surface layer per foiled card; Rare and Ultra also get a separate name-ink layer.
         assert pg.locator('#tiles .studio-foil-layer:not(.studio-ink)').count()==3

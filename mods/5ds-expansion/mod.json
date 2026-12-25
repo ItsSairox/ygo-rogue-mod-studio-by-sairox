@@ -2,8 +2,8 @@
  "format": 1,
  "id": "fiveds_expansion_by_sairox",
  "name": "5D's Expansion",
- "version": "1.0.3",
- "game": "0.2.66",
+ "version": "1.0.4",
+ "game": "0.2.68",
  "requires": [
   "core_by_sairox",
   "era_relics_by_sairox",

@@ -1,9 +1,10 @@
-"""Native 0.2.66 project files, archive I/O, and card pool import."""
+"""Native 0.2.68 project files, archive I/O, and card pool import."""
 from pathlib import Path, PurePosixPath
 import csv, io, json, re, sqlite3, urllib.request, uuid, zipfile, shutil, unicodedata, difflib, threading, time
 ROOT=Path(__file__).resolve().parents[1]
 MODS=ROOT/'mods'
 from archive_limits import MAX_BYTES as MAX, MAX_FILES, check_limits
+import game_paths
 ID=re.compile(r'^[a-z0-9][a-z0-9_-]{1,39}$')
 RACES={1<<i:n for i,n in enumerate(['Warrior','Spellcaster','Fairy','Fiend','Zombie','Machine','Aqua','Pyro','Rock','Winged Beast','Plant','Insect','Thunder','Dragon','Beast','Beast-Warrior','Dinosaur','Fish','Sea Serpent','Reptile','Psychic','Divine-Beast','Creator God','Wyrm','Cyberse'])}
 ATTR={1<<i:n for i,n in enumerate(['EARTH','WATER','FIRE','WIND','LIGHT','DARK','DIVINE'])}
@@ -19,7 +20,7 @@ def new_project(path,name):
  path=Path(path);path.mkdir(parents=True,exist_ok=True)
  if (path/'mod.json').exists():raise ValueError('Project already exists')
  mid=slug(name)[:22]+'_'+uuid.uuid4().hex[:12]
- m=dict(format=1,id=mid,name=name,version='1.0.0',game='0.2.66',requires=[],loadAfter=[],separateSave=True)
+ m=dict(format=1,id=mid,name=name,version='1.0.0',game='0.2.68',requires=[],loadAfter=[],separateSave=True)
  save(path/'mod.json',m);return m
 def manifest(path):
  m=read(path/'mod.json')
@@ -134,7 +135,7 @@ def mod_index(game,project,problems=None):
 def pool(game,project):
  base={}
  for name in ('era-cards','custom-cards'):
-  for c in read(game/'data'/f'{name}.json',[]):base[int(c['id'])]=c
+  for c in read(game_paths.data_dir(game)/f'{name}.json',[]):base[int(c['id'])]=c
  for m,rows in mod_index(game,project):
   patch=json.loads(rows.get('cards/cards.json',b'{}'))
   for c in patch.get('add',[]):base[int(c['id'])]=c
@@ -201,7 +202,7 @@ def get_image(url,path):
 def find_full_image(game,project,cid):
  # A full card must have a plausible portrait aspect ratio; reject square art.
  from PIL import Image
- for root in (project/'cards/art',game/'assets/cards',game/'android/web/assets/cards',game/'assets/cards-thumb'):
+ for root in (project/'cards/art',game_paths.art_dir(game)/'cards',game_paths.web_assets(game)/'cards',game_paths.art_dir(game)/'cards-thumb'):
   for ext in ('jpg','jpeg','png','webp'):
    p=root/f'{cid}.{ext}'
    if not p.is_file():continue
@@ -247,7 +248,7 @@ def ensure_card_images(game,project,cid,images=True,cropped=True):
  if cropped and not valid_image(art):
   # Prefer already available art; never replace a valid project crop.
   try:
-   local=next((game/f'assets/artworks/{cid}.{ext}' for ext in ('jpg','png','webp') if valid_image(game/f'assets/artworks/{cid}.{ext}')),None)
+   artworks=game_paths.art_dir(game)/'artworks';local=next((artworks/f'{cid}.{ext}' for ext in ('jpg','png','webp') if valid_image(artworks/f'{cid}.{ext}')),None)
    if local:
     with Image.open(local) as im:write_jpeg(im,art)
    else:get_image(f'https://images.ygoprodeck.com/images/cards_cropped/{cid}.jpg',art)
@@ -303,7 +304,7 @@ def set_names(game):
  return out
 class Resolver:
  def __init__(self,game,project,known,catalog):
-  self.known=known;self.catalog=catalog;allcards={**catalog,**known};self.aliases={int(k):int(v) for k,v in read(game/'data/card-aliases.json',{}).items()};self.aliases.update({i:int(c['alias']) for i,c in catalog.items() if c.get('alias')});self.aliases.update({i:int(c.get('data',{}).get('alias',0)) for i,c in known.items() if c.get('data',{}).get('alias')});self.aliases={i:j for i,j in self.aliases.items() if i in allcards and j in allcards and normalized_name(allcards[i]['name'])==normalized_name(allcards[j]['name']) and int(catalog.get(i,{}).get('type',known.get(i,{}).get('data',{}).get('type',0)))==int(catalog.get(j,{}).get('type',known.get(j,{}).get('data',{}).get('type',0)))};self.manual=read(project/'editor/card-name-mappings.json',{});self.names={}
+  self.known=known;self.catalog=catalog;allcards={**catalog,**known};self.aliases={int(k):int(v) for k,v in read(game_paths.data_dir(game)/'card-aliases.json',{}).items()};self.aliases.update({i:int(c['alias']) for i,c in catalog.items() if c.get('alias')});self.aliases.update({i:int(c.get('data',{}).get('alias',0)) for i,c in known.items() if c.get('data',{}).get('alias')});self.aliases={i:j for i,j in self.aliases.items() if i in allcards and j in allcards and normalized_name(allcards[i]['name'])==normalized_name(allcards[j]['name']) and int(catalog.get(i,{}).get('type',known.get(i,{}).get('data',{}).get('type',0)))==int(catalog.get(j,{}).get('type',known.get(j,{}).get('data',{}).get('type',0)))};self.manual=read(project/'editor/card-name-mappings.json',{});self.names={}
   for i,c in {**catalog,**known}.items():self.names.setdefault(normalized_name(c['name']),set()).add(i)
   self.historical={normalized_name(k):v for k,v in HISTORICAL.items()}
  def canonical(self,i):
@@ -331,7 +332,7 @@ LANGUAGES=('ar','de','es','fr','it','ja','ko','pt','zh')
 API_LANGUAGES=('de','fr','it','pt')
 def translation_catalog(game):
  out={lang:{} for lang in LANGUAGES}
- for f in (game/'data/i18n/cards').glob('*.json'):
+ for f in (game_paths.data_dir(game)/'i18n/cards').glob('*.json'):
   if f.stem in out:
    try:out[f.stem]=read(f,{})
    except (OSError,ValueError):pass
@@ -357,7 +358,7 @@ def fetch_translations(game,lang):
  save(p,out);return out
 def import_cards(game,project,source,images=True,cropped=False,era=None,progress=lambda s:None,translations=True,allow_local_scripts=True,alternate_prints=False,network_translations=True,preserve_report=False):
  known=pool(game,project);catalog=local_catalog(game);resolver=Resolver(game,project,known,catalog);canonical={resolver.canonical(i) for i in known}
- engine=read(game/'android/web/engine-data.json',{});scripts=read(game/'android/web/scripts.json',{});names=set_names(game);langs=translation_catalog(game) if translations else {}
+ web=game_paths.web_dir(game);engine=read(game_paths.web_file('engine-data.json',web),{});scripts=read(game_paths.web_file('scripts.json',web),{});names=set_names(game);langs=translation_catalog(game) if translations else {}
  patch=read(project/'cards/cards.json',{'add':[]});patch.setdefault('add',[])
  report=dict(added=[],duplicates=[],unresolved=[],unsupported=[],image_errors=[],script_imports=[],translation_missing=[],translation_errors=[])
  own_ids={int(c['id']) for c in patch['add']};entries=parse_list(source)
