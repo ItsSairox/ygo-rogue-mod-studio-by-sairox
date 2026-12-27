@@ -284,7 +284,8 @@ def main():
                     break
                 page.click(f'.duel-choices button:text-is("{pick}")')
             log = page.inner_text('.duel-log')
-            check('Browser Test Dragon activates' in log and not page.query_selector('.duel-test .lua-result.bad'),
+            check(('Browser Test Dragon activates' in log or 'You activate Browser Test Dragon' in log) and  # 0.2.69: "You activate X."
+                  not page.query_selector('.duel-test .lua-result.bad'),
                   'in the test duel the Summoned card\'s Lua effect activates without errors')
             shot('7b-card-lua-test-duel')
             page.click('.modal-head button')

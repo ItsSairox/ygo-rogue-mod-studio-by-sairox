@@ -41,7 +41,7 @@ class LaunchTest(unittest.TestCase):
      self.assertIn('Foil check · Studio '+launcher.STUDIO_VERSION,get('/mobile.js'))
      self.assertIn('.studio-foil-layer{',get('/mobile.css'))
      self.assertIn('export function foilLayer',get('/studio-foils.js'))
-     patched=launcher.Bundle(json.loads(get('/campaign-files.json')));self.assertIn('studio_foils.py',patched)
+     patched=launcher.Bundle(json.loads(get('/campaign-files.json')));self.assertIn('studio_foils.py',patched);self.assertNotIn('game/pyc.key',dict(patched))  # 0.2.69: no precompiled unpatched bytecode
      self.assertIn('studioFoilProtocol=2',patched['mobile_backend.py'])
      status=json.loads(get('/__ygomod/status'));self.assertEqual(status['game_page'],launcher.GAME_PATH)
     finally:server.shutdown();server.server_close();t.join()

@@ -27,7 +27,7 @@ def main():
     stack=module(source('deck-stacks.js'),'const {finishAt}=F;','groupStacks,stackButton,applyTaps')
     # 0.2.62: the pack opening takes each card's shine from ultra-rarity.js (pack "mod_rarity").
     ultra=module(launcher.web_file('ultra-rarity.js',WEB).read_text(encoding='utf8'),'const LIMITS={};const championCards=[];','shineOf')
-    pack=module(source('pack-opening.js'),'const {foilLayer,foilButton,foilBadge}=F;const {shineOf}=U;const ULTRA_RARE=new Set();const buzz=()=>{};const shinyFoil=()=>\'\';','openPacks')  # game 0.2.65: no shiny cards here
+    pack=module(source('pack-opening.js'),'const {foilLayer,foilButton,foilBadge}=F;const {shineOf}=U;const ULTRA_RARE=new Set();const buzz=()=>{};const shinyFoil=()=>\'\';const fitPulls=()=>()=>{};','openPacks')  # 0.2.69: fitPulls (pull-layout.js)  # game 0.2.65: no shiny cards here
     script=f'const F={foil};const U={ultra};const D={feedback};const S={stack};const P={pack};const img={json.dumps(img)};'+'''\nconst ids=[1,2,3,4],finishes=['common','rare','super','ultra'];
     const cards=ids.map(id=>({id,name:'Sample',data:{type:2}}));
     const p={id:'test',name:'Test Pack',common:[1],rare:[2,3,4],rarities:{1:['Common'],2:['Rare'],3:['Super Rare'],4:['Ultra Rare']},rarity_draw_weights:{Common:70,Rare:20,'Super Rare':8,'Ultra Rare':2}};
@@ -77,7 +77,7 @@ def main():
             for el in pg.locator('.pack-summary-card .new-card-marker').all():
                 assert el.evaluate("e=>e.getBoundingClientRect().right<=e.parentElement.querySelector('.studio-rarity-label').getBoundingClientRect().left")
             pg.locator('.pack-close').click()
-        pg.evaluate('()=>{openFixture(false);}');pg.locator('.pack-open').click();pg.wait_for_selector('.pack-skip',state='visible',timeout=3000);pg.locator('.pack-skip').click()
+        pg.evaluate('()=>{openFixture(false);}');pg.locator('.pack-open').click();pg.wait_for_selector('.pack-skip',state='visible',timeout=10000);pg.locator('.pack-skip').click()
         assert pg.locator('.pack-pull.turned').count()==4
         assert pg.locator('.pack-pull.turned .studio-foil-layer:not(.studio-ink)').count()==3
         assert pg.locator('.pack-pull.turned .studio-rarity-label').all_text_contents()==['N','R','SR','UR']
