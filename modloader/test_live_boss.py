@@ -31,6 +31,7 @@ const el=()=>({setAttribute:noop,append:noop,remove:noop,addEventListener:noop,r
 globalThis.document??={hidden:false,addEventListener:noop,removeEventListener:noop,getElementById:()=>null,createElement:el,querySelector:()=>null,querySelectorAll:()=>[],body:el(),documentElement:el()};
 globalThis.location??={href:'http://localhost/',search:''};globalThis.window??={addEventListener:noop,removeEventListener:noop};
 globalThis.localStorage??={getItem:()=>null,setItem:noop,removeItem:noop};
+globalThis.Audio??=class{constructor(){this.volume=1}play(){return Promise.resolve()}pause(){}load(){}addEventListener(){}cloneNode(){return new Audio()}};  // 0.2.71: counter-audio.js builds sounds on import
 const {TagSession}=await import('./web/tag-session.js');
 const {TagPeer}=await import('./web/tag-peer.js');
 const {SpectateUI}=await import('./web/spectate-ui.js');

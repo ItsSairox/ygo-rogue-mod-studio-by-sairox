@@ -1,11 +1,12 @@
 # Changelog
 
-## Mod Studio 0.8.1 (YGO-Rogue 0.2.69)
+## Mod Studio 0.8.1 (YGO-Rogue 0.2.71)
 
-- The Mod Studio for game version 0.2.69 (Thronior, 2026-12-27: "every window reworked, anime style cards, ..."). 13 patch anchors moved and follow the new code: the card window and the duel preview (the game builds the card facts with cardFactsMarkup now; the Xyz materials go in the preview's note, so revealed cards stay plain), Collection > Cards (now an endless list: foil filter, progress without hidden cards, foil on each tile), the pack opening, the type line imports, and the boss check (Tag's paired brother boss may come from any tier).
-- Game 0.2.69 runs its campaign from precompiled bytecode (campaign-pyc.zip) when the key in campaign-files.json matches. That bytecode is of the game's own sources, so every Studio patch of the campaign would have been skipped in the browser (the first sign: "The boss 716 has the curse "emperor_seal", which does not exist"). The served bundle leaves the key out, so the game compiles the patched sources.
+- The Mod Studio for game version 0.2.71 (Thronior, 2026-12-28: replays in the Collection, endless Card Picker, randomized sort). It also covers the changes of 0.2.69 and 0.2.70, which got no Studio of their own. For 0.2.71: the deck sort list has "Randomized" (the Studio's "Foil" sort stays second), the card window opens with the pile actions in duels (finish passed on as before), and the Tag duel notes its duelists before the live boss flag.
+- 0.2.69 (Thronior, 2026-12-27: "every window reworked, anime style cards, ..."): 13 patch anchors moved and follow the new code: the card window and the duel preview (the game builds the card facts with cardFactsMarkup now; the Xyz materials go in the preview's note, so revealed cards stay plain), Collection > Cards (now an endless list: foil filter, progress without hidden cards, foil on each tile), the pack opening, the type line imports, and the boss check (Tag's paired brother boss may come from any tier).
+- Since 0.2.69 the game runs its campaign from precompiled bytecode (campaign-pyc.zip) when the key in campaign-files.json matches. That bytecode is of the game's own sources, so every Studio patch of the campaign would have been skipped in the browser (the first sign: "The boss 716 has the curse "emperor_seal", which does not exist"). The served bundle leaves the key out, so the game compiles the patched sources.
 - Tests follow the game: the Mod Maker's duel log says "You activate X." now, the pack opening imports fitPulls, the Collection's tiles are built by collectionCardTile.
-- `"game"` in every standard mod's mod.json names 0.2.69: Core 1.1.2, GX 1.2.5, 5D's 1.0.5, ZEXAL 1.1.4, Era Relics 1.2.3, Era Mode 0.4.5.
+- `"game"` in every standard mod's mod.json names 0.2.71: Core 1.1.2, GX 1.2.5, 5D's 1.0.5, ZEXAL 1.1.4, Era Relics 1.2.3, Era Mode 0.4.5.
 - Game 0.2.68 keeps Mod Studio 0.8.0 (launcher version choice).
 
 ## Mod Studio 0.8.0 (YGO-Rogue 0.2.68)

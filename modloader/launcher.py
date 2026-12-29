@@ -1,4 +1,4 @@
-"""Local-only adapter for YGO-Rogue 0.2.69. No original files are patched on disk."""
+"""Local-only adapter for YGO-Rogue 0.2.71. No original files are patched on disk."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -593,7 +593,7 @@ def online_page(html,servers):
 
 def online_script(servers):
  src=Path(__file__).with_name('studio-online.js').read_text(encoding='utf8')
- config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.69'})
+ config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.71'})
  return replace_once(src,"/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''}",config)
 
 CORE_MOD_IDS=('core_by_sairox',)
@@ -697,7 +697,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.69','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.71','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/studio-online.js':
    if not ONLINE:self.send_error(404);return
    self.reply(fix_imports(online_script(ONLINE)).encode(),'text/javascript; charset=utf-8');return
@@ -819,7 +819,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
  version=(ROOT/'VERSION').read_text().strip()
- if version!='0.2.69':raise SystemExit('This adapter is for YGO-Rogue 0.2.69; found '+version)
+ if version!='0.2.71':raise SystemExit('This adapter is for YGO-Rogue 0.2.71; found '+version)
  for n in TRANSFORMED:transform(n,web_file(n).read_text(encoding='utf8'))
  required=['content.json','campaign-files.json','build.json','system-strings.js','assets/rogue-duelist-logo.png']
  missing=[n for n in required if not web_file(n).is_file()]

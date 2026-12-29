@@ -2,14 +2,14 @@
  "releases": [
   {
    "version": "0.8.1",
-   "date": "2026-12-27",
-   "title": "Ready for game version 0.2.69",
+   "date": "2026-12-29",
+   "title": "Ready for game version 0.2.71",
    "blocks": [
     {
      "h": "New game version"
     },
     {
-     "p": "The Mod Studio now works with YGO-Rogue 0.2.69 and its reworked windows. Foils, the foil collection, Xyz materials and the mods work as before, also in the new endless card list of the Collection."
+     "p": "The Mod Studio now works with YGO-Rogue 0.2.71, with the reworked windows of 0.2.69, the replays in the Collection and the endless Card Picker. Foils, the foil collection, Xyz materials and the mods work as before, also in the endless card list of the Collection."
     },
     {
      "p": "Game 0.2.68 keeps Mod Studio 0.8.0 in the launcher's version choice."

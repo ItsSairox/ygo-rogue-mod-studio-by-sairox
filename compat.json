@@ -270,17 +270,17 @@
         }
       ]
     },
-    "0.2.69": {
+    "0.2.71": {
       "studio": "0.8.1",
       "asset": "YGO-Rogue-Mod-Studio-0.8.1.zip",
-      "sha256": "1823ccc2bb881e551b2832c3d514b137bdceffd3caef1d2148f52e5c2dc90026",
+      "sha256": "5f0170afcec9a7f80c4cc3740aeb19855e611009099de3bbb8cec15217aba63e",
       "mods": [
         {
           "id": "core_by_sairox",
           "name": "Sairox Core",
           "version": "1.1.2",
           "asset": "core_by_sairox.ygomod",
-          "sha256": "d9943a479941cb6ef80b88494f4fa1a2ca3d16a23ef00f8622c7d7d3ec7ea519",
+          "sha256": "e7e9edbe790624cc6d4ef04f1fad61902fe49a1d0072b4b7f130cf46a13d578f",
           "size": 227121
         },
         {
@@ -288,7 +288,7 @@
           "name": "GX Expansion",
           "version": "1.2.5",
           "asset": "gx_expansion_by_sairox_ed954222255b.ygomod",
-          "sha256": "1f535375ca44eeaf00cec1e97f82d245fbb422d1b53a4e1354508329f7f09870",
+          "sha256": "88ab313a27702bedc24b4a5c46891ac0c010848eb04afb0151dc35510123d9a6",
           "size": 52550654
         },
         {
@@ -296,7 +296,7 @@
           "name": "5D's Expansion",
           "version": "1.0.5",
           "asset": "fiveds_expansion_by_sairox.ygomod",
-          "sha256": "84aa7c971d406d69d54d942b95730fbafb4f334f28011d02b6f412cb9fe1ce90",
+          "sha256": "85515109e46d044a6993a704641020517fcf836413b6002a5b9448a762ce09a0",
           "size": 35157182
         },
         {
@@ -304,7 +304,7 @@
           "name": "ZEXAL Expansion",
           "version": "1.1.4",
           "asset": "zexal_expansion_by_sairox.ygomod",
-          "sha256": "10e3b993b7bdb3fd0c21c33f7c6efb60199d9920fb10c20275ad9d5aab92b8dc",
+          "sha256": "7c7e3a508ca86d98f1eb1eada4e9a34c5f8f6bc287a9469eecbf672142d9863d",
           "size": 35309603
         },
         {
@@ -312,7 +312,7 @@
           "name": "Era Relics",
           "version": "1.2.3",
           "asset": "era_relics_by_sairox.ygomod",
-          "sha256": "5b5e58815771387ffa301a18c5828032fb7b862413f2bd022694e7a934f8e656",
+          "sha256": "4481930eb2acc31ef5939a0dba75e9d2e9c1f0dde527d9576e62c6cb31cbcaad",
           "size": 1450480
         },
         {
@@ -320,7 +320,7 @@
           "name": "Era Mode",
           "version": "0.4.5",
           "asset": "era_mode_by_sairox.ygomod",
-          "sha256": "ae5eaf75db779a51cc1f032825203eecde52d96966fafdea188df05eff6e77c6",
+          "sha256": "efaab109b6f63acbd2793734b54682afb869588eae077b5929b7ac93f6cc68cc",
           "size": 814345
         }
       ]
