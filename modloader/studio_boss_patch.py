@@ -77,7 +77,7 @@ async function openSpectator(spec){""")
         return r(s,"if(packet.hub==='admin'){this.onAdmin?.(packet.action);return}","if(packet.hub==='boss'){this.onBoss?.(packet);return}if(packet.hub==='admin'){this.onAdmin?.(packet.action);return}")
     if name=='tag-session.js':
         s=r(s,"this.peer.onAdmin=action=>this.enqueue(()=>this.admin(action));","this.peer.onAdmin=action=>this.enqueue(()=>this.admin(action));this.peer.onBoss=m=>this.studioBoss(m);")
-        s=r(s,"this.engine.startTag(config);this.duelSeed=config.seed;","this.engine.startTag(config);this.studioLiveBoss=!!config.studio_live_boss;this.duelSeed=config.seed;")
+        s=r(s,"this.engine.startTag(config);this.noteDuelists();this.duelSeed=config.seed;","this.engine.startTag(config);this.noteDuelists();this.studioLiveBoss=!!config.studio_live_boss;this.duelSeed=config.seed;")
         s=r(s,"clearTimeout(this.aiTimer);if(this.seat!==0||","clearTimeout(this.aiTimer);if(this.studioBossHolds()){this.aiTicket=(this.aiTicket||0)+1;return}if(this.seat!==0||")
         return r(s," schedule(){\n",""" // Live boss (studio_boss_patch.py): the admin's game answers for the boss side while it is connected.
  studioBossHolds(){return this.seat===0&&!!this.studioLiveBoss&&!!this.studioBossOnline&&!!this.engine&&!this.engine.pvp&&!this.engine.finished}

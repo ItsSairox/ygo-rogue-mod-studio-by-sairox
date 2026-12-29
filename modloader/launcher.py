@@ -1,4 +1,4 @@
-"""Local-only adapter for YGO-Rogue 0.2.68. No original files are patched on disk."""
+"""Local-only adapter for YGO-Rogue 0.2.71. No original files are patched on disk."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -21,7 +21,7 @@ import studio_xyz_patch as xyz_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.8.0"
+STUDIO_VERSION="0.8.1"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -120,6 +120,10 @@ def patch_campaign_bundle(raw):
 
 def _patch_campaign_bundle(raw):
  files=Bundle(json.loads(raw))
+ # Game 0.2.69 ships the campaign precompiled (campaign-pyc.zip), used when its key matches "game/pyc.key" here. That
+ # bytecode is of the unpatched sources and Python would run it instead of the Studio's: without the key the game
+ # compiles the served (patched) sources itself.
+ dict.pop(files,'game/pyc.key',None)
  files['campaign.py']=replace_once(files['campaign.py'],'0x40|0x80|0x2000000','0x40|0x80|0x2000|0x800000|0x2000000')
  # A declarative shop/choice eligibility predicate: selected cards, duplicates count, hierarchical setcode matching.
  src=files['campaign_expansion.py']
@@ -308,7 +312,8 @@ def _patch_campaign_bundle(raw):
  src=replace_once(src,"  remaining=[c for c in eligible if c not in top]\n  rest=stock_sample(remaining,4,affinity=True)","  shown={g.print_identity(c['id']) for c in top}\n  remaining=[c for c in eligible if c not in top and g.print_identity(c['id']) not in shown]\n  rest=stock_sample(remaining,4,affinity=True)")
  files['campaign_expansion.py']=src
  src=files['boss_preview.py']
- src=replace_once(src," if opponent==run['character'] or opponent in run.get('defeated_opponents',[]) or opponent not in eligible_opponents(run_timeline.tier_round(run,rd),loop):return None", " from content import CHARACTERS\n if opponent==run['character'] or opponent in run.get('defeated_opponents',[]) or opponent not in eligible_opponents(run_timeline.tier_round(run,rd),loop) or not CHARACTERS[opponent].get('boss_allowed',True):return None")
+ # Game 0.2.69: Tag's paired brother boss may be met in any tier (its own condition after this one).
+ src=replace_once(src,"or opponent in run.get('defeated_opponents',[]) or (opponent not in eligible_opponents(","or opponent in run.get('defeated_opponents',[]) or not __import__('content').CHARACTERS[opponent].get('boss_allowed',True) or (opponent not in eligible_opponents(")
  # Existing saves may have an invalid boss route already: reroll only if all saved routes are invalid.
  src=replace_once(src,"  if not (plan and run.get('routes') and plan['opponent']==run['routes'][0] and plan.get('curses') is not None):record(run)", "  from content import CHARACTERS\n  if not run.get('routes') or any(not CHARACTERS[i].get('boss_allowed',True) for i in run['routes']):\n   import campaign\n   campaign.routes(run,rng)\n  elif not (plan and run.get('routes') and plan['opponent']==run['routes'][0] and plan.get('curses') is not None):record(run)")
  files['boss_preview.py']=src
@@ -443,11 +448,11 @@ def original_transform(name,source):
   return source.replace('is not a Fusion Monster, so it cannot go in the Extra Deck','is not an Extra Deck monster, so it cannot go in the Extra Deck')
  if name=='cpu-viewer.js':
   # Studio 0.7.6: Tuner, Synchro and Xyz in the type line (studioTypeLine, card-inspection.js).
-  source=replace_once(source,"import {displayCardText} from './card-inspection.js';","import {displayCardText,studioTypeLine} from './card-inspection.js';")
+  source=replace_once(source,"displayCardText} from './card-inspection.js';","displayCardText,studioTypeLine} from './card-inspection.js';")  # 0.2.69: more names before it
   return replace_once(source,'${typeIcon(card)}${esc(card.type || "")} \u00b7 ','${typeIcon(card)}${esc(studioTypeLine(card))} \u00b7 ')
  if name=='mobile.js':
   # Studio 0.7.6: Tuner, Synchro and Xyz in the card stats' type line (studioTypeLine, card-inspection.js).
-  source=replace_once(source,"import {cardFacts,displayCardText} from './card-inspection.js';","import {cardFacts,displayCardText,studioTypeLine} from './card-inspection.js';")
+  source=replace_once(source,"displayCardText} from './card-inspection.js';","displayCardText,studioTypeLine} from './card-inspection.js';")  # 0.2.69: more names before it
   source=replace_once(source,"${icon('type-'+key)}${esc(cardInfo.type)} \u00b7 ","${icon('type-'+key)}${esc(studioTypeLine(cardInfo))} \u00b7 ")
   return extra_deck_hint(source).replace('card(r.pool[i]).data.type&64','card(r.pool[i]).data.type&(0x40|0x2000|0x800000)').replace('formatPackChance(x.chance)',"(x.estimated?'~':'')+formatPackChance(x.chance)").replace('Odds per 9-card pack, rounded',"${entries.some(x=>x.estimated)?'Estimated odds per 9-card pack':'Odds per 9-card pack, rounded'}")
  if name=='engine.js':
@@ -588,7 +593,7 @@ def online_page(html,servers):
 
 def online_script(servers):
  src=Path(__file__).with_name('studio-online.js').read_text(encoding='utf8')
- config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.68'})
+ config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.71'})
  return replace_once(src,"/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''}",config)
 
 CORE_MOD_IDS=('core_by_sairox',)
@@ -692,7 +697,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.68','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.71','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/studio-online.js':
    if not ONLINE:self.send_error(404);return
    self.reply(fix_imports(online_script(ONLINE)).encode(),'text/javascript; charset=utf-8');return
@@ -814,7 +819,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
  version=(ROOT/'VERSION').read_text().strip()
- if version!='0.2.68':raise SystemExit('This adapter is for YGO-Rogue 0.2.68; found '+version)
+ if version!='0.2.71':raise SystemExit('This adapter is for YGO-Rogue 0.2.71; found '+version)
  for n in TRANSFORMED:transform(n,web_file(n).read_text(encoding='utf8'))
  required=['content.json','campaign-files.json','build.json','system-strings.js','assets/rogue-duelist-logo.png']
  missing=[n for n in required if not web_file(n).is_file()]

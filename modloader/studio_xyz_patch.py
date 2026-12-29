@@ -74,8 +74,8 @@ def transform(name,s,r):
             '${live?`${mon&&known&&!hidden?studioXyzStack(live):\'\'}<img src="${hidden&&!live.watchRevealed?fieldBack(live,player,loc,seq)')
         s=r(s,"${known&&mon?levelChangeMarkup(live):''}","${known&&mon?levelChangeMarkup(live):''}${known&&mon&&!hidden?studioXyzBadge(live):''}")
         # The card panel beside the field, above the card text.
-        s=r(s,'${genreIcons(cardInfo)}<div class="card-text">${esc(displayCardText(cardInfo.desc))}</div>`',
-            '${genreIcons(cardInfo)}${studioXyzSection(previewLocation,cardInfo.id)}<div class="card-text">${esc(displayCardText(cardInfo.desc))}</div>`')
+        # Game 0.2.69 builds it with cardFactsMarkup (also for revealed cards): the section goes in the preview's note only.
+        s=r(s,'${cardFactsMarkup(cardInfo, declaredCardLine())}`','${cardFactsMarkup(cardInfo, studioXyzSection(previewLocation,cardInfo.id)+declaredCardLine())}`')
         # The card window (inspect).
         s=r(s,'${liveCardDetails(Number(id))}','${liveCardDetails(Number(id))}${studioXyzSection(previewLocation,id)}')
         # Detaching: the materials are picked one by one from a list, not through the Xyz Monster's zone.

@@ -58,17 +58,17 @@ def transform(name,s,r):
         s="import {finishAt,foilButton,foilPicture,foilLayer,foilName,foilCheckMarkup,foilCount} from './studio-foils.js';\n"+s
         # Live, read-only check. The UI version and the Python protocol are independent;
         # a demo card does not get added to the pool or to any save.
-        s=r(s,'<small class="title-version">v${esc(replayVersion)}</small>', '<small class="title-version">v${esc(replayVersion)} · Studio 0.8.0</small><button type="button" class="studio-foil-check-btn" data-studio-foil-check>Foil check</button>')
+        s=r(s,'<small class="title-version">v${esc(replayVersion)}</small>', '<small class="title-version">v${esc(replayVersion)} · Studio 0.8.1</small><button type="button" class="studio-foil-check-btn" data-studio-foil-check>Foil check</button>')
         s=r(s,'<div class="tools">${tools}${', "<div class=\"tools\">${['draft','shop'].includes(screen)?`<button type=\"button\" class=\"studio-foil-check-btn\" data-studio-foil-check>Foils: ${foilCount(state.run)}</button>`:''}${tools}${")
-        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,', "document.addEventListener('click',e=>{if(!e.target.closest('[data-studio-foil-check]'))return;e.preventDefault();e.stopImmediatePropagation();const sample=(state.run?.pool||[]).find(id=>card(id))||content.cards[0]?.id;dialog('Foil check · Studio 0.8.0',foilCheckMarkup(state,content,screen,sample?image(sample):'',engine));},true);\n window.shadowTest={cloudSyncAsk,command,state:()=>state,")
+        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,', "document.addEventListener('click',e=>{if(!e.target.closest('[data-studio-foil-check]'))return;e.preventDefault();e.stopImmediatePropagation();const sample=(state.run?.pool||[]).find(id=>card(id))||content.cards[0]?.id;dialog('Foil check · Studio 0.8.1',foilCheckMarkup(state,content,screen,sample?image(sample):'',engine));},true);\n window.shadowTest={cloudSyncAsk,command,state:()=>state,")
         # All inventory tiles are styled by feedback-ui.js (including split and stacked views).
         # Deck editor: sort by the finish of each copy (Ghost first), then by card frame.
-        s=r(s,'SORTS=["Newest","Default","Name","Type","Attribute","ATK","DEF","Level","Oldest"];','SORTS=["Newest","Foil","Default","Name","Type","Attribute","ATK","DEF","Level","Oldest"];')
+        s=r(s,'SORTS=["Newest","Default","Name","Type","Attribute","ATK","DEF","Level","Randomized","Oldest"];','SORTS=["Newest","Foil","Default","Name","Type","Attribute","ATK","DEF","Level","Randomized","Oldest"];')
         s=r(s,"if(draftSort==='Default')return base.sort(","if(draftSort==='Foil'){const rank=i=>['common','rare','super','ultra','secret','ultimate','ghost','divine'].indexOf(finishAt(state.run,i));return base.sort((a,b)=>rank(b)-rank(a)||frameLevelName(card(pool[a]),card(pool[b]))||a-b)}if(draftSort==='Default')return base.sort(")
         s=r(s,'function inspect(id, poolIndex = null) {\n  let cardInfo = card(id);','function inspect(id, poolIndex = null, finishOverride = null) {\n  let finish = finishOverride || (poolIndex === null ? "common" : finishAt(inspectDeckRun(), poolIndex));\n  let cardInfo = card(id);')
         s=r(s,"      cardInfo = liveCardFacts(cardInfo, live, content.cards);\n  }\n  const mod = poolIndex", "      { cardInfo = liveCardFacts(cardInfo, live, content.cards); finish = live.studioFoil || 'common'; }\n  }\n  const mod = poolIndex")
         s=r(s,'<div class="inspect${deckStep?\' has-deck-step\':\'\'}"><img src="${image(id)}">','<div class="inspect${deckStep?\' has-deck-step\':\'\'}">${foilPicture(`<img src="${image(id)}">`,finish,screen!==\'duel\'&&(poolIndex!==null||finishOverride!==null))}')
-        s=r(s,'${liveCardDetails(Number(id))}${mod?', '${screen!==\'duel\'&&finish!==\'common\'?`<p class="studio-finish-caption">${foilName(finish)}</p>`:\'\'}${liveCardDetails(Number(id))}${mod?')
+        s=r(s,'${liveCardDetails(Number(id))}', '${screen!==\'duel\'&&finish!==\'common\'?`<p class="studio-finish-caption">${foilName(finish)}</p>`:\'\'}${liveCardDetails(Number(id))}')
         s=r(s,'    inDeck = new Set(run.selected),\n    copies = run.pool.map((x, i) => (x === id ? i : -1)).filter((i) => i >= 0);\n',"    inDeck = new Set(run.selected),\n    shown = box.dataset.poolIndex === '' ? null : Number(box.dataset.poolIndex),\n    all = run.pool.map((x, i) => (x === id ? i : -1)).filter((i) => i >= 0),\n    copies = shown === null ? all : all.filter((i) => finishAt(run, i) === finishAt(run, shown));\n")
         s=r(s,'canAdd=copies.length>ins&&!(limit!=null&&ins>=limit)','canAdd=copies.length>ins&&!(limit!=null&&all.filter(i=>inDeck.has(i)).length>=limit)')
         s=r(s,'const pool=copies.filter(i=>inDeck.has(i)!==add),plain=','const pool=copies.filter(i=>inDeck.has(i)!==add&&(shown===null||finishAt(run,i)===finishAt(run,shown))),plain=')
@@ -87,13 +87,13 @@ def transform(name,s,r):
         s=r(s,'src="${img}">`}<span class="price-badge">','src="${img}">`}${x.kind===\'single\'&&!x.sold?foilLayer(isShopUltra(x,content.cards)?\'ultra\':\'common\'): \'\'}<span class="price-badge">')
         s=r(s,'const pulls=results.flatMap(x=>x.cards);',"const pulls=results.flatMap(x=>x.cards.map((id,i)=>({id,finish:x.copy_finishes?.[i]||x.finishes?.[String(id)]||'common'})));")
         s=r(s,'pulls.map(id=>cardButton(id,`data-inspect="${id}"`))','pulls.map(({id,finish})=>foilButton(cardButton(id,`data-inspect="${id}"`),finish))')
-        s=r(s,'if(el.dataset.inspect){setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect)}','if(el.dataset.inspect){setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect,null,el.dataset.studioFinish)}')
-        s=r(s,"if(el.dataset.inspect){if(screen==='duel')setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect);return}","if(el.dataset.inspect){if(screen==='duel')setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect,null,el.dataset.studioFinish);return}")
-        s=r(s,'noteCardNavSource(el);inspect(id);return true}',"noteCardNavSource(el);const index=screen==='draft'&&el.dataset.pick!==undefined?Number(el.dataset.pick):null;inspect(id,index,el.dataset.studioFinish);return true}")
+        s=r(s,'if(el.dataset.inspect){setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect);if(screen==="duel")addPileActions(el)','if(el.dataset.inspect){setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect,null,el.dataset.studioFinish);if(screen==="duel")addPileActions(el)')
+        s=r(s,"if(el.dataset.inspect){if(screen==='duel')setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect);if(screen==='duel')addPileActions(el);return}","if(el.dataset.inspect){if(screen==='duel')setPreview(+el.dataset.inspect,el);inspect(+el.dataset.inspect,null,el.dataset.studioFinish);if(screen==='duel')addPileActions(el);return}")
+        s=r(s,'noteCardNavSource(el);inspect(id);if(screen==="duel")addPileActions(el);return true}',"noteCardNavSource(el);const index=screen==='draft'&&el.dataset.pick!==undefined?Number(el.dataset.pick):null;inspect(id,index,el.dataset.studioFinish);if(screen==='duel')addPileActions(el);return true}")
         s=r(s,'function previewMarkup() {\n  let cardInfo = card(preview);','function previewMarkup() {\n  let cardInfo = card(preview), finish = "common";')
         s=r(s,'cardInfo=liveCardFacts(cardInfo,live,content.cards);if(player===0&&[L.HAND','finish=live.studioFoil||\'common\';cardInfo=liveCardFacts(cardInfo,live,content.cards);if(player===0&&[L.HAND')
         # Game 0.2.65: the game's own shiny foil (shiny-cards.js) must stay right after the <img>, so it goes inside the wrap.
-        s=r(s,'return `<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}<h3>${esc(cardInfo.name)}</h3>','return `${foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish)}<h3>${esc(cardInfo.name)}</h3>')
+        s=r(s,'return `<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}${cardFactsMarkup(','return `${foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish)}${cardFactsMarkup(')  # 0.2.69: the facts come from cardFactsMarkup
         return s
     if name=='reward-slots.js':
         s="import {finishAt,foilLayer} from './studio-foils.js';\n"+s
@@ -110,7 +110,7 @@ def transform(name,s,r):
         s=r(s,'const shine = shineOf(info(), id);','const shine = pullRarity(info(), packs[index], id);')
         s=r(s,'shine = shineOf(packInfo, id),','shine = pullRarity(packInfo, pack, id),')
         s=r(s,"tile.dataset.inspect = id;\n", "tile.dataset.inspect = id;\n    tile.dataset.studioFinish = finishOf(info(), packs[index], id);\n")
-        s=r(s,'let index=0,revealed=0,timers=[],closed=false,opening=false,jackpot=false;', 'let index=0,revealed=0,timers=[],closed=false,opening=false,jackpot=false;const seenPulls=new Set();')
+        s=r(s,'opening=false,jackpot=false;', 'opening=false,jackpot=false;const seenPulls=new Set();')  # 0.2.69: more variables before
         # Replace native full-text rarity banners with our small ribbons, not both.
         s=r(s,'${tile.dataset.label ? `<b>${esc(tile.dataset.label)}</b>` : ""}',"")
         s=r(s,'    if (tile.classList.contains("ultra")) {\n', "    tile.insertAdjacentHTML('beforeend',foilLayer(tile.dataset.studioFinish,'reveal')+foilBadge(tile.dataset.studioFinish)+(owned&&!owned.has(id)&&!seenPulls.has(id)?'<b class=\\\"new-card-marker\\\">NEW</b>':''));seenPulls.add(id);studioFitReveal(tile);\n    if (tile.classList.contains(\"ultra\")) {\n")

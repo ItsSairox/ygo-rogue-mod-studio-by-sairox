@@ -32,30 +32,31 @@ def transform(name,s,r):
         s="import {studioCollectionInit,studioCollectionRefresh,studioFoilFilterMarkup,setStudioFoilFilter,studioFilterRows,studioTileAttr,studioTileFoil,studioViewerButton,studioSandboxFoils,studioPreviewCard,studioVisibleCards,studioCountedCards,studioShowPack,studioShownEntries,studioShowCard} from './studio-collection.js';\n"+s
         s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,',
             "studioCollectionInit({command,image,cards:()=>content.cards,registered:id=>registeredCard(id),cardName:id=>card(id)?.name,sleeve:()=>{try{return chosenSleeveImage(content,state.settings,state.profile)}catch{return ''}}});\n"
-            "document.addEventListener('change',e=>{if(!e.target.matches('[data-studio-foil-filter]'))return;setStudioFoilFilter(e.target.value);collectionPage=0;renderCollection()});\n"
+            "document.addEventListener('change',e=>{if(!e.target.matches('[data-studio-foil-filter]'))return;setStudioFoilFilter(e.target.value);renderCollection()});\n"
             " window.shadowTest={cloudSyncAsk,command,state:()=>state,")
         # Collection > Cards: foil filter, progress, and each card shows its best unlocked foil.
         # Hidden cards and artworks ("wiki_hidden"): not in the Collection until owned, and never in its progress.
         s=r(s,'const collectionCards=()=>{','const studioAllCollectionCards=()=>{')
         s=r(s,'return collectionCache.list};','return collectionCache.list};const collectionCards=()=>studioVisibleCards(studioAllCollectionCards(),registeredCard);')
-        s=r(s,'${collectionCards().filter(cardInfo=>registeredCard(cardInfo.id)).length} / ${collectionCards().length} registered','${studioCountedCards(studioAllCollectionCards()).filter(c=>registeredCard(c.id)).length} / ${studioCountedCards(studioAllCollectionCards()).length} registered')
+        # Game 0.2.69: Collection > Cards is an endless list (collectionCardTools, collectionCardTile, collectionCardRows).
+        s=r(s,'registered = all.filter((cardInfo) => registeredCard(cardInfo.id)).length,','counted = studioCountedCards(studioAllCollectionCards()),\n    registered = counted.filter((cardInfo) => registeredCard(cardInfo.id)).length,')
+        s=r(s,'${registered} / ${all.length} registered','${registered} / ${counted.length} registered')
         s=r(s,"...content.packs.map((pack) =>","...content.packs.filter(studioShowPack).map((pack) =>")
         # Pack and category card lists (shop and Collection).
         s=r(s,"const entries=(Array.isArray(ids)?ids:[]).filter(id=>card(id)).map(id=>({id}));","const entries=(Array.isArray(ids)?ids:[]).filter(id=>card(id)&&studioShowCard(id)).map(id=>({id}));")
         s=r(s,"const entries=await command('pack-inspect',pid);","const entries=studioShownEntries(await command('pack-inspect',pid));")
         s=r(s,'function renderCollection(){',"function renderCollection(){if(collectionKind==='cards')studioCollectionRefresh(()=>{if(screen==='collection'&&collectionKind==='cards'&&!modal.open)renderCollection()});")
-        s=r(s,"if(collectionKind==='cards'&&collectionRegistration!=='All cards')","if(collectionKind==='cards')rows=studioFilterRows(rows);if(collectionKind==='cards'&&collectionRegistration!=='All cards')")
-        s=r(s,'<label>Registration<select data-collection-filter="registration">','${studioFoilFilterMarkup()}<label>Registration<select data-collection-filter="registration">')
-        s=r(s,'`data-inspect="${row.id}"`:`data-do="collection-item"','`data-inspect="${row.id}"${studioTileAttr(row.id)}`:`data-do="collection-item"')
-        # Game 0.2.65 puts its own shiny foil right after the tile's picture; the Studio's foil and badge follow it.
-        s=r(s,'${collectionKind===\'cards\'?shinyFoil(row.id):\'\'}`}<span>${esc(row.name)}</span>','${collectionKind===\'cards\'?shinyFoil(row.id)+studioTileFoil(row.id):\'\'}`}<span>${esc(row.name)}</span>')
+        s=r(s,'rows = collectionCardRows(order),','rows = studioFilterRows(collectionCardRows(order)),')
+        s=r(s,'<select data-collection-filter="registration"','${studioFoilFilterMarkup()}<select data-collection-filter="registration"')
+        # The game's own shiny foil comes right after the tile's picture; the Studio's foil and badge follow it.
+        s=r(s,'data-inspect="${id}"><img loading="lazy" src="${image(id)}">${shinyFoil(id)}<span>${esc(name)}</span>','data-inspect="${id}"${studioTileAttr(id)}><img loading="lazy" src="${image(id)}">${shinyFoil(id)}${studioTileFoil(id)}<span>${esc(name)}</span>')
         # Card inspection outside duels: open the 3D viewer.
         s=r(s,'${liveCardDetails(Number(id))}','${screen!==\'duel\'?studioViewerButton(id,finish):\'\'}${liveCardDetails(Number(id))}')
         # Free Duels: the player's cards show their unlocked foils (Mod Maker test duels stay plain).
         s=r(s,"const relics=await command('sandbox-setup',","const studioFoilMarker=setup.modTest?null:await studioSandboxFoils();\n  const relics=await command('sandbox-setup',")
         s=r(s,"relics.passives+(setup.destiny?.passives?","relics.passives+(studioFoilMarker?studioFoilMarker(main[0],setup.decks[0].extra):'')+(setup.destiny?.passives?")
         # Duel card preview: a tiltable 3D card unless Performance Mode is on.
-        s=r(s,'return `${foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish)}<h3>','return `${studioPreviewCard(image(cardInfo.id),finish,foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish),shinyFoil(cardInfo.id,inspectOwner()))}<h3>')
+        s=r(s,'return `${foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish)}${cardFactsMarkup(','return `${studioPreviewCard(image(cardInfo.id),finish,foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish),shinyFoil(cardInfo.id,inspectOwner()))}${cardFactsMarkup(')
         return s
     # Free Duel / Dueling Engine deck editor and "pick any card" relics: hidden cards only once owned.
     if name=='cpu-deck-editor.js':
