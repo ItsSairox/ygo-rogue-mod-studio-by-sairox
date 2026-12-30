@@ -1,5 +1,11 @@
 # Changelog
 
+## Mod Studio 0.8.2 (YGO-Rogue 0.2.72)
+
+- The Mod Studio for game version 0.2.72 (Thronior, 2026-12-30: boss Summon cut-ins, RUSH Duel card style, three sleeves). Three patch anchors moved: English card pictures are drawn by the game's own card faces again (0.2.72 prints every card through printedText, but still skipped cards without a translation), and the multi-buy in the shop no longer shows a "Your purchases" grid (bought cards fly to the deck, packs open as before with their foils), so its two foil patches are gone.
+- `"game"` in every standard mod's mod.json names 0.2.72: Core 1.1.3, GX 1.2.6, 5D's 1.0.6, ZEXAL 1.1.5, Era Relics 1.2.4, Era Mode 0.4.6.
+- Game 0.2.71 keeps Mod Studio 0.8.1 (launcher version choice).
+
 ## Mod Studio 0.8.1 (YGO-Rogue 0.2.71)
 
 - The Mod Studio for game version 0.2.71 (Thronior, 2026-12-28: replays in the Collection, endless Card Picker, randomized sort). It also covers the changes of 0.2.69 and 0.2.70, which got no Studio of their own. For 0.2.71: the deck sort list has "Randomized" (the Studio's "Foil" sort stays second), the card window opens with the pile actions in duels (finish passed on as before), and the Tag duel notes its duelists before the live boss flag.
