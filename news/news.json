@@ -1,6 +1,22 @@
 {
  "releases": [
   {
+   "version": "0.8.3",
+   "date": "2026-12-31",
+   "title": "Ready for game version 0.2.74",
+   "blocks": [
+    {
+     "h": "New game version"
+    },
+    {
+     "p": "The Mod Studio now works with YGO-Rogue 0.2.74, with the early OCG card style, rated Quick Match and the teammate's cards in Tag. Foils, the foil collection, Xyz materials, the live boss and the mods work as before."
+    },
+    {
+     "p": "Game 0.2.72 keeps Mod Studio 0.8.2 in the launcher's version choice."
+    }
+   ]
+  },
+  {
    "version": "0.8.2",
    "date": "2026-12-30",
    "title": "Ready for game version 0.2.72",

@@ -97,7 +97,8 @@ async function openSpectator(spec){""")
     if name=='spectate-ui.js':
         s=r(s,"import {TagDuel} from './tag-duel.js';","import {TagDuel,flipPerspective as studioFlip} from './tag-duel.js';")
         s=r(s,"this.hub=new HubSocket(this.endpoint.replace(/^http/,'ws')+path,['shadowrun','room.'+this.code,'watch.'+this.key],{","this.hub=new HubSocket(this.endpoint.replace(/^http/,'ws')+path,['shadowrun','room.'+this.code,'watch.'+this.key,...(this.studioBoss?['boss.'+this.studioBoss]:[])],{")
-        s=r(s,'        engine.spectatorSnapshot({ hands: this.kind === "tag" }),\n        cues,','        this.studioBoss ? this.studioBossSnapshot(engine) : engine.spectatorSnapshot({ hands: this.kind === "tag" }),\n        this.studioBoss ? studioFlip(cues) : cues,')
+        # Game 0.2.74: present() builds the snapshot in one line from its own hands flag.
+        s=r(s,'this.onDuel(engine.spectatorSnapshot({ hands }), cues),','this.onDuel(this.studioBoss ? this.studioBossSnapshot(engine) : engine.spectatorSnapshot({ hands }), this.studioBoss ? studioFlip(cues) : cues),')
         return r(s," connect(){\n",""" // Live boss (studio_boss_patch.py): this spectator holds the room's boss key, sees the duel from the boss side and
  // answers the boss side's prompts; the host takes an answer only for the open prompt at the end of its log.
  studioBossInit(key){

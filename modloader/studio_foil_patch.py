@@ -42,7 +42,8 @@ def bundle(files,r):
 def transform(name,s,r):
     if name=='deck-stacks.js':
         s=r(s,'const keyOf=(run,i)=>',"import {finishAt} from './studio-foils.js';\nconst keyOf=(run,i)=>")
-        return r(s,':String(run.pool[i]);',':`${run.pool[i]}:${finishAt(run,i)}`;')
+        # Game 0.2.74: the teammate's copies (Tag) stack apart; the finish is added after that.
+        return r(s,'`${run.pool[i]}${isPartnerCopy(run, i) ? "@partner" : ""}`;','`${run.pool[i]}${isPartnerCopy(run, i) ? "@partner" : ""}:${finishAt(run,i)}`;')
     if name=='feedback-ui.js':
         s="import {finishAt,foilButton} from './studio-foils.js';\n"+s
         return r(s,'export function deckCardMarkup(html, card, run, index, info) {','export function deckCardMarkup(html, card, run, index, info) {html=foilButton(html,finishAt(run,index));')
@@ -58,9 +59,9 @@ def transform(name,s,r):
         s="import {finishAt,foilButton,foilPicture,foilLayer,foilName,foilCheckMarkup,foilCount} from './studio-foils.js';\n"+s
         # Live, read-only check. The UI version and the Python protocol are independent;
         # a demo card does not get added to the pool or to any save.
-        s=r(s,'<small class="title-version">v${esc(replayVersion)}</small>', '<small class="title-version">v${esc(replayVersion)} · Studio 0.8.2</small><button type="button" class="studio-foil-check-btn" data-studio-foil-check>Foil check</button>')
+        s=r(s,'<small class="title-version">v${esc(replayVersion)}</small>', '<small class="title-version">v${esc(replayVersion)} · Studio 0.8.3</small><button type="button" class="studio-foil-check-btn" data-studio-foil-check>Foil check</button>')
         s=r(s,'<div class="tools">${tools}${', "<div class=\"tools\">${['draft','shop'].includes(screen)?`<button type=\"button\" class=\"studio-foil-check-btn\" data-studio-foil-check>Foils: ${foilCount(state.run)}</button>`:''}${tools}${")
-        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,', "document.addEventListener('click',e=>{if(!e.target.closest('[data-studio-foil-check]'))return;e.preventDefault();e.stopImmediatePropagation();const sample=(state.run?.pool||[]).find(id=>card(id))||content.cards[0]?.id;dialog('Foil check · Studio 0.8.2',foilCheckMarkup(state,content,screen,sample?image(sample):'',engine));},true);\n window.shadowTest={cloudSyncAsk,command,state:()=>state,")
+        s=r(s,'window.shadowTest={cloudSyncAsk,command,state:()=>state,', "document.addEventListener('click',e=>{if(!e.target.closest('[data-studio-foil-check]'))return;e.preventDefault();e.stopImmediatePropagation();const sample=(state.run?.pool||[]).find(id=>card(id))||content.cards[0]?.id;dialog('Foil check · Studio 0.8.3',foilCheckMarkup(state,content,screen,sample?image(sample):'',engine));},true);\n window.shadowTest={cloudSyncAsk,command,state:()=>state,")
         # All inventory tiles are styled by feedback-ui.js (including split and stacked views).
         # Deck editor: sort by the finish of each copy (Ghost first), then by card frame.
         s=r(s,'SORTS=["Newest","Default","Name","Type","Attribute","ATK","DEF","Level","Randomized","Oldest"];','SORTS=["Newest","Foil","Default","Name","Type","Attribute","ATK","DEF","Level","Randomized","Oldest"];')
