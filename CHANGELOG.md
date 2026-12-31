@@ -1,5 +1,11 @@
 # Changelog
 
+## Mod Studio 0.8.3 (YGO-Rogue 0.2.74)
+
+- The Mod Studio for game version 0.2.74 (Thronior, 2026-12-30: early OCG card style, rated Quick Match, merged Mod Maker blocks, the teammate's cards in Tag). Two patch anchors moved: the deck editor's stacks keep the teammate's copies apart now, and the foil finish is added after that, so foil copies still get stacks of their own; the spectator view builds its snapshot in one line, and a live boss spectator still sees the duel from the boss side.
+- `"game"` in every standard mod's mod.json names 0.2.74: Core 1.1.4, GX 1.2.7, 5D's 1.0.7, ZEXAL 1.1.6, Era Relics 1.2.5, Era Mode 0.4.7.
+- Game 0.2.72 keeps Mod Studio 0.8.2 (launcher version choice).
+
 ## Mod Studio 0.8.2 (YGO-Rogue 0.2.72)
 
 - The Mod Studio for game version 0.2.72 (Thronior, 2026-12-30: boss Summon cut-ins, RUSH Duel card style, three sleeves). Three patch anchors moved: English card pictures are drawn by the game's own card faces again (0.2.72 prints every card through printedText, but still skipped cards without a translation), and the multi-buy in the shop no longer shows a "Your purchases" grid (bought cards fly to the deck, packs open as before with their foils), so its two foil patches are gone.
