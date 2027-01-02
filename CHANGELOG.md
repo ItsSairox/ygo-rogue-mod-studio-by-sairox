@@ -1,5 +1,9 @@
 # Changelog
 
+## Mod Studio 0.8.5 (YGO-Rogue 0.2.75)
+
+- Era Mode 0.4.9: the Daily Run and the Random Run no longer roll Relic Picker, Card Picker or Doppelganger as the starting relic. Since game 0.2.75 these relics are used up the moment they are gained, so such a start had no relic at all (found by the Windows test of the 0.8.4 release). The campaign check now also asserts that a rolled start can never give one of them.
+
 ## Mod Studio 0.8.4 (YGO-Rogue 0.2.75)
 
 - The Mod Studio for game version 0.2.75 (Thronior, 2027-01-01: Autoplay, HD card art, faster Quick Matches, new Mod Maker blocks). Five patch anchors moved: the card window and the duel preview show the card in HD now (largeCardImage), and the foil picture, the 3D preview and the finish follow it; the relic offers and the shop's relic stock start from the weights directly, and the Studio's era relic rules filter the options there.
