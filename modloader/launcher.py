@@ -1,4 +1,4 @@
-"""Local-only adapter for YGO-Rogue 0.2.74. No original files are patched on disk."""
+"""Local-only adapter for YGO-Rogue 0.2.75. No original files are patched on disk."""
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
@@ -21,7 +21,7 @@ import studio_xyz_patch as xyz_patch
 # apart from the newest version's.
 PORT=int(os.environ.get('YGO_ROGUE_PORT') or 4187)
 OFFLINE=os.environ.get('YGO_STUDIO_ONLINE')!='1'  # online play stays off until the servers question is settled
-STUDIO_VERSION="0.8.3"
+STUDIO_VERSION="0.8.4"
 START_PATH="/studio-start.html"
 STATUS_PATH="/studio-status.json"
 START_ALIASES={START_PATH,"/__ygomod/start-0.4.17.html",f"/__ygomod/start-{STUDIO_VERSION}.html","/studio-start-0.4.18.html","/studio-start-0.4.19.html","/__ygomod/start-0.4.18.html","/__ygomod/start-0.4.19.html","/studio-start-0.4.20.html","/__ygomod/start-0.4.20.html","/studio-start-0.4.21.html","/__ygomod/start-0.4.21.html"}
@@ -199,8 +199,9 @@ def _patch_campaign_bundle(raw):
  files['mod_hooks.py']=src
  # Studio 0.7: eras in standard runs (studio_rules.era_*): opponents, shop, guaranteed packs; era relics.
  files['mod_shop_items.py']=replace_once(files['mod_shop_items.py'],"    import mod_hooks\n    if not mod_hooks.enabled():\n        return\n    shop = _load()","    import mod_hooks\n    from studio_rules import era_shop\n    era_shop(run, items, rng)\n    if not mod_hooks.enabled():\n        return\n    shop = _load()")
- files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"    remaining = list(options)\n    result = []\n    relic_weights = offer_weights(remaining, run, favored, favor)\n","    from studio_rules import relic_allowed\n    options = [k for k in options if relic_allowed(run, k)]\n    remaining = list(options)\n    result = []\n    relic_weights = offer_weights(remaining, run, favored, favor)\n")
- files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"    remaining = list(options)\n    result = []\n    relic_weights = offer_weights(remaining, run, favored, favor, prices, shop=True)\n","    from studio_rules import relic_allowed\n    options = [k for k in options if relic_allowed(run, k)]\n    remaining = list(options)\n    result = []\n    relic_weights = offer_weights(remaining, run, favored, favor, prices, shop=True)\n")
+ # Game 0.2.75: sample() and shop_sample() start from offer_weights(options, ...) directly.
+ files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"    weights = offer_weights(options, run, favored, favor)\n","    from studio_rules import relic_allowed\n    options = [k for k in options if relic_allowed(run, k)]\n    weights = offer_weights(options, run, favored, favor)\n")
+ files['archetype_relics.py']=replace_once(files['archetype_relics.py'],"    weights = offer_weights(options, run, favored, favor, prices, shop=True)\n","    from studio_rules import relic_allowed\n    options = [k for k in options if relic_allowed(run, k)]\n    weights = offer_weights(options, run, favored, favor, prices, shop=True)\n")
  # Era Gate fuses from the run's gates (studio_rules.era_recipes) before the game fuses or checks.
  files['relic_fusions.py']=replace_once(files['relic_fusions.py'],' made=[]\n for key in ORDER:',' __import__(\'studio_rules\').era_recipes(run)\n made=[]\n for key in ORDER:')
  files['relic_fusions.py']=replace_once(files['relic_fusions.py'],' owned=run.get(\'artifacts\',[]);sets=[fused',' __import__(\'studio_rules\').era_recipes(run)\n owned=run.get(\'artifacts\',[]);sets=[fused')
@@ -594,7 +595,7 @@ def online_page(html,servers):
 
 def online_script(servers):
  src=Path(__file__).with_name('studio-online.js').read_text(encoding='utf8')
- config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.74'})
+ config=json.dumps({'servers':servers,'studio':STUDIO_VERSION,'game':'0.2.75'})
  return replace_once(src,"/*STUDIO_ONLINE_CONFIG*/{servers:{rooms:'',replays:'',stats:''},studio:'',game:''}",config)
 
 CORE_MOD_IDS=('core_by_sairox',)
@@ -698,7 +699,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_error(403);return
   u=urlsplit(self.path)
   if u.path in ('/__ygomod/status',STATUS_PATH):
-   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.74','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
+   self.reply(json.dumps({'studio':STUDIO_VERSION,'game':'0.2.75','foils':True,'offline':OFFLINE and not ONLINE,'online':bool(ONLINE),'foil_protocol':2,'start':START_PATH,'game_page':GAME_PATH,'game_root':str(ROOT),'launch_id':getattr(self.server,'launch_id','')}).encode(),'application/json');return
   if u.path=='/studio-online.js':
    if not ONLINE:self.send_error(404);return
    self.reply(fix_imports(online_script(ONLINE)).encode(),'text/javascript; charset=utf-8');return
@@ -820,7 +821,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--build',action='store_true');parser.add_argument('--no-browser',action='store_true');a=parser.parse_args()
  if not (ROOT/'VERSION').exists():raise SystemExit('Extract this add-on into the game source root (next to VERSION).')
  version=(ROOT/'VERSION').read_text().strip()
- if version!='0.2.74':raise SystemExit('This adapter is for YGO-Rogue 0.2.74; found '+version)
+ if version!='0.2.75':raise SystemExit('This adapter is for YGO-Rogue 0.2.75; found '+version)
  for n in TRANSFORMED:transform(n,web_file(n).read_text(encoding='utf8'))
  required=['content.json','campaign-files.json','build.json','system-strings.js','assets/rogue-duelist-logo.png']
  missing=[n for n in required if not web_file(n).is_file()]

@@ -2,8 +2,8 @@
  "format": 1,
  "id": "zexal_expansion_by_sairox",
  "name": "ZEXAL Expansion",
- "version": "1.1.6",
- "game": "0.2.74",
+ "version": "1.1.7",
+ "game": "0.2.75",
  "requires": [
   "core_by_sairox",
   "era_relics_by_sairox",

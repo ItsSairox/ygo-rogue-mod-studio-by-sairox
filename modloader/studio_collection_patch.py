@@ -56,7 +56,7 @@ def transform(name,s,r):
         s=r(s,"const relics=await command('sandbox-setup',","const studioFoilMarker=setup.modTest?null:await studioSandboxFoils();\n  const relics=await command('sandbox-setup',")
         s=r(s,"relics.passives+(setup.destiny?.passives?","relics.passives+(studioFoilMarker?studioFoilMarker(main[0],setup.decks[0].extra):'')+(setup.destiny?.passives?")
         # Duel card preview: a tiltable 3D card unless Performance Mode is on.
-        s=r(s,'return `${foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish)}${cardFactsMarkup(','return `${studioPreviewCard(image(cardInfo.id),finish,foilPicture(`<img src="${image(cardInfo.id)}">${shinyFoil(cardInfo.id,inspectOwner())}`,finish),shinyFoil(cardInfo.id,inspectOwner()))}${cardFactsMarkup(')
+        s=r(s,'return `${foilPicture(`${largeCardImage(cardInfo.id)}${shinyFoil(cardInfo.id,inspectOwner())}`,finish)}${cardFactsMarkup(','return `${studioPreviewCard(image(cardInfo.id),finish,foilPicture(`${largeCardImage(cardInfo.id)}${shinyFoil(cardInfo.id,inspectOwner())}`,finish),shinyFoil(cardInfo.id,inspectOwner()))}${cardFactsMarkup(')
         return s
     # Free Duel / Dueling Engine deck editor and "pick any card" relics: hidden cards only once owned.
     if name=='cpu-deck-editor.js':
