@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "version": "0.8.5",
+   "date": "2027-01-02",
+   "title": "Fix for the Vagabund's starting relic",
+   "blocks": [
+    {
+     "h": "Era Mode 0.4.9"
+    },
+    {
+     "p": "The Daily Run and the Random Run no longer roll Relic Picker, Card Picker or Doppelganger as the starting relic. Since game 0.2.75 these are used up the moment they are gained, so such a start had no relic."
+    }
+   ]
+  },
+  {
    "version": "0.8.4",
    "date": "2027-01-02",
    "title": "Ready for game version 0.2.75",

@@ -172,7 +172,7 @@ def signatures(era, rng):
 
 
 def relics(run, journey=False):
-    """Relics a rolled start may give: no fused relic, no shadow relic, no loadout-only relic; an Era Journey has none of
+    """Relics a rolled start may give: no fused relic, no shadow relic, no loadout-only relic, none used up when gained; an Era Journey has none of
     the era relics, and every run only those the era rules allow it (no Era Gate for the Random Run, the newest era)."""
     import content
     import cursed_relics
@@ -184,10 +184,17 @@ def relics(run, journey=False):
     except ImportError:
         fused = set(relic_fusions.RECIPES)
     cursed = set(cursed_relics.approved())
+    # Relics used up the moment they are gained (Relic Picker, Card Picker, Doppelganger; approved_relics.CONSUMED_RELICS)
+    # would leave the rolled start without its relic.
+    try:
+        import approved_relics
+        consumed = set(getattr(approved_relics, 'CONSUMED_RELICS', ()))
+    except ImportError:
+        consumed = set()
     out = []
     for k in sorted(content.ARTIFACTS):
         info = content.ART_INFO.get(k, {})
-        if k in content.RETIRED_ARTIFACTS or k in cursed or k.startswith('cursed_') or k in fused or k == 'none':
+        if k in content.RETIRED_ARTIFACTS or k in cursed or k.startswith('cursed_') or k in fused or k in consumed or k == 'none':
             continue
         if str(info.get('effect', '')).startswith('variant_'):
             continue

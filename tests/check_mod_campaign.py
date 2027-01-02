@@ -490,12 +490,17 @@ check(names == ['Daily Run', 'Era Journey', 'Random Run'], f'the Vagabund\'s loa
 check(all(character_variants.extra_unlocked({}, vag, row) for row in vc.get('extra_loadouts') or []), 'a Vagabund loadout is locked')
 check(r.get('variant') == 2 and r.get('variant_name') == 'Era Journey', f"the Era Journey with a duelist plays loadout {r.get('variant')} {r.get('variant_name')}")
 fused = set(relic_fusions.RECIPES)
+import approved_relics
+consumed = set(getattr(approved_relics, 'CONSUMED_RELICS', ()))
 def rolled(run, name, era=None):
     st = run.get('vagabund') or {}
     sigs = run['guaranteed']
     check(len(sigs) == 3 and run['pool'][:3] == sigs and set(range(3)) <= set(run['selected']), f'{name}: signature cards {sigs}')
     check(len(run['pack_ids']) == 4 and len(run['packs']) == 4, f"{name}: starting packs {run['pack_ids']}")
     check(run['starting_relic'] not in fused and run['starting_relic'] in run['artifacts'], f"{name}: starting relic {run['starting_relic']} (fused or missing)")
+    # Relics used up when gained (Relic Picker, Card Picker, Doppelganger) are never rolled (game 0.2.75 removes them at once).
+    vb = next((m for n, m in list(sys.modules.items()) if n.endswith('vagabund') and hasattr(m, 'relics')), None)
+    check(vb is not None and not set(vb.relics(run)) & consumed, f"{name}: the rolled start may give a relic used up when gained")
     check(run['character'] == vag, f'{name}: plays {run["character"]}')
     main = [c for c in run['pool'] if not campaign.is_extra(c)]
     check(len(main) >= 20, f'{name}: only {len(main)} Main Deck cards')
