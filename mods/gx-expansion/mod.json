@@ -2,8 +2,8 @@
  "format": 1,
  "id": "gx_expansion_by_sairox_ed954222255b",
  "name": "GX Expansion",
- "version": "1.2.7",
- "game": "0.2.74",
+ "version": "1.2.8",
+ "game": "0.2.75",
  "requires": [
   "core_by_sairox"
  ],

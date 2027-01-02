@@ -324,7 +324,22 @@ single = [g.print_identity(i) for i, c in g.BY_ID.items() if len(names[c['name']
 report['shop_singles'] = {str(k): v for k, v in seen.items()}
 report['shop'] = dict(shops=shops, same_name_twice=doubles, multi_print_names=per_name(multi), one_print_names=round(per_name(single), 2))
 if doubles: failures.append(f'{doubles} shops showed two prints of one card name')
-if per_name(multi) > 3 * max(per_name(single), 0.5): failures.append(f'cards with alternate artworks come up {per_name(multi):.1f} times per name, cards with one print {per_name(single):.2f}')
+# Compared with one-print names of the same kind (card type, monster Type, Attribute): since game 0.2.75 the Deck's
+# Types weigh much more in the shop (relic_affinity THEME_TYPE_BONUS), so a GX run's Dragons and Spellcasters (Blue-Eyes,
+# Red-Eyes, Dark Magician) come up about three times as often as the average card. Counting every print again (Blue-Eyes
+# has 8) would still be far above.
+def card_kind(cid):
+    c = g.BY_ID[cid]
+    return (c.get('type'), c.get('race'), c.get('attribute'))
+name_kind = {}
+for cid in sorted(g.BY_ID):
+    name_kind.setdefault(g.print_identity(cid), card_kind(cid))
+def alike(k):
+    keys = [o for o in single if name_kind[o] == name_kind[k]]
+    return per_name(keys) if keys else per_name(single)
+expected = sum(alike(k) for k in multi) / max(1, len(multi))
+report['shop']['alike_one_print_names'] = round(expected, 2)
+if per_name(multi) > 3 * max(expected, 0.5): failures.append(f'cards with alternate artworks come up {per_name(multi):.1f} times per name, one-print cards of the same kind {expected:.2f}')
 for ids in names.values():
     if len(ids) > 1 and len({g.limit_identity(i) for i in ids}) > 1 and any(i in variants for i in ids):
         report['limit_shared'] = False

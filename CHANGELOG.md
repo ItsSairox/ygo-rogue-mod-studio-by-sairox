@@ -1,5 +1,11 @@
 # Changelog
 
+## Mod Studio 0.8.4 (YGO-Rogue 0.2.75)
+
+- The Mod Studio for game version 0.2.75 (Thronior, 2027-01-01: Autoplay, HD card art, faster Quick Matches, new Mod Maker blocks). Five patch anchors moved: the card window and the duel preview show the card in HD now (largeCardImage), and the foil picture, the 3D preview and the finish follow it; the relic offers and the shop's relic stock start from the weights directly, and the Studio's era relic rules filter the options there.
+- `"game"` in every standard mod's mod.json names 0.2.75: Core 1.1.5, GX 1.2.8, 5D's 1.0.8, ZEXAL 1.1.7, Era Relics 1.2.6, Era Mode 0.4.8.
+- Game 0.2.74 keeps Mod Studio 0.8.3 (launcher version choice).
+
 ## Mod Studio 0.8.3 (YGO-Rogue 0.2.74)
 
 - The Mod Studio for game version 0.2.74 (Thronior, 2026-12-30: early OCG card style, rated Quick Match, merged Mod Maker blocks, the teammate's cards in Tag). Two patch anchors moved: the deck editor's stacks keep the teammate's copies apart now, and the foil finish is added after that, so foil copies still get stacks of their own; the spectator view builds its snapshot in one line, and a live boss spectator still sees the duel from the boss side.

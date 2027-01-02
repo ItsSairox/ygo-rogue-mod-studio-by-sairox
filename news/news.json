@@ -1,6 +1,22 @@
 {
  "releases": [
   {
+   "version": "0.8.4",
+   "date": "2027-01-02",
+   "title": "Ready for game version 0.2.75",
+   "blocks": [
+    {
+     "h": "New game version"
+    },
+    {
+     "p": "The Mod Studio now works with YGO-Rogue 0.2.75, with Autoplay and the HD card art. Foils show on the HD pictures in the card window and the duel preview; the foil collection, Xyz materials, era relics and the mods work as before."
+    },
+    {
+     "p": "Game 0.2.74 keeps Mod Studio 0.8.3 in the launcher's version choice."
+    }
+   ]
+  },
+  {
    "version": "0.8.3",
    "date": "2026-12-31",
    "title": "Ready for game version 0.2.74",
